@@ -7942,6 +7942,10 @@ strong {
 .naft {
   margin: 10px 0 0;
 }
+.nar small.nadx {
+  color: var(--ink);
+  font-weight: 600;
+}
 .natg {
   display: flex !important;
   align-items: center;
@@ -13245,33 +13249,37 @@ function mapSVG(s){return `<svg viewBox="0 0 390 360" preserveAspectRatio="xMidY
   <g id="cour"><circle r="22" fill="#ABD507" opacity=".45"><animate attributeName="r" values="15;25;15" dur="1.6s" repeatCount="indefinite"/></circle><circle r="16" fill="#17140F"/>${ic('bike',18).replace('<svg','<svg x="-9" y="-9" style="color:#ABD507"')}</g>
  </svg>`}
 /* Item not available (matches the Business app): while preparing, the store either removes an item and refunds it (l.na),
-   or suggests a replacement (l.rep) that the customer accepts or declines. A waiting replacement pauses the order; no answer in 5 min = removed and refunded. */
+   or suggests a replacement (l.rep) at its own price that the customer accepts or declines (cheaper = difference refunded, dearer = customer approves the extra). A waiting replacement pauses the order; no answer in 5 min = removed and refunded. */
 const NA_DEMO={sadd:['g3',''],saffron:['b1','b3']};
 const naPend=o=>!!(o&&o.lines.some(l=>l.rep));
 const naTag=l=>l.na?`<small class="natg">${ic('ban',12,'',2.4)} ${L(['Not available · refunded','غير متوفر · مسترد'])}</small>`:l.was?`<small class="natg rp">${ic('swap',12,'',2.4)} ${L([`Instead of ${L(l.was.n)}`,`بدلاً من ${L(l.was.n)}`])}</small>`:'';
 let NAT=0;
-function naSync(o){const po=S.orders.find(x=>x.id===o.id);if(po){po.ln=o.lines.map(l=>({...l}));po.lines=o.lines.map(l=>l.na?[l.iid,l.qty,'na']:[l.iid,l.qty]);po.total=o.total;po.rf=o.rf;if(po.sub!=null)po.sub=o.lines.reduce((a,l)=>a+l.unit*l.qty,0)}}
+function naSync(o){const po=S.orders.find(x=>x.id===o.id);if(po){po.ln=o.lines.map(l=>({...l}));po.lines=o.lines.map(l=>l.na?[l.iid,l.qty,'na']:[l.iid,l.qty]);po.total=o.total;po.rf=o.rf;po.ex=o.ex;if(po.sub!=null)po.sub=o.lines.reduce((a,l)=>a+l.unit*l.qty,0)}}
 function naRefresh(){const e=topE();if(e&&['track','orders','ordd','notifs'].includes(e.name))rerenderKeep(e);renderTabs()}
 function naNote(o,ti,bo){NOTIFS.unshift({id:Date.now(),k:'order',un:1,g:0,w:['Just now','الآن'],t:ti,b:bo,go:'track'});}
 function naEvent(o){S.naDone=S.naDone||{};const d=NA_DEMO[o.sid];if(!d||S.naDone[o.sid])return;const i=o.lines.findIndex(l=>l.iid===d[0]&&!l.na);if(i<0)return;S.naDone[o.sid]=1;
   const s=store(o.sid),l=o.lines[i],it=findItem(s,l.iid);
   if(!d[1]){naDrop(o,i);return}
-  const r=findItem(s,d[1]);l.rep={iid:d[1],unit:Math.min(l.unit,r.p)};naSync(o);
-  naNote(o,[`${L(it.n)} is not available`,`${it.n[1]} غير متوفر`],[`${s.n[0]} suggests ${r.n[0]}. Tap to accept or remove it.`,`يقترح ${s.n[1]} ${r.n[1]}. اضغط للقبول أو الإزالة.`]);
+  const r=findItem(s,d[1]);l.rep={iid:d[1],unit:r.p};naSync(o);const dd=(r.p-l.unit)*l.qty;
+  naNote(o,[`${it.n[0]} is not available`,`${it.n[1]} غير متوفر`],[`${s.n[0]} suggests ${r.n[0]}${dd>0?` (\u2066+${money(dd)}\u2069)`:dd<0?` (${money(-dd)} less)`:''}. Tap to accept or remove it.`,`يقترح ${s.n[1]} ${r.n[1]}${dd>0?` (\u2066+${money(dd)}\u2069)`:dd<0?` (أقل بـ ${money(-dd)})`:''}. اضغط للقبول أو الإزالة.`]);
   toast(L(['An item is not available. Please choose.','صنف غير متوفر. يرجى الاختيار.']),'info');haptic();
   clearTimeout(NAT);NAT=setTimeout(()=>{const j=o.lines.findIndex(x=>x.rep);if(j>=0){naDrop(o,j);startOrder()}},300000);naRefresh()}
 function naDrop(o,i){const s=store(o.sid),l=o.lines[i],it=findItem(s,l.iid),a=l.unit*l.qty;l.na=1;delete l.rep;o.rf=(o.rf||0)+a;o.total=Math.max(0,o.total-a);naSync(o);
   naNote(o,[`${it.n[0]} was not available`,`${it.n[1]} غير متوفر`],[`Removed from your order. ${money(a)} refunded to ${payLbl(naPay(o)).n}.`,`أزيل من طلبك. تم استرداد ${money(a)} إلى ${payLbl(naPay(o)).n}.`]);
   toast(L([`${it.n[0]} removed · ${money(a)} refunded`,`أزيل ${it.n[1]} · تم استرداد ${money(a)}`]),'check');naRefresh()}
+const naPk=o=>{const po=S.orders.find(x=>x.id===o.id);return po&&po.pay||S.pay};
+const naChg=o=>naPk(o)==='cash'?L(['your cash payment','دفعتك النقدية']):payLbl(naPk(o)).n;
 const naPay=o=>{const po=S.orders.find(x=>x.id===o.id),k=po&&po.pay||S.pay;return k==='cash'?'wallet':k};
 function naCard(o){const i=o.lines.findIndex(l=>l.rep);if(i<0)return '';const s=store(o.sid),l=o.lines[i],it=findItem(s,l.iid),r=findItem(s,l.rep.iid),diff=(l.unit-l.rep.unit)*l.qty;
   return `<div class="nacard"><div class="nah"><span class="nai">${ic('ban',18,'',2.2)}</span><div class="grow"><b>${L([`${L(it.n)} is not available`,`${L(it.n)} غير متوفر`])}</b><small>${L([`${L(s.n)} suggests a replacement`,`يقترح ${L(s.n)} بديلاً`])}</small></div></div>
-   <div class="nar"><span class="cth" style="background:${s.bg}">${emo(r.e)}</span><span class="grow"><b>${l.qty} × ${L(r.n)}</b><small>${diff>0?L([`${money(diff)} back to you`,`نعيد لك ${money(diff)}`]):L(['Same price for you','بنفس السعر'])}</small></span><b class="num">${money(l.rep.unit*l.qty)}</b></div>
-   <div class="nab2"><button class="btn line" data-a="narem" data-v="${i}">${L(['Remove item','إزالة الصنف'])}</button><button class="btn ink" data-a="naok" data-v="${i}">${L(['Accept','قبول'])}</button></div>
-   <p class="naft">${L([`If you remove it, ${money(l.unit*l.qty)} goes back to ${payLbl(naPay(o)).n}. No answer in 5 min removes it.`,`عند الإزالة يعود ${money(l.unit*l.qty)} إلى ${payLbl(naPay(o)).n}. إذا لم ترد خلال 5 دقائق تتم الإزالة.`])}</p></div>`}
+   <div class="nar"><span class="cth" style="background:${s.bg}">${emo(r.e)}</span><span class="grow"><b>${l.qty} × ${L(r.n)}</b><small class="${diff<0?'nadx':''}">${diff>0?L([`${money(diff)} back to you`,`نعيد لك ${money(diff)}`]):diff<0?L([`\u2066+${money(-diff)}\u2069 more`,`\u2066+${money(-diff)}\u2069 إضافية`]):L(['Same price','بنفس السعر'])}</small></span><b class="num">${money(l.rep.unit*l.qty)}</b></div>
+   <div class="nab2"><button class="btn line" data-a="narem" data-v="${i}">${L(['Remove item','إزالة الصنف'])}</button><button class="btn ink" data-a="naok" data-v="${i}">${diff<0?L([`Accept \u2066+${money(-diff)}\u2069`,`قبول \u2066+${money(-diff)}\u2069`]):L(['Accept','قبول'])}</button></div>
+   <p class="naft">${diff<0?L([`If you accept, the extra ${money(-diff)} is charged to ${naChg(o)}. `,`عند القبول يُحتسب المبلغ الإضافي ${money(-diff)} على ${naChg(o)}. `]):''}${L([`If you remove it, ${money(l.unit*l.qty)} goes back to ${payLbl(naPay(o)).n}. No answer in 5 min removes it.`,`عند الإزالة يعود ${money(l.unit*l.qty)} إلى ${payLbl(naPay(o)).n}. إذا لم ترد خلال 5 دقائق تتم الإزالة.`])}</p></div>`}
 A.naok=(el,v)=>{const o=S.active;if(!o)return;const l=o.lines[+v];if(!l||!l.rep)return;const s=store(o.sid),diff=(l.unit-l.rep.unit)*l.qty;clearTimeout(NAT);
-  l.was=l.iid;l.iid=l.rep.iid;l.unit=l.rep.unit;l.key=l.iid+'|'+JSON.stringify(l.sel||{});delete l.rep;if(diff>0){o.rf=(o.rf||0)+diff;o.total-=diff}naSync(o);
-  toast(L([`${findItem(s,l.iid).n[0]} added instead`,`أضيف ${findItem(s,l.iid).n[1]} بدلاً منه`]),'check');naRefresh();startOrder()};
+  l.was=l.iid;l.iid=l.rep.iid;l.unit=l.rep.unit;l.key=l.iid+'|'+JSON.stringify(l.sel||{});delete l.rep;o.total-=diff;if(diff>0)o.rf=(o.rf||0)+diff;if(diff<0)o.ex=(o.ex||0)-diff;
+  if(diff<0&&naPk(o)==='wallet'){S.wallet-=(-diff);S.tx.unshift({e:s.e,k:'order',id:'WT-'+(88215+S.tx.length),oid:o.id,sid:s.id,n:s.n,d:['Just now','الآن'],tm:nowTm(),a:diff})}naSync(o);
+  const nn=findItem(s,l.iid).n;naNote(o,[`${nn[0]} added instead`,`أضيف ${nn[1]} بدلاً منه`],diff<0?[`Extra ${money(-diff)} charged to ${naPk(o)==='cash'?'your cash payment':payLbl(naPk(o)).n}. New total ${money(o.total)}.`,`تم احتساب ${money(-diff)} إضافية. الإجمالي الجديد ${money(o.total)}.`]:diff>0?[`${money(diff)} refunded to ${payLbl(naPay(o)).n}.`,`تم استرداد ${money(diff)}.`]:[`Same price. Total ${money(o.total)}.`,`بنفس السعر. الإجمالي ${money(o.total)}.`]);
+  toast(diff<0?L([`${nn[0]} added · \u2066+${money(-diff)}\u2069`,`أضيف ${nn[1]} · \u2066+${money(-diff)}\u2069`]):L([`${nn[0]} added instead`,`أضيف ${nn[1]} بدلاً منه`]),'check');naRefresh();startOrder()};
 A.narem=(el,v)=>{const o=S.active;if(!o||!o.lines[+v])return;clearTimeout(NAT);naDrop(o,+v);startOrder()};
 SCR.track={
   r:()=>{const o=S.active;if(!o)return `<div class="topbar"><button class="ib nb" data-a="back">${icBack()}</button></div><div class="empty"><div class="em">${ic('receipt',30)}</div>${t('noOrders')}</div>`;
@@ -13508,7 +13516,7 @@ const payLbl=k=>{if(k==='apple')return {n:t('applePay'),m:`<span class="bm ap">$
 function ordLines(x){const s=store(x.sid);return x.ln?x.ln.map(l=>{const it=findItem(s,l.iid);return {it,q:l.qty,unit:l.unit,d:lineDesc(it,l.sel),na:!!l.na,was:l.was?findItem(s,l.was):null,rep:l.rep?findItem(s,l.rep.iid):null}}):x.lines.map(([iid,q,f])=>{const it=findItem(s,iid);return {it,q,unit:it.p,d:'',na:f==='na',was:null,rep:null}})}
 SCR.ordd={
   r:p=>{const x=ordFind(p.id);if(!x)return `<div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button></div><div class="empty"><div class="em">${ic('receipt',30)}</div>${t('noOrders')}</div>`;
-   const s=store(x.sid),ls=ordLines(x),cancel=x.st==='cancel',m=x.mode||'delivery',sub=x.sub!=null?x.sub-(x.rf||0):ls.filter(l=>!l.na).reduce((a,l)=>a+l.unit*l.q,0),disc=x.disc||0,pts=x.pts||0,fee=x.fee||0,pl=payLbl(x.pay||'apple'),op=ordOpen(x),st=STEPS[m],tm=x.times||[];
+   const s=store(x.sid),ls=ordLines(x),cancel=x.st==='cancel',m=x.mode||'delivery',sub=ls.filter(l=>!l.na).reduce((a,l)=>a+l.unit*l.q,0),disc=x.disc||0,pts=x.pts||0,fee=x.fee||0,pl=payLbl(x.pay||'apple'),op=ordOpen(x),st=STEPS[m],tm=x.times||[];
    const stat=cancel?`<span class="vpl bad">${L(['Cancelled','ملغي'])}</span>`:x.live?`<span class="vpl y">${L(['In progress','قيد التنفيذ'])}</span>`:`<span class="vpl ok">${L(['Completed','مكتمل'])}</span>`;
    const payst=cancel?L(['Refunded','تم الاسترداد']):x.pay==='cash'?(x.live?L(['Pay on arrival','الدفع عند الاستلام']):L(['Paid in cash','دُفع نقداً'])):L(['Paid','مدفوع']);
    const steps=cancel?[['st_placed',tm[0]],[null,tm[1]]]:st.map((k,i)=>[k,tm[i]]);
