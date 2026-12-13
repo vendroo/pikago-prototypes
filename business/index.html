@@ -378,6 +378,7 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .ocard .oc{font-family:var(--fd);font-weight:600;font-size:15px;letter-spacing:.01em;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;line-height:1.25}
 .ocard .om{font-size:12.5px;color:var(--ink3);font-weight:500;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ocard .om b{font-weight:600;color:var(--ink2)}
+.ocard .om svg,.lrow .om svg{vertical-align:-2px}
 .ocard .oi{font-size:13.5px;color:var(--ink);margin:12px 14px 0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ocard .ost{display:flex;align-items:center;gap:8px;margin:10px 14px 0;font-size:12.5px;font-weight:500;color:var(--ink2);min-height:22px}
 .ocard .ost .ot{flex:1;min-width:0;line-height:1.4}
@@ -385,9 +386,11 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .ocard .ost.hot{background:var(--ink);color:#fff;border-radius:12px;padding:8px 10px;min-height:38px}
 .ocard .ost.hot>svg{color:var(--y1)}
 .ocard .ost.hot .cplt{box-shadow:none}
-.ocard .of{display:flex;align-items:center;gap:8px;margin-top:14px;padding:12px 14px 14px;position:relative}
+.ocard .of{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-top:14px;padding:12px 14px 14px;position:relative}
 .ocard .of::before{content:"";position:absolute;top:0;inset-inline:14px;height:.5px;background:rgba(18,18,17,.1)}
-.ocard .of .amt{font-family:var(--fd);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.ocard .oact{display:flex;gap:8px;padding:0 14px 14px;margin-top:-2px}
+.ocard .oact .btn{flex:1;height:40px;font-size:13.5px}
+.ocard .of .amt{white-space:nowrap;font-family:var(--fd);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .ocard .of .btn{height:40px;font-size:13.5px;flex:none;padding:0 16px}
 .oend{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 .ocard .timer,.lrow .timer,.oend .timer{height:26px;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:12.5px;align-self:flex-start}
@@ -398,6 +401,10 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 
 /* new order alert */
 .alert{position:absolute;inset:0;z-index:85;background:radial-gradient(circle at 50% 28%,#2A3310,var(--band) 68%);color:#fff;display:flex;flex-direction:column;padding:calc(var(--st) + 18px) 20px 24px;animation:alertin .5s var(--spring) both;overflow-y:auto;scrollbar-width:none}
+.alert .arsp{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;margin-top:12px;border-radius:999px;background:var(--y1);color:var(--ink);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;transition:background .3s,color .3s}
+.alert .arsp.hurry{background:var(--bad);color:#fff;animation:blink 1s infinite}
+.alert .adist{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:600;color:#fff}
+.alert .adist svg{color:var(--y1)}
 @keyframes alertin{from{opacity:0;transform:scale(1.08)}}
 .alert.out{animation:alertout .35s var(--ease) forwards}
 @keyframes alertout{to{opacity:0;transform:scale(.96)}}
@@ -2032,14 +2039,14 @@ function billAppt(o){if(!S.shift.open){toast(T('Open a shift first','افتح و
 const oLim=o=>o.st==='prep'&&o.ch!=='appt'?(o.prep||15):25;
 const isLate=o=>['new','prep'].includes(o.st)&&(Date.now()-o.t0)>oLim(o)*60000;
 /* one meta line for order cards and Home rows: mode in bold, then who (QR shows the table, drive-thru the customer; the car is on the status row) */
-function oMeta(o){const who=o.qr?T('Table ','طاولة ')+o.table:o.ch==='drive'?(o.cust!=null?L(CUSTS[o.cust]):''):whoTxt(o);return [`<b>${chN(o)}</b>`,who,o.slot?L(o.slot):'',o.ch==='delivery'&&o.area!=null?L(AREAS[o.area]):''].filter(Boolean).join(' · ')}
+function oMeta(o){const who=o.qr?T('Table ','طاولة ')+o.table:o.ch==='drive'?(o.cust!=null?L(CUSTS[o.cust]):''):whoTxt(o);return [`<b>${chN(o)}</b>`,o.ch==='delivery'&&o.km?`${ic('pin',12)} ${o.km} ${T('km','كم')}`:'',who,o.slot?L(o.slot):''].filter(Boolean).join(' · ')}
 function ocard(o,i=0){const n=nextAct(o);const late=isLate(o);const meta=oMeta(o);
   return `<div class="card ocard ${o.st==='new'?'isnew':''}" style="animation-delay:${i*45}ms" data-a="order" data-v="${o.id}" role="button" tabindex="0">
   <div class="oh"><span class="ch ${chCls(o)}">${ic(chIc(o),20)}</span><div class="grow"><div class="oc">${o.code}${o.resv?`<span class="badge" style="background:var(--plumsoft);color:var(--plum)">${T('Pre-order','طلب مسبق')}</span>`:''}</div><div class="om">${meta}</div></div>${o.st==='new'||o.st==='prep'?`<span class="timer ${late?'late':''}" data-t0="${o.t0}" data-lim="${oLim(o)}">${ic('clock',13)} ${mmss(Date.now()-o.t0)}</span>`:oPill(o)}</div>
   <p class="oi">${itemsTxt(o)}</p>
   ${o.ch==='drive'&&o.car!=null&&!['done','rej'].includes(o.st)?`<div class="ost ${o.arrived?'hot':''}">${ic('car',16)}<span class="ot">${o.arrived?`<b>${T('Customer has arrived','وصل العميل')}</b> · ${T('Lane','المسار')} ${o.lane||1}`:`${carTxt(o)} · ${T('6 min away','على بعد 6 دقائق')}`}</span>${plate(CARS[o.car][2])}</div>`:''}${o.ch==='delivery'&&o.driver!=null&&['prep','ready','way'].includes(o.st)?`<div class="ost">${ic('bike',16)}<span class="ot"><b style="font-weight:600;color:var(--ink)">${L(DRIVERS[o.driver].n)}</b> · ${o.st==='way'?T('on the way','في الطريق'):T('assigned, waiting for the order','مُسند، بانتظار الطلب')}</span></div>`:''}
-  <div class="of"><b class="amt">${money(oTotal(o))}</b><span class="badge ${o.pay==='cash'?'gray':'ok'}">${o.pay==='cash'?T('Cash','نقداً'):T('Paid','مدفوع')}</span>${o.ch==='delivery'?`<span class="badge gray">${o.fee?T('Fee ','رسوم ')+fmtN(o.fee):T('Free delivery','توصيل مجاني')}</span>`:''}<span class="grow"></span>
-   ${o.st==='new'?`<button class="btn redl sm auto" data-a="oreject" data-v="${o.id}">${T('Reject','رفض')}</button><button class="btn ink sm auto" data-a="oaccept" data-v="${o.id}">${T('Accept','قبول')}</button>`:n?`<button class="btn ${n[2]} sm auto" data-a="oadv" data-v="${o.id}">${n[1]}</button>`:o.rating?starsH(o.rating.s,12):o.issue?`<span class="badge bad">${T('Problem reported','تم الإبلاغ عن مشكلة')}</span>`:''}</div></div>`}
+  <div class="of"><b class="amt">${money(oTotal(o))}</b><span class="badge ${o.pay==='cash'?'gray':'ok'}">${o.pay==='cash'?T('Cash','نقداً'):T('Paid','مدفوع')}${o.ch==='delivery'?` · ${o.fee?T('fee ','رسوم ')+fmtN(o.fee):T('free delivery','توصيل مجاني')}`:''}</span><span class="grow"></span>
+   ${o.st==='new'?'':n?`<button class="btn ${n[2]} sm auto" data-a="oadv" data-v="${o.id}">${n[1]}</button>`:o.rating?starsH(o.rating.s,12):o.issue?`<span class="badge bad">${T('Problem reported','تم الإبلاغ عن مشكلة')}</span>`:''}</div>${o.st==='new'?`<div class="oact"><button class="btn redl sm" data-a="oreject" data-v="${o.id}">${T('Reject','رفض')}</button><button class="btn ink sm" data-a="oaccept" data-v="${o.id}">${T('Accept','قبول')}</button></div>`:''}</div>`}
 SCR.orders={tab:1,
   r:()=>{const cnt=k=>S.orders.filter(o=>inTab(o,k)).length;const list=ordList();const ms=modesOn().flatMap(m=>m==='dine'&&st().qr?['dine','qr']:[m]);
    return `${hdr(isSvc()?T('Appointments','المواعيد'):T('Orders','الطلبات'),`${cnt('live')} ${isSvc()?T('today','اليوم'):T('live','حالي')} · ${L(biz().branches[S.branch])}`,`<button class="ib" data-a="simorder" aria-label="${isSvc()?T('Test booking','حجز تجريبي'):T('Test order','طلب تجريبي')}">${ic('bell',20)}</button>`)}
@@ -2173,14 +2180,14 @@ function newOrder(){
   const total=oTotal(o);
   el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="badge glass">${T('NEW ORDER','طلب جديد')}</span><span class="small" style="opacity:.6">${clockAgo(0)}</span></div>
    <div class="bellwrap"><svg class="cdown" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" stroke="rgba(255,255,255,.1)"/><circle id="cdc" cx="70" cy="70" r="66" stroke="#ABD507" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="0"/></svg><div class="bellc">${ic('bell',40)}</div></div>
-   <div style="text-align:center"><div class="big num" style="color:#fff">${money(total)}</div><div style="margin-top:6px;font-weight:600;opacity:.9;display:flex;align-items:center;justify-content:center;gap:6px">${ic(chIc(o),16)} ${o.code} · ${chN(o)} · ${o.pay==='cash'?T('Cash','نقداً'):T('Paid online','مدفوع')}</div><div class="small" style="opacity:.6;margin-top:4px">${whoTxt(o)}${o.ch==='delivery'&&o.area!=null?' · '+L(AREAS[o.area])+' · '+(o.fee?T('fee ','رسوم ')+money(o.fee):T('free delivery','توصيل مجاني')):''} · <span id="acnt">60</span>${T('s to respond','ث للرد')}</div>${o.ch==='drive'&&o.car!=null?`<div style="margin-top:10px">${plate(CARS[o.car][2],1)}</div>`:''}</div>
+   <div style="text-align:center"><div class="big num" style="color:#fff">${money(total)}</div><div style="margin-top:6px;font-weight:600;opacity:.9;display:flex;align-items:center;justify-content:center;gap:6px">${ic(chIc(o),16)} ${o.code} · ${chN(o)} · ${o.pay==='cash'?T('Cash','نقداً'):T('Paid online','مدفوع')}</div><div class="small" style="opacity:.6;margin-top:4px">${whoTxt(o)}</div>${o.ch==='delivery'&&o.area!=null?`<div class="adist">${ic('pin',15)}${o.km?`${o.km} ${T('km away','كم')} · `:''}${L(AREAS[o.area])} · ${o.fee?T('fee ','رسوم ')+money(o.fee):T('free delivery','توصيل مجاني')}</div>`:''}<div><span class="arsp" id="arsp">${ic('clock',15)}<span><b id="acnt">60</b>${T('s to respond','ث للرد')}</span></span></div>${o.ch==='drive'&&o.car!=null?`<div style="margin-top:10px">${plate(CARS[o.car][2],1)}</div>`:''}</div>
    <div class="abox">${o.items.map(l=>{const m=mi(l.id);return `<div class="ail"><span><b>${fmtQ(l.q)}×</b>${L(m.n)}${l.note?` <span style="opacity:.6;font-size:12px">· ${L(l.note)}</span>`:''}</span><span class="num" style="opacity:.75">${money(m.p*l.q)}</span></div>`}).join('')}${o.note?`<div class="small" style="margin-top:8px;color:var(--y1)">${L(o.note)}</div>`:''}</div>
    <div class="small" style="margin-top:14px;opacity:.7;font-weight:600">${T('Preparation time','وقت التحضير')}${st().busy?' · '+T('busy mode adds 15 min','وضع الانشغال يضيف 15 د'):''}</div><div class="preps">${prepOpts().map(m=>`<button class="${m===st().prep?'on':''}" data-a="aprep" data-v="${m}">${m} ${T('min','د')}</button>`).join('')}</div>
    <div style="flex:1;min-height:12px"></div><div class="row" style="gap:10px;margin-top:16px"><button class="btn glass" style="flex:1" data-a="arej">${T('Reject','رفض')}</button><button class="btn yel" style="flex:2" data-a="aacc">${T('Accept order','قبول الطلب')}</button></div>
    <button class="btn glass sm" style="margin-top:10px;background:none;opacity:.8" data-a="alater">${ic('clock',16)} ${T('Later · keep it in New orders','لاحقاً · يبقى في الطلبات الجديدة')}</button>`;
   app.appendChild(el);ALERT={el,o,prep:st().prep,t:[]};ding();haptic();
   let left=60;const cdc=el.querySelector('#cdc');
-  ALERT.t.push(setInterval(()=>{left--;el.querySelector('#acnt').textContent=left;cdc.style.transition='stroke-dashoffset 1s linear';cdc.style.strokeDashoffset=(414.7*(1-left/60));if(left%3===0)ding();if(left<=0){o.st='rej';o.missed=1;o.doneH=0;closeAlert();refreshUI();toast(T('Order missed · customer refunded. Auto-accept is in Store settings.','فات الطلب · تم رد المبلغ للعميل. القبول التلقائي في إعدادات المتجر.'),'bell')}},1000));
+  ALERT.t.push(setInterval(()=>{left--;el.querySelector('#acnt').textContent=left;el.querySelector('#arsp').classList.toggle('hurry',left<=10);cdc.style.transition='stroke-dashoffset 1s linear';cdc.style.strokeDashoffset=(414.7*(1-left/60));if(left%3===0)ding();if(left<=0){o.st='rej';o.missed=1;o.doneH=0;closeAlert();refreshUI();toast(T('Order missed · customer refunded. Auto-accept is in Store settings.','فات الطلب · تم رد المبلغ للعميل. القبول التلقائي في إعدادات المتجر.'),'bell')}},1000));
   try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
 }
 function closeAlert(){if(!ALERT)return;const {el,t}=ALERT;t.forEach(clearInterval);ALERT=null;S.alertOn=false;el.classList.add('out');setTimeout(()=>el.remove(),350);renderTabs();scheduleAuto(90000)}
