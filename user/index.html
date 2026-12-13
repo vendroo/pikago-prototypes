@@ -411,6 +411,8 @@ svg {
   overflow-x: auto;
   scrollbar-width: none;
   padding: 2px 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 16px), transparent);
 }
 .chips::-webkit-scrollbar {
   display: none;
@@ -1239,9 +1241,9 @@ svg {
   box-shadow: none;
 }
 .bm.cs {
-  background: var(--oksoft);
+  background: var(--soft);
   box-shadow: none;
-  color: var(--ok);
+  color: var(--ink);
 }
 .bm.w {
   background: rgba(255, 255, 255, 0.12);
@@ -2226,6 +2228,8 @@ svg {
   width: 40px;
   height: 40px;
   border-radius: 13px;
+  background: var(--soft);
+  color: var(--ink);
 }
 .nt b {
   display: block;
@@ -3451,8 +3455,8 @@ svg {
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 99px;
-  background: #ffe8df;
-  color: #c2410c;
+  background: var(--ysoft);
+  color: var(--y3);
   margin-bottom: 6px;
   letter-spacing: 0.02em;
 }
@@ -3511,6 +3515,16 @@ svg {
   background: var(--ysoft);
   font-size: 12.5px;
   font-weight: 500;
+}
+.notice .nic {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  flex: none;
 }
 
 .scrim {
@@ -3576,6 +3590,7 @@ svg {
   top: 14px;
   inset-inline-start: 14px;
   margin: 0;
+  line-height: 1.4;
   background: #fff;
 }
 .itt {
@@ -4425,8 +4440,11 @@ svg {
   border-radius: 50%;
   margin: 10px auto;
   background: linear-gradient(150deg, var(--y1), var(--y2));
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-family: var(--fd);
   font-weight: 600;
   font-size: 21px;
@@ -7844,6 +7862,108 @@ strong {
 }
 .noanim .stg > * {
   animation: none;
+}
+.tkic {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--y1);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nacard {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--sh1);
+  padding: 14px;
+  border: 1.5px solid var(--ink);
+}
+.nah {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.nah b,
+.nar b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.nah small,
+.nar small,
+.naft {
+  display: block;
+  font-size: 12px;
+  color: var(--ink2);
+}
+.nai {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--y1);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.nar .cth {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex: none;
+}
+.nab2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.nab2 .btn {
+  height: 48px;
+  font-size: 14px;
+}
+.naft {
+  margin: 10px 0 0;
+}
+.natg {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--ink2);
+  margin-top: 2px;
+}
+.nax .grow > b,
+.nax .nan {
+  text-decoration: line-through;
+  color: var(--ink3);
+}
+.nax > b.num,
+.nax > span.num {
+  text-decoration: line-through;
+  color: var(--ink3);
+}
+.vlna {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ink2);
+  margin-top: 4px;
 }
 .carride {
   font-size: 46px;
@@ -11472,7 +11592,7 @@ const storeOn=s=>!!s&&catOn(s.cat);
 const CATS=[
  {id:'rest',  n:['Restaurant & Café','مطعم ومقهى'], e:'🍔', hex:'#FF6A3D', soft:'#FFE6DC', s:['Drive-thru, pick-up, dine-in and delivery','من السيارة واستلام وتناول في المكان وتوصيل'], tl:['Eat in or order','اطلب أو احجز'], img:'', art:'burger', tone:'#3A2A1F'},
  {id:'baqala',n:['Baqala','بقالة'], e:'🛒', hex:'#21A06A', soft:'#DDF4E8', s:['Delivery, drive-thru or pick-up','توصيل أو من السيارة أو استلام'], tl:['Groceries, daily','مقاضي يومية'], img:'', art:'basket', tone:'#21362A'},
- {id:'fresh', n:['Fresh chicken & fish','دجاج وسمك طازج'], e:'🐟', hex:'#1A8CD8', soft:'#DCEEFB', s:['Delivery, drive-thru or pick-up, cleaned your way','توصيل أو من السيارة أو استلام، ومنظف كما تحب'], tn:['Chicken & fish','دجاج وسمك'], tl:['Cut your way','تقطيع حسب طلبك'], img:'', art:'fish', tone:'#1E3242'},
+ {id:'fresh', n:['Fresh chicken & fish','دجاج وسمك طازج'], e:'🐟', hex:'#1A8CD8', soft:'#DCEEFB', s:['Delivery, drive-thru or pick-up, cleaned your way','توصيل أو من السيارة أو استلام، ومنظف كما تحب'], tn:['Chicken & fish','دجاج وسمك'], tl:['Cut your way','طازج يومياً'], img:'', art:'fish', tone:'#1E3242'},
  {id:'clinic',n:['Clinic','عيادة'], e:'🩺', hex:'#0EA5A0', soft:'#D7F3F1', s:['Book a doctor, dentist or lab test','احجز طبيباً أو طبيب أسنان أو تحليلاً'], tl:['See a doctor','قابل الطبيب'], img:'', art:'steth', tone:'#1C3434', svc:1},
  {id:'salon', n:['Salon','صالون'], e:'💈', hex:'#E0528C', soft:'#FCE2ED', s:['Book your stylist and time','احجز المصفف والوقت'], tl:['Book your stylist','احجز مصففك'], img:'', art:'scissors', tone:'#3A2530', svc:1},
  {id:'pet',   n:['Pet care','رعاية الحيوانات'], e:'🐾', hex:'#C77A0A', soft:'#FFF1D6', s:['Vet, grooming and boarding','بيطري واستحمام وإقامة'], tl:['Vet & grooming','بيطري واستحمام'], img:'', art:'paw', tone:'#3A2E1E', svc:1},
@@ -11645,7 +11765,7 @@ let ADDR_DEF=0;
 const PAST=[
  {id:'PK-47120',sid:'saffron',lines:[['b1',2],['b6',2]],ago:1,doneH:14,total:84,date:['Yesterday, 8:14 PM','أمس، 8:14 م'],mode:'pickup',pay:'wallet',where:['Saffron Lane · Al Sadd','سفرون لين · السد'],times:['8:14 PM','8:15 PM','8:31 PM','8:42 PM']},
  {id:'PK-46988',sid:'karak',lines:[['d2',2],['d4',1]],ago:23,total:23,date:['12 Nov, 9:02 AM','12 نوفمبر، 9:02 ص'],mode:'drive',pay:'card:c1',where:['White Toyota Land Cruiser · 283 451','تويوتا لاند كروزر أبيض · 283 451'],times:['9:02 AM','9:09 AM','9:13 AM','9:15 AM']},
- {id:'PK-46510',sid:'sadd',lines:[['g1',2],['g3',1],['g8',1]],ago:26,total:73,date:['9 Nov, 6:40 PM','9 نوفمبر، 6:40 م'],mode:'delivery',pay:'cash',where:['Villa 12, Street 340, Zone 66','فيلا 12، شارع 340، منطقة 66'],times:['6:40 PM','6:42 PM','6:55 PM','7:04 PM','7:21 PM']},
+ {id:'PK-46510',sid:'sadd',lines:[['g1',2],['g3',1],['g8',1],['g9',1,'na']],ago:26,total:73,rf:28,date:['9 Nov, 6:40 PM','9 نوفمبر، 6:40 م'],mode:'delivery',pay:'cash',where:['Villa 12, Street 340, Zone 66','فيلا 12، شارع 340، منطقة 66'],times:['6:40 PM','6:42 PM','6:55 PM','7:04 PM','7:21 PM']},
  {id:'PK-46201',sid:'smash',lines:[['c1',1]],ago:40,total:29,st:'cancel',date:['25 Oct, 1:15 PM','25 أكتوبر، 1:15 م'],mode:'pickup',pay:'apple',where:['Doha Smash · Lusail','دوحة سماش · لوسيل'],times:['1:15 PM','1:19 PM']}];
 const BOOKS=[
  {code:'BK-2288',sid:'paws',what:['Full grooming (dog) · Basil Youssef','استحمام وتجميل (كلب) · باسل يوسف'],who:['Max','ماكس'],when:['Sat 13 Dec · 5:00 PM','السبت 13 ديسمبر · 5:00 م'],price:0,up:1,pay:{now:0,rest:0,pkg:1}},
@@ -11684,7 +11804,7 @@ const TX={
  bookFast:['Book in seconds','احجز في ثوانٍ'], freshToday:['Fresh today','طازج اليوم'],
  qTable:['Reserve a table','احجز طاولة'], qTableS:['Al Mourjan Grill','مشويات المرجان'], qScan:['Scan table QR','امسح رمز الطاولة'], qScanS:['Order from your seat','اطلب من مكانك'],
  qSalon:['Salon today','صالون اليوم'], qDoc:['See a doctor','قابل طبيباً'],
- min:['min','د'], slotsLbl:['Delivery slots','مواعيد توصيل'],
+ min:['min','د'], km:['km','كم'], slotsLbl:['Delivery slots','مواعيد توصيل'],
  places:['places near you','محل قريب منك'], fTop:['Top rated','الأعلى تقييماً'], fFast:['Fastest','الأسرع'], fOffers:['Offers','عروض'],
  tHome:['Home','الرئيسية'], tOrders:['Orders','الطلبات'], tAI:['Assistant','المساعد'], tWallet:['Wallet','المحفظة'], tProfile:['Profile','حسابي'],
  recent:['Recent searches','عمليات البحث الأخيرة'], trending:['Trending in Doha','الأكثر رواجاً في الدوحة'], stores:['Places','المحلات'], dishes:['Items','المنتجات'], noRes:['No results. Try "biryani" or "hamour".','لا نتائج. جرّب "برياني" أو "هامور".'],
@@ -11692,7 +11812,7 @@ const TX={
  rating:['Rating','التقييم'], delTime:['Delivery time','وقت التوصيل'],
  reserve:['Reserve a table','احجز طاولة'], scanQr:['Scan table QR','امسح رمز الطاولة'],
  tableNote:['You are ordering for','أنت تطلب لـ'], table:['Table','طاولة'],
- slotNote:['Choose a delivery slot at checkout. Next slot today 6–8 PM.','اختر موعد التوصيل عند الدفع. أقرب موعد اليوم 6–8 م.'],
+ slotNote:['Choose a delivery slot at checkout. Next slot today 6–8 PM.','اختر موعد التوصيل عند الدفع. أقرب موعد اليوم من 6 إلى 8 م.'],
  viewCart:['View cart','عرض السلة'], add:['Add','أضف'], perKg:['/ kg','/ كجم'], weight:['Weight','الوزن'], cutting:['Cleaning & cutting','التنظيف والتقطيع'],
  required:['Required','مطلوب'], optional:['Optional','اختياري'], note:['Note for the kitchen','ملاحظة للمطبخ'], notePh:['e.g. no onions, extra spicy','مثال: بدون بصل، حار زيادة'],
  newCart:['Start a new cart?','بدء سلة جديدة؟'], newCartS:['Your cart has items from','سلتك فيها منتجات من'], newCartS2:['Adding this will clear it.','إضافة هذا المنتج ستفرغها.'], startNew:['Start new cart','ابدأ سلة جديدة'], keep:['Keep current cart','أبقِ السلة الحالية'],
@@ -11860,7 +11980,7 @@ const BR={
  paws:[{n:['Al Waab','الوعب'],xy:[372,968],a:['Al Waab St, near Villaggio','شارع الوعب، قرب فيلاجيو'],km:7.8,min:15}],
  tails:[{n:['Lusail','لوسيل'],xy:[672,330],a:['Fox Hills, Lusail · Bldg 18','فوكس هيلز، لوسيل · مبنى 18'],km:10.6,min:16}]};
 const brOf=(s,i)=>{const l=BR[s.id]||[{n:s.area,a:s.area,km:3,min:9}];return l[Math.max(0,Math.min(i||0,l.length-1))]};
-const kmTxt=s=>`${brOf(s,0).km} km`;
+const kmTxt=s=>`${brOf(s,0).km} ${t('km')}`;
 const etaTxt=s=>s.slots?'':`<i class="sep"></i>${s.eta} ${t('min')}`;
 
 /* =========================================================
@@ -12287,7 +12407,7 @@ function homeHTML(){const ad=ADDR[S.addr];const ads=HOME_AD.filter(adLive);const
   ${top?`<section class="vsec2 vin" style="--i:4"><div class="vsh2"><div><h2>${L(['Top rated near you','الأعلى تقييماً بالقرب منك'])}</h2></div>${vAll('cat','rest')}</div>
    <button class="vfeat" data-a="store" data-v="${top.id}"><span class="vfi" style="background:${top.bg}">${top.offer?`<span class="vbadge">${ic('tag',12,'',2.4)} ${L(top.offer)}</span>`:''}<span class="vheart heart ${S.favs.has(top.id)?'on':''}" data-a="fav" data-v="${top.id}" role="button" aria-label="${t('favs')}">${ic('heart',17)}</span><span class="vfart">${sfi(top)}</span></span>
     <span class="vfb2"><span class="vft"><b>${L(top.n)}</b><span class="vrate">${ic('star',12,'',2.4)} ${top.r}</span></span><span class="vfm">${L(top.cu)} · ${L(top.area)}</span>
-     <span class="vfp"><span>${ic('clock',13,'',2.2)} ${top.eta} ${t('min')}</span><span>${ic('car',13,'',2.2)} ${L(['Drive-thru · Pick-up','من السيارة · استلام'])}</span><span class="num">${ic('pin',13,'',2.2)} ${kmTxt(top)}</span></span></span></button>
+     <span class="vfp"><span>${ic('clock',13,'',2.2)} ${top.eta} ${t('min')}</span><span>${(()=>{const ms=HWORD.filter(m=>top.modes.includes(m));return `${ic(rmode(ms[0])[1],13,'',2.2)} ${ms.slice(0,2).map(m=>t(m)).join(' · ')}${ms.length>2?` +${ms.length-2}`:''}`})()}</span><span class="num">${ic('pin',13,'',2.2)} ${kmTxt(top)}</span></span></span></button>
    <div class="vrows">${more.map((s,i)=>`<button class="vrow" data-a="store" data-v="${s.id}"><span class="vrt" style="background:${s.bg}">${sfi(s)}</span><span class="mn"><b>${L(s.n)}</b><small>${L(s.cu)} · ${L(s.area)}</small></span><span class="vrr"><span class="vrate">${ic('star',11,'',2.4)} ${s.r}</span><small>${s.eta} ${t('min')}</small></span></button>`).join('')}</div></section>`:''}
   <section class="vsec2 vin" style="--i:5"><div class="vsh2"><div><h2>${L(['Skip the wait','بدون انتظار'])}</h2></div></div>
    <div class="vqa">${[['ftable','',['Al Mourjan Grill · tonight','مشويات المرجان · الليلة'],['Reserve a table','احجز طاولة'],'table','',''],['qr','',['Order from your seat','اطلب من مقعدك'],['Scan table QR','امسح رمز الطاولة'],'qr','','lm'],['tab','orders',['Karak & Co. · 2 items','كرك آند كو · منتجان'],['Reorder','أعد الطلب'],'karak','',''],['vmode','pickup',['Ready in 15 min','جاهز خلال 15 دقيقة'],['Pick up on the way','استلم في طريقك'],'latte','','']].map(([a,v,k,n,art,bg,cl])=>`<button class="tap ${cl}" data-a="${a}" ${v?`data-v="${v}"`:''} ${bg?`style="--qt:${bg}"`:''}><small>${L(k)}</small><b>${L(n)}</b><span class="qa">${fi(art)}</span></button>`).join('')}</div></section>
@@ -12378,8 +12498,8 @@ SCR.cat={
   <div class="scroll">
    <div class="yhead" style="background:linear-gradient(160deg,${c.soft},color-mix(in srgb,${c.hex} 30%,${c.soft}))">
     <div class="row" style="justify-content:space-between"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button>${langSw()}</div>
-    <div class="row" style="margin-top:10px;align-items:flex-end"><div class="grow"><p class="small" style="font-weight:600;color:${c.hex};margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase">${list.length} ${t('places')}</p><h1 class="h1">${L(c.n)}</h1></div><span style="font-size:44px;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));animation:floaty 5s ease-in-out infinite">${emo(c.e)}</span></div>
-    <button class="search tap" style="margin-top:12px;width:100%" data-a="go" data-v="search">${ic('search',20)}<span>${t('searchPh')}</span></button>
+    <div class="row" style="margin-top:10px;align-items:flex-end"><div class="grow"><p class="small" style="font-weight:600;color:var(--ink2);margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase">${list.length} ${t('places')}</p><h1 class="h1">${L(c.n)}</h1></div><span style="font-size:44px;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));animation:floaty 5s ease-in-out infinite">${emo(c.e)}</span></div>
+    <button class="search tap" style="margin-top:12px;width:100%" data-a="go" data-v="search">${ic('search',20)}<span>${p.id==='drive'?t('searchPh'):L(['Search items and stores','ابحث عن منتجات ومتاجر'])}</span></button>
    </div>
    ${(()=>{const ms=catModes(p.id);if(!p.m||!ms.includes(p.m))p.m=ms[0];const r=rmode(p.m);if(ms.length<2)return '';return `<div class="rmodes" style="--n:${ms.length}">${ms.map(k=>{const [,i,c1,c2,sk]=rmode(k);return `<button class="rm ${k===p.m?'on':''}" style="--mc:${c1};--mc2:${c2}" data-a="cmode" data-v="${k}"><span class="mi">${ic(i,22)}</span><b>${t(k)}</b></button>`}).join('')}</div>
    `})()}
@@ -12398,21 +12518,21 @@ A.cstore=(el,v)=>{const e=topE();storeIn(el,v,e&&e.p&&e.p.m)};
 function catFill(el,p){const cl=el.querySelector('#cl');if(!cl)return;const f=p.f||'top';let list=catStores(p.id).filter(s=>!p.m||s.modes.includes(p.m));
   if(f==='offers')list=list.filter(s=>s.offer);if(f==='today')list=list.filter(s=>s.next&&/^Today/.test(s.next[0]));if(f==='fast')list=list.slice().sort((a,b)=>(parseInt(a.eta)||99)-(parseInt(b.eta)||99));else list=list.slice().sort((a,b)=>b.r-a.r);
   const cnt=el.querySelector('.yhead p.small');if(cnt)cnt.textContent=`${list.length} ${t('places')}`;mtlCount(el,list.length,p.m);
-  cl.innerHTML=list.length?`<div class="stg" style="display:flex;flex-direction:column;gap:20px;padding:0 16px">${list.map((s,i)=>`<div style="--i:${i}">${storeCard(s,true).replace('data-a="store"','data-a="cstore"')}</div>`).join('')}</div>`:`<div class="hpno">${ic('tag',26)}<b>${f==='today'?L(['Nothing free today','لا مواعيد متاحة اليوم']):L(['No offers here right now','لا توجد عروض هنا الآن'])}</b><small>${L(['Check back soon or try another filter.','عد لاحقاً أو جرّب فلتراً آخر.'])}</small></div>`}
+  cl.innerHTML=list.length?`<div class="stg" style="display:flex;flex-direction:column;gap:20px;padding:0 16px">${list.map((s,i)=>`<div style="--i:${i}">${isSvcS(s)?storeCard(s,true).replace('data-a="store"','data-a="cstore"'):rCard(s,p.m||s.modes[0],i).replace('data-a="rstore"','data-a="cstore"')}</div>`).join('')}</div>`:`<div class="hpno">${ic('tag',26)}<b>${f==='today'?L(['Nothing free today','لا مواعيد متاحة اليوم']):L(['No offers here right now','لا توجد عروض هنا الآن'])}</b><small>${L(['Check back soon or try another filter.','عد لاحقاً أو جرّب فلتراً آخر.'])}</small></div>`}
 A.cfil=(el,v)=>{const e=topE();e.p.f=v;el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));catFill(e.el,e.p)};
 
 const RMODES=[['drive','car','#7B5CFA','#ECE6FF','r_sv'],['pickup','bag','#21A06A','#DDF4E8','r_sp'],['dine','store','#1A8CD8','#DCEEFB','r_sn'],['delivery','bike','#FF6A3D','#FFE6DC','r_sd']];
 const rmode=m=>RMODES.find(x=>x[0]===m);
 const rList=m=>STORES.filter(s=>s.cat==='rest'&&s.modes.includes(m));
 function rFoot(s,m,i){
-  if(m==='delivery')return `${ic('bike',14)} ${s.eta} ${t('min')} · ${L(['Delivered by the restaurant','يوصّله المطعم'])}`;
+  if(m==='delivery')return s.slots?`${ic('clock',14)} ${t('slotsLbl')} · ${L(s.area)}`:`${ic('bike',14)} ${s.eta} ${t('min')} · ${s.cat==='rest'?L(['Delivered by the restaurant','يوصّله المطعم']):L(['Delivered by the store','يوصّله المتجر'])}`;
   if(m==='pickup')return `${ic('bag',14)} ${t('r_ready')}`;
   if(m==='drive')return `${ic('car',14)} ${t('r_curb')}`;
   return `${ic('store',14)} ${t('r_tables')}`}
 function rCard(s,m,i){const mm=rmode(m);
   return `<button class="rcard" style="--mc:${mm[2]};--mc2:${mm[3]}" data-a="rstore" data-v="${s.id}">
    <div class="ri" style="background:${s.bg}"><span class="e">${emo(s.e)}</span>${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
-   <div class="rb"><div class="rn">${L(s.n)}</div><div class="rm2">${starRow(s)}<i class="sep"></i>${L(s.cu)}<i class="sep"></i>${L(s.area)}</div>
+   <div class="rb"><div class="rn">${L(s.n)}</div><div class="rm2">${starRow(s)}<i class="sep"></i>${L(s.cu)}<i class="sep"></i>${L(s.area)}<i class="sep"></i><bdi class="num">${kmTxt(s)}</bdi></div>
     <div class="rf"><span class="rpill">${rFoot(s,m,i)}</span><span class="rgo">${ic('right',16,'flipx',2.6)}</span></div></div></button>`}
 /* Restaurant filters: sort (Top rated / Fastest), Offers (active promotions) and Cuisine (L_CUIS, matched by cuStores). */
 const RF0=()=>({o:'top',off:0,cu:-1});
@@ -12439,7 +12559,7 @@ SCR.cat_rest={
   <div class="scroll">
    <div class="rh">
     <div class="row" style="justify-content:space-between"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button>${langSw()}</div>
-    <div class="row" style="margin-top:10px;align-items:flex-end"><div class="grow"><p class="small" style="font-weight:600;color:#B23A0E;margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase" id="rcnt"></p><h1 class="h1">${L(c.n)}</h1></div><span class="big">${emo('☕')}</span></div>
+    <div class="row" style="margin-top:10px;align-items:flex-end"><div class="grow"><p class="small" style="font-weight:600;color:var(--ink2);margin:0 0 4px;letter-spacing:.06em;text-transform:uppercase" id="rcnt"></p><h1 class="h1">${L(c.n)}</h1></div><span class="big">${emo('☕')}</span></div>
     <button class="search tap" style="margin-top:12px;width:100%" data-a="go" data-v="search">${ic('search',20)}<span>${t('searchPh')}</span></button>
    </div>
    <div class="rmodes">${RMODES.map(([k,i,c1,c2,sk])=>`<button class="rm ${k===m?'on':''}" style="--mc:${c1};--mc2:${c2}" data-a="rmode" data-v="${k}"><span class="mi">${ic(i,22)}</span><b>${t(k)}</b></button>`).join('')}</div>
@@ -12451,7 +12571,7 @@ SCR.cat_rest={
   </div>`},
   m:(el,p,re)=>{const fill=()=>rFill(el);re?fill():later(el,fill,650);el.querySelector('#rcnt').textContent=`${rFiltered(S.rmode||'drive').length} ${t('places')}`}
 };
-const RECENT=[['Machboos','مجبوس'],['Karak','كرك'],['Hamour','هامور'],['Haircut','قص شعر']];
+const RECENT=[['Machboos','مجبوس'],['Karak','كرك'],['Hamour','هامور'],['Biryani','برياني']];
 SCR.search={
   r:()=>`<div class="topbar" style="gap:10px"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><label class="search" style="box-shadow:var(--sh1)">${ic('search',20)}<input id="q" placeholder="${t('searchPh')}" autocomplete="off" aria-label="${t('searchPh')}"></label></div>
   <div class="scroll" id="sr"></div>`,
@@ -12471,6 +12591,8 @@ A.srq=(el,v)=>{const e=topE();e.el._q.value=v;e.el._run(v)};
 A.ssvc=(el,v)=>{const [sid,id]=v.split('|');push('svstore',{id:sid,sel:[id]})};
 A.sdish=(el,v)=>{const [sid,iid]=v.split('|');push('store',{id:sid});setTimeout(()=>openItem(sid,iid),480)};
 IC.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>';
+IC.swap='<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>';
+IC.ban='<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>';
 /* One mode order everywhere (home, lists, shop page, cart): drive, pickup, dine, delivery. */
 const HWORD=['drive','pickup','dine','delivery'];
 const MODEIC={delivery:'bike',pickup:'bag',dine:'store',drive:'car'};
@@ -12479,7 +12601,7 @@ const DUR={delivery:[3000,3500,4500,9000],pickup:[3000,3500,5000],dine:[3500,600
 S.car={plate:'283 451',model:'Toyota Land Cruiser',color:'white'};
 const both=fn=>{const l=S.lang;S.lang='en';const a=fn();S.lang='ar';const b=fn();S.lang=l;return [a,b]};
 const fmtW=w=>(Math.round(w*100)/100).toString();
-const notice=(e,html,bg)=>`<div class="notice" ${bg?`style="background:${bg}"`:''}><span style="font-size:20px;line-height:1">${e}</span><span>${html}</span></div>`;
+const notice=(e,html,bg)=>`<div class="notice" ${bg?`style="background:${bg}"`:''}><span class="nic">${e}</span><span>${html}</span></div>`;
 function rerenderKeep(entry){const sc=entry.el.querySelector('.scroll');const y=sc?sc.scrollTop:0;entry.el.classList.add('noanim');rerender(entry);const sc2=entry.el.querySelector('.scroll');if(sc2)sc2.scrollTop=y}
 function placeKnobs(root){requestAnimationFrame(()=>root.querySelectorAll('.seg').forEach(placeKnob))}
 function placeKnob(seg){const k=seg.querySelector('.knob'),b=seg.querySelector('button.on');if(!k||!b)return;const w=seg.clientWidth;const left=isAr()?w-(b.offsetLeft+b.offsetWidth):b.offsetLeft;k.style.insetInlineStart=left+'px';k.style.width=b.offsetWidth+'px'}
@@ -12607,10 +12729,10 @@ SCR.store={
    </div>
    ${dineHere?'':`<div class="card hwb">${hwHTML(s)}</div>`}
    <div class="pad" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
-    ${dineHere?notice('🍽️',`${t('tableNote')} <b>${t('table')} ${S.table.no}</b>. ${t('dineAt')}`,'#FFE6DC'):''}
+    ${dineHere?notice(ic('store',18),`${t('tableNote')} <b>${t('table')} ${S.table.no}</b>. ${t('dineAt')}`,'#fff'):''}
     ${s.tables&&!dineHere?`<div class="hwd ${hwMode(s)==='dine'?'open':''}" id="hwd"><div class="hwdi"><div class="row" style="gap:10px"><button class="btn line grow" style="height:48px;font-size:14px;padding:0 12px" data-a="go" data-v="slot" data-p='{"id":"${s.id}","kind":"table"}'>${ic('cal',18)} ${t('reserve')}</button><button class="btn line grow" style="height:48px;font-size:14px;padding:0 12px" data-a="go" data-v="scan">${ic('qr',18)} ${t('scanQr')}</button></div></div></div>`:''}
-    ${s.slots?notice('🕒',t('slotNote'),'#DDF4E8'):''}
-    ${s.offer?notice('🏷️',`<b>${L(s.offer)}</b>`):''}
+    ${s.slots?notice(ic('clock',18),t('slotNote'),'#fff'):''}
+    ${s.offer?notice(ic('tag',18),`<b>${L(s.offer)}</b>`):''}
     ${BR[s.id]&&storeOn(s)?spl(s):''}
    </div>
    <div class="stabs"><div class="chips" id="stc">${secs.map(([n],i)=>`<button class="chip ${i?'':'on'}" data-a="secgo" data-v="${i}">${L(n)}</button>`).join('')}</div></div>
@@ -12679,11 +12801,11 @@ function vmapSVG(s,i){const [px,py]=VM_PIN[(i||0)%3],mx=Math.round((64+px)/2),my
 function venueMap(s,i,mode){const b=brOf(s,i),k=`${s.id}|${i||0}|${mode}`,anim=VM_KEY!==k;VM_KEY=k;
   const ttl=mode==='drive'?L(['Drive-thru lane at','مسار السيارات في']):mode==='dine'?L(['Dine in at','تناول الطعام في']):t('pickFrom');
   return `<div class="vmap ${anim?'anim':''}">
-  <div class="vmc">${vmapSVG(s,i)}<span class="vmk">${ic('car',13,'',2.4)} <b class="num">${b.min}</b> ${L(['min','د'])} · <span class="num">${b.km} km</span></span></div>
+  <div class="vmc">${vmapSVG(s,i)}<span class="vmk">${ic('car',13,'',2.4)} <b class="num">${b.min}</b> ${L(['min','د'])} · <span class="num">${b.km} ${t('km')}</span></span></div>
   <div class="vmb"><small>${ttl}</small><b>${L(s.n)} · ${L(b.n)}</b><span>${ic('pin',13,'',2.2)} ${L(b.a)}</span></div>
  </div>`}
 A.vdir=(el,v)=>{const [sid,i]=v.split('|');const s=store(sid),b=brOf(s,+i);openSheet(`<h2 class="h2">${t('directions')}</h2><p class="sub" style="margin-top:4px">${L(s.n)} · ${L(b.n)}</p>
-  <div class="pml" style="margin-top:14px">${['Google Maps','Apple Maps','Waze'].map(n=>`<button class="pmr" data-a="vopen" data-v="${n}"><span class="vmo">${ic('nav',18,'',2.2)}</span><span class="grow"><b>${n}</b><small>${b.min} ${L(['min drive','د بالسيارة'])} · <span class="num">${b.km} km</span></small></span>${chevR()}</button>`).join('')}
+  <div class="pml" style="margin-top:14px">${['Google Maps','Apple Maps','Waze'].map(n=>`<button class="pmr" data-a="vopen" data-v="${n}"><span class="vmo">${ic('nav',18,'',2.2)}</span><span class="grow"><b>${n}</b><small>${b.min} ${L(['min drive','د بالسيارة'])} · <span class="num">${b.km} ${t('km')}</span></small></span>${chevR()}</button>`).join('')}
   <button class="pmr" data-a="copy" data-v="${esc(L(b.a))}"><span class="vmo">${ic('copy',18,'',2.2)}</span><span class="grow"><b>${L(['Copy address','نسخ العنوان'])}</b><small>${L(b.a)}</small></span></button></div>`)};
 A.vopen=(el,v)=>{closeSheet();toast(`${L(['Opening','جارٍ فتح'])} ${v}`,'nav')};
 
@@ -12736,20 +12858,20 @@ const mtlCount=(el,n,m)=>{const b=el.querySelector('.mtc b');if(b)b.textContent=
 const SHRS={mourjan:1,saffron:23,majboos:24,sakura:23,smash:2,karak:2,sadd:24,omran:23,wakra:22,golden:22};
 const sHrs=s=>{const h=SHRS[s.id]??23;return h===24?L(['Open 24 hours','مفتوح 24 ساعة']):`${L(['Open until','مفتوح حتى'])} ${fmtTime(h%24,0)}`};
 function spl(s){const b=smNear(s),n=(BR[s.id]||[]).length;
-  return `<button class="splc" data-a="sdir" data-v="${s.id}|${b.i}"><span class="pi">${ic('pin',19,'',2.2)}</span><span class="mn"><b>${L(b.a)}</b><small><bdi class="num">${b.km} km</bdi> ${L(['away','عنك'])} · <span class="ok">${sHrs(s)}</span>${n>1?` · ${L([n+' branches',n+' فروع'])}`:''}</small></span><span class="mp">${ic('map',14,'',2.2)} ${L(['Map','الخريطة'])}</span></button>`}
+  return `<button class="splc" data-a="sdir" data-v="${s.id}|${b.i}"><span class="pi">${ic('pin',19,'',2.2)}</span><span class="mn"><b>${L(b.a)}</b><small><bdi class="num">${b.km} ${t('km')}</bdi> ${L(['away','عنك'])} · <span class="ok">${sHrs(s)}</span>${n>1?` · ${L([n+' branches',n+' فروع'])}`:''}</small></span><span class="mp">${ic('map',14,'',2.2)} ${L(['Map','الخريطة'])}</span></button>`}
 A.sdir=(el,v)=>{const [sid,i]=v.split('|'),s=store(sid);push('smap',{id:s.cat,only:sid,br:+i||0,sel:sid})};
 /* Shop map: route line from you to the chosen branch, drawn in as the map opens, with drive time and distance on the line. */
 const smRoute=(a,b)=>{const my=(a[1]+b[1])/2;return `M${a[0]} ${a[1]}C${a[0]} ${my} ${b[0]} ${my} ${b[0]} ${b[1]}`};
 const smRouteSVG=(a,b,anim)=>`<path d="${smRoute(a,b)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path class="${anim?'rl':''}" pathLength="1" d="${smRoute(a,b)}" fill="none" stroke="#6F9400" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
 function sdSheet(p){const s=store(p.only),l=BR[s.id]||[],b=l[p.br]||l[0];
   return `<div class="sdh"><span class="smrl" style="background:${s.bg}">${sfi(s)}</span><div class="grow"><small>${L(['Location','الموقع'])}</small><b>${L(s.n)}</b><span class="ad">${ic('pin',12,'',2.4)} ${L(b.a)}</span></div></div>
-  <div class="sdst"><div><b><bdi class="num">${b.km} km</bdi></b><small>${L(['Away','المسافة'])}</small></div><div><b><bdi class="num">${b.min} ${t('min')}</bdi></b><small>${L(['By car','بالسيارة'])}</small></div><div><b class="ok">${t('open')}</b><small>${(SHRS[s.id]??23)===24?L(['24 hours','24 ساعة']):sHrs(s).replace(L(['Open until','مفتوح حتى'])+' ',L(['until ','حتى ']))}</small></div></div>
-  ${l.length>1?`<p class="sdbh">${L(['Branches','الفروع'])} · <span class="num">${l.length}</span></p>${l.map((x,i)=>`<button class="sdbr ${i===p.br?'on':''}" data-a="sdbr" data-v="${i}"><span class="ri">${i===p.br?ic('check',12,'',3.2):''}</span><span class="grow"><b>${L(x.n)}</b><small>${L(x.a)}</small></span><span class="km"><bdi>${x.km} km</bdi> · <bdi>${x.min} ${t('min')}</bdi></span></button>`).join('')}`:''}`}
+  <div class="sdst"><div><b><bdi class="num">${b.km} ${t('km')}</bdi></b><small>${L(['Away','المسافة'])}</small></div><div><b><bdi class="num">${b.min} ${t('min')}</bdi></b><small>${L(['By car','بالسيارة'])}</small></div><div><b class="ok">${t('open')}</b><small>${(SHRS[s.id]??23)===24?L(['24 hours','24 ساعة']):sHrs(s).replace(L(['Open until','مفتوح حتى'])+' ',L(['until ','حتى ']))}</small></div></div>
+  ${l.length>1?`<p class="sdbh">${L(['Branches','الفروع'])} · <span class="num">${l.length}</span></p>${l.map((x,i)=>`<button class="sdbr ${i===p.br?'on':''}" data-a="sdbr" data-v="${i}"><span class="ri">${i===p.br?ic('check',12,'',3.2):''}</span><span class="grow"><b>${L(x.n)}</b><small>${L(x.a)}</small></span><span class="km"><bdi>${x.km} ${t('km')}</bdi> · <bdi>${x.min} ${t('min')}</bdi></span></button>`).join('')}`:''}`}
 A.sdbr=(el,v)=>{const e=topE(),p=e.p;p.br=+v;e.el.querySelector('#sdin').innerHTML=sdSheet(p);const st=e.el._sm;if(st){st.route();const b=BR[p.only][p.br];st.fit([b.xy,SM_ME],1.6,560)}};
 function smLine(s,m){if(s.slots)return t('slotsLbl');if(m==='delivery')return `${s.eta} ${t('min')} · ${t('delivery')}`;if(m==='dine')return t('r_tables');if(m==='drive')return t('r_curb');return `${L(['Ready in','جاهز خلال'])} ${parseInt(s.eta)||15} ${t('min')}`}
 function smRow(s,m,i){const b=smNear(s),n=(BR[s.id]||[]).length;
   return `<div class="smr ${S.smSel===s.id?'on':''}" data-v="${s.id}" style="--i:${i}"><button class="smrb" data-a="smrow" data-v="${s.id}"><span class="smrl" style="background:${s.bg}">${sfi(s)}</span><span class="smrm"><b>${L(s.n)}</b>
-   <span class="smr1">${ic('nav',12,'',2.4)} <span class="num">${b.km} km</span> · <span class="num">${b.min}</span> ${L(['min away','د'])} <span class="smst">${ic('star',12,'',2.4)}</span> <span class="num">${s.r}</span></span>
+   <span class="smr1">${ic('nav',12,'',2.4)} <span class="num">${b.km} ${t('km')}</span> · <span class="num">${b.min}</span> ${L(['min away','د'])} <span class="smst">${ic('star',12,'',2.4)}</span> <span class="num">${s.r}</span></span>
    <small>${L(b.n)}${n>1?` · ${L(['+'+(n-1)+' more','+'+(n-1)+' فروع'])}`:''} · ${smLine(s,m)}</small>${s.offer?`<span class="smro">${ic('tag',12,'',2.4)} ${L(s.offer)}</span>`:''}</span></button>
    <button class="smh heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" aria-label="${t('favs')}">${ic('heart',20)}</button></div>`}
 SCR.smap={
@@ -12771,7 +12893,7 @@ function smInit(el,p){const v=el.querySelector('#smv'),w=el.querySelector('#smw'
   ly.innerHTML=SM_LBL.map(([n,,,tr])=>`<span class="smt t${tr+1}">${L(n)}</span>`).join('')+'<span class="smu" id="smu"><i></i></span>'+(p.only?'<span class="smeta2" id="smeta"></span>':'');
   const lbs=[...ly.querySelectorAll('.smt')],me=ly.querySelector('#smu'),eta=ly.querySelector('#smeta'),rt=el.querySelector('#smrt');
   const rtB=()=>{const l=BR[p.only]||[];return l[p.br]||l[0]};
-  st.route=()=>{if(!rt)return;const b=rtB();rt.innerHTML=smRouteSVG(SM_ME,b.xy,1);eta.dir=isAr()?'rtl':'ltr';eta.innerHTML=`${ic('car',13,'',2.4)} <bdi>${b.min} ${t('min')}</bdi> · <bdi>${b.km} km</bdi>`;eta.style.animation='none';void eta.offsetWidth;eta.style.animation='';req()};
+  st.route=()=>{if(!rt)return;const b=rtB();rt.innerHTML=smRouteSVG(SM_ME,b.xy,1);eta.dir=isAr()?'rtl':'ltr';eta.innerHTML=`${ic('car',13,'',2.4)} <bdi>${b.min} ${t('min')}</bdi> · <bdi>${b.km} ${t('km')}</bdi>`;eta.style.animation='none';void eta.offsetWidth;eta.style.animation='';req()};
   const KMIN=.3,KMAX=2.6,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const W=()=>v.clientWidth||360,H=()=>v.clientHeight||380,HC=()=>(H()+38)/2;
   const ck=k=>Math.max(KMIN,Math.min(KMAX,k));
@@ -12868,7 +12990,7 @@ function bdayHTML(d){return `<div class="dbd ${d.bday?'on':''}">
  </div>`}
 function dinePanel(s){const d=dineSt(s),bl=BR[s.id]||[brOf(s,0)],n=cartCount();
   return `<h4 class="dh">${L(['Choose a location','اختر الفرع'])}</h4>
-  ${bl.length>1?`<div class="pml dbr">${bl.map((b,i)=>`<button class="pmr" data-a="dset" data-v="br|${i}"><span class="grow"><b>${L(b.n)}</b><small>${L(b.a)}</small></span><span class="dkm num">${b.km} km</span><i class="radio ${d.br===i?'on':''}"></i></button>`).join('')}</div>`:''}
+  ${bl.length>1?`<div class="pml dbr">${bl.map((b,i)=>`<button class="pmr" data-a="dset" data-v="br|${i}"><span class="grow"><b>${L(b.n)}</b><small>${L(b.a)}</small></span><span class="dkm num">${b.km} ${t('km')}</span><i class="radio ${d.br===i?'on':''}"></i></button>`).join('')}</div>`:''}
   <div style="margin-top:10px">${venueMap(s,d.br,'dine')}</div>
   <h4 class="dh" id="dtime">${L(['When are you coming?','متى ستصل؟'])}</h4>
   <div class="days" style="padding:2px 0">${[0,1,2,3].map(i=>{const di=dayInfo(i);return `<button class="day ${d.day===i?'on':''}" data-a="dset" data-v="day|${i}"><small>${di.wd}</small><b>${di.dn}</b></button>`}).join('')}</div>
@@ -12980,7 +13102,7 @@ const brandMark=(b,cls='')=>b==='mc'?`<span class="bm mc ${cls}"><i></i><i></i><
 const luhn=n=>{let s=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return n.length>=13&&s%10===0};
 const cardName=c=>`${BRN[c.br]} •••• ${c.last}`;
 SCR.pay={
-  r:()=>{const s=store(S.cart.sid);const x=totals();const pm=[['apple',`<span class="pmi" style="background:#000;color:#fff">${APPLE}</span>`,t('applePay'),''],...CARDS.map(c=>['card:'+c.id,`<span class="pmi pmc">${brandMark(c.br)}</span>`,cardName(c),`${L(['Expires','تنتهي'])} ${c.exp}`]),...(PAYX.gpay?[['gpay',`<span class="pmi" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700">G</span>`,'Google Pay','']]:[]),['wallet',`<span class="pmi" style="background:var(--y1)">${logo(22)}</span>`,t('walletPay'),`${t('balance')} ${money(S.wallet)}`],...(PAYX.cash?[['cash',`<span class="pmi" style="background:var(--oksoft);color:var(--ok)">${ic('cash',20)}</span>`,cashLbl(),'']]:[])];return `
+  r:()=>{const s=store(S.cart.sid);const x=totals();const pm=[['apple',`<span class="pmi" style="background:#000;color:#fff">${APPLE}</span>`,t('applePay'),''],...CARDS.map(c=>['card:'+c.id,`<span class="pmi pmc">${brandMark(c.br)}</span>`,cardName(c),`${L(['Expires','تنتهي'])} ${c.exp}`]),...(PAYX.gpay?[['gpay',`<span class="pmi" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700">G</span>`,'Google Pay','']]:[]),['wallet',`<span class="pmi" style="background:var(--y1)">${logo(22)}</span>`,t('walletPay'),`${t('balance')} ${money(S.wallet)}`],...(PAYX.cash?[['cash',`<span class="pmi" style="background:var(--soft);color:var(--ink)">${ic('cash',20)}</span>`,cashLbl(),'']]:[])];return `
   <div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><div class="ttl">${t('payment')}</div><span style="width:44px"></span></div>
   <div class="scroll pad stg">
    <div class="card row" style="padding:14px 16px;--i:0"><span class="aiorb" style="border-radius:14px;width:42px;height:42px">${ic(MODEIC[S.cart.mode],20)}</span><div class="grow"><b>${t(S.cart.mode)} · ${L(s.n)}</b><div class="small muted" style="margin-top:2px;line-height:1.4">${esc(whereTxt(s))}</div></div></div>
@@ -13091,8 +13213,9 @@ A.totrack=()=>push('track',{},{base:'home'});
 A.tobookings=()=>{S.vot=2;reset('orders')};
 let OT=null;
 function startOrder(){clearTimeout(OT);stepOrder()}
-function stepOrder(){const o=S.active;if(!o||o.done)return;const d=DUR[o.mode][o.status];if(d==null)return;OT=setTimeout(()=>{advance();stepOrder()},d)}
+function stepOrder(){const o=S.active;if(!o||o.done||naPend(o))return;const d=DUR[o.mode][o.status];if(d==null)return;OT=setTimeout(()=>{advance();stepOrder()},d)}
 function advance(){const o=S.active;if(!o)return;const st=STEPS[o.mode];o.status=Math.min(o.status+1,st.length-1);o.times[o.status]=nowClock();
+  if(st[o.status]==='st_prep')naEvent(o);
   if(o.mode==='delivery'&&o.status===3)o.tWay=Date.now();
   const po=S.orders.find(x=>x.id===o.id);if(po)po.times=o.times.slice();
   if(o.status===st.length-1){o.done=true;if(po){po.live=false;po.doneAt=Date.now()}}
@@ -13110,25 +13233,54 @@ function mapSVG(s){return `<svg viewBox="0 0 390 360" preserveAspectRatio="xMidY
   <g stroke="#fff" stroke-linecap="round" fill="none"><path d="M0 300 390 232" stroke-width="13"/><path d="M70 0 122 360" stroke-width="13"/><path d="M0 170C120 158 220 190 390 150" stroke-width="13"/><path d="M228 0 262 360" stroke-width="13"/>
    <path d="M0 82 390 60" stroke-width="6"/><path d="M172 0 182 360" stroke-width="6"/><path d="M318 120 340 360" stroke-width="6"/><path d="M0 238 180 220" stroke-width="6"/></g>
   <g font-family="Manrope,sans-serif" font-size="10" font-weight="700" fill="#A39A88" letter-spacing=".5"><text x="300" y="40">CORNICHE</text><text x="268" y="128">WEST BAY</text><text x="20" y="200">AL SADD</text><text x="190" y="330">MSHEIREB</text></g>
-  <path id="rt" d="M96 292C120 244 150 204 176 184S232 152 250 124 290 82 318 70" stroke="#17140F" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 10" opacity=".4"/>
-  <path id="rtd" d="M96 292C120 244 150 204 176 184S232 152 250 124 290 82 318 70" stroke="#17140F" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path id="rt" d="M96 292C120 244 150 204 176 184S232 152 250 124 282 100 298 94" stroke="#17140F" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 10" opacity=".4"/>
+  <path id="rtd" d="M96 292C120 244 150 204 176 184S232 152 250 124 282 100 298 94" stroke="#17140F" stroke-width="5" fill="none" stroke-linecap="round"/>
   <g transform="translate(96 292)"><circle r="21" fill="#fff" stroke="#17140F" stroke-width="2"/>${EMO[s.e]?`<svg x="-13" y="-13" width="26" height="26" viewBox="0 0 64 64">${FI[EMO[s.e]]()}</svg>`:`<text text-anchor="middle" dy="7" font-size="19">${s.e}</text>`}</g>
-  <g transform="translate(318 70)"><circle r="12" fill="#ABD507" opacity=".5"><animate attributeName="r" values="10;24;10" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2s" repeatCount="indefinite"/></circle><path d="M0 4c-7-7-11-11-11-16a11 11 0 0 1 22 0c0 5-4 9-11 16z" transform="translate(0 -6)" fill="#17140F"/><circle cy="-18" r="4" fill="#ABD507"/></g>
-  <g id="cour"><circle r="22" fill="#ABD507" opacity=".45"><animate attributeName="r" values="15;25;15" dur="1.6s" repeatCount="indefinite"/></circle><circle r="16" fill="#17140F"/><text text-anchor="middle" dy="5.5" font-size="16">🛵</text></g>
+  <g transform="translate(298 94)"><circle r="12" fill="#ABD507" opacity=".5"><animate attributeName="r" values="10;24;10" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2s" repeatCount="indefinite"/></circle><path d="M0 4c-7-7-11-11-11-16a11 11 0 0 1 22 0c0 5-4 9-11 16z" transform="translate(0 -6)" fill="#17140F"/><circle cy="-18" r="4" fill="#ABD507"/></g>
+  <g id="cour"><circle r="22" fill="#ABD507" opacity=".45"><animate attributeName="r" values="15;25;15" dur="1.6s" repeatCount="indefinite"/></circle><circle r="16" fill="#17140F"/>${ic('bike',18).replace('<svg','<svg x="-9" y="-9" style="color:#ABD507"')}</g>
  </svg>`}
+/* Item not available (matches the Business app): while preparing, the store either removes an item and refunds it (l.na),
+   or suggests a replacement (l.rep) that the customer accepts or declines. A waiting replacement pauses the order; no answer in 5 min = removed and refunded. */
+const NA_DEMO={sadd:['g3',''],saffron:['b1','b3']};
+const naPend=o=>!!(o&&o.lines.some(l=>l.rep));
+const naTag=l=>l.na?`<small class="natg">${ic('ban',12,'',2.4)} ${L(['Not available · refunded','غير متوفر · مسترد'])}</small>`:l.was?`<small class="natg rp">${ic('swap',12,'',2.4)} ${L([`Instead of ${L(l.was.n)}`,`بدلاً من ${L(l.was.n)}`])}</small>`:'';
+let NAT=0;
+function naSync(o){const po=S.orders.find(x=>x.id===o.id);if(po){po.ln=o.lines.map(l=>({...l}));po.lines=o.lines.map(l=>l.na?[l.iid,l.qty,'na']:[l.iid,l.qty]);po.total=o.total;po.rf=o.rf;if(po.sub!=null)po.sub=o.lines.reduce((a,l)=>a+l.unit*l.qty,0)}}
+function naRefresh(){const e=topE();if(e&&['track','orders','ordd','notifs'].includes(e.name))rerenderKeep(e);renderTabs()}
+function naNote(o,ti,bo){NOTIFS.unshift({id:Date.now(),k:'order',un:1,g:0,w:['Just now','الآن'],t:ti,b:bo,go:'track'});}
+function naEvent(o){S.naDone=S.naDone||{};const d=NA_DEMO[o.sid];if(!d||S.naDone[o.sid])return;const i=o.lines.findIndex(l=>l.iid===d[0]&&!l.na);if(i<0)return;S.naDone[o.sid]=1;
+  const s=store(o.sid),l=o.lines[i],it=findItem(s,l.iid);
+  if(!d[1]){naDrop(o,i);return}
+  const r=findItem(s,d[1]);l.rep={iid:d[1],unit:Math.min(l.unit,r.p)};naSync(o);
+  naNote(o,[`${L(it.n)} is not available`,`${it.n[1]} غير متوفر`],[`${s.n[0]} suggests ${r.n[0]}. Tap to accept or remove it.`,`يقترح ${s.n[1]} ${r.n[1]}. اضغط للقبول أو الإزالة.`]);
+  toast(L(['An item is not available. Please choose.','صنف غير متوفر. يرجى الاختيار.']),'info');haptic();
+  clearTimeout(NAT);NAT=setTimeout(()=>{const j=o.lines.findIndex(x=>x.rep);if(j>=0){naDrop(o,j);startOrder()}},300000);naRefresh()}
+function naDrop(o,i){const s=store(o.sid),l=o.lines[i],it=findItem(s,l.iid),a=l.unit*l.qty;l.na=1;delete l.rep;o.rf=(o.rf||0)+a;o.total=Math.max(0,o.total-a);naSync(o);
+  naNote(o,[`${it.n[0]} was not available`,`${it.n[1]} غير متوفر`],[`Removed from your order. ${money(a)} refunded to ${payLbl(naPay(o)).n}.`,`أزيل من طلبك. تم استرداد ${money(a)} إلى ${payLbl(naPay(o)).n}.`]);
+  toast(L([`${it.n[0]} removed · ${money(a)} refunded`,`أزيل ${it.n[1]} · تم استرداد ${money(a)}`]),'check');naRefresh()}
+const naPay=o=>{const po=S.orders.find(x=>x.id===o.id);return po&&po.pay||S.pay};
+function naCard(o){const i=o.lines.findIndex(l=>l.rep);if(i<0)return '';const s=store(o.sid),l=o.lines[i],it=findItem(s,l.iid),r=findItem(s,l.rep.iid),diff=(l.unit-l.rep.unit)*l.qty;
+  return `<div class="nacard"><div class="nah"><span class="nai">${ic('ban',18,'',2.2)}</span><div class="grow"><b>${L([`${L(it.n)} is not available`,`${L(it.n)} غير متوفر`])}</b><small>${L([`${L(s.n)} suggests a replacement`,`يقترح ${L(s.n)} بديلاً`])}</small></div></div>
+   <div class="nar"><span class="cth" style="background:${s.bg}">${emo(r.e)}</span><span class="grow"><b>${l.qty} × ${L(r.n)}</b><small>${diff>0?L([`${money(diff)} back to you`,`نعيد لك ${money(diff)}`]):L(['Same price for you','بنفس السعر'])}</small></span><b class="num">${money(l.rep.unit*l.qty)}</b></div>
+   <div class="nab2"><button class="btn line" data-a="narem" data-v="${i}">${L(['Remove item','إزالة الصنف'])}</button><button class="btn ink" data-a="naok" data-v="${i}">${L(['Accept','قبول'])}</button></div>
+   <p class="naft">${L([`If you remove it, ${money(l.unit*l.qty)} goes back to ${payLbl(naPay(o)).n}. No answer in 5 min removes it.`,`عند الإزالة يعود ${money(l.unit*l.qty)} إلى ${payLbl(naPay(o)).n}. إذا لم ترد خلال 5 دقائق تتم الإزالة.`])}</p></div>`}
+A.naok=(el,v)=>{const o=S.active;if(!o)return;const l=o.lines[+v];if(!l||!l.rep)return;const s=store(o.sid),diff=(l.unit-l.rep.unit)*l.qty;clearTimeout(NAT);
+  l.was=l.iid;l.iid=l.rep.iid;l.unit=l.rep.unit;l.key=l.iid+'|'+JSON.stringify(l.sel||{});delete l.rep;if(diff>0){o.rf=(o.rf||0)+diff;o.total-=diff}naSync(o);
+  toast(L([`${findItem(s,l.iid).n[0]} added instead`,`أضيف ${findItem(s,l.iid).n[1]} بدلاً منه`]),'check');naRefresh();startOrder()};
+A.narem=(el,v)=>{const o=S.active;if(!o||!o.lines[+v])return;clearTimeout(NAT);naDrop(o,+v);startOrder()};
 SCR.track={
   r:()=>{const o=S.active;if(!o)return `<div class="topbar"><button class="ib nb" data-a="back">${icBack()}</button></div><div class="empty"><div class="em">${ic('receipt',30)}</div>${t('noOrders')}</div>`;
    const s=store(o.sid),m=o.mode;let top='';
-   if(m==='delivery')top=`<div class="map">${mapSVG(s)}<div class="herobar"><button class="ib" data-a="back" aria-label="Back">${icBack()}</button><span class="sp" style="flex:1"></span><button class="ib" data-a="support" aria-label="${t('support')}">${ic('headset',20)}</button></div></div>`;
-   else{const big=m==='dine'?'🍽️':m==='drive'?'🚗':'🛍️';const h=m==='dine'?`${t('table')} ${o.table}`:t(m);
+   if(m==='delivery')top=`<div class="map">${mapSVG(s)}<div class="herobar"><button class="ib glass" data-a="back" aria-label="Back">${icBack()}</button><span class="sp" style="flex:1"></span><button class="ib glass" data-a="support" aria-label="${t('support')}">${ic('headset',20)}</button></div></div>`;
+   else{const big=`<span class="tkic">${ic(m==='dine'?'store':m==='drive'?'car':'bag',30)}</span>`;const h=m==='dine'?`${t('table')} ${o.table}`:t(m);
     top=`<div class="yhead" style="padding-bottom:58px"><div class="row" style="justify-content:space-between"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><button class="ib" data-a="support" aria-label="${t('support')}">${ic('headset',20)}</button></div>
-     <div class="row" style="margin-top:16px;align-items:flex-end"><div class="grow"><p class="small" style="font-weight:600;margin:0 0 4px;opacity:.6">#${o.id} · ${L(s.n)}</p><h1 class="h1">${h}</h1>${m==='drive'?`<p class="sub" style="margin-top:6px;font-weight:500">${L(COLN[o.car.color])} ${esc(o.car.model)} · ${esc(o.car.plate)}</p>`:''}</div><span style="font-size:52px;line-height:1;animation:floaty 4s ease-in-out infinite">${big}</span></div></div>`}
+     <div class="row" style="margin-top:16px;align-items:flex-end"><div class="grow"><p class="small" style="font-weight:600;margin:0 0 4px;opacity:.6">#${o.id} · ${L(s.n)}</p><h1 class="h1">${h}</h1>${m==='drive'?`<p class="sub" style="margin-top:6px;font-weight:500">${L(COLN[o.car.color])} ${esc(o.car.model)} · ${esc(o.car.plate)}</p>`:''}</div>${big}</div></div>`}
    const way=m==='delivery';
    let extra='';
    if(m==='drive'){
-    if(o.done)extra=notice('✅',`<b>${t('st_car')}</b>`,'var(--oksoft)');
-    else if(o.arrived)extra=`<div class="card" style="padding:20px;text-align:center"><span class="carride">🚗</span><h3 class="h3" style="margin-top:8px">${t('bringing')}</h3><p class="sub small" style="margin-top:4px">${L(COLN[o.car.color])} ${esc(o.car.model)} · ${esc(o.car.plate)}</p></div>`;
-    else extra=`<div style="text-align:center;padding:6px 0 4px"><button class="herebtn" data-a="imhere" ${o.status<2?'disabled style="opacity:.45;filter:grayscale(.6)"':''}>${ic('car',30)}<span style="position:absolute;bottom:58px;inset-inline:0">${t('imHere')}</span></button><p class="sub small">${o.status<2?t('st_prep'):t('imHereS')}</p></div>`;
+    if(o.done)extra=notice(ic('check',18),`<b>${t('st_car')}</b>`);
+    else if(o.arrived)extra=`<div class="card" style="padding:20px;text-align:center"><span class="carride">${ic('car',34)}</span><h3 class="h3" style="margin-top:8px">${t('bringing')}</h3><p class="sub small" style="margin-top:4px">${L(COLN[o.car.color])} ${esc(o.car.model)} · ${esc(o.car.plate)}</p></div>`;
+    else extra=`<div style="text-align:center;padding:6px 0 4px"><button class="herebtn" data-a="imhere" ${o.status<2?'disabled style="opacity:.45;filter:grayscale(.6)"':''}>${ic('car',30)}<span>${t('imHere')}</span></button><p class="sub small">${o.status<2?t('st_prep'):t('imHereS')}</p></div>`;
    }
    if(m==='dine')extra=`<div class="row" style="gap:10px"><button class="btn line grow" style="height:48px;font-size:13.5px" data-a="waiter">${ic('bell',18)} ${t('callWaiter')}</button><button class="btn line grow" style="height:48px;font-size:13.5px" data-a="waiter">${ic('receipt',18)} ${t('askBill')}</button></div>`;
    if(m==='pickup')extra=`<div class="card row" style="padding:14px 16px"><span class="cth thumb" style="width:46px;height:46px;border-radius:14px;font-size:24px;background:${s.bg}">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted">${L(s.area)}</div></div><button class="chip on" data-a="vdir" data-v="${s.id}|0">${ic('nav',14)} ${t('directions')}</button></div>`;
@@ -13141,13 +13293,14 @@ SCR.track={
     :way?`<div class="tkhd"><div><small>${t('arriving')}</small><div class="eta num" id="eta">${(o.status<3?(25-o.status*5):12)+' '+t('min')}</div></div><span class="tkbd"><span>${ic(o.status>=3?'bike':'clock',13,'',2.6)}</span>${t(STEPS.delivery[o.status])}</span></div>
      <div class="tkseg" style="--n:${STEPS.delivery.length}">${STEPS.delivery.map((k,i)=>`<i class="${i<o.status?'done':i===o.status?'cur':''}"></i>`).join('')}</div>
      <div class="tknx"><span class="num" style="direction:ltr">#${o.id}</span><span>${L(['Next','التالي'])}: <b>${t(STEPS.delivery[o.status+1])}</b></span></div>`:''}
+    ${naPend(o)?`<div style="margin-top:${way?16:0}px;margin-bottom:${way?0:12}px">${naCard(o)}</div>`:''}
     ${extra?`<div style="margin-top:${way?16:0}px">${extra}</div>`:''}
     ${way&&o.done?`<div class="tkcr"><span class="av">R</span><div class="grow"><b>Rafiq</b><div class="small muted">${L(['Delivered your order','وصّل طلبك'])}</div></div></div>`:way&&o.status>=3?`<div class="tkcr"><span class="av">R</span><div class="grow"><b>Rafiq</b><div class="small muted">${t('courierInfo')}</div></div><button class="ib sm" data-a="call" aria-label="${t('callUs')}">${ic('phone',17)}</button><button class="ib sm" style="background:#25D366;color:#fff" data-a="call" aria-label="${t('whatsapp')}">${ic('chat',17)}</button></div>`:''}
     ${way?`<div class="tkad">${ic('pin',17)}<span>${esc(L(ADDR[S.addr].a))}</span></div>
     <div class="tkr"><button class="tkq" data-a="tkx"><div class="grow"><b>${L(['Order timeline','مراحل الطلب'])}</b></div><span class="small muted num" style="direction:ltr">${Math.min(o.status+1,STEPS[m].length)} / ${STEPS[m].length}</span><span class="chv">${ic('down',15,'',2.4)}</span></button><div class="tkb"><div class="steps">${stepsHTML(o)}</div></div></div>
-    <div class="tkr"><button class="tkq" data-a="tkx"><div class="grow"><b>${L(s.n)}</b><div class="small muted" style="margin-top:2px">${(n=>`${n} ${L(n===1?['item','صنف']:['items','أصناف'])}`)(o.lines.reduce((a,l)=>a+l.qty,0))}</div></div><b class="num">${money(o.total)}</b><span class="chv">${ic('down',15,'',2.4)}</span></button><div class="tkb">${o.lines.map(l=>{const it=findItem(s,l.iid);return `<div class="row small" style="justify-content:space-between;margin-top:6px;color:var(--ink2)"><span>${l.qty} × ${L(it.n)}</span><span class="num">${money(l.unit*l.qty)}</span></div>`}).join('')}</div></div>`:`
+    <div class="tkr"><button class="tkq" data-a="tkx"><div class="grow"><b>${L(s.n)}</b><div class="small muted" style="margin-top:2px">${(n=>`${n} ${L(n===1?['item','صنف']:['items','أصناف'])}`)(o.lines.filter(l=>!l.na).reduce((a,l)=>a+l.qty,0))}</div></div><b class="num">${money(o.total)}</b><span class="chv">${ic('down',15,'',2.4)}</span></button><div class="tkb">${o.lines.map(l=>{const it=findItem(s,l.iid);return `<div class="row small ${l.na?'nax':''}" style="justify-content:space-between;margin-top:6px;color:var(--ink2)"><span class="grow"><span class="nan">${l.qty} × ${L(it.n)}</span>${naTag({na:l.na,was:l.was?findItem(s,l.was):null})}</span><span class="num" style="flex:none">${money(l.unit*l.qty)}</span></div>`}).join('')}${o.rf?`<div class="row small" style="justify-content:space-between;margin-top:8px;color:var(--ink2)"><span>${L(['Refunded','تم الاسترداد'])}</span><span class="num">− ${money(o.rf)}</span></div>`:''}</div></div>`:`
     <div class="tkc open"><button class="tkq" data-a="tkx"><div class="grow"><b>${L(['Order timeline','مراحل الطلب'])}</b><div class="small muted" style="margin-top:2px">${Math.min(o.status+1,STEPS[m].length)} / ${STEPS[m].length}</div></div><span class="chv">${ic('down',16,'',2.4)}</span></button><div class="tkb"><div class="steps">${stepsHTML(o)}</div></div></div>
-    <div class="tkc"><button class="tkq" data-a="tkx"><span class="cth" style="background:${s.bg};width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted" style="margin-top:2px">${(n=>`${n} ${L(n===1?['item','صنف']:['items','أصناف'])}`)(o.lines.reduce((a,l)=>a+l.qty,0))}</div></div><b class="tkt num">${money(o.total)}</b><span class="chv">${ic('down',16,'',2.4)}</span></button><div class="tkb">${o.lines.map(l=>{const it=findItem(s,l.iid);return `<div class="row small" style="justify-content:space-between;margin-top:8px;color:var(--ink2)"><span>${l.qty} × ${L(it.n)}</span><span class="num">${money(l.unit*l.qty)}</span></div>`}).join('')}<div class="dash"></div><div class="row" style="justify-content:space-between;align-items:center"><span style="font-weight:600">${t('total')}</span><span class="tkt num">${money(o.total)}</span></div></div></div>`}
+    <div class="tkc"><button class="tkq" data-a="tkx"><span class="cth" style="background:${s.bg};width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted" style="margin-top:2px">${(n=>`${n} ${L(n===1?['item','صنف']:['items','أصناف'])}`)(o.lines.filter(l=>!l.na).reduce((a,l)=>a+l.qty,0))}</div></div><b class="tkt num">${money(o.total)}</b><span class="chv">${ic('down',16,'',2.4)}</span></button><div class="tkb">${o.lines.map(l=>{const it=findItem(s,l.iid);return `<div class="row small ${l.na?'nax':''}" style="justify-content:space-between;margin-top:8px;color:var(--ink2)"><span class="grow"><span class="nan">${l.qty} × ${L(it.n)}</span>${naTag({na:l.na,was:l.was?findItem(s,l.was):null})}</span><span class="num" style="flex:none">${money(l.unit*l.qty)}</span></div>`}).join('')}${o.rf?`<div class="row small" style="justify-content:space-between;margin-top:8px;color:var(--ink2)"><span>${L(['Refunded','تم الاسترداد'])}</span><span class="num">− ${money(o.rf)}</span></div>`:''}<div class="dash"></div><div class="row" style="justify-content:space-between;align-items:center"><span style="font-weight:600">${t('total')}</span><span class="tkt num">${money(o.total)}</span></div></div></div>`}
     <div style="height:30px"></div>
    </div></div>`},
   m:el=>{const o=S.active;if(!o||o.mode!=='delivery')return;const rt=el.querySelector('#rt'),rtd=el.querySelector('#rtd'),cour=el.querySelector('#cour'),eta=el.querySelector('#eta');if(!rt)return;
@@ -13339,18 +13492,18 @@ const ordLeft=x=>Math.max(1,Math.ceil(ORD_WIN-ordHrs(x)));
 const ordFind=id=>S.orders.find(x=>x.id===id)||null;
 const ordWin=x=>x.live?'':ordOpen(x)?`<div class="olk ok">${ic('clock',13,'',2.4)}<span>${L([`Rating and help open for ${ordLeft(x)} more ${ordLeft(x)===1?'hour':'hours'}`,`التقييم والمساعدة متاحان لمدة ${ordLeft(x)} ساعة أخرى`])}</span></div>`:`<div class="olk">${ic('lock',13,'',2.4)}<span>${L(['Rating and help closed 24 h after completion','أُغلق التقييم والمساعدة بعد 24 ساعة من الاكتمال'])}</span></div>`;
 A.ordlock=()=>toast(L(['Closed 24 h after completion','مغلق بعد 24 ساعة من الاكتمال']),'lock');
-function vOrderCard(x,i){const s=store(x.sid);const sum=x.lines.map(([iid,q])=>`${q} × ${L(findItem(s,iid).n)}`).join(', ');const op=ordOpen(x);
- return `<div class="vlc" style="--i:${i}"><button class="vlh" data-a="ordd" data-v="${x.id}" aria-label="${L(['Order details','تفاصيل الطلب'])} #${x.id}"><span class="vti" style="background:${s.bg};width:44px;height:44px">${sfi(s)}</span><span class="mn"><span class="vlt2"><b>${L(s.n)}</b><span class="num">${money(x.total)}</span></span><span class="t2">${L(x.date)} · #${x.id}${x.st==='cancel'?` <span class="vpl bad">${L(['Cancelled','ملغي'])}</span>`:''}</span><span class="vlci">${sum}</span></span><span class="vlgo">${chevR()}</span></button>
+function vOrderCard(x,i){const s=store(x.sid);const ls=ordLines(x),nan=ls.filter(l=>l.na).length;const sum=ls.filter(l=>!l.na).map(l=>`${l.q} × ${L(l.it.n)}`).join(', ');const op=ordOpen(x);
+ return `<div class="vlc" style="--i:${i}"><button class="vlh" data-a="ordd" data-v="${x.id}" aria-label="${L(['Order details','تفاصيل الطلب'])} #${x.id}"><span class="vti" style="background:${s.bg};width:44px;height:44px">${sfi(s)}</span><span class="mn"><span class="vlt2"><b>${L(s.n)}</b><span class="num">${money(x.total)}</span></span><span class="t2">${L(x.date)} · #${x.id}${x.st==='cancel'?` <span class="vpl bad">${L(['Cancelled','ملغي'])}</span>`:''}</span><span class="vlci">${sum}</span>${nan&&x.rf?`<span class="vlna">${ic('ban',12,'',2.4)} ${L([`${nan} ${nan===1?'item':'items'} not available · ${money(x.rf)} refunded`,`${nan} ${nan===1?'صنف غير متوفر':'أصناف غير متوفرة'} · تم استرداد ${money(x.rf)}`])}</span>`:''}</span><span class="vlgo">${chevR()}</span></button>
   ${x.rating&&x.st!=='cancel'?`<div class="vstr">${'★'.repeat(x.rating.s)}<span>${L(RLBL[x.rating.s-1])}</span>${x.rating.tags.slice(0,2).map(g=>`<em>${g}</em>`).join('')}</div>`:''}
   ${ordWin(x)}
   <div class="vnb" ${x.st==='cancel'?'style="grid-template-columns:44px 1fr"':''}>${x.st==='cancel'?'':`<button class="vnvi ${x.rating?'on rt':''} ${op?'':'off'}" data-a="${op?'rateold':'ordlock'}" data-v="${x.id}" aria-label="${t('rate')}" ${op?'':'aria-disabled="true"'}>${ic('star',18)}</button>`}<button class="vnvi ${op?'':'off'}" data-a="${op?'helpo':'ordlock'}" data-v="${x.id}" aria-label="${L(['Get help','طلب مساعدة'])}" ${op?'':'aria-disabled="true"'}>${ic('headset',18)}</button><button class="vnvd y" data-a="reorder" data-v="${x.id}">${ic('bag',16)} ${t('reorder')}</button></div></div>`}
 /* Order details: items, prices, status, payment and order info. Opened from the order history and from a wallet transaction. */
 const payLbl=k=>{if(k==='apple')return {n:t('applePay'),m:`<span class="bm ap">${APPLE}</span>`};if(k==='gpay')return {n:'Google Pay',m:'<span class="bm gp">G</span>'};if(k==='wallet')return {n:t('walletPay'),m:`<span class="bm wl">${logo(18)}</span>`};
   if(k==='cash')return {n:L(['Cash on arrival','الدفع عند الاستلام']),m:`<span class="bm cs">${ic('cash',18,'',2)}</span>`};const c=CARDS.find(c=>'card:'+c.id===k);return c?{n:cardName(c),m:brandMark(c.br)}:{n:L(['Card','بطاقة']),m:brandMark('')}};
-function ordLines(x){const s=store(x.sid);return x.ln?x.ln.map(l=>{const it=findItem(s,l.iid);return {it,q:l.qty,unit:l.unit,d:lineDesc(it,l.sel)}}):x.lines.map(([iid,q])=>{const it=findItem(s,iid);return {it,q,unit:it.p,d:''}})}
+function ordLines(x){const s=store(x.sid);return x.ln?x.ln.map(l=>{const it=findItem(s,l.iid);return {it,q:l.qty,unit:l.unit,d:lineDesc(it,l.sel),na:!!l.na,was:l.was?findItem(s,l.was):null,rep:l.rep?findItem(s,l.rep.iid):null}}):x.lines.map(([iid,q,f])=>{const it=findItem(s,iid);return {it,q,unit:it.p,d:'',na:f==='na',was:null,rep:null}})}
 SCR.ordd={
   r:p=>{const x=ordFind(p.id);if(!x)return `<div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button></div><div class="empty"><div class="em">${ic('receipt',30)}</div>${t('noOrders')}</div>`;
-   const s=store(x.sid),ls=ordLines(x),cancel=x.st==='cancel',m=x.mode||'delivery',sub=x.sub!=null?x.sub:ls.reduce((a,l)=>a+l.unit*l.q,0),disc=x.disc||0,pts=x.pts||0,fee=x.fee||0,pl=payLbl(x.pay||'apple'),op=ordOpen(x),st=STEPS[m],tm=x.times||[];
+   const s=store(x.sid),ls=ordLines(x),cancel=x.st==='cancel',m=x.mode||'delivery',sub=x.sub!=null?x.sub-(x.rf||0):ls.filter(l=>!l.na).reduce((a,l)=>a+l.unit*l.q,0),disc=x.disc||0,pts=x.pts||0,fee=x.fee||0,pl=payLbl(x.pay||'apple'),op=ordOpen(x),st=STEPS[m],tm=x.times||[];
    const stat=cancel?`<span class="vpl bad">${L(['Cancelled','ملغي'])}</span>`:x.live?`<span class="vpl y">${L(['In progress','قيد التنفيذ'])}</span>`:`<span class="vpl ok">${L(['Completed','مكتمل'])}</span>`;
    const payst=cancel?L(['Refunded','تم الاسترداد']):x.pay==='cash'?(x.live?L(['Pay on arrival','الدفع عند الاستلام']):L(['Paid in cash','دُفع نقداً'])):L(['Paid','مدفوع']);
    const steps=cancel?[['st_placed',tm[0]],[null,tm[1]]]:st.map((k,i)=>[k,tm[i]]);
@@ -13358,11 +13511,12 @@ SCR.ordd={
   <div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><div class="ttl">${L(['Order details','تفاصيل الطلب'])}</div><button class="ib" data-a="share" aria-label="${t('share')}">${ic('share',19)}</button></div>
   <div class="scroll pad stg">
    <div class="txh odh" style="--i:0"><span class="vti" style="background:${s.bg};width:56px;height:56px">${sfi(s)}</span><b class="txa num">${money(x.total)}</b><p>${L(s.n)} · <span class="num" dir="ltr">#${x.id}</span></p>${stat}<small class="odd">${L(x.date)}</small></div>
-   <h3 class="h3 pmh" style="--i:1">${L(['Items','الأصناف'])} <span class="muted num" style="font-weight:500;font-size:12px">${ls.reduce((a,l)=>a+l.q,0)}</span></h3>
-   <div class="pml odl" style="--i:1">${ls.map(l=>`<div class="pmr"><span class="cth" style="background:${s.bg}">${emo(l.it.e)}</span><span class="grow"><b>${L(l.it.n)}</b>${l.d?`<small>${l.d}</small>`:''}<small class="num">${l.q} × ${money(l.unit)}</small></span><b class="num">${money(l.unit*l.q)}</b></div>`).join('')}</div>
+   <h3 class="h3 pmh" style="--i:1">${L(['Items','الأصناف'])} <span class="muted num" style="font-weight:500;font-size:12px">${ls.filter(l=>!l.na).reduce((a,l)=>a+l.q,0)}</span></h3>
+   <div class="pml odl" style="--i:1">${ls.map(l=>`<div class="pmr ${l.na?'nax':''}"><span class="cth" style="background:${s.bg}">${emo(l.it.e)}</span><span class="grow"><b>${L(l.it.n)}</b>${l.d?`<small>${l.d}</small>`:''}${naTag(l)}<small class="num">${l.q} × ${money(l.unit)}</small></span><b class="num">${money(l.unit*l.q)}</b></div>`).join('')}</div>
    <h3 class="h3 pmh" style="--i:2">${L(['Payment','الدفع'])}</h3>
    <div class="pml txl" style="--i:2">
     <div class="pmr"><span class="grow">${t('items')}</span><b class="num">${money(sub)}</b></div>
+    ${x.rf?`<div class="pmr"><span class="grow">${L(['Not available · refunded','غير متوفر · مسترد'])}</span><b class="num">− ${money(x.rf)}</b></div>`:''}
     ${m==='delivery'&&DFEE[s.id]?`<div class="pmr"><span class="grow">${L(['Delivery fee','رسوم التوصيل'])}</span><b class="num">${fee?money(fee):L(['Free','مجاناً'])}</b></div>`:''}
     ${disc?`<div class="pmr"><span class="grow">${t('discount')} · ${x.pc||'PICK10'}</span><b class="num" style="color:var(--ok)">− ${money(disc)}</b></div>`:''}
     ${pts?`<div class="pmr"><span class="grow">${t('points')}</span><b class="num" style="color:var(--ok)">− ${money(pts)}</b></div>`:''}
@@ -13400,7 +13554,7 @@ function vBookCard(b,i){const s=store(b.sid);
   ${b.pre||b.bday?`<div class="vbx">${b.pre?`<span>${ic('clock',14,'',2.2)}<span class="grow">${L([`${b.pre.n} ${b.pre.n===1?'dish':'dishes'} pre-ordered`,`${b.pre.n} ${b.pre.n===1?'طبق':'أطباق'} بطلب مسبق`])} · <b class="num">${money(b.pre.total)}</b></span><em class="${b.pre.paid?'':'r'}">${b.pre.paid?L(['Paid','مدفوع']):L(['Pay at restaurant','الدفع في المطعم'])}</em></span>`:''}${b.bday?`<span>${fi('cake')}<span class="grow">${L(['Birthday decoration','زينة عيد ميلاد'])} · ${L(BDAY[b.bday.pkg].n)} · <b class="num">${money(BDAY[b.bday.pkg].p)}</b></span><em class="r">${L(['Pay at restaurant','الدفع في المطعم'])}</em></span>`:''}</div>`:''}
   ${b.up?`<div class="vnb"><button class="vnvi" data-a="soon" aria-label="${t('directions')}">${ic('nav',18)}</button><button class="vnvi" data-a="soon" aria-label="${t('callUs')}">${ic('phone',18)}</button><button class="vnvd g" data-a="soon">${ic('cal',16)} ${t('reschedule')}</button></div>`:''}</div>`}
 function vLive(){const o=S.active;if(!o||o.done)return '';const s=store(o.sid),st=STEPS[o.mode];
- return `<button class="vlive" data-a="go" data-v="track"><span class="row" style="gap:12px;width:100%"><span class="vdot"></span><span class="grow"><b style="display:block;font-size:14px">${t(st[o.status])}</b><span class="t2">${L(s.n)} · #${o.id}</span></span><span class="vfb y" style="flex:none;height:36px;padding:0 14px;font-size:13px">${t('track')}</span></span><span class="vbar"><i style="width:${(o.status+1)/st.length*100}%"></i></span></button>`}
+ return `<button class="vlive" data-a="go" data-v="track"><span class="row" style="gap:12px;width:100%"><span class="vdot"></span><span class="grow"><b style="display:block;font-size:14px">${naPend(o)?L(['Action needed: item not available','مطلوب ردك: صنف غير متوفر']):t(st[o.status])}</b><span class="t2">${L(s.n)} · #${o.id}</span></span><span class="vfb y" style="flex:none;height:36px;padding:0 14px;font-size:13px">${t('track')}</span></span><span class="vbar"><i style="width:${(o.status+1)/st.length*100}%"></i></span></button>`}
 function vOrdList(){const o=S.active;const live=o&&!o.done;const past=ordFiltered(live?o.id:null);const v=S.vot;
  if(v===0)return live?`<div class="vg"><div class="vgh"><i style="background:var(--y2)"></i><h2>${L(['Happening now','قيد التنفيذ الآن'])}</h2><em>1</em></div>${vLive()}</div>`:`<div class="empty"><div class="em">${ic('receipt',30)}</div>${L(['No live orders right now','لا توجد طلبات جارية الآن'])}</div>`;
  if(v===2)return S.books.length?`<div class="vg"><div class="vgh"><i style="background:#2D5BD0"></i><h2>${t('upcoming')}</h2><em>${S.books.filter(b=>b.up).length}</em></div>${S.books.map(vBookCard).join('')}</div>${myPkgs()}`:`<div class="empty"><div class="em">${ic('cal',30)}</div>${t('noBooks')}</div>`;
@@ -13635,7 +13789,7 @@ const plateHTML=(pl,id)=>`<span class="cplt"><small>قطر<br>QATAR</small><b cl
 const carPanel=()=>{const c=carSel();
   return (c?`<button class="card row tap" style="padding:14px 16px;width:100%;text-align:start" data-a="carsheet"><span class="loc"><span class="pin">${ic('car',18)}</span></span><div class="grow"><b>${carTitle(c)}</b><div class="small muted" style="margin-top:2px">${carSub(c)}</div><div style="margin-top:8px">${plateHTML(esc(c.plate))}</div></div><span class="link">${t('change')}</span></button>`
    :`<button class="adnew tap" data-a="carnew"><span>${ic('plus',18,'',2.4)}</span>${L(['Add your car','أضف سيارتك'])}</button>`)
-  +`<div style="margin-top:10px">${notice('🚗',t('carNote'),'#ECE6FF')}</div>`};
+  +`<div style="margin-top:10px">${notice(ic('car',18),t('carNote'),'#fff')}</div>`};
 A.carsheet=()=>openSheet(`<div class="adh"><h2 class="h2">${L(['Which car?','أي سيارة؟'])}</h2><p>${L(['We bring your order to this car','سنحضر طلبك إلى هذه السيارة'])}</p></div>
   <div class="adlist">${GARAGE.map((c,i)=>`<div class="adc ${c.id===S.carId?'on':''}"><button class="adm" data-a="carset" data-v="${c.id}"><span class="adi">${ic('car',18,'',2)}</span><span class="grow"><span class="adt"><b>${carTitle(c)}</b>${c.id===GARAGE_DEF?`<em>${L(['Default','الافتراضية'])}</em>`:''}</span><small>${carSub(c)} · <span class="num" dir="ltr">${esc(c.plate)}</span></small></span><span class="adr">${ic('check',13,'',3.2)}</span></button><button class="ade" data-a="caredit" data-v="${i}" aria-label="${L(['Edit','تعديل'])}">${ic('edit',16,'',2)}</button></div>`).join('')}</div>
   <button class="adnew tap" data-a="carnew"><span>${ic('plus',18,'',2.4)}</span>${L(['Add a car','أضف سيارة'])}</button>`);
@@ -13729,14 +13883,14 @@ const NK={order:['bag',['Orders','الطلبات'],'#EAF5C3','#4f6f00'],offer:['
 const NTAB=[['all',['All','الكل']],['order',['Orders','الطلبات']],['offer',['Offers','العروض']],['acct',['Account','الحساب']]];
 const unreadN=()=>NOTIFS.filter(n=>n.un&&NSET[n.k==='order'?'orders':n.k==='offer'?'offers':n.k]).length;
 const ntShow=(n,f)=>NSET[n.k==='order'?'orders':n.k==='offer'?'offers':n.k]&&(f==='all'||(f==='acct'?n.k==='wallet'||n.k==='support':n.k===f));
-const ntRow=(n,i)=>{const [ic1,,bg,fg]=NK[n.k];return `<button class="nt ${n.un?'un':''}" style="--i:${i}" data-a="ntgo" data-v="${n.id}"><span class="nti" style="background:${bg};color:${fg}">${ic(ic1,18,'',2)}</span><span class="grow"><b>${L(n.t)}</b><small>${L(n.b)}</small><em>${L(n.w)}</em></span>${n.un?'<i class="ntd"></i>':''}</button>`};
+const ntRow=(n,i)=>{const [ic1,,bg,fg]=NK[n.k];return `<button class="nt ${n.un?'un':''}" style="--i:${i}" data-a="ntgo" data-v="${n.id}"><span class="nti">${ic(ic1,18,'',2)}</span><span class="grow"><b>${L(n.t)}</b><small>${L(n.b)}</small><em>${L(n.w)}</em></span>${n.un?'<i class="ntd"></i>':''}</button>`};
 const ntList=f=>{const l=NOTIFS.filter(n=>ntShow(n,f));if(!l.length)return `<div class="hpno">${ic('bell',28)}<b>${L(['You are all caught up','لا توجد إشعارات جديدة'])}</b><small>${L(['New updates will show up here.','ستظهر التحديثات الجديدة هنا.'])}</small></div>`;
   return [[0,['Today','اليوم']],[1,['Earlier','سابقاً']]].map(([g,tt])=>{const r=l.filter(n=>n.g===g);return r.length?`<h3 class="h3 pmh">${L(tt)}</h3><div class="pml">${r.map(ntRow).join('')}</div>`:''}).join('')};
 A.notifs=()=>push('notifs',{f:'all'});
 SCR.notifs={
-  r:p=>`<div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><div class="ttl">${t('notifs')}</div><button class="ib" data-a="ntmenu" aria-haspopup="menu" aria-label="${L(['More','المزيد'])}">${ic('more',19)}</button></div>
+  r:p=>{p.f=p.f||'all';return `<div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><div class="ttl">${t('notifs')}</div><button class="ib" data-a="ntmenu" aria-haspopup="menu" aria-label="${L(['More','المزيد'])}">${ic('more',19)}</button></div>
   <div class="chips cuf" style="padding-top:2px">${NTAB.map(([k,n])=>`<button class="chip ${p.f===k?'on':''}" data-a="ntf" data-v="${k}">${L(n)}</button>`).join('')}</div>
-  <div class="scroll pad" id="ntl">${ntHead()}${ntList(p.f)}<div style="height:110px"></div></div>`};
+  <div class="scroll pad" id="ntl">${ntHead()}${ntList(p.f)}<div style="height:110px"></div></div>`}};
 const ntHead=()=>unreadN()?`<button class="ntmr" data-a="ntall">${ic('check',14,'',2.6)} ${L(['Mark all as read','تحديد الكل كمقروء'])}</button>`:'';
 const ntRefresh=()=>{const e=topE();if(e.name==='notifs')e.el.querySelector('#ntl').innerHTML=ntHead()+ntList(e.p.f)+'<div style="height:110px"></div>';S.stack.forEach(x=>{if(x.name!=='notifs')rerenderKeep(x)})};
 A.ntf=(el,v)=>{const e=topE();e.p.f=v;el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));e.el.querySelector('#ntl').innerHTML=ntHead()+ntList(v)+'<div style="height:110px"></div>'};
