@@ -299,9 +299,10 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .mpill.off i{background:var(--soft);color:var(--ink3)}
 
 /* home blocks */
-.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px}
-.qa button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.2}
-.qa .qi{width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:var(--sh1);transition:transform .25s var(--spring);position:relative}
+.qa{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 16px 6px;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+.qa::-webkit-scrollbar{display:none}
+.qa button{flex:0 0 68px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.2}
+.qa .qi{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:var(--sh1);transition:transform .25s var(--spring);position:relative}
 .qa button:active .qi{transform:scale(.88)}
 .qa .qi.y{background:var(--y1)}
 .qa .qi.k{background:var(--ink);color:var(--y1)}
@@ -315,10 +316,26 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .aiins{margin:14px 16px 0;padding:14px;display:flex;gap:12px;align-items:flex-start;text-align:start;width:calc(100% - 32px);background:var(--band);color:#fff;border-radius:18px;position:relative;overflow:hidden}
 .aiins>*{position:relative}
 .aiorb{width:36px;height:36px;border-radius:12px;background:var(--y1);color:var(--ink);display:grid;place-items:center;flex:none}
-.livestrip{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none}
-.livestrip::-webkit-scrollbar{display:none}
-.lsc{flex:0 0 230px;padding:12px;text-align:start;position:relative;overflow:hidden}
-.lsc .bar{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:var(--y2);transition:width 1s linear}
+.atstrip{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px}
+.atstrip::-webkit-scrollbar{display:none}
+.att{flex:0 0 128px;min-height:100px;padding:12px;border-radius:18px;background:#fff;box-shadow:var(--sh1);display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:start;scroll-snap-align:start;animation:rise .45s var(--ease) both;transition:transform .15s var(--ease)}
+.att:active{transform:scale(.97)}
+.att .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.att .ai{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.att .ai.k{background:var(--ink);color:var(--y1)}
+.att .ai.r{background:var(--badsoft);color:var(--bad)}
+.att .t{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.att.r{box-shadow:0 0 0 1.5px var(--badsoft),var(--sh1)}
+.lrow{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 8px;padding:12px 14px;text-align:start;position:relative;overflow:hidden;animation:rise .45s var(--ease) both;transition:transform .15s var(--ease)}
+.lrow:active{transform:scale(.985)}
+.lrow>.grow{min-width:0}
+.lrow .oc{font-family:var(--fd);font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;line-height:1.25}
+.lrow .om{font-size:12.5px;color:var(--ink3);font-weight:500;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .om b{font-weight:600;color:var(--ink2)}
+.lrow .end{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.lrow .amt{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.lrow .bar{position:absolute;bottom:0;inset-inline-start:0;height:2.5px;background:var(--y2);border-start-end-radius:2px;border-end-end-radius:2px}
+.lrow.isnew{box-shadow:0 0 0 2px var(--y2),var(--sh1)}
 
 /* channel + status */
 .ch{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--soft2);color:var(--ink)}
@@ -372,9 +389,9 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .ocard .of::before{content:"";position:absolute;top:0;inset-inline:14px;height:.5px;background:rgba(18,18,17,.1)}
 .ocard .of .amt{font-family:var(--fd);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .ocard .of .btn{height:40px;font-size:13.5px;flex:none;padding:0 16px}
-.ocard .timer{height:26px;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:12.5px;align-self:flex-start}
+.ocard .timer,.lrow .timer{height:26px;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:12.5px;align-self:flex-start}
 .ocard .oh>.pill{align-self:flex-start}
-.ocard .timer.late{background:var(--badsoft);color:var(--bad)}
+.ocard .timer.late,.lrow .timer.late{background:var(--badsoft);color:var(--bad)}
 .timer{font-variant-numeric:tabular-nums;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:4px;color:var(--ink2);transition:background .3s,color .3s}
 .timer.late{color:var(--bad)}
 
@@ -1943,19 +1960,21 @@ function quickActions(){
    c==='rest'&&m.dine?['kds','chef',T('Kitchen','المطبخ')]:m.delivery?['delivery','truck',T('Delivery','التوصيل')]:['shift','clock',T('Shift','الوردية')],
    ['menu','book',c==='baqala'?T('Catalogue','الكتالوج'):T('Menu','القائمة')],['offers','percent',T('Offers','العروض')],['store','store',T('Store','المتجر')],
    c==='rest'&&m.dine?['qrcodes','qr',T('Table QR','QR الطاولة')]:['reviews','star',T('Reviews','التقييمات')]];
-  return `<div class="qa stg">${q.map(([k,i,l,cl],j)=>`<button style="--i:${j}" data-a="nav" data-v="${k}"><span class="qi ${cl||''}">${ic(i,22)}${k==='orders'&&newCount()?`<span class="cnt">${newCount()}</span>`:''}</span>${l}</button>`).join('')}</div>`;
+  return `<div class="qa fade stg">${q.map(([k,i,l,cl],j)=>`<button style="--i:${j}" data-a="nav" data-v="${k}"><span class="qi ${cl||''}">${ic(i,22)}${k==='orders'&&newCount()?`<span class="cnt">${newCount()}</span>`:''}</span>${l}</button>`).join('')}</div>`;
 }
 function attnCards(){
-  const n=newCount(),pend=(S.resv||[]).filter(r=>r.st==='pending'&&r.day>=0).length,iss=openIssues(),rv=(S.reviews||[]).filter(r=>!r.reply&&r.s<=3).length,low=S.menu.filter(m=>m.stock<=6).length;
+  const n=newCount(),late=S.orders.filter(isLate).length,pend=(S.resv||[]).filter(r=>r.st==='pending'&&r.day>=0).length,iss=openIssues(),rv=(S.reviews||[]).filter(r=>!r.reply&&r.s<=3).length,low=S.menu.filter(m=>m.stock<=6).length;
   const C=[n?['orders','k','receipt',n,isSvc()?T('New bookings waiting','حجوزات جديدة بانتظارك'):T('New orders waiting','طلبات جديدة بانتظارك'),isSvc()?T('Confirm before the timer ends','أكدها قبل انتهاء الوقت'):T('Accept before the timer ends','اقبلها قبل انتهاء الوقت')]:null,
-   S.cat==='rest'&&st().modes.dine&&pend?['resv','p','cal',pend,T('Booking requests','طلبات حجز'),T('Confirm or suggest a time','أكد أو اقترح وقتاً')]:null,
    iss?['issues','c','alert',iss,T('Customer problems','مشاكل العملاء'),T('Reply within 24 h','رد خلال 24 ساعة')]:null,
+   late?['orders','c','clock',late,isSvc()?T('Running late','متأخرة'):T('Late orders','طلبات متأخرة'),T('Past the prep time','تجاوزت وقت التحضير')]:null,
+   S.cat==='rest'&&st().modes.dine&&pend?['resv','p','cal',pend,T('Booking requests','طلبات حجز'),T('Confirm or suggest a time','أكد أو اقترح وقتاً')]:null,
    rv?['reviews','s','star',rv,T('Reviews to answer','تقييمات تحتاج رد'),T('Low ratings, no reply yet','تقييمات منخفضة بدون رد')]:null,
    low?['menu','l','box',low,T('Low on stock','مخزون قليل'),T('Mark sold out or restock','أوقفها أو زد المخزون')]:null,
    S.role==='owner'&&adFix()?['ads','a','mega',adFix(),T('Ads need a change','إعلانات تحتاج تعديلاً'),T('Pikago asked for an edit','طلبت بيكاغو تعديلاً')]:null,
    S.role==='owner'&&docAttn()?['profile','a','file',docAttn(),T('Documents to update','مستندات تحتاج تحديثاً'),T('Expiring soon or missing','تنتهي قريباً أو ناقصة')]:null].filter(Boolean);
   if(!C.length)return '';
-  return `${sec(T('Needs your attention','تحتاج انتباهك'))}<div class="list m">${C.map(([k,cl,i,v,t,s])=>li({a:'nav',v:k,i,c:cl==='k'?'k':cl==='c'?'r':'g',t,s,r:`<b class="atn ${cl==='k'?'k':cl==='c'?'r':''} num">${v}</b>`})).join('')}</div>`;
+  /* most urgent first: new orders, customer problems, late orders, then bookings, reviews, stock, ads, documents */
+  return `${sec(T('Needs your attention','تحتاج انتباهك'))}<div class="atstrip fade">${C.map(([k,cl,i,v,t,s],j)=>{const c=cl==='k'?'k':cl==='c'?'r':'';return `<button class="att ${c==='r'?'r':''}" style="animation-delay:${j*40}ms" data-a="nav" data-v="${k}" aria-label="${t}, ${v}. ${s}"><span class="top"><span class="ai ${c}">${ic(i,17)}</span><b class="atn ${c} num">${v}</b></span><span class="t">${t}</span></button>`}).join('')}</div>`;
 }
 SCR.home={tab:1,lightbar:1,
   r:()=>{const [sales,ords,avg,dl]=KPI[S.cat];const live=S.orders.filter(o=>['new','prep','ready','way'].includes(o.st));const p=setupPct();const [stT,stS]=statusTxt();const s=storeState();
@@ -1967,14 +1986,14 @@ SCR.home={tab:1,lightbar:1,
     <div class="kpis"><div class="kpi"><small>${isSvc()?T('Bookings','الحجوزات'):T('Orders','الطلبات')}</small><b class="num" data-count="${ords}" data-fmt="n">0</b></div><div class="kpi"><small>${T('Avg. bill','متوسط الفاتورة')}</small><b class="num">${fmtN(avg)}</b></div><div class="kpi"><small>${T('Rating','التقييم')}</small><b class="num">${biz().r}★</b></div><div class="kpi"><small>${isSvc()?T('Avg. visit','متوسط الزيارة'):T('Prep','التحضير')}</small><b class="num">${st().prep+(st().busy?15:0)}${T('m','د')}</b></div></div></div>
    ${p<100?`<button class="card setupc" data-a="go" data-v="setup"><span class="ring" style="--p:${p}"><b>${p}%</b></span><span class="grow"><b style="font-size:15px;display:block;font-family:var(--fd);font-weight:600">${T('Finish setting up','أكمل الإعداد')}</b><small class="muted" style="font-size:12px">${setupList().filter(x=>!S.setup[x[0]]).length} ${T('steps left before you go live','خطوات متبقية قبل البدء')}</small></span>${ic('right',18,'chev flipx')}</button>`:''}
    ${catOn(S.cat)?'':`<div class="notice gray" style="margin:12px 16px 4px">${ic('pause',18)}<span>${T(`${L(cat(S.cat).n)} is not launched on Pikago yet, so customers can't see your business. It goes live when Pikago switches ${L(cat(S.cat).n)} on.`,`${L(cat(S.cat).n)} لم تُطلق على بيكاغو بعد، لذلك لا يرى العملاء نشاطك. يظهر عندما تفعّل بيكاغو ${L(cat(S.cat).n)}.`)}</span></div>`}
-   ${attnCards()}
-   ${sec(T('Live orders','الطلبات الحالية'),T('See all','عرض الكل'),'nav','orders')}<div class="livestrip">${live.length?live.map(o=>`<button class="card lsc" data-a="order" data-v="${o.id}"><div class="row" style="gap:10px"><span class="ch sm ${chCls(o)}">${ic(chIc(o),16)}</span><b class="grow" style="font-size:14px;font-weight:600">${o.code}</b>${oPill(o)}</div><p class="sub" style="margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${whoTxt(o)}</p><div class="row" style="margin-top:6px;gap:8px"><b class="num" style="font-size:13.5px">${money(oTotal(o))}</b><span class="grow"></span><span class="timer" data-t0="${o.t0}">${mmss(Date.now()-o.t0)}</span></div><i class="bar" style="width:${({new:10,prep:45,ready:80,way:92})[o.st]}%"></i></button>`).join(''):`<div class="card" style="flex:1;padding:16px;text-align:center;color:var(--ink3);font-size:13px">${T('No live orders right now','لا طلبات حالية الآن')}</div>`}</div>
    ${sec(T('Quick actions','إجراءات سريعة'))}${quickActions()}
+   ${attnCards()}
+   ${sec(T('Live orders','الطلبات الحالية'),T('See all','عرض الكل'),'nav','orders')}<div>${live.length?live.map((o,j)=>`<button class="card lrow ${o.st==='new'?'isnew':''}" style="animation-delay:${j*40}ms" data-a="order" data-v="${o.id}"><span class="ch ${chCls(o)}">${ic(chIc(o),18)}</span><span class="grow"><span class="oc" style="display:block">${o.code}</span><span class="om" style="display:block">${oMeta(o)}</span></span><span class="end">${o.st==='new'||o.st==='prep'?`<span class="timer ${isLate(o)?'late':''}" data-t0="${o.t0}" data-lim="${oLim(o)}">${ic('clock',13)} ${mmss(Date.now()-o.t0)}</span>`:oPill(o)}<b class="amt">${money(oTotal(o))}</b></span><i class="bar" style="width:${({new:10,prep:45,ready:80,way:92})[o.st]}%"></i></button>`).join(''):`<div class="card" style="margin:0 16px;padding:16px;text-align:center;color:var(--ink3);font-size:13px">${T('No live orders right now','لا طلبات حالية الآن')}</div>`}</div>
    <button class="aiins" data-a="aiask" data-v="${esc(aiInsightQ())}"><span class="aiorb">${ic('spark',20)}</span><span class="grow"><small style="font-size:11.5px;font-weight:600;color:var(--y1);display:block;letter-spacing:.04em">${T('ASSISTANT TIP','نصيحة المساعد')}</small><span style="font-size:13.5px;line-height:1.45;display:block;margin-top:3px">${aiInsight()}</span></span>${ic('right',18,'flipx')}</button>
    ${sec(T('How customers order today','كيف يطلب العملاء اليوم'),T('Store','المتجر'),'nav','store')}<div class="card" style="margin:0 16px;padding:8px 14px">${mix.length?hbars(mix.map(([m,v])=>[modeN(m),v,v+'%'])):''}</div>
    ${sec(T('Top sellers this week','الأكثر مبيعاً هذا الأسبوع'),T('Menu','القائمة'),'nav','menu')}<div class="card" style="margin:0 16px;padding:8px 14px">${hbars(S.menu.slice(0,5).map((m,i)=>[L(m.n),[182,140,121,96,71][i]]))}</div>
    <div class="tabpad"></div></div>`},
-  m:el=>{initCounts(el);every(el,()=>el.querySelectorAll('[data-t0]').forEach(x=>x.textContent=mmss(Date.now()-x.dataset.t0)),1000)}
+  m:el=>{initCounts(el);every(el,()=>el.querySelectorAll('[data-t0]').forEach(x=>{x.lastChild.textContent=' '+mmss(Date.now()-x.dataset.t0);if(x.dataset.lim)x.classList.toggle('late',Date.now()-x.dataset.t0>x.dataset.lim*60000)}),1000)}
 };
 function aiInsight(){const low=S.menu.filter(m=>m.stock<=6&&m.on)[0];if(S.cat==='rest'&&(S.resv||[]).some(r=>r.st==='pending'))return T('2 booking requests are waiting. Tonight 8–10 PM is 80% booked, so confirm them soon.','طلبا حجز بانتظارك. الليلة 8–10 م محجوزة 80%، أكدهما قريباً.');return low?T(`${L(low.n)} is almost sold out (${low.stock} left). Want me to mark it sold out?`,`${L(low.n)} على وشك النفاد (متبقي ${low.stock}). هل أوقفه كنافد؟`):T('Sales are up 18% on last week. Drive-thru grew the most.','المبيعات أعلى 18% من الأسبوع الماضي. الطلب من السيارة نما أكثر.')}
 function aiInsightQ(){return S.cat==='rest'&&(S.resv||[]).some(r=>r.st==='pending')?T('How are bookings tonight?','كيف الحجوزات الليلة؟'):S.menu.some(m=>m.stock<=6)?T('Which items are low on stock?','ما الأصناف التي مخزونها قليل؟'):T('Compare with last week','قارن بالأسبوع الماضي')}
@@ -2015,7 +2034,9 @@ function billAppt(o){if(!S.shift.open){toast(T('Open a shift first','افتح و
 /* late = still preparing after the prep time chosen on accept (new orders: never, the alert handles them) */
 const oLim=o=>o.st==='prep'&&o.ch!=='appt'?(o.prep||15):25;
 const isLate=o=>['new','prep'].includes(o.st)&&(Date.now()-o.t0)>oLim(o)*60000;
-function ocard(o,i=0){const n=nextAct(o);const late=isLate(o);const who=o.qr?T('Table ','طاولة ')+o.table:o.ch==='drive'?(o.cust!=null?L(CUSTS[o.cust]):''):whoTxt(o);const meta=[`<b>${chN(o)}</b>`,who,o.slot?L(o.slot):'',o.ch==='delivery'&&o.area!=null?L(AREAS[o.area]):''].filter(Boolean).join(' · ');
+/* one meta line for order cards and Home rows: mode in bold, then who (QR shows the table, drive-thru the customer; the car is on the status row) */
+function oMeta(o){const who=o.qr?T('Table ','طاولة ')+o.table:o.ch==='drive'?(o.cust!=null?L(CUSTS[o.cust]):''):whoTxt(o);return [`<b>${chN(o)}</b>`,who,o.slot?L(o.slot):'',o.ch==='delivery'&&o.area!=null?L(AREAS[o.area]):''].filter(Boolean).join(' · ')}
+function ocard(o,i=0){const n=nextAct(o);const late=isLate(o);const meta=oMeta(o);
   return `<div class="card ocard ${o.st==='new'?'isnew':''}" style="animation-delay:${i*45}ms" data-a="order" data-v="${o.id}" role="button" tabindex="0">
   <div class="oh"><span class="ch ${chCls(o)}">${ic(chIc(o),20)}</span><div class="grow"><div class="oc">${o.code}${o.resv?`<span class="badge" style="background:var(--plumsoft);color:var(--plum)">${T('Pre-order','طلب مسبق')}</span>`:''}</div><div class="om">${meta}</div></div>${o.st==='new'||o.st==='prep'?`<span class="timer ${late?'late':''}" data-t0="${o.t0}" data-lim="${oLim(o)}">${ic('clock',13)} ${mmss(Date.now()-o.t0)}</span>`:oPill(o)}</div>
   <p class="oi">${itemsTxt(o)}</p>
