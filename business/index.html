@@ -389,9 +389,10 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .ocard .of::before{content:"";position:absolute;top:0;inset-inline:14px;height:.5px;background:rgba(18,18,17,.1)}
 .ocard .of .amt{font-family:var(--fd);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .ocard .of .btn{height:40px;font-size:13.5px;flex:none;padding:0 16px}
-.ocard .timer,.lrow .timer{height:26px;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:12.5px;align-self:flex-start}
+.oend{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.ocard .timer,.lrow .timer,.oend .timer{height:26px;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:12.5px;align-self:flex-start}
 .ocard .oh>.pill{align-self:flex-start}
-.ocard .timer.late,.lrow .timer.late{background:var(--badsoft);color:var(--bad)}
+.ocard .timer.late,.lrow .timer.late,.oend .timer.late{background:var(--badsoft);color:var(--bad)}
 .timer{font-variant-numeric:tabular-nums;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:4px;color:var(--ink2);transition:background .3s,color .3s}
 .timer.late{color:var(--bad)}
 
@@ -2095,7 +2096,7 @@ SCR.order={
    const stepsBy={delivery:['new','prep','ready','way','done'],pickup:['new','prep','ready','done'],dine:['new','prep','ready','done'],drive:['new','prep','ready','done'],appt:['new','prep','ready','done']}[o.ch];const si=o.st==='rej'?-1:stepsBy.indexOf(o.st);
    const open=o.st==='done'&&(o.doneH||0)<24;const issue=o.issue&&(S.issues||[]).find(x=>x.id===o.issue);
    return `${topbar(o.code,`<button class="ib nb" data-a="omenu" data-v="${o.id}" aria-label="${T('More','المزيد')}">${ic('dots',22)}</button>`)}<div class="scroll pad"><div class="stg">
-   <div class="row"><span class="ch ${chCls(o)}">${ic(chIc(o),20)}</span><div class="grow"><b style="font-size:16px;font-family:var(--fd);font-weight:600">${chN(o)}</b><div class="small muted">${T('Placed','الطلب في')} ${clockAgo(Math.round((Date.now()-o.t0)/60000))} · ${o.pay==='cash'?T('Cash','نقداً'):T('Paid online','مدفوع إلكترونياً')}</div></div>${oPill(o)}</div>
+   <div class="row"><span class="ch ${chCls(o)}">${ic(chIc(o),20)}</span><div class="grow"><b style="font-size:16px;font-family:var(--fd);font-weight:600">${chN(o)}</b><div class="small muted">${T('Placed','الطلب في')} ${clockAgo(Math.round((Date.now()-o.t0)/60000))} · ${o.pay==='cash'?T('Cash','نقداً'):T('Paid online','مدفوع إلكترونياً')}</div></div><span class="oend">${oPill(o)}${o.st==='new'||o.st==='prep'?`<span class="timer ${isLate(o)?'late':''}" data-t0="${o.t0}" data-lim="${oLim(o)}" aria-label="${T('Time since the order came in','الوقت منذ وصول الطلب')}">${ic('clock',13)} ${mmss(Date.now()-o.t0)}</span>`:''}</span></div>
    ${si>=0?`<div class="ostep">${stepsBy.map((s,i)=>`<i class="${i<=si?'on':''}" style="animation-delay:${i*80}ms"></i>`).join('')}</div><div class="ostl">${stepsBy.map(s=>`<span>${stN(s)}</span>`).join('')}</div>`:''}
    ${o.ch==='drive'&&o.car!=null?`<div class="card" style="margin-top:16px;padding:14px;${o.arrived&&o.st!=='done'?'background:var(--band);color:#fff':''}"><div class="row" style="gap:12px"><span style="width:56px;height:40px;display:grid;place-items:center">${fi('car','')}</span><div class="grow"><b style="font-size:15px;font-weight:600">${carTxt(o)}</b><div class="small" style="opacity:.7">${o.arrived?T('Arrived · Lane ','وصل · المسار ')+(o.lane||1):T('On the way · about 6 min','في الطريق · حوالي 6 د')}</div></div>${plate(CARS[o.car][2],1)}</div>${o.st!=='done'&&!o.arrived?`<button class="btn line sm" style="margin-top:12px" data-a="carhere" data-v="${o.id}">${ic('check',16)} ${T('Car is here','وصلت السيارة')}</button>`:''}</div>`:''}
    ${o.st==='prep'&&o.ch!=='appt'?(()=>{const left=Math.round(o.prep-(Date.now()-o.t0)/60000);return `<div class="list" style="margin-top:14px"><div class="li"><span class="lic ${left<0?'':'o'}" style="${left<0?'background:var(--badsoft);color:var(--bad)':''}">${ic('timer',16)}</span><span class="grow"><span class="t">${left<0?T(`Late by ${-left} min`,`متأخر ${-left} د`):T(`Ready in about ${left} min`,`جاهز خلال ${left} د تقريباً`)}</span><div class="s">${T('Customer was told','أُبلغ العميل')} ${clockAgo(-left)} · ${o.prep} ${T('min prep','د تحضير')}</div></span><button class="btn line xs auto" data-a="omore" data-v="${o.id}">${T('More time','وقت إضافي')}</button></div></div>`})():''}
@@ -2114,7 +2115,7 @@ SCR.order={
     ${issue?`<button class="card pd" style="display:flex;gap:12px;align-items:center;width:100%;text-align:start;margin-top:10px;box-shadow:inset 0 0 0 1.5px var(--badsoft)" data-a="issue" data-v="${issue.id}"><span class="ch sm" style="background:var(--badsoft);color:var(--bad)">${ic('alert',16)}</span><span class="grow"><b style="font-size:14px;font-weight:600;display:block">${L(ISTYPE[issue.type])}</b><small class="muted">${issue.st==='open'?T('Waiting for your reply','بانتظار ردك'):L(issue.res||['',''])}</small></span>${ic('right',18,'chev flipx')}</button>`:''}`:''}
    <div class="gap"></div></div></div>
    ${o.st==='new'?`<div class="foot row" style="gap:10px"><button class="btn redl" style="flex:1" data-a="oreject" data-v="${o.id}">${T('Reject','رفض')}</button><button class="btn ink" style="flex:2" data-a="oaccept" data-v="${o.id}">${T('Accept order','قبول الطلب')}</button></div>`:n?`<div class="foot"><button class="btn ${n[2]}" data-a="oadv" data-v="${o.id}">${n[1]}</button></div>`:''}`},
-  m:()=>{}
+  m:el=>{every(el,()=>el.querySelectorAll('.oend [data-t0]').forEach(x=>{x.lastChild.textContent=' '+mmss(Date.now()-x.dataset.t0);x.classList.toggle('late',Date.now()-x.dataset.t0>x.dataset.lim*60000)}),1000)}
 };
 A.carhere=(el,v)=>{const o=findO(v);o.arrived=1;o.lane=o.lane||1;ding();refreshUI();toast(T('Car marked as arrived','تم تسجيل وصول السيارة'),'car')};
 A.omenu=(el,v)=>{const o=findO(v);const live=['prep','ready','way'].includes(o.st);const left=o.items.some((l,i)=>!(o.rf||[]).includes(i));
@@ -2179,7 +2180,8 @@ function newOrder(){
    <div style="text-align:center"><div class="big num" style="color:#fff">${money(total)}</div><div style="margin-top:6px;font-weight:600;opacity:.9;display:flex;align-items:center;justify-content:center;gap:6px">${ic(chIc(o),16)} ${o.code} · ${chN(o)} · ${o.pay==='cash'?T('Cash','نقداً'):T('Paid online','مدفوع')}</div><div class="small" style="opacity:.6;margin-top:4px">${whoTxt(o)}${o.ch==='delivery'&&o.area!=null?' · '+L(AREAS[o.area])+' · '+(o.fee?T('fee ','رسوم ')+money(o.fee):T('free delivery','توصيل مجاني')):''} · <span id="acnt">60</span>${T('s to respond','ث للرد')}</div>${o.ch==='drive'&&o.car!=null?`<div style="margin-top:10px">${plate(CARS[o.car][2],1)}</div>`:''}</div>
    <div class="abox">${o.items.map(l=>{const m=mi(l.id);return `<div class="ail"><span><b>${fmtQ(l.q)}×</b>${L(m.n)}${l.note?` <span style="opacity:.6;font-size:12px">· ${L(l.note)}</span>`:''}</span><span class="num" style="opacity:.75">${money(m.p*l.q)}</span></div>`}).join('')}${o.note?`<div class="small" style="margin-top:8px;color:var(--y1)">${L(o.note)}</div>`:''}</div>
    <div class="small" style="margin-top:14px;opacity:.7;font-weight:600">${T('Preparation time','وقت التحضير')}${st().busy?' · '+T('busy mode adds 15 min','وضع الانشغال يضيف 15 د'):''}</div><div class="preps">${prepOpts().map(m=>`<button class="${m===st().prep?'on':''}" data-a="aprep" data-v="${m}">${m} ${T('min','د')}</button>`).join('')}</div>
-   <div style="flex:1;min-height:12px"></div><div class="row" style="gap:10px;margin-top:16px"><button class="btn glass" style="flex:1" data-a="arej">${T('Reject','رفض')}</button><button class="btn yel" style="flex:2" data-a="aacc">${T('Accept order','قبول الطلب')}</button></div>`;
+   <div style="flex:1;min-height:12px"></div><div class="row" style="gap:10px;margin-top:16px"><button class="btn glass" style="flex:1" data-a="arej">${T('Reject','رفض')}</button><button class="btn yel" style="flex:2" data-a="aacc">${T('Accept order','قبول الطلب')}</button></div>
+   <button class="btn glass sm" style="margin-top:10px;background:none;opacity:.8" data-a="alater">${ic('clock',16)} ${T('Later · keep it in New orders','لاحقاً · يبقى في الطلبات الجديدة')}</button>`;
   app.appendChild(el);ALERT={el,o,prep:st().prep,t:[]};ding();haptic();
   let left=60;const cdc=el.querySelector('#cdc');
   ALERT.t.push(setInterval(()=>{left--;el.querySelector('#acnt').textContent=left;cdc.style.transition='stroke-dashoffset 1s linear';cdc.style.strokeDashoffset=(414.7*(1-left/60));if(left%3===0)ding();if(left<=0){o.st='rej';o.missed=1;o.doneH=0;closeAlert();refreshUI();toast(T('Order missed · customer refunded. Auto-accept is in Store settings.','فات الطلب · تم رد المبلغ للعميل. القبول التلقائي في إعدادات المتجر.'),'bell')}},1000));
@@ -2188,6 +2190,10 @@ function newOrder(){
 function closeAlert(){if(!ALERT)return;const {el,t}=ALERT;t.forEach(clearInterval);ALERT=null;S.alertOn=false;el.classList.add('out');setTimeout(()=>el.remove(),350);renderTabs();scheduleAuto(90000)}
 A.aprep=(el,v)=>{ALERT.prep=+v;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el))};
 A.aacc=()=>{if(!ALERT)return;const {o,prep}=ALERT;closeAlert();acceptOrder(o,prep)};
+/* Later: close the alert, the order waits in New orders; it is missed (refunded) if nobody answers within 5 minutes */
+A.alater=()=>{if(!ALERT)return;const o=ALERT.o;closeAlert();S.ordTab='live';refreshUI();
+  setTimeout(()=>{if(o.st!=='new')return;o.st='rej';o.missed=1;o.doneH=0;refreshUI();toast(T(`${o.code} missed · customer refunded`,`فات ${o.code} · تم رد المبلغ للعميل`),'bell')},300000);
+  toast(T('Waiting in New orders · answer within 5 min','بانتظارك في الطلبات الجديدة · رد خلال 5 دقائق'),'clock')};
 A.arej=()=>{if(!ALERT)return;const o=ALERT.o;closeAlert();setTimeout(()=>rejectSheet(o),200)};
 
 /* =========================================================
