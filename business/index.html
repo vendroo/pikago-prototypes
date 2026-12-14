@@ -335,6 +335,9 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .bzl.on{background:var(--ink);color:var(--y1)}
 .bzk{font-size:12.5px;color:var(--ink2);font-weight:600;white-space:nowrap;text-align:end}
 .bzk small{display:block;font-size:11px;color:var(--ink3);font-weight:500;margin-top:2px}
+.cp.have{opacity:.5}
+.waitorb.ok span{background:var(--ink);color:var(--y1)}
+.waitorb.ok::before{display:none}
 .bzh{font-size:12.5px;font-weight:600;color:var(--ink3);margin:16px 2px 8px}
 .bsa{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:12px;border-top:.5px solid rgba(18,18,17,.12)}
 .bsa button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 4px 14px;font-size:12.5px;font-weight:600;color:var(--ink)}
@@ -1134,7 +1137,7 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 </div>
 
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v98ec3cd43f';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v3691d263af';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    PIKAGO BUSINESS · sample Qatar data (prototype only)
    Mirrors the Pikago user app: same stores, order modes, delivery fees, offers, cuisines and birthday packages.
@@ -1914,6 +1917,7 @@ SCR.bdetails={
    ${up('cr','file',T('Commercial registration (CR)','السجل التجاري'),T('Tap to upload a photo or PDF','اضغط لرفع صورة أو ملف PDF'),1)}
    ${up('qid','user',T("Owner's QID",'البطاقة الشخصية للمالك'),T('Front and back','الوجه والخلف'),1)}
    ${up('lic','shield',T('Trade licence','الرخصة التجارية'),T('Municipality licence','رخصة البلدية'),0)}
+   <div class="list" style="margin-top:20px"><div class="li"><span class="grow"><span class="t">${T('More than one branch?','أكثر من فرع؟')}</span><div class="s">${T('We add a step to your setup list to add them.','نضيف خطوة في قائمة الإعداد لإضافتها.')}</div></span>${tog(!!(S.multiBr&&S.multiBr[S.cat]),'sumulti','',T('More than one branch?','أكثر من فرع؟'))}</div></div>
    <div class="gap"></div></div>
    <div class="foot"><button class="btn ink" data-a="submitdocs" ${ok?'':'disabled'}>${T('Submit for approval','أرسل للموافقة')}</button></div>`},
   m:el=>el.querySelectorAll('.upl input').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(!f)return;const k=inp.closest('.upl').dataset.k;
@@ -1921,6 +1925,7 @@ SCR.bdetails={
     const finish=img=>{const e=topE();rerenderKeep(e);const bar=e.el.querySelector(`[data-k="${k}"] .upb`);requestAnimationFrame(()=>requestAnimationFrame(()=>bar&&(bar.style.width='100%')));setTimeout(()=>{if(!S.docs[k])return;S.docs[k].done=true;S.docs[k].img=img;if(topE()===e)rerenderKeep(e)},1300)};
     if(/^image\//.test(f.type)){const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(f)}else finish('')}))
 };
+A.sumulti=el=>{S.multiBr=S.multiBr||{};S.multiBr[S.cat]=S.multiBr[S.cat]?0:1;el.classList.toggle('on',!!S.multiBr[S.cat]);el.setAttribute('aria-checked',!!S.multiBr[S.cat])};
 A.updel=(el,v,e)=>{e.preventDefault();e.stopPropagation();S.docs[v]=null;rerenderTop()};
 A.submitdocs=el=>{el.innerHTML='<span class="spin"></span>';setTimeout(()=>push('review',{},{fade:1}),800)};
 SCR.review={
@@ -1949,7 +1954,7 @@ const SETUP={
 /* Steps follow the order modes the business has switched on (Drive-thru lanes only with Drive-thru, and so on). */
 SETUP.clinic=SETUP.salon=SETUP.pet=[['modes','store','Appointments & location','المواعيد والموقع','store'],['hours','clock','Opening hours & holidays','ساعات العمل والعطلات','hours'],['menu','book','Services, prices & duration','الخدمات والأسعار والمدة','menu'],['staff','users','Doctors, stylists & roles','الفريق والصلاحيات','staff'],['billing','calc','Billing, receipts & payments','الفوترة والإيصالات والدفع','bset'],['bank','bank','Payout bank account','الحساب البنكي للتحويلات','payacc']];
 const SETUP_MODE={lanes:'drive',delivery:'delivery',slots:'delivery',tables:'dine',resv:'dine'};
-const setupList=()=>SETUP[S.cat].filter(x=>!SETUP_MODE[x[0]]||st().modes[SETUP_MODE[x[0]]]);
+const setupList=()=>SETUP[S.cat].filter(x=>!SETUP_MODE[x[0]]||st().modes[SETUP_MODE[x[0]]]).concat(S.multiBr&&S.multiBr[S.cat]?[['branches','branch','Add your other branches','أضف فروعك الأخرى','branches']]:[]);
 const setupPct=()=>{const l=setupList();return Math.round(l.filter(x=>S.setup[x[0]]).length/l.length*100)};
 const markSetup=k=>{if(setupList().some(x=>x[0]===k))S.setup[k]=1};
 SCR.setup={
@@ -2028,7 +2033,7 @@ const HOURLY=[2,3,5,9,14,11,7,6,8,12,16,13];
 const greet=()=>{const h=new Date().getHours();return h<12?T('Good morning','صباح الخير'):h<17?T('Good afternoon','مساء الخير'):T('Good evening','مساء الخير')};
 const storeState=()=>{tcCheck();return !S.open?'off':st().busy?'busy':'on'};
 function statusTxt(){const s=storeState(),tc=st().tc;return s==='off'&&tc?[T('Closed until ','مغلق حتى ')+tcUntilTxt(tc),TCWHY()[tc.why]+' · '+T('customers see when you open','يرى العملاء موعد الفتح')]:s==='off'?[T('Closed · not taking orders','مغلق · لا نستقبل الطلبات'),T('Customers see you as closed','يراك العملاء مغلقاً')]:s==='busy'?[T('Busy · +15 min on every order','مشغول · +15 د لكل طلب'),T('New orders still come in, with a longer wait','الطلبات مستمرة مع وقت انتظار أطول')]:[T('Open · taking orders','مفتوح · نستقبل الطلبات'),modesOn().map(modeN).join(' · ')]}
-function bandTop(){return `<div class="row" style="gap:10px"><button class="bid grow" data-a="branchpick"><span class="blogo">${esc(L(biz().n).trim()[0]||"P")}</span><span style="min-width:0"><small>${L(biz().branches[S.branch])} ${T('branch','فرع')}</small><b>${L(biz().n)} ${ic('down',15)}</b></span></button>
+function bandTop(){return `<div class="row" style="gap:10px"><button class="bid grow" data-a="branchpick"><span class="blogo">${bInit(biz())}</span><span style="min-width:0"><small>${L(biz().branches[S.branch])} ${T('branch','فرع')}</small><b>${L(biz().n)} ${ic('down',15)}</b></span></button>
   <button class="ib glass" data-a="nav" data-v="notifs" aria-label="${T('Notifications','الإشعارات')}">${ic('bell',20)}${unreadN()?'<span class="dot" style="border-color:var(--band)"></span>':''}</button></div>`}
 function quickActions(){
   const c=S.cat,m=st().modes;
@@ -2510,7 +2515,7 @@ SCR.rset={
    ${R.pre?`<label class="flbl">${T('Guests pay for pre-orders','يدفع الضيوف الطلب المسبق')}</label>${seg('prepay',[['now',T('In the app','في التطبيق')],['rest',T('At restaurant','في المطعم')],['both',T('Their choice','حسب اختيارهم')]],R.prePay)}`:''}
    ${cap(T('Birthday decoration','زينة عيد الميلاد'))}<div class="list">${li({i:'cake',t:T('Offer birthday packages','عرض باقات عيد الميلاد'),s:T('Paid at the restaurant, shown on the bill','تُدفع في المطعم وتظهر في الفاتورة'),r:tog(R.bday,'rsett','bday')})}</div>
    ${R.bday?`<div class="list" style="margin-top:10px">${S.bday.map((p,i)=>`<button class="pkg" style="width:100%;text-align:start;${p.on?'':'opacity:.5'}" data-a="bdedit" data-v="${i}"><span class="pv">${ic(i?'gift':'cake',22)}</span><span class="grow"><b style="font-size:14px;font-weight:600;display:block">${L(p.n)}${p.on?'':` · ${T('Hidden','مخفية')}`}</b><small class="muted" style="font-size:12px">${L(p.d)}</small></span><b class="num">${money(p.p)}</b>${ic('right',18,'chev flipx')}</button>`).join('')}</div><button class="btn dash sm" style="margin-top:10px" data-a="bdedit" data-v="-1">${ic('plus',16)} ${T('Add a package','إضافة باقة')}</button>`:''}
-   ${cap(T('What customers see','ما يراه العملاء'))}<div class="prevc"><div class="ph"><span class="blogo">${esc(L(biz().n).trim()[0]||"P")}</span><div><b style="font-family:var(--fd);font-size:16px;font-weight:600">${T('Book a table','احجز طاولة')}</b><div class="small" style="opacity:.7">${L(biz().n)} · ${L(biz().branches[S.branch])}</div></div></div><div class="pb"><div class="mchips" style="margin-top:0"><span>${ic('users',13)} ${T('Up to','حتى')} ${R.maxP}</span><span>${ic('clock',13)} ${T('Every','كل')} ${R.slot} ${T('min','د')}</span>${R.pre?`<span>${ic('bag',13)} ${T('Pre-order food','طلب مسبق')}</span>`:''}${R.bday?`<span>${ic('cake',13)} ${T('Birthday from','عيد ميلاد من')} ${fmtN(Math.min(...S.bday.filter(p=>p.on).map(p=>p.p).concat([0])))}</span>`:''}</div></div></div>
+   ${cap(T('What customers see','ما يراه العملاء'))}<div class="prevc"><div class="ph"><span class="blogo">${bInit(biz())}</span><div><b style="font-family:var(--fd);font-size:16px;font-weight:600">${T('Book a table','احجز طاولة')}</b><div class="small" style="opacity:.7">${L(biz().n)} · ${L(biz().branches[S.branch])}</div></div></div><div class="pb"><div class="mchips" style="margin-top:0"><span>${ic('users',13)} ${T('Up to','حتى')} ${R.maxP}</span><span>${ic('clock',13)} ${T('Every','كل')} ${R.slot} ${T('min','د')}</span>${R.pre?`<span>${ic('bag',13)} ${T('Pre-order food','طلب مسبق')}</span>`:''}${R.bday?`<span>${ic('cake',13)} ${T('Birthday from','عيد ميلاد من')} ${fmtN(Math.min(...S.bday.filter(p=>p.on).map(p=>p.p).concat([0])))}</span>`:''}</div></div></div>
    <div class="gap"></div></div></div><div class="foot"><button class="btn ink" data-a="rsetsave">${T('Save','حفظ')}</button></div>`},
   m:el=>placeKnobs(el)
 };
@@ -3663,7 +3668,7 @@ A.addbranch=()=>openSheet(`${shd(T('New branch','فرع جديد'),T('Pikago app
 A.branchsave=()=>{const g=id=>document.getElementById(id).value.trim();const n=g('brn'),a=g('bra'),p=g('brp').replace(/\D/g,'');
   document.getElementById('fbrn').classList.toggle('err',!n);document.getElementById('fbra').classList.toggle('err',!a);document.getElementById('fbrp').classList.toggle('err',p.length!==8);
   if(!n||!a||p.length!==8){document.getElementById('brerr').textContent=!n?T('Enter the branch name','أدخل اسم الفرع'):!a?T('Enter the area','أدخل المنطقة'):T('Enter an 8 digit phone number','أدخل رقم هاتف من 8 أرقام');return}
-  const c=document.querySelector('#brc .chip.on');brPend().push({n,area:a,ph:p.replace(/(\d{4})(\d{4})/,'$1 $2'),copy:c?+c.dataset.b:0,t:Date.now()});closeSheet();stRe();toast(T('Branch sent for approval','أُرسل الفرع للموافقة'),'branch')};
+  const c=document.querySelector('#brc .chip.on');markSetup("branches");brPend().push({n,area:a,ph:p.replace(/(\d{4})(\d{4})/,'$1 $2'),copy:c?+c.dataset.b:0,t:Date.now()});closeSheet();stRe();toast(T('Branch sent for approval','أُرسل الفرع للموافقة'),'branch')};
 
 /* =========================================================
    EARNINGS, PAYOUTS, INVOICES, PAYOUT BANK ACCOUNT
@@ -4097,18 +4102,72 @@ const mMe=()=>{const r=S.role;return r==='owner'?STAFF[0]:STAFF.find(s=>s.r===r)
 const mHdr=()=>hdr(T('More','المزيد'),'',`<button class="ib" data-a="nav" data-v="notifs" aria-label="${T('Notifications','الإشعارات')}">${ic('bell',20)}${unreadN()?'<span class="dot"></span>':''}</button>`);
 /* More page: store card, search, "Needs you" tiles, then area cards */
 /* businesses owned by the signed-in owner (sample: the three launched ones) */
-const myBiz=()=>CATS.map(c=>c.id).filter(id=>CAT_ON[id]||id===S.cat);
-A.bizpick=()=>{const L2=myBiz();openSheet(`${shd(T('Your businesses','أنشطتك التجارية'),T('Each business has its own orders, menu, team, billing and payouts.','لكل نشاط طلباته وقائمته وفريقه وفواتيره ومدفوعاته.'))}
-  <div class="list">${L2.map(id=>{const b=BIZ[id],on=id===S.cat;return `<button class="li bzr" data-a="setbiz" data-v="${id}"><span class="bzl${on?' on':''}">${esc(L(b.n).trim()[0])}</span><span class="grow"><span class="t">${L(b.n)}</span><div class="s">${L(cat(id).n)} · ${b.branches.length} ${b.branches.length>1?T('branches','فروع'):T('branch','فرع')}</div></span>${on?`<span style="color:var(--y3)">${ic('check',18)}</span>`:`<span class="bzk">${money(KPI[id][0])}<small>${T('today','اليوم')}</small></span>`}</button>`}).join('')}</div>
+/* logo letter: skip the Al / ال prefix so Al Mourjan, Al Sadd, Al Wakra read M, S, W */
+const bInit=b=>{const w=L(b.n).trim().split(/\s+/);const x=(w.length>1&&/^(al|el|ال.*)$/i.test(w[0])&&w[0].length<=3?w[1]:/^ال./.test(w[0])&&w[0].length>3?w[0].slice(2):w[0])||'P';return esc(x[0].toUpperCase())};
+S.mine=['rest','baqala'];S.nbq=null;
+const myBiz=()=>{const m=S.mine.slice();if(!m.includes(S.cat))m.unshift(S.cat);return m};
+const nbN=id=>BIZ[id].n;
+A.bizpick=()=>{const L2=myBiz(),q=S.nbq;openSheet(`${shd(T('Your businesses','أنشطتك التجارية'),T('Each business has its own orders, menu, team, billing and payouts.','لكل نشاط طلباته وقائمته وفريقه وفواتيره ومدفوعاته.'))}
+  <div class="list">${L2.map(id=>{const b=BIZ[id],on=id===S.cat;return `<button class="li bzr" data-a="setbiz" data-v="${id}"><span class="bzl${on?' on':''}">${bInit(b)}</span><span class="grow"><span class="t">${L(b.n)}</span><div class="s">${L(cat(id).n)} · ${b.branches.length} ${b.branches.length>1?T('branches','فروع'):T('branch','فرع')}</div></span>${on?`<span style="color:var(--y3)">${ic('check',18)}</span>`:`<span class="bzk">${money(KPI[id][0])}<small>${T('today','اليوم')}</small></span>`}</button>`}).join('')}
+  ${q?`<button class="li bzr" data-a="nbopen"><span class="bzl">${bInit({n:q.n})}</span><span class="grow"><span class="t">${L(q.n)}</span><div class="s">${L(cat(q.c).n)}</div></span><span class="pill line">${T('In review','قيد المراجعة')}</span></button>`:''}</div>
   ${biz().branches.length>1?`<div class="bzh">${T('Branch','الفرع')} · ${L(biz().n)}</div><div class="chips">${biz().branches.map((b,i)=>`<button class="chip${i===S.branch?' on':''}" data-a="setbranch" data-v="${i}">${L(b)}</button>`).join('')}</div>`:''}
-  <button class="btn line sm" style="margin-top:14px" data-a="bizadd">${ic('plus',16)} ${T('Add a business','إضافة نشاط')}</button>`)};
+  ${q?'':`<button class="btn line sm" style="margin-top:14px" data-a="bizadd">${ic('plus',16)} ${T('Add a business','إضافة نشاط')}</button>`}`)};
 A.setbiz=(el,v)=>{if(v===S.cat){closeSheet();return}closeSheet(true);closeAlert();setCat(v,true);S.signed=true;renderSide();reset('more');toast(T('Switched to ','تم التبديل إلى ')+L(biz().n),'store')};
-A.bizadd=()=>{closeSheet(true);openSheet(`${shd(T('Add a business','إضافة نشاط'),T('Use the same login for another shop. Pikago checks the new documents before it goes live.','استخدم نفس الحساب لمتجر آخر. تراجع بيكاغو المستندات قبل التفعيل.'))}
-  <div class="list">${CATS.filter(c=>CAT_ON[c.id]).map(c=>`<button class="li" data-a="bizreq" data-v="${c.id}"><span class="lic">${ic(c.id==='rest'?'table':c.id==='baqala'?'bag':'box',16)}</span><span class="grow"><span class="t">${L(c.n)}</span></span>${ic('right',16)}</button>`).join('')}</div>`)};
-A.bizreq=(el,v)=>{closeSheet();toast(T('Request sent. Pikago will call you within one working day.','تم إرسال الطلب. ستتصل بك بيكاغو خلال يوم عمل.'),'check')};
+/* ADD A BUSINESS: same login and owner QID, no new SMS. Steps = type & order modes, details & documents, Pikago approval. */
+const nbFree=()=>CATS.filter(c=>catOn(c.id)&&!myBiz().includes(c.id));
+A.bizadd=()=>{closeSheet(true);const f=nbFree();if(!f.length){openSheet(`${shd(T('Add a business','إضافة نشاط'),'')}<div class="notice gray">${ic('info',18)}<span>${T('You already run every business type open on Pikago. To open another shop of the same type, add it as a branch.','لديك كل أنواع الأنشطة المتاحة على بيكاغو. لفتح محل آخر من نفس النوع، أضفه كفرع.')}</span></div><button class="btn ink" style="margin-top:14px" data-a="nav" data-v="branches">${T('Go to branches','اذهب إلى الفروع')}</button>`);return}
+  const c=f[0].id;S.nb={c,modes:JSON.parse(JSON.stringify(STORE0[c].modes)),docs:{cr:null,lic:null},n:nbN(c).slice(),multi:false};push('nbcat')};
+SCR.nbcat={
+  r:()=>{const nb=S.nb,mine=myBiz();return `${topbar(T('Step 1 of 3','الخطوة 1 من 3'))}<div class="scroll pad"><h1 class="h1" style="margin-top:6px">${T('Add a business','إضافة نشاط')}</h1><p class="sub" style="margin:8px 0 16px">${T('Same login and owner ID. The new business gets its own menu, team, billing and payouts.','نفس الحساب وهوية المالك. يحصل النشاط الجديد على قائمته وفريقه وفواتيره ومدفوعاته.')}</p>
+   <div class="catpick">${CATS.filter(c=>catOn(c.id)).map((c,i)=>{const have=mine.includes(c.id);return `<button class="cp ${nb.c===c.id?'on':''} ${have?'have':''}" style="--i:${i}" ${have?'disabled':`data-a="nbpick" data-v="${c.id}"`}><span class="ce">${emo(c.e)}</span><b>${L(c.n)}</b><small>${have?T('You run ','لديك ')+L(BIZ[c.id].n):L(c.s)}</small><span class="ck2">${ic('check',13)}</span></button>`}).join('')}</div>
+   <div id="nbmodes">${nbModes()}</div><div class="gap"></div></div>
+   <div class="foot"><button class="btn ink" data-a="go" data-v="nbdetails">${T('Continue','متابعة')}</button></div>`}
+};
+function nbModes(){const nb=S.nb;return `<h2 class="h3" style="margin:22px 0 4px">${T('How can customers order?','كيف يطلب العملاء؟')}</h2><p class="small muted" style="margin:0 0 10px">${T('Switch these on or off any time in Store settings.','يمكنك تشغيلها أو إيقافها في أي وقت من إعدادات المتجر.')}</p>
+  <div class="list">${MODES_BY[nb.c].map(m=>`<div class="li"><span class="ch sm ${m}">${ic(MODE_IC[m],16)}</span><span class="grow"><span class="t">${modeN(m)}</span><div class="s">${modeD(m)}</div></span>${tog(nb.modes[m],'nbmode',m,modeN(m))}</div>`).join('')}</div>`}
+A.nbpick=(el,v)=>{const nb=S.nb;nb.c=v;nb.modes=JSON.parse(JSON.stringify(STORE0[v].modes));nb.n=nbN(v).slice();el.parentNode.querySelectorAll('.cp').forEach(b=>b.classList.toggle('on',b===el));const m=document.getElementById('nbmodes');if(m)m.innerHTML=nbModes()};
+A.nbmode=(el,m)=>{const md=S.nb.modes;if(md[m]&&Object.keys(md).filter(k=>md[k]).length===1)return toast(T('Keep at least one way to order','أبقِ طريقة طلب واحدة على الأقل'),'info');md[m]=!md[m];el.classList.toggle('on',md[m]);el.setAttribute('aria-checked',md[m])};
+SCR.nbdetails={
+  r:()=>{const nb=S.nb,d=nb.docs,ok=d.cr&&d.cr.done&&nb.n[0].trim();const up=(k,ic1,n,sub,req)=>{const f=d[k];return `<label class="upl ${f&&f.done?'done':''}" data-k="${k}"><span class="ui">${f&&f.img?`<img src="${f.img}" alt="">`:ic(f&&f.done?'check':ic1,20)}</span><span class="grow"><b style="font-size:14px;display:block;font-weight:600">${n}${req?'':` <span class="muted small">· ${T('optional','اختياري')}</span>`}</b><small class="muted" style="font-size:12px">${f?(f.done?esc(f.name)+' · '+f.size:T('Uploading…','جارٍ الرفع…')):sub}</small>${f&&!f.done?'<div class="upbar"><i class="upb"></i></div>':''}</span>${f&&f.done?`<button class="ib sm nb" data-a="nbdel" data-v="${k}" aria-label="${T('Remove','إزالة')}">${ic('x',16)}</button>`:ic('upload',18)}${f&&f.done?'':`<input type="file" accept="image/*,application/pdf" aria-label="${n}">`}</label>`};
+   return `${topbar(T('Step 2 of 3','الخطوة 2 من 3'))}<div class="scroll pad"><h1 class="h1" style="margin-top:6px">${T('Business details','بيانات النشاط')}</h1><p class="sub" style="margin-top:8px">${T('Each business needs its own CR. Pikago checks it before it goes live.','لكل نشاط سجل تجاري خاص. تراجعه بيكاغو قبل التفعيل.')}</p>
+   <label class="flbl" for="nbn">${T('Business name','اسم النشاط')}</label><label class="field"><input id="nbn" value="${esc(L(nb.n))}"></label>
+   <div class="frow"><div><label class="flbl" for="nbcr">${T('CR number','رقم السجل التجاري')}</label><label class="field"><input id="nbcr" inputmode="numeric" dir="ltr" placeholder="${T('e.g. 184522','مثال: 184522')}"></label></div><div><label class="flbl" for="nbar">${T('Area','المنطقة')}</label><label class="field"><input id="nbar" value="${esc(L(BIZ[nb.c].branches[0]))}"></label></div></div>
+   <label class="flbl" style="margin-top:20px">${T('Documents','المستندات')}</label>
+   ${up('cr','file',T('Commercial registration (CR)','السجل التجاري'),T('Tap to upload a photo or PDF','اضغط لرفع صورة أو ملف PDF'),1)}
+   <div class="upl done" style="margin-top:10px"><span class="ui">${ic('check',20)}</span><span class="grow"><b style="font-size:14px;display:block;font-weight:600">${T("Owner's QID",'البطاقة الشخصية للمالك')}</b><small class="muted" style="font-size:12px">${T('Already verified on your account','تم التحقق منها في حسابك')}</small></span></div>
+   ${up('lic','shield',T('Trade licence','الرخصة التجارية'),T('Municipality licence','رخصة البلدية'),0)}
+   <div class="list" style="margin-top:20px"><div class="li"><span class="grow"><span class="t">${T('More than one branch?','أكثر من فرع؟')}</span><div class="s">${T('We add a step to your setup list to add them.','نضيف خطوة في قائمة الإعداد لإضافتها.')}</div></span>${tog(nb.multi,'nbmulti','',T('More than one branch?','أكثر من فرع؟'))}</div></div>
+   <div class="gap"></div></div>
+   <div class="foot"><button class="btn ink" data-a="nbsubmit" ${ok?'':'disabled'}>${T('Submit for approval','أرسل للموافقة')}</button></div>`},
+  m:el=>{const n=el.querySelector('#nbn');n&&n.addEventListener('input',()=>{const v=n.value;S.nb.n=[v,v];const b=el.querySelector('[data-a="nbsubmit"]');if(b)b.disabled=!(v.trim()&&S.nb.docs.cr&&S.nb.docs.cr.done)});
+    el.querySelectorAll('.upl input').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(!f)return;const k=inp.closest('.upl').dataset.k;
+    const kb=f.size>1048576?(f.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1024))+' KB';S.nb.docs[k]={name:f.name,size:kb,done:false,img:''};
+    const finish=img=>{const e=topE();rerenderKeep(e);const bar=e.el.querySelector(`[data-k="${k}"] .upb`);requestAnimationFrame(()=>requestAnimationFrame(()=>bar&&(bar.style.width='100%')));setTimeout(()=>{if(!S.nb||!S.nb.docs[k])return;S.nb.docs[k].done=true;S.nb.docs[k].img=img;if(topE()===e)rerenderKeep(e)},1300)};
+    if(/^image\//.test(f.type)){const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(f)}else finish('')}))}
+};
+A.nbdel=(el,v,e)=>{e.preventDefault();e.stopPropagation();S.nb.docs[v]=null;rerenderTop()};
+A.nbmulti=el=>{S.nb.multi=!S.nb.multi;el.classList.toggle('on',S.nb.multi);el.setAttribute('aria-checked',S.nb.multi)};
+A.nbsubmit=el=>{const nb=S.nb;el.innerHTML='<span class="spin"></span>';S.nbq={c:nb.c,n:nb.n.slice(),modes:nb.modes,multi:nb.multi,step:1};
+  setTimeout(()=>{reset('more');push('nbreview',{},{fade:1})},700);
+  /* prototype: Pikago approves in a few seconds, wherever the owner is in the app */
+  setTimeout(()=>{if(S.nbq)S.nbq.step=2;const e=topE();if(e&&e.name==='nbreview')rerenderKeep(e)},3200);
+  setTimeout(nbApprove,5600)};
+function nbApprove(){const q=S.nbq;if(!q)return;BIZ[q.c].n=q.n;S.stores=S.stores||{};S.stores[q.c]=JSON.parse(JSON.stringify(STORE0[q.c]));S.stores[q.c].modes=q.modes;if(!S.mine.includes(q.c))S.mine.push(q.c);if(q.multi)(S.multiBr=S.multiBr||{})[q.c]=1;S.nbq=null;S.nbok=q;
+  if(document.querySelector('[data-a="nbopen"]')){closeSheet(true);setTimeout(A.bizpick,60)}const e=topE();if(e&&e.name==='nbreview')rerenderKeep(e);else{if(e&&e.name==='more')rerenderKeep(e);toast(L(q.n)+' '+T('is approved','تمت الموافقة عليه'),'check')}}
+SCR.nbreview={
+  r:()=>{const q=S.nbq,ok=!q&&S.nbok,x=q||ok;if(!x)return `${topbar('')}<div class="scroll pad"></div>`;const n=ok?3:q.step;
+   const st=[[T('Application submitted','تم إرسال الطلب'),T('Just now','الآن')],[T('CR checked','تم فحص السجل'),T('Owner ID already verified','هوية المالك موثقة مسبقاً')],[T('Approved by Pikago','موافقة بيكاغو'),T('Ready to set up','جاهز للإعداد')]];
+   return `${topbar('')}<div class="scroll pad"><div style="text-align:center"><div class="waitorb${ok?' ok':''}"><span>${ic(ok?'check':'hourglass',36)}</span></div>
+   <h1 class="h1" style="margin-top:22px">${ok?L(x.n)+' '+T('is approved','تمت الموافقة عليه'):T('Your new business is under review','نشاطك الجديد قيد المراجعة')}</h1><p class="sub" style="margin-top:8px">${ok?T('Set it up now, or switch to it later from the More page.','جهّزه الآن، أو انتقل إليه لاحقاً من صفحة المزيد.'):T('Usually within 24 hours. You can keep working; we will tell you by SMS and WhatsApp.','عادةً خلال 24 ساعة. تابع عملك، وسنبلغك برسالة نصية وواتساب.')}</p></div>
+   <div class="card" style="padding:18px 16px 2px;margin-top:24px"><div class="steps">${st.map((s2,i)=>`<div class="stp ${i<n?'done':i===n?'cur':''}"><span class="sd">${ic('check',15)}</span><div><b>${s2[0]}</b><small>${i<=n?s2[1]:''}</small></div></div>`).join('')}</div></div>
+   ${ok?'':`<div class="notice gray" style="margin-top:14px">${ic('bolt',18)}<span>${T('Prototype: approval is simulated in a few seconds.','نموذج تجريبي: الموافقة تتم تلقائياً خلال ثوانٍ.')}</span></div>`}<div class="gap"></div></div>
+   <div class="foot">${ok?`<button class="btn ink" data-a="nbgo">${T('Switch and set up','انتقل وابدأ الإعداد')}</button><button class="btn line" style="margin-top:10px" data-a="back">${T('Later','لاحقاً')}</button>`:`<button class="btn line" data-a="back">${T('Back to More','العودة إلى المزيد')}</button>`}</div>`}
+};
+A.nbopen=()=>{closeSheet(true);push('nbreview')};
+A.nbgo=()=>{const q=S.nbok;if(!q)return;S.nbok=null;setCat(q.c,true);S.signed=true;renderSide();reset(homeFor());push('setup');toast(T('Switched to ','تم التبديل إلى ')+L(biz().n),'store')};
 function moreStore(){const s=storeState(),[stT]=statusTxt(),own=S.role==='owner'||S.role==='manager';
   const sc=[can('store')?['store','store',T('Settings','الإعدادات')]:null,['menu','book',isSvc()?T('Services','الخدمات'):T('Menu','القائمة')],can('store')?['hours','clock',T('Hours','الساعات')]:null,own?['profile','file',T('Documents','المستندات'),docAttn()]:null].filter(Boolean);
-  const multi=myBiz().length>1&&S.role==='owner',hd=`<span class="bsl">${esc(L(biz().n).trim()[0]||'P')}</span><span class="grow"><b>${L(biz().n)}</b><small>${L(biz().branches[S.branch])} · ${biz().r}★ (${biz().rc})</small></span>`;
+  const multi=myBiz().length>1&&S.role==='owner',hd=`<span class="bsl">${bInit(biz())}</span><span class="grow"><b>${L(biz().n)}</b><small>${L(biz().branches[S.branch])} · ${biz().r}★ (${biz().rc})</small></span>`;
   return `<div class="bst">${multi?`<button class="bsh bsw" data-a="bizpick" aria-label="${T('Switch business','تبديل النشاط')}">${hd}<span class="bsx">${ic('down',16)}</span></button>`:`<div class="bsh">${hd}</div>`}
    ${own||can('store')?`<button class="bss" data-a="statusmenu"><span class="odot ${s==='on'?'':s}"></span><span class="grow">${stT}</span><span class="bsc">${T('Change','تغيير')}</span></button>`:''}
    <div class="bsa">${sc.map(([k,i,l,b])=>`<button data-a="nav" data-v="${k}"><span class="bai">${ic(i,20)}${b?`<span class="mbd warn">${b}</span>`:''}</span>${l}</button>`).join('')}</div></div>`}
