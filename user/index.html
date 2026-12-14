@@ -8978,17 +8978,173 @@ strong {
   color: var(--y3);
   flex: none;
 }
-.vmgl {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--ink3);
-  padding: 0 16px;
-  text-transform: uppercase;
-  margin-bottom: -10px;
+/* profile: feature cards and grouped icon grids (same pattern as Business More) */
+.mduo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
-[dir="rtl"] .vmgl {
-  letter-spacing: 0;
+.mfeat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 14px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--sh1);
+  text-align: start;
+  min-width: 0;
+  transition: transform 0.15s var(--ease);
+}
+.mfeat:active,
+.mg:active .mgi,
+.mhelp:active {
+  transform: scale(0.95);
+}
+.mfeat .mgi {
+  margin-bottom: 10px;
+}
+.mfeat small {
+  font-size: 12px;
+  color: var(--ink3);
+  font-weight: 500;
+}
+.mfeat b {
+  font: 700 18px/1.2 var(--fd);
+  letter-spacing: -0.02em;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mfeat em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--y3);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mfeat.lm {
+  background: var(--y1);
+}
+.mfeat.lm .mgi {
+  background: rgba(18, 18, 17, 0.1);
+}
+.mfeat.lm small,
+.mfeat.lm em {
+  color: rgba(18, 18, 17, 0.66);
+}
+.mcard {
+  padding: 14px 6px 8px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--sh1);
+}
+.mcard h3 {
+  margin: 0 10px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink2);
+}
+.mgr {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 6px;
+}
+.mg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 2px 6px;
+  min-width: 0;
+  animation: rise 0.4s var(--ease) both;
+  animation-delay: calc(var(--j) * 30ms);
+}
+.mgi {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--soft);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: transform 0.2s var(--spring);
+}
+.mgi.k {
+  background: var(--ink);
+  color: var(--y1);
+}
+.mgb {
+  position: absolute;
+  top: -5px;
+  inset-inline-end: -6px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--y1);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+}
+.mgl {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mhelp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--ysoft);
+  text-align: start;
+  transition: transform 0.15s var(--ease);
+}
+.mhelp .mgi {
+  background: var(--y1);
+}
+.mhelp b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mhelp small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink2);
+  margin-top: 2px;
+}
+.mout {
+  height: 48px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--sh1);
+  color: var(--bad);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
 }
 .vmp {
   display: flex;
@@ -13652,23 +13808,20 @@ A.tugo=el=>{const e=topE(),p=e.p,er=e.el.querySelector('#tuerr');const bad=!S.tp
     e.el.insertAdjacentHTML('beforeend',`<div class="tuok"><span class="tuck">${ic('check',34,'',3)}</span><b class="num">+ ${money(p.amt)}</b><p>${L(['Added to your Pikago Wallet','أضيفت إلى محفظة بيكاغو'])}</p><div class="tunb"><span>${L(['New balance','الرصيد الجديد'])} <b class="num">${money(S.wallet)}</b></span></div><small>${m[2]} · ${nowTm()}</small><button class="btn ink" data-a="tudone">${L(['Done','تم'])}</button></div>`);
     toast(t('topupDone'),'wallet');e.p.from=from},1400)};
 A.tudone=()=>{const from=topE().p.from;pop();setTimeout(()=>{const w=topE();if(w.name!=='wallet')return;rerenderKeep(w);const wb=w.el.querySelector('#wb');if(wb){animNum(wb,from,S.wallet);wb.classList.add('bump')}},420)};
-const li=(i,k,a,v,val)=>`<button class="li" data-a="${a}" ${v?`data-v="${v}"`:''}><span class="lic">${ic(i,17)}</span><span class="grow t">${t(k)}</span>${val!=null&&val!==''?`<span class="v num">${val}</span>`:''}${ic('right',15,'chev flipx')}</button>`;
 /* ---- Profile (dark "me" card + 2-up tiles + grouped settings) ---- */
 function profileHTML(){const u=S.user;
- return `<div class="vfh"><div class="fht"><span>${L(['Account','الحساب'])}</span><h1>${t('profile')}</h1></div>${langSw()}<button class="vbell" data-a="notifs" aria-label="${t('notifs')}">${ic('bell',18)}${unreadN()?'<i class="vbd"></i>':''}</button></div>
+ /* grid tile: [action, value, icon, label, count badge] */
+ const tile=([a,v,i,l,n],j)=>`<button class="mg" style="--j:${j}" data-a="${a}" ${v?`data-v="${v}"`:''}><span class="mgi">${ic(i,21)}${n?`<span class="mgb num">${n}</span>`:''}</span><span class="mgl">${L(l)}</span></button>`;
+ const card=(h,items,i)=>`<section class="mcard" style="--i:${i}"><h3>${L(h)}</h3><div class="mgr">${items.map(tile).join('')}</div></section>`;
+ return `<div class="vfh"><div class="fht"><span>${L(['Account','الحساب'])}</span><h1>${t('profile')}</h1></div><button class="vbell" data-a="notifs" aria-label="${t('notifs')}">${ic('bell',18)}${unreadN()?'<i class="vbd"></i>':''}</button></div>
  <div class="scroll"><div class="vbody stg">
   <div class="vdk" style="--i:0"><div class="vmp"><span class="vav">${u?'HM':ic('user',26)}</span><div class="grow" style="min-width:0"><div class="n">${u?esc(u.name):t('guestUser')}</div><div class="r">${u?esc(u.phone):''}</div>${u?`<span class="pl">${t('silver')}</span>`:`<div class="r" style="direction:inherit">${t('guestS')}</div>`}</div></div>
    ${u?`<div class="vm3">${[[S.orders.length+20,'sOrders'],[S.points.toLocaleString('en'),'points'],[money(186),'sSaved']].map(([v,k])=>`<div><b class="num">${v}</b><span>${t(k)}</span></div>`).join('')}</div>`:`<button class="vfb y" data-a="tologin">${t('login')}</button>`}</div>
-  <div class="list" style="--i:1">
-   <button class="li" data-a="addr"><span class="lic">${ic('pin',17)}</span><span class="grow t">${t('addresses')}</span><span class="v num">${ADDR.length}</span>${ic('right',15,'chev flipx')}</button>
-   ${li('heart','favs','go','favs',S.favs.size)}
-   ${li('card','payMethods','go','paym',CARDS.length)}
-   <button class="li" data-a="tab" data-v="wallet"><span class="lic">${ic('gift',17)}</span><span class="grow t">${t('referEarn')}</span><span class="v">${L(['Get QAR 15','احصل على 15 ر.ق'])}</span>${ic('right',15,'chev flipx')}</button>
-  </div>
-  <div class="vmgl" style="--i:2">${L(['Settings','الإعدادات'])}</div>
-  <div class="list" style="--i:3"><div class="li"><span class="lic">${ic('bell',17)}</span><span class="grow t">${t('notifs')}</span><button class="toggle ${S.notif?'on':''}" data-a="notif" role="switch" aria-checked="${S.notif?'true':'false'}" aria-label="${t('notifs')}"></button></div><button class="li" data-a="langmenu" aria-haspopup="menu"><span class="lic">${ic('globe',17)}</span><span class="grow t">${t('language')}</span><span class="lpop">${isAr()?'العربية':'English'}${ic('updown',13)}</span></button>${li('car','myCars','go','cars',GARAGE.length)}${li('chat','aiChats','go','aihist',S.chatHist.length||'')}${li('headset','support','support')}</div>
-  <div class="vmgl" style="--i:4">${L(['More','المزيد'])}</div>
-  <div class="list" style="--i:5">${li('grid','protoScreens','protojump')}${u?`<button class="li bad" data-a="logoutA"><span class="lic" style="background:#fdeceb">${ic('logout',17)}</span><span class="grow t">${t('logout')}</span></button>`:''}</div>
+  ${u?`<div class="mduo" style="--i:1"><button class="mfeat" data-a="topup"><span class="mgi">${ic('wallet',19)}</span><small>${t('walletBal')}</small><b class="num">${money(S.wallet)}</b><em>${ic('plus',12,'',2.6)} ${t('topup')}</em></button><button class="mfeat lm" data-a="share"><span class="mgi">${ic('gift',19)}</span><small>${L(['Invite friends, you get','ادعُ أصدقاءك واحصل على'])}</small><b class="num">${money(15)}</b><em dir="ltr">${ic('share',12)} PICK-HAMAD15</em></button></div>`:''}
+  ${card(['Saved for faster checkout','محفوظ لطلب أسرع'],[['addr','','pin',['Addresses','العناوين']],['go','paym','card',['Payment','الدفع']],['go','favs','heart',['Favourites','المفضلة']],['go','cars','car',['My cars','سياراتي']]],2)}
+  <button class="mhelp" style="--i:3" data-a="support"><span class="mgi">${ic('headset',20)}</span><span class="grow"><b>${t('support')}</b><small>${L(['Chat, WhatsApp or call · answers to common questions','محادثة أو واتساب أو اتصال · إجابات الأسئلة الشائعة'])}</small></span>${ic('right',18,'chev flipx')}</button>
+  ${card(['App','التطبيق'],[['langmenu','','globe',isAr()?['العربية','العربية']:['English','English']],['protojump','','grid',['Screens','الشاشات']]],4)}
+  ${u?`<button class="mout" style="--i:5" data-a="logoutA">${ic('logout',17)} ${t('logout')}</button>`:''}
   <p class="small muted" style="text-align:center;margin:0">${t('version')}</p>
  </div><div class="tabpad"></div></div>`}
 SCR.profile={tab:1,r:()=>profileHTML(),m:el=>placeKnobs(el)};

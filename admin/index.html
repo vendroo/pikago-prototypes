@@ -408,6 +408,31 @@ input[type=range].rng::-moz-range-thumb{width:20px;height:20px;border-radius:50%
 .drawer.wide{width:min(760px,94%)}
 .dwh{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line2)}
 .dwb{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+/* phone More drawer: dark profile card, two feature cards, grouped white cards with 4 icons across (same pattern as Business More) */
+.drawer.dmore{background:var(--bg)}.drawer.dmore .dwh{border-bottom:0;padding-bottom:6px}.drawer.dmore .dwb{gap:12px;padding:8px 16px 24px}
+.mhero{padding:16px;border-radius:22px;background:var(--ink);color:#fff;box-shadow:0 10px 30px -14px rgba(20,20,18,.6)}
+.mhero b{display:block;font:600 15.5px/1.25 var(--fd)}.mhero small{display:block;font-size:12px;color:rgba(255,255,255,.6);font-weight:500;margin-top:2px}
+.mhero .av{width:46px;height:46px;font-size:15px;background:var(--y1)}
+.mswitch{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:var(--y1);color:var(--ink);font-size:12.5px;font-weight:700;flex:none}
+.mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);text-align:start}
+.mstats>button{padding-inline:2px;text-align:start;color:#fff;min-width:0}.mstats>button+button{border-inline-start:1px solid rgba(255,255,255,.12);padding-inline-start:12px}
+.mstats b{font-size:17px}.mstats small{font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mfeat{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:20px;background:#fff;box-shadow:var(--sh1);text-align:start;min-width:0;transition:transform .15s var(--ease)}
+.mfeat:active,.mg:active .mgi{transform:scale(.95)}
+.mfeat .mgi{margin-bottom:10px}.mfeat small{font-size:12px;color:var(--ink3);font-weight:600}.mfeat b{font:700 18px/1.2 var(--fd);letter-spacing:-.02em}
+.mfeat em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--y3);display:flex;align-items:center;gap:4px;max-width:100%;white-space:nowrap;overflow:hidden}
+.mfeat.lm{background:var(--y1)}.mfeat.lm .mgi{background:rgba(20,20,18,.1)}.mfeat.lm small,.mfeat.lm em{color:rgba(20,20,18,.66)}
+.mcard{padding:14px 6px 8px;border-radius:20px;background:#fff;box-shadow:var(--sh1)}
+.mcard h3{margin:0 10px 10px;font-size:13px;font-weight:700;color:var(--ink2)}
+.mgr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px}
+.mg{display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 2px 6px;min-width:0;animation:rise .4s var(--ease) both;animation-delay:calc(var(--j) * 30ms)}
+.mgi{position:relative;width:46px;height:46px;border-radius:15px;background:var(--line2);color:var(--ink);display:grid;place-items:center;flex:none;transition:transform .2s var(--spring)}
+.mgi.k{background:var(--ink);color:var(--y1)}
+.mgb{position:absolute;top:-5px;inset-inline-end:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--y1);color:var(--ink);font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.mgb.bad{background:var(--bad);color:#fff}
+.mgl{font-size:11.5px;font-weight:600;line-height:1.25;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.mout{height:46px;border-radius:16px;background:#fff;box-shadow:var(--sh1);color:var(--bad);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:4px}
 .dwf{padding:14px 20px;border-top:1px solid var(--line2);display:flex;gap:10px;justify-content:flex-end}
 .grab{display:none}
 .modal{position:absolute;left:50%;top:50%;width:min(440px,calc(100% - 32px));background:#fff;border-radius:22px;z-index:320;box-shadow:var(--sh2);padding:22px;transform:translate(-50%,-46%) scale(.94);opacity:0;transition:transform .45s var(--spring),opacity .25s}
@@ -1578,10 +1603,10 @@ function scrim(on,onClick){
   if(on){if(!s){s=document.createElement('div');s.className='scrim';adm.appendChild(s);requestAnimationFrame(()=>s.classList.add('on'))}s.onclick=onClick||closeAll}
   else if(s){s.classList.remove('on');later(()=>s.remove(),350)}
 }
-function openDrawer({title,sub='',body,foot='',wide=false,icon=''}){
+function openDrawer({title,sub='',body,foot='',wide=false,icon='',cls=''}){
   closeMenu();
   let d=$('.drawer',adm);if(d)d.remove();
-  d=document.createElement('div');d.className='drawer'+(wide?' wide':'');
+  d=document.createElement('div');d.className='drawer'+(wide?' wide':'')+(cls?' '+cls:'');
   d.innerHTML=`<i class="grab"></i><div class="dwh">${icon}<div class="grow"><h2 class="h2">${title}</h2>${sub?`<p class="sub" style="margin-top:3px">${sub}</p>`:''}</div><button class="ib flat" data-act="closeAll" aria-label="${T('Close','إغلاق')}">${ic('x',20)}</button></div><div class="dwb">${body}</div>${foot?`<div class="dwf">${foot}</div>`:''}`;
   adm.appendChild(d);scrim(true);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{d.classList.add('on');fixInds()}));
@@ -1650,10 +1675,24 @@ ACT.countryMenu=(a,el)=>menuAt(el,[{h:`<span class="lbl">${T('Show data for','ع
 function setCountry(id){S.country=id;S.city='all';const cp=$('.cpick',adm);const c=id==='all'?{fl:'🌍',n:['All GCC','كل دول الخليج']}:ctry(id);if(cp){cp.querySelector('.fl').textContent=c.fl;cp.querySelector('.cn').textContent=L(c.n);cp.animate([{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'})}loadingSwap()}
 function loadingSwap(){const pg=$('#page');if(!pg)return;if(S.page!=='dashboard'){renderPage(true);return}S.loading=true;renderPage(false);later(()=>{S.loading=false;renderPage(true)},520)}
 ACT.bell=(a,el)=>menuAt(el,[{h:`<div class="row sp"><b class="h3">${T('Notifications','الإشعارات')}</b><span class="small muted">${NOTIFS.length} ${T('new','جديد')}</span></div>`},...NOTIFS.map((n,i)=>({id:'n'+i,l:`<span class="row" style="align-items:flex-start;gap:10px;padding:6px 0;white-space:normal"><span class="av sm">${ic(n.ic,15)}</span><span class="col" style="gap:1px"><span style="font-size:13px;line-height:1.35">${esc(L(n.t))}</span><span class="small muted">${timeAgo(n.m)}</span></span></span>`,fn:()=>{nav(n.go);$('.ib .dot',adm)?.remove()}}))]);
-ACT.meMenu=(a,el)=>menuAt(el,[{h:`<b>${T('You','أنت')}</b><div class="small muted">owner@pikago.qa</div>`},{id:'r',l:T('Admins & roles','المشرفون والصلاحيات'),ic:'key',fn:()=>nav('roles')},{id:'a',l:T('Audit log','سجل التدقيق'),ic:'history',fn:()=>nav('audit')},{id:'l',l:T('Switch to Arabic','التبديل إلى الإنجليزية'),ic:'globe',fn:()=>setLang(isAr()?'en':'ar')},'-',{id:'o',l:T('Sign out','تسجيل الخروج'),ic:'logout',bad:true,fn:()=>toast(T('Sign out is off in the prototype','تسجيل الخروج غير مفعّل في النموذج'),{icon:'info'})}]);
+ACT.meMenu=(a,el)=>menuAt(el,[{h:`<b>${T('You','أنت')}</b><div class="small muted">owner@pikago.qa</div>`},{id:'r',l:T('Admins & roles','المشرفون والصلاحيات'),ic:'key',fn:()=>nav('roles')},{id:'a',l:T('Audit log','سجل التدقيق'),ic:'history',fn:()=>nav('audit')},{id:'l',l:T('Switch to Arabic','التبديل إلى الإنجليزية'),ic:'globe',fn:()=>setLang(isAr()?'en':'ar')},'-',{id:'o',l:T('Sign out','تسجيل الخروج'),ic:'logout',bad:true,fn:()=>ACT.signOut()}]);
+/* phone More page groups: 4 icons per row, so groups are sized in fours */
+const MORE_G=[[['Marketplace','السوق'],['requests','users','reviews','support']],[['Ordering','الطلب'],['categories','modes','dining','services','cuisines','countries','policies','training']],[['Ads & money','الإعلانات والمالية'],['adplans','promos','commission','wallet']],[['App & system','التطبيق والنظام'],['content','notifs','ai','features','settings','roles','audit']]];
 ACT.more=()=>{
-  openDrawer({title:T('All sections','كل الأقسام'),body:NAV.map(g=>`<div><div class="lbl" style="margin-bottom:10px">${L(g.g)}</div><div class="g g3" style="gap:8px">${g.items.map(([id,icn,n,sn,cnt])=>{const c=cnt?cnt():0;return `<button class="card" data-act="nav" data-arg="${id}" style="padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line);${S.page===id?'background:var(--ink);color:#fff':''}"><span style="position:relative">${ic(icn,22)}${c?`<span class="pill nodot yel" style="position:absolute;top:-10px;inset-inline-start:14px;height:18px;padding:0 6px;font-size:10px">${c}</span>`:''}</span><span style="font-size:12px;font-weight:700;line-height:1.25">${esc(L(sn))}</span></button>`}).join('')}</div></div>`).join('')});
+  /* tab-bar sections are left out; Reports and Payouts get feature cards, so they are left out of the grids too */
+  const skip=BTABS.concat(['reports','finance']);const red=['reviews','support'];
+  const due=PAYOUTS.filter(p=>p.st==='sched'),comm=PAYOUTS.reduce((a,p)=>a+p.comm,0);
+  const cell=([id,icn,n,sn,cnt],j)=>{const c=cnt?cnt():0;return `<button class="mg" style="--j:${j}" data-act="nav" data-arg="${id}"><span class="mgi ${S.page===id?'k':''}">${ic(icn,21)}${c?`<span class="mgb num ${red.includes(id)?'bad':''}">${c}</span>`:''}</span><span class="mgl">${esc(L(sn))}</span></button>`};
+  const stats=[[pendingCount(),T('To approve','للاعتماد'),'businesses'],[adWaiting(),T('Ads waiting','إعلانات تنتظر'),'adreview'],[TICKETS.filter(t=>t.st==='open').length,T('Open tickets','تذاكر مفتوحة'),'support']];
+  openDrawer({cls:'dmore',title:T('More','المزيد'),body:`
+   <div class="mhero"><div class="row" style="gap:12px">${avatar('Pikago Owner',0)}<div class="grow" style="min-width:0"><b>${T('You','أنت')}</b><small class="ell">${T('Super admin · all countries','مشرف عام · كل الدول')}</small></div><button class="mswitch" data-act="lang" data-arg="${isAr()?'en':'ar'}">${ic('globe',14)} ${isAr()?'English':'عربي'}</button></div>
+    <div class="mstats">${stats.map(([v,l,go])=>`<button data-act="nav" data-arg="${go}"><b class="num">${v}</b><small>${l}</small></button>`).join('')}</div></div>
+   <div class="mduo"><button class="mfeat" data-act="nav" data-arg="reports"><span class="mgi">${ic('chart',19)}</span><small>${T('Commission this week','عمولة هذا الأسبوع')}</small><b class="num">${moneyK(comm)}</b><em>${ic('chart',12)} ${T('Reports & exports','التقارير والتصدير')}</em></button><button class="mfeat lm" data-act="nav" data-arg="finance"><span class="mgi">${ic('wallet',19)}</span><small>${T('Next payout batch','دفعة التحويل القادمة')}</small><b class="num">${moneyK(due.reduce((a,p)=>a+p.net,0))}</b><em>${T(`${due.length} businesses · ${payDayN()}`,`${due.length} نشاط · ${payDayN()}`)}</em></button></div>
+   ${MORE_G.map(([h,ids])=>`<section class="mcard"><h3>${esc(L(h))}</h3><div class="mgr">${ids.filter(id=>!skip.includes(id)).map(id=>navItem(id)).map(cell).join('')}</div></section>`).join('')}
+   <button class="mout" data-act="signOut">${ic('logout',17)} ${T('Sign out','تسجيل الخروج')}</button>`});
 };
+ACT.lang=l=>{closeAll();setLang(l)};
+ACT.signOut=()=>{closeAll();toast(T('Sign out is off in the prototype','تسجيل الخروج غير مفعّل في النموذج'),{icon:'info'})};
 
 /* command palette */
 function cmdItems(q){
