@@ -299,18 +299,30 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .mpill.off i{background:var(--soft);color:var(--ink3)}
 
 /* home blocks */
-.tg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:0 16px}
-.tg>.tl{grid-column:span 2}.tg>.tl.half{grid-column:span 3}.tg>.tl.wide{grid-column:span 6;min-height:0;flex-direction:row;align-items:center;gap:12px}
-.tl.wide .tli{margin:0}.tl.wide .tlt{margin:0;flex:1;padding-inline-end:28px}
-.tl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:112px;padding:12px 11px 11px;border-radius:18px;background:#fff;box-shadow:var(--sh1);text-align:start;animation:rise .4s var(--ease) both;animation-delay:calc(min(var(--i),14) * 22ms);transition:transform .15s var(--ease)}
-.tl:active{transform:scale(.95)}
-.tli{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--ink);display:grid;place-items:center;margin-bottom:auto}
-.tli.k{background:var(--ink);color:var(--y1)}
-.tli.w{background:var(--warnsoft);color:#A6560A}
-.tlt{display:flex;flex-direction:column;gap:3px;margin-top:10px}
-.tl b{font-size:12.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-.tl small{font-size:11px;font-weight:500;color:var(--ink3);line-height:1.3;overflow-wrap:anywhere}
-.tl .badge{position:absolute;top:10px;inset-inline-end:10px}
+.mhero{margin:0 16px;padding:16px;border-radius:22px;background:var(--ink);color:#fff;box-shadow:0 10px 30px -14px rgba(18,18,17,.6)}
+.mhero b{display:block;font:600 15.5px/1.25 var(--fd)}.mhero small{display:block;font-size:12px;color:rgba(255,255,255,.6);font-weight:500;margin-top:2px}
+.mswitch{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:var(--y1);color:var(--ink);font-size:12.5px;font-weight:600;flex:none}
+.mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.mstats>div{padding-inline:2px}.mstats>div+div{border-inline-start:1px solid rgba(255,255,255,.12);padding-inline-start:12px}
+.mstats b{font-size:15px;font-family:var(--fb,inherit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mstats small{font-size:11px;margin-top:3px}
+.mduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 16px 0}
+.mfeat{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;border-radius:20px;background:#fff;box-shadow:var(--sh1);text-align:start;transition:transform .15s var(--ease)}
+.mfeat:active,.mg:active .mgi,.mhelp:active{transform:scale(.95)}
+.mfeat .mgi{margin-bottom:10px}.mfeat small{font-size:12px;color:var(--ink3);font-weight:500}.mfeat b{font:700 18px/1.2 var(--fd);letter-spacing:-.02em}
+.mfeat em{font-style:normal;font-size:11px;font-weight:600;color:var(--y3);display:flex;align-items:center;gap:3px}
+.mfeat.dk{background:var(--y1)}.mfeat.dk .mgi{background:rgba(18,18,17,.1)}.mfeat.dk small,.mfeat.dk em{color:rgba(18,18,17,.65)}
+.mcard{margin:12px 16px 0;padding:14px 6px 8px;border-radius:20px;background:#fff;box-shadow:var(--sh1)}
+.mcard h3{margin:0 10px 10px;font-size:13px;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+.mlk{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:600;color:var(--ink)}
+.mgr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px}
+.mg{display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 2px 6px;animation:rise .4s var(--ease) both;animation-delay:calc(var(--i) * 30ms)}
+.mgi{position:relative;width:46px;height:46px;border-radius:15px;background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none;transition:transform .2s var(--spring)}
+.mgi.k{background:var(--ink);color:var(--y1)}.mgi.w{background:var(--warnsoft);color:#A6560A}
+.mgb{position:absolute;top:-5px;inset-inline-end:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--y1);color:var(--ink);font-size:10.5px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.mgb.bad{background:var(--bad);color:#fff}.mgb.warn{background:#F59E0B;color:#fff}
+.mgl{font-size:11.5px;font-weight:500;line-height:1.25;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.mhelp{display:flex;align-items:center;gap:12px;margin:12px 16px 0;width:calc(100% - 32px);padding:14px;border-radius:20px;background:var(--ysoft);text-align:start;transition:transform .15s var(--ease)}
+.mhelp .mgi{background:var(--y1)}.mhelp b{display:block;font-size:14px;font-weight:600}.mhelp small{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
 .qa{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 16px 6px;scroll-snap-type:x proximity;scroll-padding-inline:16px}
 .qa::-webkit-scrollbar{display:none}
 .qa button{flex:0 0 68px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.2}
@@ -4016,41 +4028,28 @@ SCR.ticket={
   m:(el,p)=>{const f=el.querySelector('#tkf');const sc=el.querySelector('#tks');requestAnimationFrame(()=>sc.scrollTop=sc.scrollHeight);if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const i=el.querySelector('#tki');const v=i.value.trim();if(!v)return;const t=S.tickets.find(x=>x.id===p.id);t.msgs.push({w:'me',t:[v,v]});rerenderKeep(topE());const s2=topE().el.querySelector('#tks');s2.scrollTop=s2.scrollHeight})}
 };
 SCR.more={tab:1,
-  r:()=>{const r=S.role;const own=r==='owner'||r==='manager';const rest=S.cat==='rest';
-   const n=(a,en,ar)=>a+' '+T(en,ar);const lv=(S.ads||[]).filter(a=>a.st==='live').length,of=S.offers.filter(f=>f.on).length,rv=S.reviews.filter(x=>!x.reply).length;
-   /* each tile: [screen, icon, title, short status, attention count, badge style] */
+  r:()=>{const r=S.role;const own=r==='owner'||r==='manager';const rest=S.cat==='rest';const pos=own||r==='cashier';
+   const lv=(S.ads||[]).filter(a=>a.st==='live').length,rv=S.reviews.filter(x=>!x.reply).length,p=setupPct();
+   /* grid cell: [screen, icon, short label, attention count, badge style, action instead of nav, accent] */
    const G=[
-    [T('Store','المتجر'),[can('store')?['store','store',T('Store settings','إعدادات المتجر'),!S.open?T('Closed','مغلق'):n(modesOn().length,'ways to order','طرق طلب')]:null,
-     own||r==='kitchen'||r==='cashier'||can('menu')?['menu','book',menuTitle(),n(S.menu.length,isSvc()?'services':'items',isSvc()?'خدمة':'صنف')]:null,
-     own?['profile','file',T('Profile & documents','الملف والمستندات'),docAttn()?T('Needs an update','يحتاج تحديثاً'):T('All valid','كلها سارية'),docAttn(),'warn']:null,
-     own&&setupPct()<100?['setup','gear',T('Business setup','إعداد النشاط'),setupPct()+'% '+T('done','مكتمل')]:null]],
-    [T('Customers','العملاء'),[own?['reviews','star',T('Reviews','التقييمات'),biz().r+'★',rv]:null,
-     own||r==='cashier'?['issues','alert',T('Refunds & disputes','الاستردادات والاعتراضات'),openIssues()?T('Action needed','يحتاج إجراء'):T('All clear','لا شيء معلق'),openIssues(),'bad']:null,
-     can('offers')?['offers','percent',T('Offers','العروض'),of?n(of,'live','فعّال'):T('None live','لا عروض')]:null,
-     can('offers')?['ads','mega',T('Paid ads','الإعلانات المدفوعة'),lv?n(lv,'live','فعّال'):T('Reach more people','وصول أكبر'),adFix(),'warn']:null]],
-    [T('Team','الفريق'),[can('staff')?['staff','users',T('Staff & roles','الموظفون والصلاحيات'),n(STAFF.length,'people','موظف')]:null,
-     own?['branches','branch',T('Branches','الفروع'),n(biz().branches.length,'branches','فروع')]:null,
-     own&&MODES_BY[S.cat].includes('delivery')?['delivery','truck',T('Delivery & drivers','التوصيل والسائقون'),st().modes.delivery?n(drvList().length,'drivers','سائق'):T('Delivery is off','التوصيل متوقف')]:null,
-     r!=='kitchen'&&r!=='driver'&&rest?['kds','chef',T('Kitchen display','شاشة المطبخ'),n(S.kds.length,'tickets','تذكرة')]:null]],
-    [T('Billing','الفوترة'),[(own||r==='cashier')&&tabsFor().every(t=>t[0]!=='pos')?['pos','calc',T('New bill','فاتورة جديدة'),T('Counter & takeaway','الكاونتر والسفري'),0,'','k']:null,
-     own||r==='cashier'?['bills','receipt',T('Bills & returns','الفواتير والمرتجعات'),n(S.bills.length,'bills','فاتورة')]:null,
-     own||r==='cashier'?['shift','clock',T('Shift & cash','الوردية والنقد'),S.shift.open?T('Shift open','الوردية مفتوحة'):T('Shift closed','الوردية مغلقة')]:null,
-     own||r==='cashier'?['exps','wallet',T('Expenses','المصروفات'),n((S.exps||[]).length,'this month','هذا الشهر')]:null,
-     own?['bset','sliders',T('Billing settings','إعدادات الفوترة'),T('Receipt, tax, returns','الإيصال والضريبة والإرجاع')]:null]],
-    [T('Money','المالية'),[can('sales')?['reports','chart',T('Reports','التقارير'),money(KPI[S.cat][0])+' '+T('today','اليوم')]:null,
-     r==='owner'?['earnings','bank',T('Earnings & payouts','الأرباح والتحويلات'),T('Paid weekly','تحويل أسبوعي')]:null]],
-    [T('Help & app','المساعدة والتطبيق'),[['help','headset',T('Help & support','المساعدة والدعم'),T('Chat, call, training','محادثة واتصال وتدريب')],
-     ['langmenu','globe',T('Language','اللغة'),isAr()?'العربية':'English',0,'','','a'],
-     ['backup','cloud',T('Backup & data','النسخ الاحتياطي والبيانات'),S.bills.some(b=>b.off)?T('Waiting to sync','بانتظار المزامنة'):T('All backed up','كل شيء محفوظ')],
-     ['demotile','play',T('Demo mode','الوضع التجريبي'),S.demo?T('On · sample orders','مفعّل · طلبات تجريبية'):T('Off','متوقف'),0,'',S.demo?'k':'','a'],
-     S.demo?['demoreset','undo',T('Reset demo data','إعادة البيانات التجريبية'),T('Start again','ابدأ من جديد'),0,'','','a']:null]],
-    [T('Prototype only','للنموذج فقط'),[['catpick','store',T('Business type','نوع النشاط'),L(cat(S.cat).n),0,'','','a'],
-     ['nettile',S.online?'wifi':'wifioff',T('Connection','الاتصال'),S.online?T('Online · tap to go offline','متصل · اضغط لقطع الاتصال'):T('Offline · tap to reconnect','غير متصل · اضغط للاتصال'),0,'',S.online?'':'w','a']]]];
+    [T('Store','المتجر'),[can('store')?['store','store',T('Store settings','إعدادات المتجر')]:null,own||r==='kitchen'||r==='cashier'||can('menu')?['menu','book',isSvc()?T('Services','الخدمات'):S.cat==='baqala'?T('Catalogue','الكتالوج'):T('Menu & stock','القائمة والمخزون')]:null,own?['profile','file',T('Documents','المستندات'),docAttn(),'warn']:null,can('store')?['hours','clock',T('Hours','الساعات')]:null]],
+    [T('Customers & marketing','العملاء والتسويق'),[own?['reviews','star',T('Reviews','التقييمات'),rv]:null,own||r==='cashier'?['issues','alert',T('Refunds','الاستردادات'),openIssues(),'bad']:null,can('offers')?['offers','percent',T('Offers','العروض')]:null,can('offers')?['ads','mega',T('Paid ads','الإعلانات'),adFix(),'warn']:null]],
+    [T('Team','الفريق'),[can('staff')?['staff','users',T('Staff & roles','الموظفون')]:null,own?['branches','branch',T('Branches','الفروع')]:null,own&&MODES_BY[S.cat].includes('delivery')?['delivery','truck',T('Delivery','التوصيل')]:null,r!=='kitchen'&&r!=='driver'&&rest?['kds','chef',T('Kitchen','المطبخ')]:null]],
+    [T('Billing','الفوترة'),[pos&&tabsFor().every(t=>t[0]!=='pos')?['pos','calc',T('New bill','فاتورة جديدة'),0,'','','k']:null,pos?['bills','receipt',T('Bills','الفواتير')]:null,pos?['shift','clock',T('Shift','الوردية')]:null,pos?['exps','wallet',T('Expenses','المصروفات')]:null],own?['bset',T('Settings','الإعدادات')]:null]];
+   const cell=([k,i,l,b,bc,act,c],j)=>`<button class="mg" style="--i:${j}" data-a="${act||'nav'}" ${act?'':`data-v="${k}"`}><span class="mgi ${c||''}">${ic(i,21)}${b?`<span class="mgb ${bc||''}">${b}</span>`:''}</span><span class="mgl">${l}</span></button>`;
+   const card=([h,items,lk])=>{items=items.filter(Boolean);return items.length?`<section class="mcard"><h3><span>${h}</span>${lk?`<button class="mlk" data-a="nav" data-v="${lk[0]}">${ic('sliders',14)} ${lk[1]}</button>`:''}</h3><div class="mgr">${items.map(cell).join('')}</div></section>`:''};
    const me=r==='owner'?STAFF[0]:STAFF.find(s=>s.r===r)||STAFF[0];
-   let j=0;const tile=([k,i,t,sub,b,bc,c,act],x,a)=>{const n=a.length,w=n%3===1&&x===n-1?'wide':n%3===2&&x>=n-2?'half':'';return `<button class="tl ${w}" style="--i:${j++}" data-a="${act?k:'nav'}" ${act?'':`data-v="${k}"`}>${b?`<span class="badge ${bc||''}">${b}</span>`:''}<span class="tli ${c||''}">${ic(i,20)}</span><span class="tlt"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span></button>`};
-   return `${hdr(T('More','المزيد'),'',`<button class="ib" data-a="nav" data-v="notifs" aria-label="${T('Notifications','الإشعارات')}">${ic('bell',20)}${unreadN()?'<span class="dot"></span>':''}</button>`)}<div class="scroll"><div class="stg"><div class="card" style="margin:0 16px;padding:14px;display:flex;align-items:center;gap:12px">${avatar(me.e,me.c,48)}<div class="grow"><b style="font-size:15px;font-family:var(--fd);font-weight:600">${L(me.n)}</b><div class="small muted" style="font-weight:500">${roleN(r)} · ${L(biz().n)}</div></div><button class="rolechip lt" data-a="rolepick"><span class="re">${ic('swap',12)}</span>${T('Switch','تبديل')}</button></div>
-   ${G.map(([h,items])=>{items=items.filter(Boolean);return items.length?`${cap(h)}<div class="tg">${items.map(tile).join('')}</div>`:''}).join('')}
-   <button class="btn line" style="margin:22px 16px 0;width:calc(100% - 32px);color:var(--bad)" data-a="logout">${ic('logout',17)} ${T('Log out','تسجيل الخروج')}</button>
+   const stats=[[fmtN(KPI[S.cat][1]),isSvc()?T('Bookings today','حجوزات اليوم'):T('Orders today','طلبات اليوم')],[biz().r+'★',T('Rating','التقييم')],[String(STAFF.filter(x=>roleFits(x.r)).length),T('Team','الفريق')]];
+   return `${hdr(T('More','المزيد'),'',`<button class="ib" data-a="nav" data-v="notifs" aria-label="${T('Notifications','الإشعارات')}">${ic('bell',20)}${unreadN()?'<span class="dot"></span>':''}</button>`)}<div class="scroll"><div class="stg">
+   <div class="mhero"><div class="row" style="gap:12px">${avatar(me.e,me.c,46)}<div class="grow" style="min-width:0"><b>${L(me.n)}</b><small>${roleN(r)} · ${L(biz().n)}</small></div><button class="mswitch" data-a="rolepick">${ic('swap',14)} ${T('Switch','تبديل')}</button></div>
+    <div class="mstats">${stats.map(([v,l])=>`<div><b class="num">${v}</b><small>${l}</small></div>`).join('')}</div></div>
+   ${own&&p<100?`<button class="card setupc" data-a="nav" data-v="setup"><span class="ring" style="--p:${p}"><b>${p}%</b></span><span class="grow"><b style="font-size:14.5px;display:block;font-weight:600">${T('Finish setting up','أكمل الإعداد')}</b><small class="muted" style="font-size:12px">${setupList().filter(x=>!S.setup[x[0]]).length} ${T('steps left before you go live','خطوات متبقية قبل البدء')}</small></span>${ic('right',18,'chev flipx')}</button>`:''}
+   ${can('sales')||r==='owner'?`<div class="mduo">${can('sales')?`<button class="mfeat" data-a="nav" data-v="reports"><span class="mgi">${ic('chart',19)}</span><small>${T('Reports','التقارير')}</small><b class="num">${money(KPI[S.cat][0])}</b><em>${ic('up',11)} ${KPI[S.cat][3]}% ${T('vs last week','عن الأسبوع الماضي')}</em></button>`:''}${r==='owner'?`<button class="mfeat dk" data-a="nav" data-v="earnings"><span class="mgi">${ic('bank',19)}</span><small>${T('Earnings & payouts','الأرباح والتحويلات')}</small><b>${dTxt(isoD(nextPayDay()))}</b><em>${T('Next payout to your bank','التحويل القادم لحسابك')}</em></button>`:''}</div>`:''}
+   ${G.map(card).join('')}
+   <button class="mhelp" data-a="nav" data-v="help"><span class="mgi">${ic('headset',20)}</span><span class="grow"><b>${T('Help & support','المساعدة والدعم')}</b><small>${T('Chat, WhatsApp or call · free training','محادثة أو واتساب أو اتصال · تدريب مجاني')}</small></span>${ic('right',18,'chev flipx')}</button>
+   ${card([T('App','التطبيق'),[['','globe',isAr()?'العربية':'English',0,'','langmenu'],['backup','cloud',T('Backup','النسخ الاحتياطي'),S.bills.some(b=>b.off)?'!':0,'warn'],['','play',S.demo?T('Demo on','التجريبي مفعّل'):T('Demo mode','الوضع التجريبي'),0,'','demotile',S.demo?'k':''],S.demo?['','undo',T('Reset demo','إعادة التجربة'),0,'','demoreset']:null]])}
+   ${card([T('Prototype only','للنموذج فقط'),[['','store',L(cat(S.cat).n),0,'','catpick'],['',S.online?'wifi':'wifioff',S.online?T('Online','متصل'):T('Offline','غير متصل'),0,'','nettile',S.online?'':'w']]])}
+   <button class="btn line" style="margin:18px 16px 0;width:calc(100% - 32px);color:var(--bad)" data-a="logout">${ic('logout',17)} ${T('Log out','تسجيل الخروج')}</button>
    <p class="foot-note">Pikago Business · ${T('prototype','نموذج تجريبي')} v5</p><div class="tabpad"></div></div></div>`}
 };
 A.demotile=()=>{S.demo=!S.demo;updDemo();rerenderKeep(topE());toast(S.demo?T('Demo mode on','تم تشغيل الوضع التجريبي'):T('Demo mode off','تم إيقاف الوضع التجريبي'),'bolt')};
