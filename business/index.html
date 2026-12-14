@@ -299,6 +299,18 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .mpill.off i{background:var(--soft);color:var(--ink3)}
 
 /* home blocks */
+.tg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:0 16px}
+.tg>.tl{grid-column:span 2}.tg>.tl.half{grid-column:span 3}.tg>.tl.wide{grid-column:span 6;min-height:0;flex-direction:row;align-items:center;gap:12px}
+.tl.wide .tli{margin:0}.tl.wide .tlt{margin:0;flex:1;padding-inline-end:28px}
+.tl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:112px;padding:12px 11px 11px;border-radius:18px;background:#fff;box-shadow:var(--sh1);text-align:start;animation:rise .4s var(--ease) both;animation-delay:calc(min(var(--i),14) * 22ms);transition:transform .15s var(--ease)}
+.tl:active{transform:scale(.95)}
+.tli{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--ink);display:grid;place-items:center;margin-bottom:auto}
+.tli.k{background:var(--ink);color:var(--y1)}
+.tli.w{background:var(--warnsoft);color:#A6560A}
+.tlt{display:flex;flex-direction:column;gap:3px;margin-top:10px}
+.tl b{font-size:12.5px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.tl small{font-size:11px;font-weight:500;color:var(--ink3);line-height:1.3;overflow-wrap:anywhere}
+.tl .badge{position:absolute;top:10px;inset-inline-end:10px}
 .qa{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 16px 6px;scroll-snap-type:x proximity;scroll-padding-inline:16px}
 .qa::-webkit-scrollbar{display:none}
 .qa button{flex:0 0 68px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.2}
@@ -4004,21 +4016,45 @@ SCR.ticket={
   m:(el,p)=>{const f=el.querySelector('#tkf');const sc=el.querySelector('#tks');requestAnimationFrame(()=>sc.scrollTop=sc.scrollHeight);if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const i=el.querySelector('#tki');const v=i.value.trim();if(!v)return;const t=S.tickets.find(x=>x.id===p.id);t.msgs.push({w:'me',t:[v,v]});rerenderKeep(topE());const s2=topE().el.querySelector('#tks');s2.scrollTop=s2.scrollHeight})}
 };
 SCR.more={tab:1,
-  r:()=>{const r=S.role;const own=r==='owner'||r==='manager';const dine=S.cat==='rest'&&st().modes.dine;
+  r:()=>{const r=S.role;const own=r==='owner'||r==='manager';const rest=S.cat==='rest';
+   const n=(a,en,ar)=>a+' '+T(en,ar);const lv=(S.ads||[]).filter(a=>a.st==='live').length,of=S.offers.filter(f=>f.on).length,rv=S.reviews.filter(x=>!x.reply).length;
+   /* each tile: [screen, icon, title, short status, attention count, badge style] */
    const G=[
-    [T('Store','المتجر'),[can('store')?['store','store',T('Store settings','إعدادات المتجر'),T('Order modes, delivery, location, hours','طرق الطلب والتوصيل والموقع والساعات')]:null,own||r==='kitchen'||r==='cashier'||can('menu')?['menu','book',menuTitle()]:null,own?['profile','file',T('Business profile & documents','ملف النشاط والمستندات'),'',docAttn()||'']:null,own&&setupPct()<100?['setup','gear',T('Business setup','إعداد النشاط'),'',`${setupPct()}%`]:null]],
-    [T('Customers','العملاء'),[own?['reviews','star',T('Reviews','التقييمات'),'',S.reviews.filter(x=>!x.reply).length||'']:null,own||r==='cashier'?['issues','alert',T('Refunds & disputes','الاستردادات والاعتراضات'),'',openIssues()||'']:null,can('offers')?['offers','percent',T('Offers','العروض'),'',S.offers.filter(f=>f.on).length||'']:null,can('offers')?['ads','mega',T('Paid ads','الإعلانات المدفوعة')]:null]],
-    [T('Team','الفريق'),[can('staff')?['staff','users',T('Staff & roles','الموظفون والصلاحيات')]:null,own?['branches','branch',T('Branches','الفروع'),'',String(biz().branches.length)]:null,own&&MODES_BY[S.cat].includes('delivery')?['delivery','truck',T('Delivery areas & drivers','مناطق التوصيل والسائقون')]:null,r!=='kitchen'&&r!=='driver'&&S.cat==='rest'?['kds','chef',T('Kitchen display','شاشة المطبخ')]:null]],
-    [T('Billing','الفوترة'),[(own||r==='cashier')&&tabsFor().every(t=>t[0]!=='pos')?['pos','calc',T('New bill','فاتورة جديدة')]:null,own||r==='cashier'?['bills','receipt',T('Bills & returns','الفواتير والمرتجعات')]:null,own||r==='cashier'?['shift','clock',T('Shift & cash drawer','الوردية ودرج النقد')]:null,own||r==='cashier'?['exps','wallet',T('Expenses','المصروفات')]:null,own?['bset','sliders',T('Billing settings','إعدادات الفوترة'),T('Receipt, payments, tax, returns, extras','الإيصال والدفع والضريبة والإرجاع والإضافات')]:null]],
-    [T('Money','المالية'),[can('sales')?['reports','chart',T('Reports','التقارير')]:null,r==='owner'?['earnings','wallet',T('Earnings & payouts','الأرباح والتحويلات')]:null]],
-    [T('Help','المساعدة'),[['help','headset',T('Help & support','المساعدة والدعم'),T('Chat, WhatsApp, call, training','محادثة وواتساب واتصال وتدريب')]]]];
+    [T('Store','المتجر'),[can('store')?['store','store',T('Store settings','إعدادات المتجر'),!S.open?T('Closed','مغلق'):n(modesOn().length,'ways to order','طرق طلب')]:null,
+     own||r==='kitchen'||r==='cashier'||can('menu')?['menu','book',menuTitle(),n(S.menu.length,isSvc()?'services':'items',isSvc()?'خدمة':'صنف')]:null,
+     own?['profile','file',T('Profile & documents','الملف والمستندات'),docAttn()?T('Needs an update','يحتاج تحديثاً'):T('All valid','كلها سارية'),docAttn(),'warn']:null,
+     own&&setupPct()<100?['setup','gear',T('Business setup','إعداد النشاط'),setupPct()+'% '+T('done','مكتمل')]:null]],
+    [T('Customers','العملاء'),[own?['reviews','star',T('Reviews','التقييمات'),biz().r+'★',rv]:null,
+     own||r==='cashier'?['issues','alert',T('Refunds & disputes','الاستردادات والاعتراضات'),openIssues()?T('Action needed','يحتاج إجراء'):T('All clear','لا شيء معلق'),openIssues(),'bad']:null,
+     can('offers')?['offers','percent',T('Offers','العروض'),of?n(of,'live','فعّال'):T('None live','لا عروض')]:null,
+     can('offers')?['ads','mega',T('Paid ads','الإعلانات المدفوعة'),lv?n(lv,'live','فعّال'):T('Reach more people','وصول أكبر'),adFix(),'warn']:null]],
+    [T('Team','الفريق'),[can('staff')?['staff','users',T('Staff & roles','الموظفون والصلاحيات'),n(STAFF.length,'people','موظف')]:null,
+     own?['branches','branch',T('Branches','الفروع'),n(biz().branches.length,'branches','فروع')]:null,
+     own&&MODES_BY[S.cat].includes('delivery')?['delivery','truck',T('Delivery & drivers','التوصيل والسائقون'),st().modes.delivery?n(drvList().length,'drivers','سائق'):T('Delivery is off','التوصيل متوقف')]:null,
+     r!=='kitchen'&&r!=='driver'&&rest?['kds','chef',T('Kitchen display','شاشة المطبخ'),n(S.kds.length,'tickets','تذكرة')]:null]],
+    [T('Billing','الفوترة'),[(own||r==='cashier')&&tabsFor().every(t=>t[0]!=='pos')?['pos','calc',T('New bill','فاتورة جديدة'),T('Counter & takeaway','الكاونتر والسفري'),0,'','k']:null,
+     own||r==='cashier'?['bills','receipt',T('Bills & returns','الفواتير والمرتجعات'),n(S.bills.length,'bills','فاتورة')]:null,
+     own||r==='cashier'?['shift','clock',T('Shift & cash','الوردية والنقد'),S.shift.open?T('Shift open','الوردية مفتوحة'):T('Shift closed','الوردية مغلقة')]:null,
+     own||r==='cashier'?['exps','wallet',T('Expenses','المصروفات'),n((S.exps||[]).length,'this month','هذا الشهر')]:null,
+     own?['bset','sliders',T('Billing settings','إعدادات الفوترة'),T('Receipt, tax, returns','الإيصال والضريبة والإرجاع')]:null]],
+    [T('Money','المالية'),[can('sales')?['reports','chart',T('Reports','التقارير'),money(KPI[S.cat][0])+' '+T('today','اليوم')]:null,
+     r==='owner'?['earnings','bank',T('Earnings & payouts','الأرباح والتحويلات'),T('Paid weekly','تحويل أسبوعي')]:null]],
+    [T('Help & app','المساعدة والتطبيق'),[['help','headset',T('Help & support','المساعدة والدعم'),T('Chat, call, training','محادثة واتصال وتدريب')],
+     ['langmenu','globe',T('Language','اللغة'),isAr()?'العربية':'English',0,'','','a'],
+     ['backup','cloud',T('Backup & data','النسخ الاحتياطي والبيانات'),S.bills.some(b=>b.off)?T('Waiting to sync','بانتظار المزامنة'):T('All backed up','كل شيء محفوظ')],
+     ['demotile','play',T('Demo mode','الوضع التجريبي'),S.demo?T('On · sample orders','مفعّل · طلبات تجريبية'):T('Off','متوقف'),0,'',S.demo?'k':'','a'],
+     S.demo?['demoreset','undo',T('Reset demo data','إعادة البيانات التجريبية'),T('Start again','ابدأ من جديد'),0,'','','a']:null]],
+    [T('Prototype only','للنموذج فقط'),[['catpick','store',T('Business type','نوع النشاط'),L(cat(S.cat).n),0,'','','a'],
+     ['nettile',S.online?'wifi':'wifioff',T('Connection','الاتصال'),S.online?T('Online · tap to go offline','متصل · اضغط لقطع الاتصال'):T('Offline · tap to reconnect','غير متصل · اضغط للاتصال'),0,'',S.online?'':'w','a']]]];
    const me=r==='owner'?STAFF[0]:STAFF.find(s=>s.r===r)||STAFF[0];
+   let j=0;const tile=([k,i,t,sub,b,bc,c,act],x,a)=>{const n=a.length,w=n%3===1&&x===n-1?'wide':n%3===2&&x>=n-2?'half':'';return `<button class="tl ${w}" style="--i:${j++}" data-a="${act?k:'nav'}" ${act?'':`data-v="${k}"`}>${b?`<span class="badge ${bc||''}">${b}</span>`:''}<span class="tli ${c||''}">${ic(i,20)}</span><span class="tlt"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span></button>`};
    return `${hdr(T('More','المزيد'),'',`<button class="ib" data-a="nav" data-v="notifs" aria-label="${T('Notifications','الإشعارات')}">${ic('bell',20)}${unreadN()?'<span class="dot"></span>':''}</button>`)}<div class="scroll"><div class="stg"><div class="card" style="margin:0 16px;padding:14px;display:flex;align-items:center;gap:12px">${avatar(me.e,me.c,48)}<div class="grow"><b style="font-size:15px;font-family:var(--fd);font-weight:600">${L(me.n)}</b><div class="small muted" style="font-weight:500">${roleN(r)} · ${L(biz().n)}</div></div><button class="rolechip lt" data-a="rolepick"><span class="re">${ic('swap',12)}</span>${T('Switch','تبديل')}</button></div>
-   ${G.map(([h,items])=>{items=items.filter(Boolean);if(!items.length)return '';return `${cap(h)}<div class="list m">${items.map(([k,i,l,s,b])=>li({i,t:l,s:s||'',a:'nav',v:k,r:b!==''&&b!=null?`<span class="badge ${k==='issues'?'bad':k==='profile'?'warn':''}">${b}</span>`:''})).join('')}</div>`}).join('')}
-   ${cap(T('App','التطبيق'))}<div class="list m">${li({i:'globe',t:T('Language','اللغة'),s:isAr()?'العربية':'English',r:langSw()})}${li({i:'cloud',t:T('Backup & data','النسخ الاحتياطي والبيانات'),s:S.bills.some(b=>b.off)?T('Bills waiting to sync','فواتير بانتظار المزامنة'):T('Everything is backed up','كل شيء محفوظ'),a:'nav',v:'backup'})}${li({i:'play',t:T('Demo mode','الوضع التجريبي'),s:T('Sample orders, nothing is real','طلبات تجريبية، لا شيء حقيقي'),r:tog(S.demo,'demotog','',T('Demo mode','الوضع التجريبي'))})}${S.demo?li({i:'undo',t:T('Reset demo data','إعادة البيانات التجريبية'),a:'demoreset'}):''}<button class="li" data-a="logout"><span class="lic r">${ic('logout',16)}</span><span class="grow t" style="color:var(--bad)">${T('Log out','تسجيل الخروج')}</span></button></div>
-   ${cap(T('Prototype only','للنموذج فقط'))}<div class="list m">${li({i:'store',t:T('Business type','نوع النشاط'),a:'catpick',r:`<span class="badge">${L(cat(S.cat).n)}</span>`})}${li({i:S.online?'wifi':'wifioff',t:T('Connection','الاتصال'),s:T('Try offline billing','جرّب الفوترة دون اتصال'),r:netChip()})}</div>
+   ${G.map(([h,items])=>{items=items.filter(Boolean);return items.length?`${cap(h)}<div class="tg">${items.map(tile).join('')}</div>`:''}).join('')}
+   <button class="btn line" style="margin:22px 16px 0;width:calc(100% - 32px);color:var(--bad)" data-a="logout">${ic('logout',17)} ${T('Log out','تسجيل الخروج')}</button>
    <p class="foot-note">Pikago Business · ${T('prototype','نموذج تجريبي')} v5</p><div class="tabpad"></div></div></div>`}
 };
+A.demotile=()=>{S.demo=!S.demo;updDemo();rerenderKeep(topE());toast(S.demo?T('Demo mode on','تم تشغيل الوضع التجريبي'):T('Demo mode off','تم إيقاف الوضع التجريبي'),'bolt')};
+A.nettile=()=>{A.net();const e=topE();if(e&&e.name==='more')rerenderKeep(e)};
 A.logout=()=>{S.signed=false;S.role='owner';closeAlert();clearTimeout(autoT);reset('welcome',{},{slow:1});renderSide()};
 A.catpick=()=>openSheet(`${shd(T('Business type','نوع النشاط'),T('Prototype: see how the app changes for each launch category.','نموذج تجريبي: شاهد كيف يتغير التطبيق لكل فئة.'))}<div class="list">${CATS.map(c=>`<button class="li" data-a="setcat" data-v="${c.id}"><span class="lic">${ic(c.id==='rest'?'table':c.id==='baqala'?'bag':SVC[c.id]?'cal':'box',16)}</span><span class="grow"><span class="t">${L(c.n)}</span><div class="s">${L(BIZ[c.id].n)}${catOn(c.id)?'':' · '+T('Not launched yet','لم تُطلق بعد')}</div></span>${S.cat===c.id?`<span style="color:var(--y3)">${ic('check',18)}</span>`:''}</button>`).join('')}</div>`);
 A.setcat=(el,v)=>{closeSheet(true);closeAlert();setCat(v)};
