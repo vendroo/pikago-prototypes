@@ -8459,17 +8459,6 @@ strong {
   font-size: 11px;
   font-weight: 600;
 }
-.vav {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--y1);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  font: 700 14px var(--fd);
-  flex: none;
-}
 .vib {
   width: 40px;
   height: 40px;
@@ -8869,30 +8858,6 @@ strong {
   gap: 5px;
   flex: none;
 }
-.vdk .vm3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.vdk .vm3 > div {
-  background: rgba(255, 255, 255, 0.07);
-  border-radius: 14px;
-  padding: 10px;
-  min-width: 0;
-}
-.vdk .vm3 b {
-  display: block;
-  font: 700 15px var(--fd);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.vdk .vm3 span {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.62);
-  line-height: 1.3;
-  display: block;
-}
 .vfbt {
   display: flex;
   gap: 8px;
@@ -8978,206 +8943,318 @@ strong {
   color: var(--y3);
   flex: none;
 }
-/* profile: feature cards and grouped icon grids (same pattern as Business More) */
-.mduo {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.mfeat {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 14px;
-  border-radius: 20px;
+/* profile: profile card, search, "Needs you" tiles, area cards (same pattern as Business More) */
+.bst {
   background: #fff;
+  border-radius: 20px;
   box-shadow: var(--sh1);
-  text-align: start;
-  min-width: 0;
-  transition: transform 0.15s var(--ease);
+  overflow: hidden;
 }
-.mfeat:active,
-.mg:active .mgi,
-.mhelp:active {
-  transform: scale(0.95);
+.bsh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px;
 }
-.mfeat .mgi {
-  margin-bottom: 10px;
+.bsl {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--y1);
+  display: grid;
+  place-items: center;
+  font: 700 17px/1 var(--fd);
+  flex: none;
 }
-.mfeat small {
-  font-size: 12px;
+.bsh b {
+  display: block;
+  font: 700 18px/1.2 var(--fd);
+  letter-spacing: -0.01em;
+}
+.bsh small {
+  display: block;
+  font-size: 13px;
   color: var(--ink3);
   font-weight: 500;
+  margin-top: 3px;
 }
-.mfeat b {
-  font: 700 18px/1.2 var(--fd);
-  letter-spacing: -0.02em;
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.mfeat em {
-  font-style: normal;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--y3);
+.bss {
   display: flex;
   align-items: center;
-  gap: 4px;
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.mfeat.lm {
-  background: var(--y1);
-}
-.mfeat.lm .mgi {
-  background: rgba(18, 18, 17, 0.1);
-}
-.mfeat.lm small,
-.mfeat.lm em {
-  color: rgba(18, 18, 17, 0.66);
-}
-.mcard {
-  padding: 14px 6px 8px;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: var(--sh1);
-}
-.mcard h3 {
-  margin: 0 10px 10px;
-  font-size: 13px;
-  font-weight: 600;
+  gap: 10px;
+  width: calc(100% - 32px);
+  margin: 0 16px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--soft);
+  text-align: start;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--ink2);
 }
-.mgr {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  row-gap: 6px;
+.bss b {
+  font-weight: 700;
+  color: var(--ink);
 }
-.mg {
+.bsc {
+  color: var(--y3);
+  font-size: 13px;
+  font-weight: 600;
+}
+.bsa {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-top: 12px;
+  border-top: 0.5px solid rgba(18, 18, 17, 0.12);
+}
+.bsa button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 4px 2px 6px;
+  gap: 6px;
+  padding: 13px 2px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
   min-width: 0;
-  animation: rise 0.4s var(--ease) both;
-  animation-delay: calc(var(--j) * 30ms);
+  overflow-wrap: anywhere;
+  text-align: center;
 }
-.mgi {
+.bsa button + button {
+  border-inline-start: 0.5px solid rgba(18, 18, 17, 0.12);
+}
+.bsa button:active,
+.bss:active,
+.ar:active {
+  background: var(--soft2);
+}
+.bai {
+  display: grid;
+  place-items: center;
+  height: 22px;
+}
+.agh {
+  margin: 0 4px 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink3);
+}
+.ag {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--sh1);
+  overflow: hidden;
+}
+.ar {
   position: relative;
-  width: 46px;
-  height: 46px;
-  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  padding: 9px 14px;
+  text-align: start;
+}
+.ar + .ar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 56px 0;
+  height: 0.5px;
+  background: rgba(18, 18, 17, 0.12);
+}
+.ari {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
   background: var(--soft);
   color: var(--ink);
   display: grid;
   place-items: center;
   flex: none;
-  transition: transform 0.2s var(--spring);
 }
-.mgi.k {
-  background: var(--ink);
-  color: var(--y1);
+.art {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
 }
-.mgb {
-  position: absolute;
-  top: -5px;
-  inset-inline-end: -6px;
-  min-width: 19px;
-  height: 19px;
-  padding: 0 5px;
+.arv {
+  font-size: 14px;
+  color: var(--ink3);
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+}
+.ar .chev {
+  color: #c4c0b8;
+  flex: none;
+}
+.mbd {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
   border-radius: 10px;
   background: var(--y1);
   color: var(--ink);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  border: 2px solid #fff;
+  flex: none;
 }
-.mgl {
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 1.25;
-  text-align: center;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-.mhelp {
+.atstrip {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 14px;
-  border-radius: 20px;
-  background: var(--ysoft);
+  gap: 10px;
+  overflow-x: auto;
+  margin-inline: -16px;
+  padding: 2px 16px 6px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+}
+.atstrip::-webkit-scrollbar {
+  display: none;
+}
+.att {
+  flex: 0 0 128px;
+  min-height: 100px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--sh1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
   text-align: start;
+  scroll-snap-align: start;
+  animation: rise 0.45s var(--ease) both;
   transition: transform 0.15s var(--ease);
 }
-.mhelp .mgi {
-  background: var(--y1);
+.att:active {
+  transform: scale(0.97);
 }
-.mhelp b {
-  display: block;
-  font-size: 14px;
+.att .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.att .ai {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--ink);
+}
+.att .ai.k {
+  background: var(--ink);
+  color: var(--y1);
+}
+.att .t {
+  font-size: 13px;
   font-weight: 600;
+  line-height: 1.3;
 }
-.mhelp small {
+.atn {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+.atn.k {
+  background: var(--ink);
+  color: var(--y1);
+}
+.cgrid {
+  columns: 2;
+  column-gap: 10px;
+  margin-bottom: -10px;
+}
+.cgrid > .ccard {
+  break-inside: avoid;
+  margin-bottom: 10px;
   display: block;
-  font-size: 12px;
-  color: var(--ink2);
-  margin-top: 2px;
 }
-.mout {
-  height: 48px;
+.ccard {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--sh1);
+  padding: 14px 14px 8px;
+}
+.cch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.cch b {
+  font: 600 15px/1.2 var(--fd);
+}
+.cci {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--y1);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.clk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 0;
+  font-size: 13.5px;
+  color: var(--ink2);
+  font-weight: 500;
+  text-align: start;
+  border-top: 0.5px solid rgba(18, 18, 17, 0.08);
+}
+.clk:active {
+  color: var(--ink);
+}
+.clv {
+  font-size: 12.5px;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+.mdt {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--y2);
+  flex: none;
+}
+.alog {
+  display: block;
+  width: 100%;
+  height: 50px;
   border-radius: 16px;
   background: #fff;
   box-shadow: var(--sh1);
   color: var(--bad);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
 }
-.vmp {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.vmp .vav {
-  width: 56px;
-  height: 56px;
-  font-size: 18px;
-}
-.vmp .n {
-  font: 700 17px/1.25 var(--fd);
-  letter-spacing: -0.02em;
-}
-.vmp .r {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.7);
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-.vmp .pl {
-  height: 22px;
-  padding: 0 9px;
-  border-radius: 11px;
-  background: rgba(171, 213, 7, 0.18);
-  color: var(--y1);
-  font-size: 11.5px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  letter-spacing: 0.04em;
-  margin-top: 6px;
+.alog:active {
+  background: var(--soft);
 }
 .vsr {
   display: flex;
@@ -11744,7 +11821,7 @@ strong {
   </div>
 </div>
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v3691d263af';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v6fa3b66079';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    DATA (sample Qatar data, prototype only)
    ========================================================= */
@@ -13809,22 +13886,40 @@ A.tugo=el=>{const e=topE(),p=e.p,er=e.el.querySelector('#tuerr');const bad=!S.tp
     toast(t('topupDone'),'wallet');e.p.from=from},1400)};
 A.tudone=()=>{const from=topE().p.from;pop();setTimeout(()=>{const w=topE();if(w.name!=='wallet')return;rerenderKeep(w);const wb=w.el.querySelector('#wb');if(wb){animNum(wb,from,S.wallet);wb.classList.add('bump')}},420)};
 /* ---- Profile (dark "me" card + 2-up tiles + grouped settings) ---- */
-function profileHTML(){const u=S.user;
- /* grid tile: [action, value, icon, label, count badge] */
- const tile=([a,v,i,l,n],j)=>`<button class="mg" style="--j:${j}" data-a="${a}" ${v?`data-v="${v}"`:''}><span class="mgi">${ic(i,21)}${n?`<span class="mgb num">${n}</span>`:''}</span><span class="mgl">${L(l)}</span></button>`;
- const card=(h,items,i)=>`<section class="mcard" style="--i:${i}"><h3>${L(h)}</h3><div class="mgr">${items.map(tile).join('')}</div></section>`;
+/* Profile: profile card with saved shortcuts, search, "Needs you" tiles, then area cards (same layout as the Business More page) */
+function pfData(){const u=S.user,live=S.active&&!S.active.done?1:0;
+ const rate=S.orders.filter(x=>!x.st&&!x.live&&ordOpen(x)&&!x.rating).length,bk=S.books.filter(b=>b.up).length,tk=TICKETS.filter(k=>k.st<2).length,un=unreadN();
+ const R=(i,l,a,v,val,b)=>({i,t:L(l),a,v:v||'',val:val||'',b:b||0});
+ return [
+  ['saved',L(['Saved for faster checkout','محفوظ لطلب أسرع']),'heart',[R('pin',['Addresses','العناوين'],'addr','',L([ADDR.length+' saved',ADDR.length+' محفوظة'])),R('card',['Payment','الدفع'],'go','paym'),R('heart',['Favourites','المفضلة'],'go','favs',S.favs.size?String(S.favs.size):''),R('car',['My cars','سياراتي'],'go','cars')]],
+  ['ord',L(['Orders','الطلبات']),'receipt',u?[live?R('bike',['Live order','الطلب الجاري'],'go','track','',1):null,R('receipt',['Past orders','الطلبات السابقة'],'pord','1','',rate),R('cal',['Bookings','الحجوزات'],'pord','2','',bk),R('chat',['Support requests','طلبات الدعم'],'go','tickets','',tk)]:[]],
+  ['money',L(['Wallet','المحفظة']),'wallet',u?[R('wallet',['Balance','الرصيد'],'tab','wallet',money(S.wallet)),R('plus',['Top up','شحن الرصيد'],'topup'),R('star',['Points','النقاط'],'tab','wallet',S.points.toLocaleString('en')),R('gift',['Invite friends','ادعُ أصدقاءك'],'share','',money(15))]:[]],
+  ['app',L(['Help & app','المساعدة والتطبيق']),'headset',[R('headset',['Help & support','المساعدة والدعم'],'support'),R('bell',['Notifications','الإشعارات'],'notifs','','',un),R('globe',['Language','اللغة'],'langmenu','',isAr()?'العربية':'English')]]
+ ].map(([id,h,i,rows])=>[id,h,i,rows.filter(Boolean)]).filter(g=>g[3].length)}
+/* tiles that need the customer: live order, orders to rate, upcoming bookings, open support requests */
+function pfAttn(){if(!S.user)return [];const live=S.active&&!S.active.done;const rate=S.orders.filter(x=>!x.st&&!x.live&&ordOpen(x)&&!x.rating).length,bk=S.books.filter(b=>b.up).length,tk=TICKETS.filter(k=>k.st<2).length;
+ return [live?{i:'bike',t:L(['Live order','الطلب الجاري']),n:1,a:'go',v:'track',k:1}:null,rate?{i:'star',t:L(['Rate your order','قيّم طلبك']),n:rate,a:'pord',v:'1'}:null,bk?{i:'cal',t:L(['Upcoming bookings','حجوزات قادمة']),n:bk,a:'pord',v:'2'}:null,tk?{i:'chat',t:L(['Support replies','ردود الدعم']),n:tk,a:'go',v:'tickets'}:null].filter(Boolean)}
+const pfRow=x=>`<button class="ar" data-a="${x.a}" ${x.v?`data-v="${x.v}"`:''}><span class="ari">${ic(x.i,17)}</span><span class="art">${x.t}</span>${x.val?`<span class="arv">${x.val}</span>`:''}${x.b?`<span class="mbd">${x.b}</span>`:''}${ic('right',16,'chev flipx')}</button>`;
+function pfBody(G,q){
+ if(q){const hits=G.flatMap(g=>g[3]).filter(x=>(x.t+' '+x.val).toLowerCase().includes(q));return hits.length?`<div class="ag">${hits.map(pfRow).join('')}</div>`:`<p class="small muted" style="text-align:center;margin:18px 0">${L(['Nothing found','لا نتائج'])}</p>`}
+ const at=pfAttn();
+ return `${at.length?`<div><h4 class="agh">${L(['Needs you','يحتاجك'])}</h4><div class="atstrip">${at.map((x,j)=>`<button class="att" style="animation-delay:${j*40}ms" data-a="${x.a}" data-v="${x.v}" aria-label="${x.t}, ${x.n}"><span class="top"><span class="ai${x.k?' k':''}">${ic(x.i,17)}</span><b class="atn${x.k?' k':''} num">${x.n}</b></span><span class="t">${x.t}</span></button>`).join('')}</div></div>`:''}
+  <div class="cgrid">${G.filter(g=>g[0]!=='saved').map(([id,h,i,rows])=>`<section class="ccard"><div class="cch"><span class="cci">${ic(i,17)}</span><b>${h}</b></div>${rows.map(x=>`<button class="clk" data-a="${x.a}" ${x.v?`data-v="${x.v}"`:''}><span>${x.t}</span>${x.b?`<span class="mdt"></span>`:x.val&&x.a!=='go'?`<span class="clv">${x.val}</span>`:''}</button>`).join('')}</section>`).join('')}</div>
+  <div><h4 class="agh">${L(['Prototype only','للنموذج فقط'])}</h4><div class="ag">${pfRow({i:'grid',t:L(['Screens','الشاشات']),a:'protojump',v:'',val:'',b:0})}</div></div>`}
+function profileHTML(){const u=S.user,G=pfData(),q=(S.pfQ||'').trim().toLowerCase();
+ const sc=G[0][3];
  return `<div class="vfh"><div class="fht"><span>${L(['Account','الحساب'])}</span><h1>${t('profile')}</h1></div><button class="vbell" data-a="notifs" aria-label="${t('notifs')}">${ic('bell',18)}${unreadN()?'<i class="vbd"></i>':''}</button></div>
  <div class="scroll"><div class="vbody stg">
-  <div class="vdk" style="--i:0"><div class="vmp"><span class="vav">${u?'HM':ic('user',26)}</span><div class="grow" style="min-width:0"><div class="n">${u?esc(u.name):t('guestUser')}</div><div class="r">${u?esc(u.phone):''}</div>${u?`<span class="pl">${t('silver')}</span>`:`<div class="r" style="direction:inherit">${t('guestS')}</div>`}</div></div>
-   ${u?`<div class="vm3">${[[S.orders.length+20,'sOrders'],[S.points.toLocaleString('en'),'points'],[money(186),'sSaved']].map(([v,k])=>`<div><b class="num">${v}</b><span>${t(k)}</span></div>`).join('')}</div>`:`<button class="vfb y" data-a="tologin">${t('login')}</button>`}</div>
-  ${u?`<div class="mduo" style="--i:1"><button class="mfeat" data-a="topup"><span class="mgi">${ic('wallet',19)}</span><small>${t('walletBal')}</small><b class="num">${money(S.wallet)}</b><em>${ic('plus',12,'',2.6)} ${t('topup')}</em></button><button class="mfeat lm" data-a="share"><span class="mgi">${ic('gift',19)}</span><small>${L(['Invite friends, you get','ادعُ أصدقاءك واحصل على'])}</small><b class="num">${money(15)}</b><em dir="ltr">${ic('share',12)} PICK-HAMAD15</em></button></div>`:''}
-  ${card(['Saved for faster checkout','محفوظ لطلب أسرع'],[['addr','','pin',['Addresses','العناوين']],['go','paym','card',['Payment','الدفع']],['go','favs','heart',['Favourites','المفضلة']],['go','cars','car',['My cars','سياراتي']]],2)}
-  <button class="mhelp" style="--i:3" data-a="support"><span class="mgi">${ic('headset',20)}</span><span class="grow"><b>${t('support')}</b><small>${L(['Chat, WhatsApp or call · answers to common questions','محادثة أو واتساب أو اتصال · إجابات الأسئلة الشائعة'])}</small></span>${ic('right',18,'chev flipx')}</button>
-  ${card(['App','التطبيق'],[['langmenu','','globe',isAr()?['العربية','العربية']:['English','English']],['protojump','','grid',['Screens','الشاشات']]],4)}
-  ${u?`<button class="mout" style="--i:5" data-a="logoutA">${ic('logout',17)} ${t('logout')}</button>`:''}
+  <div class="bst" style="--i:0"><div class="bsh"><span class="bsl">${u?'HM':ic('user',22)}</span><span class="grow"><b>${u?esc(u.name):t('guestUser')}</b><small>${u?`<bdi dir="ltr">${esc(u.phone)}</bdi> · ${t('silver')}`:t('guestS')}</small></span></div>
+   ${u?`<button class="bss" data-a="topup"><span class="grow">${t('walletBal')} <b class="num">${money(S.wallet)}</b></span><span class="bsc">${t('topup')}</span></button>`:`<button class="bss" data-a="tologin"><span class="grow">${L(['Log in to see your orders and wallet','سجّل الدخول لرؤية طلباتك ومحفظتك'])}</span><span class="bsc">${t('login')}</span></button>`}
+   <div class="bsa">${sc.map(x=>`<button data-a="${x.a}" ${x.v?`data-v="${x.v}"`:''}><span class="bai">${ic(x.i,20)}</span>${x.t}</button>`).join('')}</div></div>
+  <div class="vsr" style="--i:1"><label class="vsi">${ic('search',18)}<input id="pfq" value="${esc(S.pfQ||'')}" placeholder="${L(['Search settings and help','ابحث في الإعدادات والمساعدة'])}" aria-label="${L(['Search','بحث'])}"></label></div>
+  <div id="pfres" style="--i:2;display:flex;flex-direction:column;gap:18px">${pfBody(G,q)}</div>
+  ${u?`<button class="alog" style="--i:3" data-a="logoutA">${t('logout')}</button>`:''}
   <p class="small muted" style="text-align:center;margin:0">${t('version')}</p>
  </div><div class="tabpad"></div></div>`}
-SCR.profile={tab:1,r:()=>profileHTML(),m:el=>placeKnobs(el)};
+A.pord=(el,v)=>{S.vot=+v;reset('orders')};
+SCR.profile={tab:1,r:()=>profileHTML(),m:el=>{placeKnobs(el);const q=el.querySelector('#pfq');q&&q.addEventListener('input',()=>{S.pfQ=q.value;el.querySelector('#pfres').innerHTML=pfBody(pfData(),q.value.trim().toLowerCase())})}};
 A.notif=el=>{S.notif=!S.notif;el.classList.toggle('on',S.notif);el.setAttribute('aria-checked',S.notif?'true':'false');toast(t(S.notif?'notifOn':'notifOff'),'bell')};
 /* Help and support: help centre with search, topics and FAQs, order help with refund requests, support tickets with a reply thread, and contact by chat, WhatsApp or phone. */
 const HTOP=[['orders','bag',['Orders & delivery','الطلبات والتوصيل']],['pay','card',['Payments & refunds','الدفع والاسترداد']],['drive','car',['Drive-thru','الطلب من السيارة']],['book','cal',['Table bookings','حجز الطاولات']],['acct','user',['Account & login','الحساب والدخول']],['offers','tag',['Offers & wallet','العروض والمحفظة']]];
