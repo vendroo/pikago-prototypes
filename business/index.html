@@ -1247,8 +1247,8 @@ const role=k=>ROLES.find(r=>r[0]===k);
 const roleN=k=>{if(k==='provider')return({clinic:T('Doctor','الطبيب'),salon:T('Stylist','المصفف'),pet:T('Vet / groomer','طبيب / مجمّل')})[S.cat]||T('Provider','مقدم الخدمة');const r=role(k);return T(r[1],r[2])};
 const provs=()=>STAFF.filter(s=>s.r==='provider'&&s.cat===S.cat);
 /* roles that exist for this business type (Doctor/Stylist only in service businesses; waiter, kitchen and driver only in shops and restaurants) */
-const roleFits=k=>k==='provider'?isSvc():!(isSvc()&&['waiter','driver','kitchen'].includes(k));
-const roleOk=k=>k==='provider'?isSvc():isSvc()&&(k==='waiter'||k==='driver'||k==='kitchen')?false:k==='waiter'?st().modes.dine:k==='driver'?!!st().modes.delivery:true;
+const roleFits=k=>k==='provider'?isSvc():k==='kitchen'?S.cat==='rest':!(isSvc()&&['waiter','driver'].includes(k));
+const roleOk=k=>k==='provider'?isSvc():k==='kitchen'?S.cat==='rest':isSvc()&&(k==='waiter'||k==='driver'||k==='kitchen')?false:k==='waiter'?st().modes.dine:k==='driver'?!!st().modes.delivery:true;
 
 /* ---------- orders ---------- */
 function mkOrder(o){
@@ -1795,10 +1795,6 @@ SCR.splash={lightbar:0,
   r:()=>`<div class="splash"><div class="mark">${logoMark(200,{anim:1})}</div><div class="wm" aria-label="pikago">${'pikago'.split('').map((c,i)=>`<span style="animation-delay:${.9+i*.05}s">${c}</span>`).join('')}</div><span class="bizbadge">BUSINESS</span><p class="sub" style="font-weight:600;color:rgba(18,18,17,.65);animation:rise .6s 1.45s both">${T('Run your whole business from one app','أدر عملك كله من تطبيق واحد')}</p></div>`,
   m:el=>later(el,()=>reset('welcome',{},{slow:1}),2900)
 };
-const WEL=[
- [['Orders, tables and billing in one place','الطلبات والطاولات والفوترة في مكان واحد'],['Accept orders, run the floor, take bookings and print KOTs from your phone or tablet.','اقبل الطلبات وأدر الصالة واستقبل الحجوزات واطبع تذاكر المطبخ من جوالك أو التابلت.']],
- [['Ask your Assistant anything','اسأل مساعدك أي شيء'],['Sales, top items, stock, reviews and staff. Answers in seconds, with charts.','المبيعات والأصناف الأكثر طلباً والمخزون والتقييمات والموظفين. إجابات خلال ثوانٍ مع رسوم.']],
- [['Reach thousands of customers in Qatar','اوصل لآلاف العملاء في قطر'],['Pay only 10% commission on orders you get through Pikago. Counter sales are free.','ادفع فقط عمولة 10% على طلبات بيكاغو. مبيعات الكاونتر مجانية.']]];
 SCR.welcome={dark:1,
   r:()=>`<div class="lhero" style="padding-bottom:110px;flex:1;display:flex;flex-direction:column"><div class="row" style="justify-content:space-between">${logo(36)}${langSw()}</div>
    <div class="wel-ill" style="margin-block:auto"><div class="wel-ph">${logoMark(104)}</div>
@@ -1807,13 +1803,11 @@ SCR.welcome={dark:1,
     <div class="floatcard" style="bottom:4%;inset-inline-start:18px;animation-delay:-3.5s"><i style="background:var(--soft);color:var(--ink)">${ic('cal',16)}</i><span>${T('Table for 6','طاولة لـ 6')} · 8:30</span></div>
     <div class="floatcard k" style="bottom:14%;inset-inline-end:0;animation-delay:-.4s"><i style="background:var(--y1);color:var(--ink)">${ic('spark',16)}</i>${T('Ask Assistant','اسأل المساعد')}</div>
    </div></div>
-   <div class="card lcard" style="margin-top:-86px;color:var(--ink)"><div id="wtxt" style="min-height:108px">${welTxt(0)}</div><div class="dots3" id="wdots" style="margin:4px 0 18px">${WEL.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+   <div class="card lcard" style="margin-top:-86px;color:var(--ink)"><h1 class="h1">${T('Run your whole business from one app','أدر عملك كله من تطبيق واحد')}</h1><p class="sub" style="margin:8px 0 18px;font-size:14px">${T('Orders, tables, billing and your Assistant in one place. Pay commission only on Pikago orders. Counter sales are free.','الطلبات والطاولات والفوترة ومساعدك في مكان واحد. العمولة فقط على طلبات بيكاغو. مبيعات الكاونتر مجانية.')}</p>
     <button class="btn ink" data-a="register">${T('Register your business','سجّل نشاطك التجاري')}<span class="y">${ic('right',18,'flipx')}</span></button>
     <button class="btn line" style="margin-top:8px" data-a="signin">${T('I already have an account','لدي حساب بالفعل')}</button></div>
    <p class="foot-note" style="color:var(--stagemuted)">${T('By continuing you accept the Pikago Partner Terms.','بالمتابعة توافق على شروط شركاء بيكاغو.')}</p>`,
-  m:el=>{let i=0;every(el,()=>{i=(i+1)%WEL.length;const w=el.querySelector('#wtxt');w.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px)'}],{duration:220,fill:'forwards'}).onfinish=()=>{w.innerHTML=welTxt(i);w.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:EASE,fill:'forwards'})};el.querySelectorAll('#wdots i').forEach((d,j)=>d.classList.toggle('on',j===i))},3400)}
 };
-function welTxt(i){return `<h1 class="h1">${L(WEL[i][0])}</h1><p class="sub" style="margin-top:8px;font-size:14px">${L(WEL[i][1])}</p>`}
 A.register=()=>{S.existing=false;push('login')};
 A.signin=()=>{S.existing=true;push('login')};
 const GCC=[['QA','Qatar','قطر','+974',8],['SA','Saudi Arabia','السعودية','+966',9],['AE','UAE','الإمارات','+971',9],['KW','Kuwait','الكويت','+965',8],['BH','Bahrain','البحرين','+973',8],['OM','Oman','عُمان','+968',8]];
@@ -1982,11 +1976,11 @@ function quickActions(){
   const q=isSvc()?[['pos','calc',T('New bill','فاتورة جديدة'),'y'],['orders','cal',T('Appointments','المواعيد'),'k'],['staff','users',T('Team','الفريق')],['shift','clock',T('Shift','الوردية')],
    ['menu','book',T('Services','الخدمات')],['offers','percent',T('Offers','العروض')],['store','store',T('Store','المتجر')],['reviews','star',T('Reviews','التقييمات')]]:[['pos','calc',T('New bill','فاتورة جديدة'),'y'],
    c==='rest'&&m.dine?['tables','table',T('Tables','الطاولات'),'k']:['orders','receipt',T('Orders','الطلبات'),'k'],
-   c==='rest'&&m.dine?['resv','cal',T('Bookings','الحجوزات')]:['kds','chef',c==='rest'?T('Kitchen','المطبخ'):T('Packing','التجهيز')],
+   c==='rest'&&m.dine?['resv','cal',T('Bookings','الحجوزات')]:c==='rest'?['kds','chef',T('Kitchen','المطبخ')]:['shift','clock',T('Shift','الوردية')],
    c==='rest'&&m.dine?['kds','chef',T('Kitchen','المطبخ')]:m.delivery?['delivery','truck',T('Delivery','التوصيل')]:['shift','clock',T('Shift','الوردية')],
    ['menu','book',c==='baqala'?T('Catalogue','الكتالوج'):T('Menu','القائمة')],['offers','percent',T('Offers','العروض')],['store','store',T('Store','المتجر')],
    c==='rest'&&m.dine?['qrcodes','qr',T('Table QR','QR الطاولة')]:['reviews','star',T('Reviews','التقييمات')]];
-  const tb=tabsFor().map(t=>t[0]);const qq=q.filter(x=>!tb.includes(x[0])).slice(0,6);
+  const tb=tabsFor().map(t=>t[0]);const qq=q.filter((x,i)=>!tb.includes(x[0])&&q.findIndex(y=>y[0]===x[0])===i).slice(0,6);
   return `<div class="qa fade stg">${qq.map(([k,i,l,cl],j)=>`<button style="--i:${j}" data-a="nav" data-v="${k}"><span class="qi ${cl||''}">${ic(i,22)}${k==='orders'&&newCount()?`<span class="cnt">${newCount()}</span>`:''}</span>${l}</button>`).join('')}</div>`;
 }
 function attnCards(){
@@ -2489,11 +2483,11 @@ function posResv(){if(!S.pos.table)return null;const tb=tbl(S.pos.table);return 
 const posBday=()=>{const r=posResv();return r&&r.bday&&S.bday[r.bday.p]?S.bday[r.bday.p]:null};
 const posPaid=()=>{const r=posResv();return r&&r.pay==='now'?resvSub(r):0};
 /* ---- billing settings, bill history, refunds, holds, owner PIN ---- */
-const bsetDef=()=>({depPct:20,cr:own().cr,country:'qa',tax:false,taxPct:5,incl:true,taxNo:'',rcLang:'both',taxCat:{},foot:['Thank you for visiting. See you soon.','شكراً لزيارتكم. نراكم قريباً.'],svcOn:false,svc:10,cash:true,card:true,qr:true,maxDisc:20,pinOn:true,pin:'1234',rate:true,autoPrint:true,paper:'80',credit:false,adv:{cust:false,loy:false,store:false,sup:false,tpl:false,shifts:false,waste:false,taxrep:false,tip:false,dep:false,pkg:false},retDays:S.cat==='rest'?1:7,
+const bsetDef=()=>({depPct:20,cr:own().cr,country:'qa',tax:false,taxPct:5,incl:true,taxNo:'',rcLang:'both',taxCat:{},foot:['Thank you for visiting. See you soon.','شكراً لزيارتكم. نراكم قريباً.'],svcOn:false,svc:10,cash:true,card:true,qr:true,maxDisc:20,pinOn:true,pin:'1234',rate:true,autoPrint:true,paper:'80',credit:false,adv:{cust:false,loy:false,sup:false,tpl:false,shifts:false,waste:false,taxrep:false,tip:false,dep:false,pkg:false},retDays:S.cat==='rest'?1:7,
   retCat:S.cat==='fresh'?{fish:0,chicken:0}:S.cat==='baqala'?{fresh:1}:{},rsn:RFR.map(r=>[r[0],r[1]]),retM:{credit:false,store:false},retPin:true,retLimit:0,retRestock:S.cat!=='rest',retCond:true,cnP:'CN-',cnN:4001,cnPrint:true,
   loy:{on:false,earn:1,val:.05,min:100,maxPct:50,exp:12},tpl:'classic'});
-const adv=k=>!!(S.bset.adv&&S.bset.adv[k]);
-function advSync(){const B=S.bset;B.credit=adv('cust');B.retM.credit=adv('cust');B.retM.store=adv('store');B.loy.on=adv('loy')}
+const adv=k=>k!=='store'&&!!(S.bset.adv&&S.bset.adv[k]);
+function advSync(){const B=S.bset;B.credit=adv('cust');B.retM.credit=adv('cust');B.retM.store=false;B.loy.on=adv('loy')}
 const r2=n=>{const f=CURR.d===3?1000:100;return Math.round(n*f)/f};
 const posSvc=()=>S.pos.table&&S.bset.svcOn?r2((posSub()-posDisc())*S.bset.svc/100):0;
 const posTip=()=>adv('tip')&&S.pos.tip?r2((posSub()-posDisc())*S.pos.tip/100):0;
@@ -2518,7 +2512,7 @@ const shNet=()=>{const s=S.shift;return r2(s.cashSales+s.cardSales+s.credit+(s.s
 function shiftAdd(b,sg=1){const s=S.shift;s.n+=sg;s.disc=r2(s.disc+sg*b.disc);b.pays.forEach(p=>{if(p.m==='cash')s.cashSales=r2(s.cashSales+sg*p.a);else if(p.m==='credit')s.credit=r2(s.credit+sg*p.a);else if(p.m==='store')s.sc=r2((s.sc||0)+sg*p.a);else s.cardSales=r2(s.cardSales+sg*p.a)})}
 function rfApply(b,ps){if(b.ord&&b.pay!=='cash')return;ps.forEach(x=>{const s=S.shift,c=b.cust?cust(b.cust):null;
   if(x.m==='cash')s.refCash=r2(s.refCash+x.a);
-  else if(x.m==='credit'){s.refCredit=r2(s.refCredit+x.a);if(c){const take=Math.min(c.bal,x.a);c.bal=r2(c.bal-take);if(x.a>take)c.sc=r2((c.sc||0)+x.a-take);c.log.unshift({k:'ref',a:x.a,t:Date.now(),no:b.no})}}
+  else if(x.m==='credit'){s.refCredit=r2(s.refCredit+x.a);if(c){c.bal=r2(c.bal-x.a);c.log.unshift({k:'ref',a:x.a,t:Date.now(),no:b.no})}}
   else if(x.m==='store'){s.refSc=r2((s.refSc||0)+x.a);if(c){c.sc=r2((c.sc||0)+x.a);c.log.unshift({k:'sc',a:x.a,t:Date.now(),no:b.no})}}
   else s.refCard=r2(s.refCard+x.a)})}
 function rfAlloc(b,amt){const left=b.pays.map(p=>({m:p.m,a:p.a}));b.rf.forEach(r=>r.ps.forEach(x0=>(x0.from||[x0]).forEach(x=>{const l=left.find(y=>y.m===x.m);if(l)l.a=r2(l.a-x.a)})));const out=[];let rest=amt;for(const l of left){if(rest<=0)break;const a=Math.min(l.a,rest);if(a>0){out.push({m:l.m,a:r2(a)});rest=r2(rest-a)}}return out}
@@ -2591,7 +2585,7 @@ function payRows(){const M={cash:['cash',T('Cash','نقداً'),'var(--oksoft)',
 function checkoutHTML(){const L2=S.pos.lines;const r=posResv(),bd=posBday(),pd=posPaid(),svc=posSvc(),B=S.bset,tx=B.tax?posTax():0;const sp=S.split?splitAmts():null;const maxd=B.maxDisc;
   return `${shd(T('Bill','الفاتورة')+(S.pos.table?` · ${T('Table','طاولة')} ${S.pos.table}`:''),S.online?T('Counter sale · no Pikago commission','بيع مباشر · بدون عمولة بيكاغو'):T('Offline · syncs when you are back online','غير متصل · تتم المزامنة عند عودة الاتصال'))}
   <div class="card" style="padding:0 14px">${L2.map((l,i)=>{const m=mi(l.id);return `<div class="ci"><span class="cth">${thumb(m)}</span><div class="grow"><b>${L(m.n)}</b><small class="num">${money(m.p)}${kgItem(m)?' / '+T('kg','كجم'):''}</small></div><div class="stepper"><button data-a="pdec" data-v="${i}" aria-label="${T('Less','أقل')}">${ic(l.q>(kgItem(m)?.5:1)?'minus':'trash',15)}</button><b class="num">${fmtQ(l.q)}</b><button data-a="pinc" data-v="${i}" aria-label="${T('More','أكثر')}">${ic('plus',15)}</button></div></div>`}).join('')}</div>
-  ${adv('cust')||adv('loy')||adv('store')?`<label class="flbl" for="cph">${T('Customer (optional)','العميل (اختياري)')}</label>${custRow()}`:`<label class="flbl" for="cph">${T('Customer phone (optional)','جوال العميل (اختياري)')}</label>`}<div class="frow" style="margin-top:8px"><label class="field"><input id="cph" inputmode="tel" dir="ltr" placeholder="+974 5XXX XXXX" value="${esc(S.pos.phone||'')}" aria-label="${T('Customer phone','جوال العميل')}"></label>${S.pos.type==='drive'?`<label class="field"><input id="cpl" dir="ltr" placeholder="${T('Car plate','لوحة السيارة')}" value="${esc(S.pos.plate||'')}" aria-label="${T('Car plate','لوحة السيارة')}"></label>`:''}</div>
+  ${adv('cust')||adv('loy')?`<label class="flbl" for="cph">${T('Customer (optional)','العميل (اختياري)')}</label>${custRow()}`:`<label class="flbl" for="cph">${T('Customer phone (optional)','جوال العميل (اختياري)')}</label>`}<div class="frow" style="margin-top:8px"><label class="field"><input id="cph" inputmode="tel" dir="ltr" placeholder="+974 5XXX XXXX" value="${esc(S.pos.phone||'')}" aria-label="${T('Customer phone','جوال العميل')}"></label>${S.pos.type==='drive'?`<label class="field"><input id="cpl" dir="ltr" placeholder="${T('Car plate','لوحة السيارة')}" value="${esc(S.pos.plate||'')}" aria-label="${T('Car plate','لوحة السيارة')}"></label>`:''}</div>
   ${isSvc()?`<label class="flbl">${roleN('provider')}</label><div class="chips wrap">${provs().map(p=>`<button class="chip ${S.pos.prov&&S.pos.prov[0]===p.n[0]?'on':''}" data-a="pprov" data-v="${STAFF.indexOf(p)}">${L(p.n)}</button>`).join('')}</div>`:''}
   ${loyHTML()}
   <label class="field" style="margin-top:8px"><input id="cnote" maxlength="80" placeholder="${T('Bill note (optional)','ملاحظة على الفاتورة (اختياري)')}" value="${esc(S.pos.note||'')}" aria-label="${T('Bill note','ملاحظة الفاتورة')}"></label>
@@ -2723,7 +2717,7 @@ function rfdHTML(){const d=S.rfd,b=d.b,B=S.bset,c=b.cust?cust(b.cust):null;
   return `${shd(T('Return','إرجاع')+' · '+b.no,T('Pick what comes back and how the customer is repaid.','اختر ما يُرجع وكيف يُعاد المبلغ للعميل.'))}
   <label class="flbl" style="margin-top:0">${T('Items returned','الأصناف المرجعة')}</label><div class="list">${b.lines.map((l,i)=>{const m=mi(l.id),done=b.rfl.includes(i),blk=lineBlock(b,l),on=d.sel.includes(i),off=done||blk;return `<button class="li ${on?'on':''}" data-a="rfl" data-v="${i}" ${off?'disabled style="opacity:.45"':''}><span class="radio ${on?'on':''}"></span><span class="grow"><span class="t">${fmtQ(l.q)} × ${L(m.n)}</span>${off?`<div class="s">${done?T('Already returned','تم إرجاعها'):blk}</div>`:''}</span><b class="num">${money(m.p*l.q)}</b></button>`}).join('')}</div>
   ${B.retCond&&!b.table&&sel.length?`<label class="flbl">${T('Condition','الحالة')}</label><div class="list">${sel.map(i=>{const l=b.lines[i],cv=d.cond[i];return `<div class="li"><span class="grow"><span class="t">${L(mi(l.id).n)}</span></span><span class="row" style="gap:6px"><button class="chip ${cv==='g'?'on':''}" data-a="rfcnd" data-v="${i}|g">${T('Good','سليم')}</button><button class="chip ${cv==='d'?'on':''}" data-a="rfcnd" data-v="${i}|d">${T('Damaged','تالف')}</button></span></div>`}).join('')}</div>`:''}
-  <label class="flbl">${T('Refund to','يُعاد إلى')}</label><div class="list">${tos.map(([k,l,s])=>`<button class="li ${d.to===k?'on':''}" data-a="rfto" data-v="${k}"><span class="radio ${d.to===k?'on':''}"></span><span class="grow"><span class="t">${l}</span><div class="s">${s}</div></span></button>`).join('')}</div>${!c&&(B.retM.credit||B.retM.store)?`<p class="small muted" style="margin:6px 4px 0">${T('Put a customer on the bill to refund to credit or store credit.','أضف عميلاً على الفاتورة للاسترداد إلى الحساب أو رصيد المتجر.')}</p>`:''}
+  <label class="flbl">${T('Refund to','يُعاد إلى')}</label><div class="list">${tos.map(([k,l,s])=>`<button class="li ${d.to===k?'on':''}" data-a="rfto" data-v="${k}"><span class="radio ${d.to===k?'on':''}"></span><span class="grow"><span class="t">${l}</span><div class="s">${s}</div></span></button>`).join('')}</div>${!c&&(B.retM.credit||B.retM.store)?`<p class="small muted" style="margin:6px 4px 0">${T('Put a customer on the bill to refund to their credit account.','أضف عميلاً على الفاتورة للاسترداد إلى حسابه الآجل.')}</p>`:''}
   <label class="flbl">${T('Reason','السبب')}</label><div class="list">${B.rsn.map((r,i)=>`<button class="li ${d.why===i?'on':''}" data-a="rfw" data-v="${i}"><span class="radio ${d.why===i?'on':''}"></span><span class="grow t">${L(r)}</span></button>`).join('')}</div>
   ${b.table?'':`<div class="list" style="margin-top:12px"><div class="li"><span class="grow"><span class="t">${T('Put good items back in stock','إعادة الأصناف السليمة للمخزون')}</span></span>${tog(d.stock,'rfst','',T('Restock','إعادة للمخزون'))}</div></div>`}`}
 const rfdReady=()=>{const d=S.rfd,b=d.b;return d.sel.length>0&&d.why>=0&&(!S.bset.retCond||b.table||d.sel.every(i=>d.cond[i]))&&rfdAmt()>0};
@@ -2789,7 +2783,7 @@ A.bopen=(el,v)=>{const b=S.bills.find(x=>x.no===v);if(b)push('receipt',{bill:b,f
 /* ---------- customers & credit accounts, expenses, returns lookup, billing reports ---------- */
 
 /* ---------- loyalty and store credit helpers ---------- */
-const custSub=c=>(S.bset.credit?T('Credit left','المتاح آجلاً')+' '+money(Math.max(0,creditLeft(c))):c.ph)+(S.bset.loy.on&&c.pts?' · '+fmtN(c.pts)+' '+T('pts','نقطة'):'')+(c.sc?' · '+T('Store credit','رصيد')+' '+money(c.sc):'');
+const custSub=c=>(S.bset.credit?T('Credit left','المتاح آجلاً')+' '+money(Math.max(0,creditLeft(c))):c.ph)+(S.bset.loy.on&&c.pts?' · '+fmtN(c.pts)+' '+T('pts','نقطة'):'');
 function loyHTML(){const B=S.bset.loy,c=cust(S.pos.cust);if(!B.on)return '';
   if(!c)return `<p class="small muted" style="margin:10px 2px 0">${T('Choose a customer to earn and spend loyalty points.','اختر عميلاً ليكسب نقاط الولاء ويصرفها.')}</p>`;
   const mx=ptsMax(),have=c.pts||0,earn=Math.floor(posTot()*B.earn);
@@ -2885,7 +2879,7 @@ SCR.retset={
    return `${topbar(T('Return rules','قواعد الإرجاع'))}<div class="scroll pad"><div class="stg">
    ${cap(T('Counter returns','المرتجعات عند الكاشير'))}<div class="list"><div class="li"><span class="lic">${ic('clock',16)}</span><span class="grow"><span class="t">${T('Return window','مدة الإرجاع')}</span><div class="s">${T('For every item unless set below','لكل الأصناف ما لم يُحدد أدناه')}</div></span>${stepper('rtd','',B.retDays+' '+T('days','أيام'),'rtd')}</div></div>
    <label class="flbl">${T('Window by category','المدة حسب الفئة')}</label><div class="list">${menu.map(([k,en,ar])=>{const v=B.retCat[k]!=null?B.retCat[k]:B.retDays;return `<div class="li"><span class="grow"><span class="t">${T(en,ar)}</span>${B.retCat[k]==null?`<div class="s">${T('Default','الافتراضي')}</div>`:''}</span>${stepper('rtc',k,v?v+' '+T('days','أيام'):T('No returns','لا إرجاع'),'rtc_'+k)}</div>`}).join('')}${li({i:'ban'==='x'?'x':'box',t:T('Items that cannot be returned','أصناف لا تُرجع'),s:T('Fresh and made-to-order items, for example','مثل الأصناف الطازجة والمصنوعة عند الطلب'),a:'rtitems',r:`<span class="badge ${nr?'warn':'gray'}">${nr}</span>`})}</div>
-   ${cap(T('How customers are repaid','كيف يُعاد المبلغ'))}<div class="list">${li({i:'wallet',t:T('Original payment','وسيلة الدفع الأصلية'),s:T('Always available','متاحة دائماً'),r:`<span class="badge ok">${T('On','مفعّل')}</span>`})}${adv('cust')?li({i:'users',t:T('Customer credit account','حساب العميل الآجل'),s:T('Lowers what the customer owes','يخفض ما على العميل'),r:tog(B.retM.credit,'rflag','credit',T('Credit account','الحساب الآجل'))}):''}${adv('store')?li({i:'gift',t:T('Store credit','رصيد المتجر'),s:T('Customer spends it on their next bill','ينفقه العميل في فاتورته القادمة'),r:tog(B.retM.store,'rflag','store',T('Store credit','رصيد المتجر'))}):''}</div>
+   ${cap(T('How customers are repaid','كيف يُعاد المبلغ'))}<div class="list">${li({i:'wallet',t:T('Original payment','وسيلة الدفع الأصلية'),s:T('Always available','متاحة دائماً'),r:`<span class="badge ok">${T('On','مفعّل')}</span>`})}${adv('cust')?li({i:'users',t:T('Customer credit account','حساب العميل الآجل'),s:T('Lowers what the customer owes','يخفض ما على العميل'),r:tog(B.retM.credit,'rflag','credit',T('Credit account','الحساب الآجل'))}):''}</div>
    ${cap(T('Who approves','من يوافق'))}<div class="list">${li({i:'lock',t:T('Owner PIN for cashiers','رمز المالك للكاشير'),s:T('Managers and owners never need it','المدير والمالك لا يحتاجانه'),r:tog(B.retPin,'rflag','pin',T('PIN for returns','رمز للإرجاع'))})}${B.retPin?`<div class="li"><span class="lic">${ic('tag',16)}</span><span class="grow"><span class="t">${T('Cashier can return up to','يرجع الكاشير حتى')}</span><div class="s">${T('Above this the PIN is asked. 0 means always.','فوقه يُطلب الرمز. 0 يعني دائماً.')}</div></span>${stepper('rtl','',money(B.retLimit),'rtl')}</div>`:''}</div>
    ${cap(T('Reasons','الأسباب'))}<div class="list">${B.rsn.map((r,i)=>`<div class="li"><span class="grow t">${L(r)}</span><button class="ib nb" data-a="rsndel" data-v="${i}" aria-label="${T('Delete','حذف')}">${ic('trash',16)}</button></div>`).join('')}<button class="li" data-a="rsnadd"><span class="lic">${ic('plus',16)}</span><span class="grow t">${T('Add a reason','إضافة سبب')}</span></button></div>
    ${cap(T('Stock & damaged items','المخزون والأصناف التالفة'))}<div class="list">${li({i:'box',t:T('Put good items back in stock','إعادة الأصناف السليمة للمخزون'),s:S.cat==='rest'?T('Usually off for cooked food','عادةً متوقف للأكل المطبوخ'):T('Packed items return to the shelf','الأصناف المغلفة تعود للرف'),r:tog(B.retRestock,'rflag','restock',T('Restock','إعادة للمخزون'))})}${li({i:'alert',t:T('Ask the condition of each item','سؤال عن حالة كل صنف'),s:T('Damaged items go to the waste log, not stock','التالف يذهب لسجل الهدر وليس للمخزون'),r:tog(B.retCond,'rflag','cond',T('Ask condition','سؤال الحالة'))})}${li({i:'trash',t:T('Waste log','سجل الهدر'),s:T('Damaged returns this period','المرتجعات التالفة في هذه الفترة'),r:`<b class="num">${S.wst.length} · ${money(wv)}</b>`})}</div>
@@ -3192,7 +3186,6 @@ SCR.bset={
 };
 const ADVL=[['cust','users',['Customers & credit accounts','العملاء والحساب الآجل'],['Regulars pay later, balances and payments','العملاء الدائمون يدفعون لاحقاً مع الأرصدة والدفعات']],
  ['loy','star',['Loyalty points','نقاط الولاء'],['Customers earn and spend points','العملاء يكسبون النقاط وينفقونها']],
- ['store','gift',['Store credit','رصيد المتجر'],['Refund to a balance spent on the next bill','استرداد إلى رصيد يُنفق في الفاتورة القادمة']],
  ['sup','box',['Suppliers & purchases','الموردون والمشتريات'],['Stock in, costs and what you owe','المخزون والتكلفة وما عليك']],
  ['taxrep','percent',['Tax report','تقرير الضريبة'],['Sales tax, returns and net tax to pay','ضريبة المبيعات والمرتجعات وصافي المستحق']],
  ['tpl','file',['Invoice templates','قوالب الفواتير'],['10 designs for A4, A5 and receipts','10 تصاميم لـ A4 وA5 والإيصالات']],
@@ -4015,7 +4008,7 @@ SCR.more={tab:1,
    const G=[
     [T('Store','المتجر'),[can('store')?['store','store',T('Store settings','إعدادات المتجر'),T('Order modes, delivery, location, hours','طرق الطلب والتوصيل والموقع والساعات')]:null,own||r==='kitchen'||r==='cashier'||can('menu')?['menu','book',menuTitle()]:null,own?['profile','file',T('Business profile & documents','ملف النشاط والمستندات'),'',docAttn()||'']:null,own&&setupPct()<100?['setup','gear',T('Business setup','إعداد النشاط'),'',`${setupPct()}%`]:null]],
     [T('Customers','العملاء'),[own?['reviews','star',T('Reviews','التقييمات'),'',S.reviews.filter(x=>!x.reply).length||'']:null,own||r==='cashier'?['issues','alert',T('Refunds & disputes','الاستردادات والاعتراضات'),'',openIssues()||'']:null,can('offers')?['offers','percent',T('Offers','العروض'),'',S.offers.filter(f=>f.on).length||'']:null,can('offers')?['ads','mega',T('Paid ads','الإعلانات المدفوعة')]:null]],
-    [T('Team','الفريق'),[can('staff')?['staff','users',T('Staff & roles','الموظفون والصلاحيات')]:null,own?['branches','branch',T('Branches','الفروع'),'',String(biz().branches.length)]:null,own&&MODES_BY[S.cat].includes('delivery')?['delivery','truck',T('Delivery areas & drivers','مناطق التوصيل والسائقون')]:null,r!=='kitchen'&&r!=='driver'&&!isSvc()?['kds','chef',S.cat==='baqala'||S.cat==='fresh'?T('Packing display','شاشة التجهيز'):T('Kitchen display','شاشة المطبخ')]:null]],
+    [T('Team','الفريق'),[can('staff')?['staff','users',T('Staff & roles','الموظفون والصلاحيات')]:null,own?['branches','branch',T('Branches','الفروع'),'',String(biz().branches.length)]:null,own&&MODES_BY[S.cat].includes('delivery')?['delivery','truck',T('Delivery areas & drivers','مناطق التوصيل والسائقون')]:null,r!=='kitchen'&&r!=='driver'&&S.cat==='rest'?['kds','chef',T('Kitchen display','شاشة المطبخ')]:null]],
     [T('Billing','الفوترة'),[(own||r==='cashier')&&tabsFor().every(t=>t[0]!=='pos')?['pos','calc',T('New bill','فاتورة جديدة')]:null,own||r==='cashier'?['bills','receipt',T('Bills & returns','الفواتير والمرتجعات')]:null,own||r==='cashier'?['shift','clock',T('Shift & cash drawer','الوردية ودرج النقد')]:null,own||r==='cashier'?['exps','wallet',T('Expenses','المصروفات')]:null,own?['bset','sliders',T('Billing settings','إعدادات الفوترة'),T('Receipt, payments, tax, returns, extras','الإيصال والدفع والضريبة والإرجاع والإضافات')]:null]],
     [T('Money','المالية'),[can('sales')?['reports','chart',T('Reports','التقارير')]:null,r==='owner'?['earnings','wallet',T('Earnings & payouts','الأرباح والتحويلات')]:null]],
     [T('Help','المساعدة'),[['help','headset',T('Help & support','المساعدة والدعم'),T('Chat, WhatsApp, call, training','محادثة وواتساب واتصال وتدريب')]]]];
@@ -4338,7 +4331,7 @@ function renderSide(){const sd=document.getElementById('side');sd.dir=isAr()?'rt
   <div class="lbl">${T('Business type','نوع النشاط')}</div><div class="jump">${CATS.map(c=>`<button class="${S.cat===c.id?'on':''}" data-c="${c.id}">${L(c.n)}${catOn(c.id)?'':` · ${T('not launched','لم تُطلق')}`}</button>`).join('')}</div>
   <div class="lbl">${T('View as','العرض كـ')}</div><div class="roles">${ROLES.filter(r=>roleFits(r[0])).map(([k,en,ar,i])=>`<button class="${S.role===k&&S.signed?'on':''}" data-r="${k}" ${roleOk(k)?'':'disabled style="opacity:.35"'}>${ic(i,18)}${roleN(k)}</button>`).join('')}</div>
   <div class="lbl">${T('Device','الجهاز')}</div><button class="devchip ${S.online?'':'off'}" data-n="1"><i></i>${T('Counter phone','جوال الكاونتر')} · ${S.online?T('Online','متصل'):T('Offline','غير متصل')}</button>
-  <div class="lbl">${T('Jump to','انتقل إلى')}</div><div class="jump">${JUMPS.filter(([k])=>!(['tables','resv'].includes(k)&&S.cat!=='rest')&&!(isSvc()&&['tables','resv','kds','driver','alert'].includes(k))).map(([k,en,ar])=>`<button data-j="${k}">${T(en,ar)}</button>`).join('')}</div>`}
+  <div class="lbl">${T('Jump to','انتقل إلى')}</div><div class="jump">${JUMPS.filter(([k])=>!(['tables','resv'].includes(k)&&S.cat!=='rest')&&!(isSvc()&&['tables','resv','kds','driver','alert'].includes(k))&&!(k==='kds'&&S.cat!=='rest')).map(([k,en,ar])=>`<button data-j="${k}">${T(en,ar)}</button>`).join('')}</div>`}
 document.getElementById('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.l)setLang(b.dataset.l);if(b.dataset.c){closeAlert();setCat(b.dataset.c)}if(b.dataset.r){closeAlert();setRole(b.dataset.r)}if(b.dataset.n)A.net();if(b.dataset.j)jump(b.dataset.j)});
 function asOwner(){if(!['owner','manager'].includes(S.role))S.role='owner';S.signed=true}
 function jump(j){closeSheet(true);closeAlert();const N={none:1};
