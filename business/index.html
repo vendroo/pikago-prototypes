@@ -328,6 +328,14 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .bsh b{display:block;font:700 18px/1.2 var(--fd);letter-spacing:-.01em}.bsh small{display:block;font-size:13px;color:var(--ink3);font-weight:500;margin-top:3px}
 .bss{display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:0 16px;padding:11px 12px;border-radius:12px;background:var(--soft);text-align:start;font-size:13.5px;font-weight:600}
 .bsc{color:var(--y3);font-size:13px}
+.bsw{width:100%;text-align:start}
+.bsw:active{background:var(--soft)}
+.bsx{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink2);flex:none}
+.bzl{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--ink);display:grid;place-items:center;font:700 16px/1 var(--fd);flex:none}
+.bzl.on{background:var(--ink);color:var(--y1)}
+.bzk{font-size:12.5px;color:var(--ink2);font-weight:600;white-space:nowrap;text-align:end}
+.bzk small{display:block;font-size:11px;color:var(--ink3);font-weight:500;margin-top:2px}
+.bzh{font-size:12.5px;font-weight:600;color:var(--ink3);margin:16px 2px 8px}
 .bsa{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:12px;border-top:.5px solid rgba(18,18,17,.12)}
 .bsa button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 4px 14px;font-size:12.5px;font-weight:600;color:var(--ink)}
 .bsa button+button{border-inline-start:.5px solid rgba(18,18,17,.12)}.bsa button:active{background:var(--soft)}
@@ -4088,9 +4096,20 @@ const mOut=()=>`<button class="alog" data-a="logout">${T('Log out','تسجيل �
 const mMe=()=>{const r=S.role;return r==='owner'?STAFF[0]:STAFF.find(s=>s.r===r)||STAFF[0]};
 const mHdr=()=>hdr(T('More','المزيد'),'',`<button class="ib" data-a="nav" data-v="notifs" aria-label="${T('Notifications','الإشعارات')}">${ic('bell',20)}${unreadN()?'<span class="dot"></span>':''}</button>`);
 /* More page: store card, search, "Needs you" tiles, then area cards */
+/* businesses owned by the signed-in owner (sample: the three launched ones) */
+const myBiz=()=>CATS.map(c=>c.id).filter(id=>CAT_ON[id]||id===S.cat);
+A.bizpick=()=>{const L2=myBiz();openSheet(`${shd(T('Your businesses','أنشطتك التجارية'),T('Each business has its own orders, menu, team, billing and payouts.','لكل نشاط طلباته وقائمته وفريقه وفواتيره ومدفوعاته.'))}
+  <div class="list">${L2.map(id=>{const b=BIZ[id],on=id===S.cat;return `<button class="li bzr" data-a="setbiz" data-v="${id}"><span class="bzl${on?' on':''}">${esc(L(b.n).trim()[0])}</span><span class="grow"><span class="t">${L(b.n)}</span><div class="s">${L(cat(id).n)} · ${b.branches.length} ${b.branches.length>1?T('branches','فروع'):T('branch','فرع')}</div></span>${on?`<span style="color:var(--y3)">${ic('check',18)}</span>`:`<span class="bzk">${money(KPI[id][0])}<small>${T('today','اليوم')}</small></span>`}</button>`}).join('')}</div>
+  ${biz().branches.length>1?`<div class="bzh">${T('Branch','الفرع')} · ${L(biz().n)}</div><div class="chips">${biz().branches.map((b,i)=>`<button class="chip${i===S.branch?' on':''}" data-a="setbranch" data-v="${i}">${L(b)}</button>`).join('')}</div>`:''}
+  <button class="btn line sm" style="margin-top:14px" data-a="bizadd">${ic('plus',16)} ${T('Add a business','إضافة نشاط')}</button>`)};
+A.setbiz=(el,v)=>{if(v===S.cat){closeSheet();return}closeSheet(true);closeAlert();setCat(v,true);S.signed=true;renderSide();reset('more');toast(T('Switched to ','تم التبديل إلى ')+L(biz().n),'store')};
+A.bizadd=()=>{closeSheet(true);openSheet(`${shd(T('Add a business','إضافة نشاط'),T('Use the same login for another shop. Pikago checks the new documents before it goes live.','استخدم نفس الحساب لمتجر آخر. تراجع بيكاغو المستندات قبل التفعيل.'))}
+  <div class="list">${CATS.filter(c=>CAT_ON[c.id]).map(c=>`<button class="li" data-a="bizreq" data-v="${c.id}"><span class="lic">${ic(c.id==='rest'?'table':c.id==='baqala'?'bag':'box',16)}</span><span class="grow"><span class="t">${L(c.n)}</span></span>${ic('right',16)}</button>`).join('')}</div>`)};
+A.bizreq=(el,v)=>{closeSheet();toast(T('Request sent. Pikago will call you within one working day.','تم إرسال الطلب. ستتصل بك بيكاغو خلال يوم عمل.'),'check')};
 function moreStore(){const s=storeState(),[stT]=statusTxt(),own=S.role==='owner'||S.role==='manager';
   const sc=[can('store')?['store','store',T('Settings','الإعدادات')]:null,['menu','book',isSvc()?T('Services','الخدمات'):T('Menu','القائمة')],can('store')?['hours','clock',T('Hours','الساعات')]:null,own?['profile','file',T('Documents','المستندات'),docAttn()]:null].filter(Boolean);
-  return `<div class="bst"><div class="bsh"><span class="bsl">${esc(L(biz().n).trim()[0]||'P')}</span><span class="grow"><b>${L(biz().n)}</b><small>${L(biz().branches[S.branch])} · ${biz().r}★ (${biz().rc})</small></span></div>
+  const multi=myBiz().length>1&&S.role==='owner',hd=`<span class="bsl">${esc(L(biz().n).trim()[0]||'P')}</span><span class="grow"><b>${L(biz().n)}</b><small>${L(biz().branches[S.branch])} · ${biz().r}★ (${biz().rc})</small></span>`;
+  return `<div class="bst">${multi?`<button class="bsh bsw" data-a="bizpick" aria-label="${T('Switch business','تبديل النشاط')}">${hd}<span class="bsx">${ic('down',16)}</span></button>`:`<div class="bsh">${hd}</div>`}
    ${own||can('store')?`<button class="bss" data-a="statusmenu"><span class="odot ${s==='on'?'':s}"></span><span class="grow">${stT}</span><span class="bsc">${T('Change','تغيير')}</span></button>`:''}
    <div class="bsa">${sc.map(([k,i,l,b])=>`<button data-a="nav" data-v="${k}"><span class="bai">${ic(i,20)}${b?`<span class="mbd warn">${b}</span>`:''}</span>${l}</button>`).join('')}</div></div>`}
 const mAttn=G=>G.flatMap(g=>g[3]).filter(x=>x.b&&x.k!=='notifs');
