@@ -1217,7 +1217,7 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 </div>
 
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v0bf13d72ea';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='va7bd2a8b57';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    PIKAGO BUSINESS · sample Qatar data (prototype only)
    Mirrors the Pikago user app: same stores, order modes, delivery fees, offers, cuisines and birthday packages.
@@ -2127,14 +2127,14 @@ function bandTop(){return `<div class="row" style="gap:10px"><button class="bid 
 function quickActions(){
   const c=S.cat,m=st().modes;
   /* what is used every day; ads and offers only for those who may create them. Settings stay in More */
-  const mk=can('offers'),promo=mk?[['adnew','mega',T('Post ad','إعلان جديد')],['offnew','tag',T('New offer','عرض جديد')]]:[],offs=mk?[['offers','percent',T('Offers','العروض')]]:[],rep=can('sales')?[['reports','chart',T('Reports','التقارير')]]:[];
+  const mk=can('offers'),promo=mk?[['adnew','mega',T('Post ad','إعلان جديد')],['offers','percent',T('Offers','العروض')]]:[],rep=can('sales')?[['reports','chart',T('Reports','التقارير')]]:[];
   const q=isSvc()?[['pos','calc',T('New bill','فاتورة جديدة'),'y'],['orders','cal',T('Appointments','المواعيد'),'k'],['staff','users',T('Team','الفريق')],...promo,['bills','receipt',T('Bills','الفواتير')],['shift','clock',T('Shift','الوردية')],
-   ['menu','book',T('Services','الخدمات')],...offs,['exps','cash',T('Expenses','المصروفات')],...rep]
+   ['menu','book',T('Services','الخدمات')],['exps','cash',T('Expenses','المصروفات')],...rep]
    :[['pos','calc',T('New bill','فاتورة جديدة'),'y'],c==='rest'&&m.dine?['tables','table',T('Tables','الطاولات'),'k']:['orders','receipt',T('Orders','الطلبات'),'k'],
    c==='rest'&&m.dine?['resv','cal',T('Bookings','الحجوزات')]:null,c==='rest'?['kds','chef',T('Kitchen','المطبخ')]:null,...promo,m.delivery?['delivery','truck',T('Delivery','التوصيل')]:null,
-   ['bills','receipt',T('Bills','الفواتير')],['shift','clock',T('Shift','الوردية')],['menu','book',c==='baqala'?T('Catalogue','الكتالوج'):T('Menu','القائمة')],...offs,['exps','cash',T('Expenses','المصروفات')],...rep].filter(Boolean);
+   ['bills','receipt',T('Bills','الفواتير')],['shift','clock',T('Shift','الوردية')],['menu','book',c==='baqala'?T('Catalogue','الكتالوج'):T('Menu','القائمة')],['exps','cash',T('Expenses','المصروفات')],...rep].filter(Boolean);
   const tb=tabsFor().map(t=>t[0]);const qq=q.filter((x,i)=>!tb.includes(x[0])&&q.findIndex(y=>y[0]===x[0])===i);
-  return `<div class="qa fade stg">${qq.map(([k,i,l,cl],j)=>`<button style="--i:${j}" data-a="${k==='adnew'||k==='offnew'?k:'nav'}" data-v="${k}"><span class="qi ${cl||''}">${ic(i,22)}${k==='orders'&&newCount()?`<span class="cnt">${newCount()}</span>`:k==='resv'&&bkPend()?`<span class="cnt">${bkPend()}</span>`:''}</span>${l}</button>`).join('')}</div>`;
+  return `<div class="qa fade stg">${qq.map(([k,i,l,cl],j)=>`<button style="--i:${j}" data-a="${k==='adnew'?k:'nav'}" data-v="${k}"><span class="qi ${cl||''}">${ic(i,22)}${k==='orders'&&newCount()?`<span class="cnt">${newCount()}</span>`:k==='resv'&&bkPend()?`<span class="cnt">${bkPend()}</span>`:''}</span>${l}</button>`).join('')}</div>`;
 }
 const bkPend=()=>(S.resv||[]).filter(r=>r.st==='pending'&&r.day>=0).length;
 function attnCards(){
