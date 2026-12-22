@@ -863,8 +863,22 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .bankc>*{position:relative;z-index:1}
 
 /* offers & ads */
-.ofc{margin:0 16px 12px;overflow:hidden;animation:rise .45s var(--ease) both}
-.ofc .pd{padding:12px 14px 14px}
+.ofint{margin:0 20px 12px}
+.ofr{margin:0 16px 10px;padding:12px 14px 0;animation:rise .45s var(--ease) both}
+.ofr .row{gap:12px}.ofr button.row{text-align:start;min-width:0}
+.ofr button.row b,.ofpv b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.ofr button.row small,.ofpv small{display:block;font-size:12px;color:var(--ink3);margin-top:2px;font-weight:500}
+.oft{width:52px;height:52px;border-radius:14px;background:var(--ysoft);color:var(--ink);display:grid;place-items:center;flex:none;transition:background .2s var(--ease)}
+.oft.off{background:var(--soft);color:var(--ink3)}
+.ofr button.row .oft b{font-family:var(--fd);font-size:16px;font-weight:700;line-height:1.1;text-align:center}
+.ofr button.row .oft small{font-size:10px;font-weight:600;color:inherit;opacity:.7;margin:0}
+.ofu{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 0 11px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);font-weight:500}
+.ofu b{color:var(--ink);font-weight:600}
+.ofpv{display:flex;align-items:center;gap:12px;padding:12px}
+.ofpi{width:72px;height:72px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.ofpi .emo{width:58px;height:58px}
+.oftag{display:inline-flex;align-items:center;gap:5px;max-width:100%;margin-top:8px;min-height:24px;padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--y1);font-size:11.5px;font-weight:600;line-height:1.3}
+.oftag svg{flex:none}
 .oban{height:104px;border-radius:16px;margin:10px 10px 0;padding:12px 14px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
 .oban h3{font-family:var(--fd);font-size:17px;font-weight:600;margin:0;max-width:64%;line-height:1.15}
 .oban .art{position:absolute;inset-inline-end:-8px;bottom:-14px;width:96px;height:96px;transform:rotate(-8deg)}
@@ -1137,7 +1151,7 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 
 /* motion */
 .stg>*{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}
-.noanim .stg>*,.noanim .ocard,.noanim .rcard,.noanim .rvw,.noanim .ofc,.noanim .tbl{animation:none!important}
+.noanim .stg>*,.noanim .ocard,.noanim .rcard,.noanim .rvw,.noanim .ofr,.noanim .tbl{animation:none!important}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes ripple{from{transform:scale(1);opacity:.8}to{transform:scale(1.45);opacity:0}}
@@ -1203,7 +1217,7 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 </div>
 
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v1ae3ebfed9';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v0bf13d72ea';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    PIKAGO BUSINESS · sample Qatar data (prototype only)
    Mirrors the Pikago user app: same stores, order modes, delivery fees, offers, cuisines and birthday packages.
@@ -1492,14 +1506,14 @@ function seedResv(){
 const resv=id=>(S.resv||[]).find(r=>r.id===id);
 const resvSub=r=>r.pre.reduce((a,[id,q])=>a+mi(id).p*q,0);
 
-/* ---------- offers (same shapes as the user app "Offers for you" banners) ---------- */
+/* ---------- offers: the business's own discounts ---------- */
 const OFFERS0={
- rest:[{id:'f1',type:'pct',v:20,scope:'grill',min:0,days:[0,1,2,3,4],tone:'coral',on:true,used:142,rev:6240,ends:['Ends Dec 31','ينتهي 31 ديسمبر'],e:'🍢'},{id:'f2',type:'bogo',v:0,scope:'dessert',min:0,days:[4,5],tone:'ink',on:true,used:38,rev:1064,ends:['Ends Jan 15','ينتهي 15 يناير'],e:'🍮'},{id:'f3',type:'flat',v:15,scope:'all',min:120,days:[5,6],tone:'sand',on:false,used:31,rev:4619,ends:['Paused','متوقف'],e:'🍖'}],
- baqala:[{id:'f1',type:'freedel',v:0,scope:'all',min:50,days:[0,1,2,3,4,5,6],tone:'lime',on:true,used:212,rev:15200,ends:['Always on','دائم'],e:'🛒'}],
- fresh:[{id:'f1',type:'pct',v:15,scope:'fish',min:0,days:[5,6],tone:'ink',on:true,used:64,rev:7400,ends:['Ends Jan 15','ينتهي 15 يناير'],e:'🐟'}],
- clinic:[{id:'f1',type:'pct',v:15,scope:'lab',min:0,days:[0,1,2,3],tone:'lime',on:true,used:41,rev:2900,ends:['Ends Jan 31','ينتهي 31 يناير'],e:'💉'}],
- salon:[{id:'f1',type:'pct',v:20,scope:'nails',min:0,days:[0,1,2,3],tone:'coral',on:true,used:58,rev:3100,ends:['Ends Jan 15','ينتهي 15 يناير'],e:'💅'}],
- pet:[{id:'f1',type:'pct',v:10,scope:'groom',min:0,days:[5,6],tone:'ink',on:true,used:23,rev:1850,ends:['Ends Jan 15','ينتهي 15 يناير'],e:'🐕'}],
+ rest:[{id:'f1',type:'pct',v:20,scope:'grill',min:0,days:[0,1,2,3,4],on:true,used:142,rev:6240,ends:['Ends Dec 31','ينتهي 31 ديسمبر']},{id:'f2',type:'bogo',v:0,scope:'dessert',min:0,days:[4,5],on:true,used:38,rev:1064,ends:['Ends Jan 15','ينتهي 15 يناير']},{id:'f3',type:'flat',v:15,scope:'all',min:120,days:[5,6],on:false,used:31,rev:4619,ends:['Paused','متوقف']}],
+ baqala:[{id:'f1',type:'freedel',v:0,scope:'all',min:50,days:[0,1,2,3,4,5,6],on:true,used:212,rev:15200,ends:['Always on','دائم']}],
+ fresh:[{id:'f1',type:'pct',v:15,scope:'fish',min:0,days:[5,6],on:true,used:64,rev:7400,ends:['Ends Jan 15','ينتهي 15 يناير']}],
+ clinic:[{id:'f1',type:'pct',v:15,scope:'lab',min:0,days:[0,1,2,3],on:true,used:41,rev:2900,ends:['Ends Jan 31','ينتهي 31 يناير']}],
+ salon:[{id:'f1',type:'pct',v:20,scope:'nails',min:0,days:[0,1,2,3],on:true,used:58,rev:3100,ends:['Ends Jan 15','ينتهي 15 يناير']}],
+ pet:[{id:'f1',type:'pct',v:10,scope:'groom',min:0,days:[5,6],on:true,used:23,rev:1850,ends:['Ends Jan 15','ينتهي 15 يناير']}],
 };
 function offerTitle(f){const sc=f.scope==='all'?T('everything','كل شيء'):(()=>{const c=MCATS[S.cat].find(x=>x[0]===f.scope);return c?T(c[1].toLowerCase(),c[2]):f.scope})();
   return f.type==='pct'?T(`${f.v}% off ${sc}`,`خصم ${f.v}% على ${sc}`):f.type==='flat'?T(`${money(f.v)} off ${f.min?'orders over '+money(f.min):sc}`,`خصم ${money(f.v)} ${f.min?'للطلبات فوق '+money(f.min):'على '+sc}`):f.type==='freedel'?T(`Free delivery over ${money(f.min)}`,`توصيل مجاني فوق ${money(f.min)}`):T(`Buy 1 get 1 on ${sc}`,`اشترِ 1 واحصل على 1 في ${sc}`)}
@@ -3597,7 +3611,7 @@ SCR.store={
     ${s.modes.drive?li({i:'car',t:T('Drive-thru lanes & car pickup','مسارات السيارات والاستلام من السيارة'),s:T('Lanes, plate on orders, “I’m here” alert','المسارات واللوحة على الطلب وتنبيه “وصلت”'),a:'setupitem',v:'lanes'}):''}
     ${!isSvc()&&s.kot?li({i:'print',t:S.cat==='rest'?T('Kitchen tickets & printers','تذاكر المطبخ والطابعات'):T('Packing slips & printer','قوائم التجهيز والطابعة'),s:kotSum(),a:'kotset'}):''}
     ${li({i:'bolt',t:T('Auto-accept orders','قبول الطلبات تلقائياً'),s:T('Skip the alert and send tickets straight to the kitchen','تخطَّ التنبيه وأرسل التذاكر مباشرة للمطبخ'),r:tog(!!s.autoAcc,'sflag','autoAcc')})}
-    ${li({i:'percent',t:T('Show my offers on my page','إظهار عروضي في صفحتي'),s:T('Offers also appear in “Offers for you”','تظهر العروض أيضاً في “عروض لك”'),r:tog(s.showOff!==false,'sflag','showOff')})}
+    ${li({i:'percent',t:T('Show my offers on my page','إظهار عروضي في صفحتي'),s:T('As a tag on your business and on your page','كوسم على نشاطك وفي صفحتك'),r:tog(s.showOff!==false,'sflag','showOff')})}
     ${s.modes.dine&&S.cat==='rest'?li({i:'qr',t:T('Table QR codes','رموز QR للطاولات'),s:s.qr?T('On · guests order and pay from the table','مفعّل · يطلب الضيوف ويدفعون من الطاولة'):T('Off','متوقف'),a:'nav',v:'qrcodes'})+li({i:'cal',t:T('Table bookings','حجز الطاولات'),s:S.rset.on?T('On · pre-order and birthday packages','مفعّل · طلب مسبق وباقات أعياد ميلاد'):T('Paused','متوقف'),a:'nav',v:'rset'}):''}</div>
    ${cap(T('Opening hours','ساعات العمل'))}<div class="list">${li({i:'clock',t:T('Hours, holidays & closing for a while','الساعات والعطلات والإغلاق المؤقت'),s:hrsSum(),a:'nav',v:'hours'})}</div>
    ${cap(T('About','نبذة'))}<label class="field"><textarea id="sabout">${esc(L(s.about))}</textarea></label>
@@ -4105,19 +4119,21 @@ A.bankotp=el=>{const v=document.getElementById('otpi').value.replace(/\D/g,'');i
 A.paysave=()=>{markSetup('bank');pop();toast(T('Payout settings saved','تم حفظ إعدادات التحويل'),'bank')};
 
 /* =========================================================
-   OFFERS: the same full-colour banners customers see in "Offers for you" (never white like tiles)
+   OFFERS: the business's own discounts. Customers see a tag on the business and a line on its page.
    ========================================================= */
 const TONES=[['ink','#141412'],['lime','#ABD507'],['coral','#F0612E'],['sand','#EFE6D4']];
 const DAYS7=()=>isAr()?['أحد','إثن','ثلا','أرب','خمي','جمع','سبت']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const ofDaysS=d=>d.length===7?T('Every day','كل يوم'):d.join()==='0,1,2,3,4'?T('Sun–Thu','أحد - خميس'):d.join()==='5,6'?T('Fri–Sat','جمعة وسبت'):daysTxt(d);
 const daysTxt=d=>d.length===7?T('Every day','كل يوم'):d.map(i=>DAYS7()[i]).join(' · ');
-const obanH=(f,big)=>`<div class="oban ${f.tone}" ${big?'style="height:124px;margin:0"':''}><span class="opl">${ic('tag',12)} ${f.type==='freedel'?T('Free delivery','توصيل مجاني'):T('Offer','عرض')}</span><h3>${esc(offerTitle(f))}</h3><small style="font-size:11.5px;font-weight:600;opacity:.8">${L(biz().n)}${f.min&&f.type!=='flat'&&f.type!=='freedel'?' · '+T('min. ','حد أدنى ')+money(f.min):''}</small><span class="art">${emo(f.e)}</span></div>`;
+/* an offer is a discount, not a picture banner: a small value tile and one line. Full-colour banners belong to paid ads only. */
+const ofTile=f=>`<span class="oft ${f.on?'':'off'}">${f.type==='pct'?`<b class="num">${f.v}%</b>`:f.type==='flat'?`<b class="num"><small>${L(CURR.c)}</small>${fmtN(f.v)}</b>`:f.type==='bogo'?`<b class="num" dir="ltr">1+1</b>`:ic('truck',22)}</span>`;
+const ofPrev=f=>`<div class="card ofpv"><span class="ofpi">${emo(biz().e||S.menu[0].e)}</span><span class="grow" style="min-width:0"><b>${L(biz().n)}</b><small>${T('Open now','مفتوح الآن')}</small><span class="oftag">${ic('tag',12)}<span>${esc(offerTitle(f))}</span></span></span></div>`;
 SCR.offers={
   r:()=>{const live=S.offers.filter(f=>f.on),off=S.offers.filter(f=>!f.on);const list=S.offTab==='live'?live:off;
    return `${topbar(T('Offers','العروض'),`<button class="ib nb" data-a="offnew" aria-label="${T('New offer','عرض جديد')}">${ic('plus',22)}</button>`)}
    <div class="ctabs">${[['live',T('Live','فعّالة'),live.length],['off',T('Paused','متوقفة'),off.length]].map(([k,l,n])=>`<button class="${S.offTab===k?'on':''}" data-a="offtab" data-v="${k}">${l} <b>${n}</b></button>`).join('')}</div>
-   <div class="scroll" style="padding-top:12px">${list.length?list.map((f,i)=>`<div class="card ofc" style="animation-delay:${i*50}ms"><button style="display:block;width:100%;text-align:start" data-a="offedit" data-v="${f.id}">${obanH(f)}</button>
-     <div class="pd" style="padding-top:10px"><div class="row" style="gap:10px"><span class="grow small muted" style="font-weight:500">${daysTxt(f.days)} · ${L(f.ends)}</span>${tog(f.on,'offtog',f.id,offerTitle(f))}</div><div class="mini" style="grid-template-columns:1fr 1fr;margin-top:10px"><div><small>${T('Used','مرات الاستخدام')}</small><b class="num">${fmtN(f.used)}</b></div><div><small>${T('Sales from offer','مبيعات العرض')}</small><b class="num">${money(f.rev)}</b></div></div></div></div>`).join('')
-    :`<div class="empty"><div class="ei">${ic('percent',28)}</div><b>${S.offTab==='live'?T('No live offers','لا عروض فعّالة'):T('No paused offers','لا عروض متوقفة')}</b>${T('Offers show on your page and in “Offers for you”.','تظهر العروض في صفحتك وفي “عروض لك”.')}</div>`}
+   <div class="scroll" style="padding-top:12px"><p class="small muted ofint">${T('Discounts customers get at checkout. Free to create.','خصومات يحصل عليها العملاء عند الدفع. إنشاؤها مجاني.')}</p>${list.length?list.map((f,i)=>`<div class="card ofr" style="animation-delay:${i*50}ms"><div class="row"><button class="row grow" data-a="offedit" data-v="${f.id}">${ofTile(f)}<span class="grow" style="min-width:0"><b>${esc(offerTitle(f))}</b><small>${ofDaysS(f.days)} · ${L(f.ends)}</small></span></button>${tog(f.on,'offtog',f.id,offerTitle(f))}</div><div class="ofu"><span>${T('Used','استُخدم')} <b class="num">${fmtN(f.used)}</b> ${T('times','مرة')}</span><span>${T('Sales','المبيعات')} <b class="num">${money(f.rev)}</b></span></div></div>`).join('')
+    :`<div class="empty"><div class="ei">${ic('percent',28)}</div><b>${S.offTab==='live'?T('No live offers','لا عروض فعّالة'):T('No paused offers','لا عروض متوقفة')}</b>${T('Offers show as a tag on your business and on your page.','تظهر العروض كوسم على نشاطك وفي صفحتك.')}</div>`}
    <div class="pad"><button class="btn ink" data-a="offnew">${ic('plus',18)} ${T('Create offer','إنشاء عرض')}</button></div><div class="gap"></div></div>`}
 };
 A.offtab=(el,v)=>{S.offTab=v;rerenderKeep(topE())};
@@ -4131,21 +4147,19 @@ const ofDaysN=d=>({all:T('Every day','كل يوم'),wd:T('Sunday to Thursday','�
 const ofMinN=f=>f.min?T('Orders over ','للطلبات فوق ')+money(f.min):T('No minimum order','بدون حد أدنى');
 const ofSum=f=>`<b>${esc(offerTitle(f))}</b><br>${[ofDaysN(f.days),L(f.ends),f.type==='freedel'||f.type==='flat'&&f.min?'':ofMinN(f)].filter(Boolean).join(' · ')}`;
 SCR.offer={
-  r:p=>{if(!S.of||S.of._for!==(p.id||'new')){S.of=p.id?JSON.parse(JSON.stringify(S.offers.find(x=>x.id===p.id))):{id:'',type:'pct',v:15,scope:'all',min:0,days:[0,1,2,3,4,5,6],tone:'coral',on:true,used:0,rev:0,ends:['Ends in 2 weeks','ينتهي خلال أسبوعين'],e:S.menu[0].e};S.of._for=p.id||'new';S.ofM=false;S.ofP=ofDayK(S.of.days)==='pick'}const f=S.of,amt=f.type==='pct'||f.type==='flat',dk=S.ofP?'pick':ofDayK(f.days);
+  r:p=>{if(!S.of||S.of._for!==(p.id||'new')){S.of=p.id?JSON.parse(JSON.stringify(S.offers.find(x=>x.id===p.id))):{id:'',type:'pct',v:15,scope:'all',min:0,days:[0,1,2,3,4,5,6],on:true,used:0,rev:0,ends:['Ends in 2 weeks','ينتهي خلال أسبوعين']};S.of._for=p.id||'new';S.ofM=false;S.ofP=ofDayK(S.of.days)==='pick'}const f=S.of,amt=f.type==='pct'||f.type==='flat',dk=S.ofP?'pick':ofDayK(f.days);
    const types=[['pct','percent',T('% off','خصم %')],['flat','cash',T(CURR.c[0]+' off','خصم '+CURR.c[1])],['bogo','gift',T('Buy 1 get 1','اشترِ 1 واحصل على 1')],...(st().modes.delivery?[['freedel','truck',T('Free delivery','توصيل مجاني')]]:[])];
    const mins=k=>`<div class="chips wrap">${k.map(v=>`<button class="chip ${f.min===v?'on':''}" data-a="ofset" data-v="min|${v}">${v?money(v):T('None','بدون')}</button>`).join('')}</div>`;
    return `${topbar(p.id?T('Edit offer','تعديل العرض'):T('New offer','عرض جديد'),p.id?`<button class="ib nb" data-a="offdel" aria-label="${T('Delete offer','حذف العرض')}">${ic('trash',20)}</button>`:'')}<div class="scroll pad"><div class="stg">
-   <div id="ofprev">${obanH(f,1)}</div>
+   <label class="flbl" style="margin-top:4px">${T('Customers will see','سيرى العملاء')}</label><div id="ofprev">${ofPrev(f)}</div>
    <label class="flbl">${T('What do customers get?','على ماذا يحصل العميل؟')}</label><div class="oty ${types.length===3?'t3':''}">${types.map(([k,i,l])=>`<button class="${f.type===k?'on':''}" data-a="ofset" data-v="type|${k}" aria-pressed="${f.type===k}"><span>${ic(i,19)}</span>${l}</button>`).join('')}</div>
    ${amt?`<label class="flbl">${T('How much?','كم الخصم؟')}</label><div class="card ofamt"><div class="row"><button data-a="ofv" data-v="|-1" aria-label="${T('Less','أقل')}">${ic('minus',18)}</button><b class="num grow" id="ofv">${f.type==='pct'?f.v+'%':money(f.v)}</b><button data-a="ofv" data-v="|1" aria-label="${T('More','أكثر')}">${ic('plus',18)}</button></div><div class="ofq">${[10,20,30,50].map(v=>`<button class="chip ${f.v===v?'on':''}" data-a="ofset" data-v="v|${v}">${f.type==='pct'?v+'%':money(v)}</button>`).join('')}</div></div>`:''}
    ${f.type==='freedel'?`<label class="flbl">${T('For orders over','للطلبات فوق')}</label>${mins([30,50,80,100])}`:`<label class="flbl">${T('On what?','على ماذا؟')}</label><div class="chips wrap"><button class="chip ${f.scope==='all'?'on':''}" data-a="ofset" data-v="scope|all">${T('Everything','كل شيء')}</button>${MCATS[S.cat].map(([k,en,ar])=>`<button class="chip ${f.scope===k?'on':''}" data-a="ofset" data-v="scope|${k}">${T(en,ar)}</button>`).join('')}</div>`}
    <label class="flbl">${T('Which days?','في أي أيام؟')}</label><div class="chips wrap">${[['all',T('Every day','كل يوم')],['wd',T('Sun–Thu','أحد - خميس')],['we',T('Fri–Sat','جمعة وسبت')],['pick',T('Pick days','اختر الأيام')]].map(([k,l])=>`<button class="chip ${dk===k?'on':''}" data-a="ofdays" data-v="${k}">${l}</button>`).join('')}</div>${dk==='pick'?`<div class="daysel" style="margin-top:10px">${DAYS7().map((d,i)=>`<button class="${f.days.includes(i)?'on':''}" data-a="ofday" data-v="${i}" aria-pressed="${f.days.includes(i)}">${d}</button>`).join('')}</div>`:''}
-   <div class="card ofmore"><button class="row" data-a="ofmore" aria-expanded="${S.ofM}"><span class="grow"><b>${T('More options','خيارات أكثر')}</b><small>${L(f.ends)} · ${f.type==='freedel'?T('Banner','البانر'):ofMinN(f)}</small></span><span class="chev ${S.ofM?'up':''}">${ic('down',18)}</span></button>${S.ofM?`<div class="ofmb">
+   <div class="card ofmore"><button class="row" data-a="ofmore" aria-expanded="${S.ofM}"><span class="grow"><b>${T('More options','خيارات أكثر')}</b><small>${L(f.ends)}${f.type==='freedel'?'':' · '+ofMinN(f)}</small></span><span class="chev ${S.ofM?'up':''}">${ic('down',18)}</span></button>${S.ofM?`<div class="ofmb">
     <label class="flbl">${T('Runs for','المدة')}</label><div class="chips wrap">${[['1 week','أسبوع'],['2 weeks','أسبوعين'],['1 month','شهر'],['No end date','بدون نهاية']].map(([en,ar],i)=>{const v=i===3?['Always on','دائم']:[`Ends in ${en}`,`ينتهي خلال ${ar}`];return `<button class="chip ${L(f.ends)===L(v)?'on':''}" data-a="ofend" data-v="${i}">${T(en,ar)}</button>`}).join('')}</div>
-    ${f.type==='freedel'?'':`<label class="flbl">${T('Minimum order','الحد الأدنى للطلب')}</label>${mins([0,50,80,120])}`}
-    <label class="flbl">${T('Banner colour','لون البانر')}</label><div class="row" style="gap:12px">${TONES.map(([k,c])=>`<button class="swatch ${f.tone===k?'on':''}" style="background:${c}" data-a="ofset" data-v="tone|${k}" aria-label="${k}"></button>`).join('')}</div>
-    <label class="flbl">${T('Picture','الصورة')}</label><div class="chips wrap">${[...new Set(S.menu.map(m=>m.e))].slice(0,6).map(e=>`<button class="chip ${f.e===e?'on':''}" style="width:48px;padding:0" data-a="ofset" data-v="e|${e}" aria-label="${T('Picture','صورة')}"><span style="width:28px;height:28px;display:grid;place-items:center">${emo(e)}</span></button>`).join('')}</div></div>`:''}</div>
-   <div class="notice gray" style="margin-top:14px">${ic('check',17)}<span><span id="ofsum">${ofSum(f)}</span><br>${T('Shows on your page and in “Offers for you”. The discount comes off at checkout by itself.','يظهر في صفحتك وفي “عروض لك”، ويُخصم تلقائياً عند الدفع.')}</span></div>
+    ${f.type==='freedel'?'':`<label class="flbl">${T('Minimum order','الحد الأدنى للطلب')}</label>${mins([0,50,80,120])}`}</div>`:''}</div>
+   <div class="notice gray" style="margin-top:14px">${ic('check',17)}<span><span id="ofsum">${ofSum(f)}</span><br>${T('Shows as a tag on your business and on your page. The discount comes off at checkout by itself.','يظهر كوسم على نشاطك وفي صفحتك، ويُخصم تلقائياً عند الدفع.')}</span></div>
    <div class="gap"></div></div></div><div class="foot"><button class="btn ink" data-a="ofsave">${p.id?T('Save offer','حفظ العرض'):T('Publish offer','نشر العرض')}</button></div>`}
 };
 const ofRe=()=>{const e=topE();if(e&&e.name==='offer')rerenderKeep(e)};
@@ -4775,7 +4789,7 @@ function aiAnswer(q){
   if(offItem&&has(/sold out|turn off|hide|disable|unavailable|نفد|نافد|أوقف|اخف|إخفاء|غير متاح/))return {who:'bot',aid:id,card:confirmCard(id,T(`Mark ${L(offItem.n)} as sold out?`,`إيقاف ${L(offItem.n)} كنافد؟`),T(`Customers will see it as sold out and billing greys it out until you turn it back on. ${offItem.stock} left.`,`سيراه العملاء نافداً ويظهر باهتاً في الفوترة حتى تعيد تفعيله. المتبقي ${offItem.stock}.`),T(`Done. ${L(offItem.n)} is hidden from customers.`,`تم. ${L(offItem.n)} مخفي عن العملاء.`),()=>{offItem.on=false},[C.low,C.top])};
   if(has(/free delivery|delivery fee|رسوم التوصيل|توصيل مجاني/)&&MODES_BY[S.cat].includes('delivery')){const v=+((s.match(/(\d{2,3})/)||[])[1]||60);return {who:'bot',aid:id,txt:T(`Now: ${feeCapTxt()}. Orders between ${money(Math.max(0,v-20))} and ${money(v)} are 31% of your deliveries, so a free-delivery line at ${money(v)} nudges people to add one more item.`,`الآن: ${feeCapTxt()}. الطلبات بين ${money(Math.max(0,v-20))} و${money(v)} تمثل 31% من توصيلاتك، لذا التوصيل المجاني فوق ${money(v)} يشجع على إضافة صنف.`),card:confirmCard(id,T(`Free delivery over ${money(v)}?`,`توصيل مجاني فوق ${money(v)}؟`),T(`Customers see it at checkout straight away. Your fee stays ${money(st().fee)} below that.`,`يراه العملاء عند الدفع فوراً. رسومك تبقى ${money(st().fee)} دون ذلك.`),T('Done. Customers see the new free-delivery line.','تم. يرى العملاء حد التوصيل المجاني الجديد.'),()=>{st().modes.delivery=true;st().free=v},[C.sales,C.offer])}}
   if(has(/(create|make|start|add|new|launch|run).*(offer|discount|promo|deal)|أنشئ|اعمل عرض|أضف عرض|عرض جديد/)){const pct=+((s.match(/(\d{1,2})\s?%/)||[])[1]||15);const c0=MCATS[S.cat][0];
-    return {who:'bot',aid:id,txt:T(`Good idea. ${c0[1]} sell 38% more on weekends, so a weekend offer there should pay off.`,`فكرة جيدة. ${c0[2]} تُباع أكثر بنسبة 38% في نهاية الأسبوع، لذلك العرض عليها مجدٍ.`),card:confirmCard(id,T(`${pct}% off ${c0[1].toLowerCase()} · Thu to Sat`,`خصم ${pct}% على ${c0[2]} · الخميس إلى السبت`),T(`Shows on your page and in “Offers for you”. Estimated ${money(2400)} more sales for about ${money(410)} in discounts.`,`يظهر في صفحتك وفي “عروض لك”. زيادة متوقعة ${money(2400)} مقابل خصومات حوالي ${money(410)}.`),T('Offer published. It goes live on Thursday.','تم نشر العرض. يبدأ يوم الخميس.'),()=>{S.offers.unshift({id:uid('f'),type:'pct',v:pct,scope:c0[0],min:0,days:[4,5,6],tone:'coral',on:true,used:0,rev:0,ends:['Ends in 2 weeks','ينتهي خلال أسبوعين'],e:S.menu[0].e})},[C.offers,C.ads])}}
+    return {who:'bot',aid:id,txt:T(`Good idea. ${c0[1]} sell 38% more on weekends, so a weekend offer there should pay off.`,`فكرة جيدة. ${c0[2]} تُباع أكثر بنسبة 38% في نهاية الأسبوع، لذلك العرض عليها مجدٍ.`),card:confirmCard(id,T(`${pct}% off ${c0[1].toLowerCase()} · Thu to Sat`,`خصم ${pct}% على ${c0[2]} · الخميس إلى السبت`),T(`Shows on your business and page. Estimated ${money(2400)} more sales for about ${money(410)} in discounts.`,`يظهر على نشاطك وفي صفحتك. زيادة متوقعة ${money(2400)} مقابل خصومات حوالي ${money(410)}.`),T('Offer published. It goes live on Thursday.','تم نشر العرض. يبدأ يوم الخميس.'),()=>{S.offers.unshift({id:uid('f'),type:'pct',v:pct,scope:c0[0],min:0,days:[4,5,6],tone:'coral',on:true,used:0,rev:0,ends:['Ends in 2 weeks','ينتهي خلال أسبوعين'],e:S.menu[0].e})},[C.offers,C.ads])}}
   /* 3. billing side: returns, expenses, suppliers, credit, shift, tax, bills */
   if(has(/return|refund|credit note|مرتجع|إرجاع|ارجاع|يرجع|يُرجع|استرداد|استرجاع/)){const R=S.bills.flatMap(b=>b.rf.map(r=>({...r,b})));const on=S.orders.filter(o=>o.ret&&o.ret.st==='ok');const amt=r2(R.reduce((a,r)=>a+r.a,0)+on.reduce((a,o)=>a+o.ret.amt,0));const n=R.length+on.length;
     const why=RFR.map((w,i)=>[L(w),R.filter(r=>r.why===i).length]).filter(x=>x[1]);const td=R.filter(r=>!r.b.day).length;const sold=S.bills.filter(b=>b.st!=='void').length;
