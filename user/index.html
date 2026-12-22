@@ -2698,18 +2698,6 @@ svg {
   font-size: 13.5px;
   font-weight: 700;
 }
-.cph {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: var(--ysoft);
-  color: var(--y3);
-  font-size: 12px;
-  font-weight: 700;
-}
 .cpl {
   overflow: hidden;
   margin-bottom: 10px;
@@ -2717,8 +2705,14 @@ svg {
   background: #fff;
   box-shadow: inset 0 0 0 1.5px var(--line);
 }
-.pad > .cpl {
-  margin-bottom: 0;
+#promo::placeholder {
+  text-transform: none;
+}
+.cplh {
+  margin: 0;
+  padding: 11px 14px 0;
+  font-size: 12px;
+  color: var(--ink2);
 }
 .cpn {
   display: flex;
@@ -2754,6 +2748,7 @@ svg {
   font-weight: 700;
 }
 .cpr.ok {
+  margin-bottom: 10px;
   background: var(--oksoft);
   box-shadow: inset 0 0 0 1.5px rgba(30, 158, 99, 0.25);
 }
@@ -11899,7 +11894,7 @@ strong {
   </div>
 </div>
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v13a05ac78d';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v1ae3ebfed9';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    DATA (sample Qatar data, prototype only)
    ========================================================= */
@@ -12150,7 +12145,7 @@ const TX={
  dineAt:['We send your order straight to the kitchen.','نرسل طلبك مباشرة إلى المطبخ.'], tableNo:['Table number','رقم الطاولة'],
  carDetails:['Your car','سيارتك'], plate:['Plate number','رقم اللوحة'], model:['Car model','نوع السيارة'], colour:['Colour','اللون'],
  carNote:["Tap \"I'm here\" when you arrive and staff will bring your order to your car.",'اضغط "وصلت" عند وصولك وسيحضر الموظف طلبك إلى سيارتك.'],
- promo:['Promo code','رمز الخصم'], apply:['Apply','تطبيق'], promoOk:['10% off applied','تم تطبيق خصم 10%'], promoBad:['That code is not valid. Try PICK10.','الرمز غير صحيح. جرّب PICK10.'],
+ promo:['Promo code','رمز الخصم'], apply:['Apply','تطبيق'], promoOk:['10% off applied','تم تطبيق خصم 10%'], promoBad:['That code is not valid.','الرمز غير صحيح.'],
  items:['Items','المنتجات'], discount:['Discount','الخصم'], points:['Points','النقاط'], total:['Total','الإجمالي'],
  checkout:['Checkout','الدفع'], payment:['Payment','الدفع'], payWith:['Pay with','الدفع بواسطة'], applePay:['Apple Pay','Apple Pay'], cardEnd:['Visa ending 4242','فيزا تنتهي بـ 4242'], walletPay:['Pikago Wallet','محفظة بيكاغو'], balance:['Balance','الرصيد'],
  addCard:['Add a new card','أضف بطاقة جديدة'], usePts:['Use 500 points','استخدم 500 نقطة'], usePtsS:['Save QAR 5 · You have','وفّر 5 ر.ق · لديك'], ptsWord:['points','نقطة'],
@@ -12275,21 +12270,24 @@ const starRow=s=>`<span class="star">★</span><b>${s.r}</b><span class="muted">
 /* Delivery fee set by each business, which delivers with its own drivers: [fee, free over this subtotal or 0]. Only delivery orders pay it. */
 const DFEE={saffron:[8,0],majboos:[10,0],smash:[7,60],karak:[5,40],sadd:[5,50],omran:[5,50],wakra:[9,0],golden:[8,80]};
 const dFee=(s,sub)=>{const d=s&&DFEE[s.id];if(!d)return 0;return d[1]&&sub>=d[1]?0:d[0]};
-/* Promo codes. Source of truth = Admin > Promo codes (same codes and rules: t pct|flat|del, v value, min order, max discount, first = first order only, sid = one store, cat = one category). Codes switched off in admin are left out. */
-const PROMOS={PICK10:{t:'pct',v:10,min:30,max:15,d:['10% off your order','خصم 10% على طلبك']},WELCOME15:{t:'pct',v:15,min:40,max:25,first:1,d:['15% off your first order','خصم 15% على أول طلب']},GRILL20:{t:'pct',v:20,min:60,max:25,sid:'mourjan',biz:1,d:['20% off your order','خصم 20% على طلبك']},FIRST10:{t:'flat',v:10,min:40,max:10,first:1,sid:'mourjan',biz:1,d:['QAR 10 off your first order here','خصم 10 ر.ق على أول طلب هنا']},SADD5:{t:'flat',v:5,min:30,max:5,sid:'sadd',biz:1,d:['QAR 5 off your basket','خصم 5 ر.ق على سلتك']},SEA10:{t:'pct',v:10,min:50,max:20,sid:'wakra',biz:1,d:['10% off fresh fish','خصم 10% على السمك الطازج']},KARAK2:{t:'flat',v:5,min:15,max:5,sid:'karak',biz:1,d:['QAR 5 off at Karak & Co.','خصم 5 ر.ق في كرك آند كو']},FREEDEL:{t:'del',v:0,min:50,max:15,cat:'baqala',d:['Free delivery on baqala orders','توصيل مجاني لطلبات البقالة']}};
+/* Pikago promo codes. Source of truth = Admin > Promos (same codes and rules; ls:0 = not listed at checkout, typed only: t pct|flat|del, v value, min order, max discount, first = first order only, cat = one category). Codes switched off in admin are left out. */
+const PROMOS={PICK10:{t:'pct',v:10,min:30,max:15,d:['10% off your order','خصم 10% على طلبك']},WELCOME15:{t:'pct',v:15,min:40,max:25,first:1,d:['15% off your first order','خصم 15% على أول طلب']},FREEDEL:{t:'del',v:0,min:50,max:15,cat:'baqala',d:['Free delivery on baqala orders','توصيل مجاني لطلبات البقالة']}};
 /* promoCheck(code) -> {d: discount} or {e: reason}. Uses the cart as it is now. */
-function promoCheck(code){const p=PROMOS[code];if(!p)return {e:L(['That code is not valid. Try PICK10.','الرمز غير صحيح. جرّب PICK10.'])};const s=store(S.cart.sid),sub=subtotal();
-  if(p.first&&(S.orders||[]).some(o=>!p.sid||o.sid===p.sid))return {e:p.sid?L(['This coupon is for your first order at this place.','هذه القسيمة لأول طلب من هذا المكان.']):L(['This code is for your first order only.','هذا الرمز لأول طلب فقط.'])};
-  if(p.sid&&(!s||s.id!==p.sid))return {e:L([`This code works only at ${store(p.sid).n[0].replace(/\.$/,'')}.`,`هذا الرمز يعمل فقط في ${store(p.sid).n[1]}.`])};
+function promoCheck(code){const p=PROMOS[code];if(!p)return {e:L(['That code is not valid.','الرمز غير صحيح.'])};const s=store(S.cart.sid),sub=subtotal();
+  if(p.first&&(S.orders||[]).length)return {e:L(['This code is for your first order only.','هذا الرمز لأول طلب فقط.'])};
   if(p.cat&&(!s||s.cat!==p.cat))return {e:L(['This code is for baqala orders only.','هذا الرمز لطلبات البقالة فقط.'])};
   if(p.t==='del'&&S.cart.mode!=='delivery')return {e:L(['This code is for delivery orders only.','هذا الرمز لطلبات التوصيل فقط.'])};
   if(sub<p.min)return {e:L([`Add ${money(Math.round((p.min-sub)*100)/100)} more to use ${code}.`,`أضف ${money(Math.round((p.min-sub)*100)/100)} لاستخدام ${code}.`])};
   if(p.t==='del'&&!dFee(s,sub))return {e:L(['Delivery is already free for this order.','التوصيل مجاني لهذا الطلب أصلاً.'])};
   const d=p.t==='pct'?Math.min(p.max,Math.round(sub*p.v)/100):p.t==='flat'?Math.min(p.v,sub):Math.min(p.max,dFee(s,sub));return {d}}
-/* Coupons a business created in its own app (Offers > Coupons). They work only at that business: listed on its page and in the cart. */
-const bizCoupons=sid=>Object.keys(PROMOS).filter(k=>PROMOS[k].biz&&PROMOS[k].sid===sid&&!(PROMOS[k].first&&(S.orders||[]).some(o=>o.sid===sid)));
-const cpnVal=p=>p.t==='pct'?`${p.v}%`:p.t==='flat'?money(p.v):L(['Free delivery','توصيل مجاني']);
-const cpnRow=(k,act)=>{const p=PROMOS[k];return `<div class="cpn"><span class="cpi">${ic('tag',18)}</span><span class="grow"><b>${L(p.d)}</b><small><bdi class="cpc">${k}</bdi> · ${L([`Min ${money(p.min)}`,`الحد الأدنى ${money(p.min)}`])}${p.t==='pct'?` · ${L([`max ${money(p.max)}`,`حتى ${money(p.max)}`])}`:''}</small></span><button class="cpu" data-a="${act}" data-v="${k}">${act==='cpuse'?L(['Use','استخدام']):S.cpnSaved===k?L(['Saved','محفوظة']):L(['Save','حفظ'])}</button></div>`};
+/* Offers of a business that come off the bill by themselves (Business app > Offers): v percent on the listed items, on the listed weekdays. The label is the store's own offer line. */
+const OFFD={mourjan:{v:20,ids:['a1','a3','a4']},omran:{v:10,sec:'Fruit & veg'},wakra:{v:15,sec:"Today's catch",days:[5,6]}};
+const cartOffer=()=>{const s=store(S.cart.sid),o=s&&s.offer&&OFFD[s.id];if(!o||o.days&&!o.days.includes(new Date().getDay()))return 0;const ids=o.ids||(menuOf(s).find(x=>x[0][0]===o.sec)||[0,[]])[1].map(i=>i.id);return Math.round(S.cart.lines.filter(l=>ids.includes(l.iid)).reduce((a,l)=>a+l.unit*l.qty,0)*o.v)/100};
+/* One discount per order: the business offer is on by itself, or the Pikago code the customer picked instead. */
+const discNow=()=>{const c=S.cart.promo?promoCheck(S.cart.promo):null;if(c&&!c.e)return {k:S.cart.promo,d:c.d,l:[S.cart.promo,S.cart.promo]};const d=cartOffer();return d?{k:'',d,l:store(S.cart.sid).offer}:null};
+/* Codes that work for this cart now, best first. */
+const cartCodes=()=>Object.keys(PROMOS).filter(k=>PROMOS[k].ls!==0&&k!==S.cart.promo).map(k=>[k,promoCheck(k).d||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+const cpnRow=(k,b,sm)=>`<div class="cpn"><span class="cpi">${ic('tag',18)}</span><span class="grow"><b>${b}</b><small>${sm}</small></span><button class="cpu" data-a="cpuse" data-v="${k}">${L(['Use','استخدام'])}</button></div>`;
 const promoLbl=c=>{const p=PROMOS[c];return !p?'':p.t==='pct'?L([`${p.v}% off applied`,`تم تطبيق خصم ${p.v}%`]):p.t==='flat'?L([`${money(p.v)} off applied`,`تم تطبيق خصم ${money(p.v)}`]):L(['Free delivery applied','تم تطبيق التوصيل المجاني'])};
 /* Venue branches and locations. Restaurants offer drive-thru, pick-up and dine-in (some also deliver); baqalas and fresh shops add delivery with their own drivers. */
 const BR={
@@ -12952,7 +12950,7 @@ function lineDesc(it,sel){const parts=[];if(it.w)parts.push(`${fmtW(sel.w)} ${t(
 const cartCount=()=>S.cart.lines.reduce((a,l)=>a+l.qty,0);
 const subtotal=()=>S.cart.lines.reduce((a,l)=>a+l.unit*l.qty,0);
 const itemQty=iid=>S.cart.lines.filter(l=>l.iid===iid).reduce((a,l)=>a+l.qty,0);
-function totals(){const sub=subtotal();const pc=S.cart.promo?promoCheck(S.cart.promo):null,disc=pc&&pc.d||0;const pts=S.cart.usePts?5:0;const fee=S.cart.mode==='delivery'?dFee(store(S.cart.sid),sub):0;return {sub,disc,pts,fee,total:Math.max(0,sub-disc-pts)+fee}}
+function totals(){const sub=subtotal();const dn=discNow(),disc=dn?dn.d:0;const pts=S.cart.usePts?5:0;const fee=S.cart.mode==='delivery'?dFee(store(S.cart.sid),sub):0;return {sub,disc,dl:dn?dn.l:null,pts,fee,total:Math.max(0,sub-disc-pts)+fee}}
 function mkLine(s,iid,qty,sel){const it=findItem(s,iid);sel=sel||defSel(it);return {key:iid+'|'+JSON.stringify(sel),iid,qty,sel,unit:lineUnit(it,sel)}}
 function addLine(sid,it,sel,qty,fromRect){
   const s=store(sid);
@@ -13065,7 +13063,6 @@ SCR.store={
     ${s.tables&&!dineHere?`<div class="hwd ${hwMode(s)==='dine'?'open':''}" id="hwd"><div class="hwdi"><div class="row" style="gap:10px"><button class="btn line grow" style="height:48px;font-size:14px;padding:0 12px" data-a="go" data-v="slot" data-p='{"id":"${s.id}","kind":"table"}'>${ic('cal',18)} ${t('reserve')}</button><button class="btn line grow" style="height:48px;font-size:14px;padding:0 12px" data-a="go" data-v="scan">${ic('qr',18)} ${t('scanQr')}</button></div></div></div>`:''}
     ${s.slots?notice(ic('clock',18),t('slotNote'),'#fff'):''}
     ${s.offer?notice(ic('tag',18),`<b>${L(s.offer)}</b>`):''}
-    ${storeCpns(s.id)}
     ${BR[s.id]&&storeOn(s)?spl(s):''}
    </div>
    <div class="stabs"><div class="chips" id="stc">${secs.map(([n],i)=>`<button class="chip ${i?'':'on'}" data-a="secgo" data-v="${i}">${L(n)}</button>`).join('')}</div></div>
@@ -13100,7 +13097,7 @@ const cmdCap=(s,m)=>m==='delivery'?(s.slots?L(['Choose a delivery slot below','�
 function billHTML(withPts){const x=totals(),cs=store(S.cart.sid),bd=S.cart.mode==='dine'&&cs&&!seated(cs)&&S.cart.dine&&S.cart.dine.sid===cs.id&&S.cart.dine.bday?S.cart.dine:null;return `
   <div class="r"><span>${t('items')}</span><span class="num">${money(x.sub)}</span></div>
   ${S.cart.mode==='delivery'&&cs&&DFEE[cs.id]?`<div class="r"><span>${L(['Delivery fee','رسوم التوصيل'])}</span><span class="num">${x.fee?money(x.fee):`<b style="color:var(--ok)">${L(['Free','مجاناً'])}</b>`}</span></div>${x.fee&&DFEE[cs.id][1]?`<p class="cvat" style="text-align:start;margin:-2px 0 6px">${L([`Add ${money(DFEE[cs.id][1]-x.sub)} more for free delivery`,`أضف ${money(DFEE[cs.id][1]-x.sub)} للتوصيل المجاني`])}</p>`:''}`:''}
-  ${x.disc?`<div class="r d"><span>${t('discount')} · ${S.cart.promo||'PICK10'}</span><span class="num">− ${money(x.disc)}</span></div>`:''}
+  ${x.disc?`<div class="r d"><span>${L(x.dl)}</span><span class="num">− ${money(x.disc)}</span></div>`:''}
   ${withPts&&x.pts?`<div class="r d"><span>${t('points')}</span><span class="num">− ${money(x.pts)}</span></div>`:''}
   <div class="dash" style="margin:8px 0 2px"></div>
   <div class="r t"><span>${t('total')}</span><span class="num">${money(withPts?x.total:x.total+x.pts)}</span></div>
@@ -13370,8 +13367,12 @@ function preChg(iid,dv){const e=topE();if(!e||e.name!=='slot')return;const p=e.p
   if(SHEET&&PPROW){const r=SHEET.sh.querySelector(`.ppr[data-iid="${iid}"]`);if(r){r.outerHTML=PPROW(findItem(store(p.id),iid));const r2=SHEET.sh.querySelector(`.ppr[data-iid="${iid}"] b.num`);r2&&r2.animate([{transform:'scale(1.4)'},{transform:'none'}],{duration:260,easing:EASE})}ppSync()}else rerenderKeep(e)}
 A.pinc=(el,v)=>preChg(v,1);
 A.pdec=(el,v)=>preChg(v,-1);
-function promoHTML(){return S.cart.promo?`<div class="cpr ok"><span class="cpi">${ic('tag',18)}</span><span class="grow"><b>${S.cart.promo}</b><small>${(()=>{const c=promoCheck(S.cart.promo);return c.e?esc(c.e):promoLbl(S.cart.promo)+' · − '+money(c.d)})()}</small></span><button class="cprx" data-a="promorem" aria-label="remove">${ic('x',16,'',2.6)}</button></div>`
-  :`${bizCoupons(S.cart.sid).length?`<div class="cpl">${bizCoupons(S.cart.sid).map(k=>cpnRow(k,'cpuse')).join('')}</div>`:''}<div class="cpr"><span class="cpi">${ic('tag',18)}</span><input id="promo" placeholder="${L(['Enter promo code','أدخل رمز الخصم'])}" autocomplete="off" style="text-transform:uppercase" aria-label="${t('promo')}"><button class="cpa" data-a="promoapply">${t('apply')}</button></div><button class="cph" data-a="promofill">${ic('spark',13,'',2.4)} PICK10 · ${L(['10% off your order','خصم 10% على طلبك'])}</button>`}
+const saveN=d=>L([`Saves ${money(d)}`,`توفّر ${money(d)}`]);
+function promoHTML(){const n=discNow(),of=cartOffer(),rows=[...(n&&n.k&&of?[cpnRow('',L(store(S.cart.sid).offer),`${L(['Store offer','عرض المتجر'])} · ${saveN(of)}`)]:[]),...cartCodes().map(([k,d])=>cpnRow(k,L(PROMOS[k].d),`<bdi class="cpc">${k}</bdi> · ${saveN(d)}`))];
+  return `${n?`<div class="cpr ok"><span class="cpi">${ic('check',18,'',2.6)}</span><span class="grow"><b>${n.k||L(n.l)}</b><small>${n.k?promoLbl(n.k):L(['Offer applied','تم تطبيق العرض'])} · − ${money(n.d)}</small></span>${n.k?`<button class="cprx" data-a="promorem" aria-label="${L(['Remove','إزالة'])}">${ic('x',16,'',2.6)}</button>`:''}</div>`:''}
+  ${rows.length?`<div class="cpl">${n?`<p class="cplh">${L(['Or use this instead','أو استخدم هذا بدلاً منه'])}</p>`:''}${rows.join('')}</div>`:''}
+  <div class="cpr"><span class="cpi">${ic('tag',18)}</span><input id="promo" placeholder="${L(['Have a code?','لديك رمز؟'])}" autocomplete="off" style="text-transform:uppercase" aria-label="${t('promo')}"><button class="cpa" data-a="promoapply">${t('apply')}</button></div>
+  <p class="cplh" style="padding:8px 4px 0">${L(['One discount per order.','خصم واحد لكل طلب.'])}</p>`}
 SCR.cart={
   r:()=>{if(!S.cart.lines.length)return `<div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><div class="ttl">${t('yourCart')}</div><span style="width:44px"></span></div><div class="cem"><span class="cemi">${ic('bag',34,'',1.8)}</span><h2 class="h2">${L(['Your cart is empty','سلتك فارغة'])}</h2><p class="sub">${L(['Add something tasty from your favourite places.','أضف شيئاً لذيذاً من أماكنك المفضلة.'])}</p><button class="btn ink" style="margin-top:22px;width:auto;padding:0 28px" data-a="tohome">${L(['Browse places','تصفح الأماكن'])}</button></div>`;
    const s=store(S.cart.sid),modes=modesFor(s);return `
@@ -13386,13 +13387,13 @@ SCR.cart={
    <p class="ccap" id="ccap">${cmdCap(s,S.cart.mode)}</p>
    <div id="modep" style="margin-top:14px">${modePanel(s)}</div>
    <div class="card cext" id="cext">${cextHTML()}</div>
-   <h3 class="h3 pmh">${t('promo')}</h3><div id="promob">${promoHTML()}</div>
+   <h3 class="h3 pmh">${t('discount')}</h3><div id="promob">${promoHTML()}</div>
    <h3 class="h3 pmh">${L(['Order summary','ملخص الطلب'])}</h3>
    <div class="card bill" style="padding:16px 18px" id="bill">${billHTML()}</div>
    <div style="height:24px"></div>
   </div>
   <div class="foot"><button class="btn ink split pbtn" data-a="tocheckout"><span class="pbl"><i>${ic('bag',15,'',2.4)}</i>${t('checkout')}<small class="pbn" id="cn2">${cartN()}</small></span><span class="pba num" id="ft">${money(totals().total+totals().pts)}</span></button></div>`},
-  m:el=>{const sv=S.cpnSaved;if(sv&&S.cart.lines.length&&!S.cart.promo&&PROMOS[sv].sid===S.cart.sid&&!promoCheck(sv).e){S.cart.promo=sv;S.cpnSaved=null;cartUpd(['promo'])}placeKnobs(el);el.addEventListener('input',e=>{const id=e.target.id;if(id==='cnote')S.cart.note=e.target.value;if(id==='bnm'&&S.cart.dine)S.cart.dine.bnm=e.target.value})},
+  m:el=>{placeKnobs(el);el.addEventListener('input',e=>{const id=e.target.id;if(id==='cnote')S.cart.note=e.target.value;if(id==='bnm'&&S.cart.dine)S.cart.dine.bnm=e.target.value})},
   show:el=>{const e=S.stack.find(x=>x.el===el);e&&rerenderKeep(e)}
 };
 const cextHTML=()=>`<div class="cx"><span class="cxi">${ic('chat',18,'',2)}</span><div class="field cxf"><input id="cnote" maxlength="140" placeholder="${L(['Note for the restaurant (optional)','ملاحظة للمطعم (اختياري)'])}" value="${esc(S.cart.note||'')}" autocomplete="off" aria-label="${L(['Note','ملاحظة'])}"></div></div>
@@ -13400,16 +13401,14 @@ const cextHTML=()=>`<div class="cx"><span class="cxi">${ic('chat',18,'',2)}</spa
   ${S.cart.mode==='delivery'?`<button class="cx cxt" data-a="door"><span class="cxi">${ic('home',18,'',2)}</span><span class="grow"><b>${L(['Leave at the door','اتركه عند الباب'])}</b><small>${L(['No contact delivery','توصيل بدون تلامس'])}</small></span><span class="toggle ${S.cart.door?'on':''}"></span></button>`:''}`;
 A.cut=el=>{S.cart.nocut=!S.cart.nocut;el.querySelector('.toggle').classList.toggle('on',S.cart.nocut)};
 A.door=el=>{S.cart.door=!S.cart.door;el.querySelector('.toggle').classList.toggle('on',S.cart.door)};
-A.cpuse=(el,v)=>{const c=promoCheck(v);if(c.e){toast(c.e,'x');return}S.cart.promo=v;cartUpd(['promo']);confetti();toast(promoLbl(v),'tag')};
-A.cpsave=(el,v)=>{S.cpnSaved=S.cpnSaved===v?null:v;const w=el.closest('.cpl');if(w)w.outerHTML=storeCpns(PROMOS[v].sid);toast(S.cpnSaved?L([`${v} will be used in your cart`,`سيُستخدم ${v} في سلتك`]):L(['Coupon removed','أزيلت القسيمة']),'tag')};
-const storeCpns=sid=>{const l=bizCoupons(sid);return l.length?`<div class="cpl">${l.map(k=>cpnRow(k,'cpsave')).join('')}</div>`:''};
-A.promofill=()=>{const i=app.querySelector('#promo');if(i){i.value='PICK10';i.focus()}};
+A.cpuse=(el,v)=>{if(!v)return A.promorem();const c=promoCheck(v);if(c.e){toast(c.e,'x');return}S.cart.promo=v;cartUpd(['promo']);confetti();toast(promoLbl(v),'tag')};
 A.cadd=(el,v)=>{const s=store(S.cart.sid),n=mkLine(s,v,1),ex=S.cart.lines.find(l=>l.key===n.key);ex?ex.qty++:S.cart.lines.push(n);cartUpd(['lines']);toast(`${L(findItem(s,v).n)} · ${L(['added','أضيف'])}`,'check')};
 function cartUpd(parts){const e=topE();if(!e||e.name!=='cart')return;const el=e.el,s=store(S.cart.sid);
   if(!S.cart.lines.length){rerender(e);return}
   if(parts.includes('lines')){el.querySelector('#lines').innerHTML=linesHTML(s);el.querySelector('#ups').innerHTML=cartUps(s);el.querySelector('#cn2').textContent=cartN();el.querySelector('#cnh').textContent=cartN()}
   if(parts.includes('mode')){el.querySelector('#modep').innerHTML=modePanel(s);el.querySelector('#cext').innerHTML=cextHTML();placeKnobs(el)}
-  if(parts.includes('promo'))el.querySelector('#promob').innerHTML=promoHTML();
+  if(S.cart.promo){const c=promoCheck(S.cart.promo);if(c.e){S.cart.promo=null;toast(c.e,'x')}}
+  const pi=el.querySelector('#promo'),pv=pi&&!parts.includes('promo')?pi.value:'';el.querySelector('#promob').innerHTML=promoHTML();if(pv)el.querySelector('#promo').value=pv;
   el.querySelector('#bill').innerHTML=billHTML();const ft=el.querySelector('#ft');const x=totals();ft.textContent=money(x.total+x.pts);ft.classList.remove('bump');void ft.offsetWidth;ft.classList.add('bump')}
 A.linc=(el,v)=>{S.cart.lines[+v].qty++;cartUpd(['lines'])};
 A.ldec=(el,v)=>{const l=S.cart.lines[+v];if(l.qty>1){l.qty--;cartUpd(['lines']);return}
@@ -13516,7 +13515,7 @@ A.placeorder=el=>{const x=totals();if(S.pay==='wallet'&&S.wallet<x.total){toast(
      S.cart.lines=[];S.cart.promo=null;S.cart.usePts=false;S.cart.dine=null;
      push('success',{kind:'table',pre:1,detail:[`${s.n[0]} · ${when[0]}`,`${s.n[1]} · ${when[1]}`],earn},{up:true,base:'home'});return}
     S.active={id,sid:s.id,lines:S.cart.lines.map(l=>({...l})),mode,total:x.total,status:0,done:false,times:[nowClock()],table:S.table&&S.table.sid===s.id?S.table.no:(S.cart.tableNo||7),car:{...S.car},arrived:false};
-    S.orders.unshift({id,sid:s.id,lines:S.cart.lines.map(l=>[l.iid,l.qty]),ln:S.cart.lines.map(l=>({...l})),sub:x.sub,disc:x.disc,pc:x.disc?S.cart.promo:null,pts:x.pts,fee:x.fee,pay:S.pay,where:both(()=>whereTxt(s)),total:x.total,date:['Just now','الآن'],mode,live:true,times:[nowClock()]});
+    S.orders.unshift({id,sid:s.id,lines:S.cart.lines.map(l=>[l.iid,l.qty]),ln:S.cart.lines.map(l=>({...l})),sub:x.sub,disc:x.disc,pc:x.dl,pts:x.pts,fee:x.fee,pay:S.pay,where:both(()=>whereTxt(s)),total:x.total,date:['Just now','الآن'],mode,live:true,times:[nowClock()]});
     S.cart.lines=[];S.cart.promo=null;S.cart.usePts=false;
     startOrder();
     push('success',{kind:mode==='dine'?'dine':'order',earn},{up:true,base:'home'});
@@ -13855,7 +13854,7 @@ SCR.ordd={
     <div class="pmr"><span class="grow">${t('items')}</span><b class="num">${money(sub)}</b></div>
     ${x.rf?`<div class="pmr"><span class="grow">${L(['Not available · refunded','غير متوفر · مسترد'])}</span><b class="num">− ${money(x.rf)}</b></div>`:''}
     ${m==='delivery'&&DFEE[s.id]?`<div class="pmr"><span class="grow">${L(['Delivery fee','رسوم التوصيل'])}</span><b class="num">${fee?money(fee):L(['Free','مجاناً'])}</b></div>`:''}
-    ${disc?`<div class="pmr"><span class="grow">${t('discount')} · ${x.pc||'PICK10'}</span><b class="num" style="color:var(--ok)">− ${money(disc)}</b></div>`:''}
+    ${disc?`<div class="pmr"><span class="grow">${t('discount')} · ${x.pc?L(x.pc):'PICK10'}</span><b class="num" style="color:var(--ok)">− ${money(disc)}</b></div>`:''}
     ${pts?`<div class="pmr"><span class="grow">${t('points')}</span><b class="num" style="color:var(--ok)">− ${money(pts)}</b></div>`:''}
     <div class="pmr odt"><span class="grow">${t('total')}</span><b class="num">${money(x.total)}</b></div>
     <div class="pmr"><span class="grow">${L(['Paid with','الدفع عبر'])}</span>${pl.m}<b>${pl.n}</b></div>
