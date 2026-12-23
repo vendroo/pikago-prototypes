@@ -525,32 +525,101 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .stars{display:inline-flex;gap:2px;color:#E8B10F}
 .stars .off{color:#DCD5C7}
 
-/* tables & floor */
-.floor{margin:12px 16px 0;height:430px;border-radius:22px;position:relative;overflow:hidden;background:radial-gradient(circle,rgba(18,18,17,.07) 1.2px,transparent 1.3px) 0 0/18px 18px,#FBFAF6;box-shadow:inset 0 0 0 1px var(--line)}
-.floor .wall{position:absolute;background:var(--soft2);border-radius:6px}
-.floor .lbl2{position:absolute;font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase}
-.tbl{position:absolute;display:grid;place-items:center;font-weight:600;font-size:13px;transition:transform .3s var(--spring);animation:tblin .5s var(--spring) both}
-@keyframes tblin{from{opacity:0;transform:scale(.6)}}
-.tbl:active{transform:scale(.92)}
-.tbl .tt{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:inherit;background:#fff;box-shadow:0 0 0 1.5px var(--line),0 4px 10px rgba(18,18,17,.05);position:relative;z-index:1}
-.tbl small{font-size:10px;font-weight:600;color:var(--ink3)}
-.tbl .seat{position:absolute;width:14px;height:14px;border-radius:5px;background:var(--soft2)}
-.tbl.seated .tt{background:#fff;box-shadow:0 0 0 2px var(--ink),0 4px 10px rgba(18,18,17,.06)}
-.tbl.ordered .tt{background:var(--ysoft);box-shadow:0 0 0 2px var(--y2)}
-.tbl.bill .tt{background:var(--warnsoft);box-shadow:0 0 0 2px var(--warn)}
-.tbl.bill .tt::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid var(--warn);animation:ripple 1.6s infinite}
-.tbl.reserved .tt{background:var(--soft);box-shadow:none;outline:1.5px dashed var(--ink3);outline-offset:-1.5px}
-.tbl.seated small,.tbl.ordered small,.tbl.bill small{color:var(--ink2)}
-.tbl .qd{position:absolute;top:-6px;inset-inline-end:-6px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--y1);display:grid;place-items:center;z-index:2}
-.tsum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px 16px 0}
+/* tables: dark collapsing header, coloured table cards, blinking border when a table waits for its bill */
+.tbhd{background:radial-gradient(120% 90% at 100% 0,rgba(171,213,7,.2),transparent 55%),radial-gradient(90% 80% at 0 100%,rgba(60,90,140,.18),transparent 60%),var(--band);color:#fff;border-radius:0 0 28px 28px;padding:calc(var(--st) + 8px) 16px 16px;flex:none;position:relative;z-index:3;overflow:hidden}
+.tbhd .hrow{display:flex;align-items:center;gap:12px;min-height:44px}
+.tbhd h1{font-family:var(--fd);font-weight:700;font-size:22px;letter-spacing:-.03em;line-height:1.15;margin:0}
+.tbhd .hs{display:flex;align-items:center;gap:4px;font-size:12.5px;color:rgba(255,255,255,.62);max-height:20px;overflow:hidden;transition:max-height .28s var(--ease),opacity .2s;white-space:nowrap}
+.tbhd .hb{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;flex:none;transition:transform .15s var(--ease)}
+.tbhd .hb:active{transform:scale(.92)}
+.tbhd .hq{display:flex;align-items:center;gap:10px;height:44px;border-radius:16px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding:0 14px;margin-top:14px;color:rgba(255,255,255,.7);transition:height .28s var(--ease),margin .28s var(--ease),opacity .2s;overflow:hidden}
+.tbhd .hq input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;color:#fff;font-size:14.5px}
+.tbhd .hq input::placeholder{color:rgba(255,255,255,.55)}
+.tbhd .ib{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff}
+.tbhd.sm .hs{max-height:0;opacity:0}
+.tbhd.sm .hq{height:0;margin-top:0;opacity:0;pointer-events:none}
+.tbhd.ct .hrow{justify-content:center;position:relative}
+.tbhd.ct .hrow>.hb{position:absolute;inset-inline-start:0;top:1px}
+.tbhd.ct .hrow>.hb.e{inset-inline:auto 0}
+.tbhd.ct h1{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.tbseg{display:flex;margin:12px 16px 0;padding:4px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(18,18,17,.05),0 8px 20px -10px rgba(18,18,17,.16);flex:none;position:relative;z-index:2}
+.tbseg button{flex:1;height:38px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:13.5px;color:var(--ink2);transition:background .25s,color .25s}
+.tbseg button.on{background:var(--ink);color:#fff}
+.tbseg .n{min-width:20px;height:20px;border-radius:10px;padding:0 6px;background:var(--soft2);color:var(--ink2);font-size:11px;display:grid;place-items:center}
+.tbfl{display:flex;align-items:center;gap:8px;padding:14px 16px 0}
+.tbfl .chips{flex:1;min-width:0;padding:1px 0}
+.tbfl .chip,.tbfl .fb{height:34px;box-shadow:0 0 0 .5px rgba(18,18,17,.06)}
+.tbfl .chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.tbfl .chip .c{color:var(--ink3);font-weight:500}
+.tbfl .fb{width:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.tbfl .fb.on{background:var(--ink);color:#fff}
+.tbal{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:12px 16px 0;border-radius:20px;text-align:start;font-weight:600;font-size:14px}
+.tbal.q{background:var(--ysoft);padding:0 16px;min-height:42px;font-weight:500}
+.tbal.b{background:#FBE6D0;padding:9px 10px 9px 12px}
+.tbal.b .o{width:40px;height:40px;border-radius:50%;background:#C05F10;color:#fff;display:grid;place-items:center;flex:none}
+.tbz{display:flex;align-items:baseline;gap:8px;padding:22px 20px 10px}
+.tbz b{font-family:var(--fd);font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.tbz span{font-size:13px;color:var(--ink3)}
+.tbz button{font-size:13px;font-weight:600;color:var(--ydeep)}
+.tbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 16px}
+.tbc{position:relative;height:108px;border-radius:20px;padding:11px 11px 10px;display:flex;flex-direction:column;text-align:start;min-width:0;transition:transform .2s var(--ease);animation:rise .4s var(--ease) both;background:var(--bg);box-shadow:inset 0 0 0 1.5px #E3E0D9}
+.tbc:active{transform:scale(.96)}
+.tbc .r{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.tbc .nm{font-family:var(--fd);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbc .tm{font-size:11.5px;white-space:nowrap;opacity:.78;flex:none}
+.tbc .ss{font-size:13px;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbc .f{margin-top:auto;font-size:12.5px;align-items:flex-end}
+.tbc .g{display:inline-flex;align-items:center;gap:4px;opacity:.8;flex:none}
+.tbc .am{font-weight:700;font-size:12.5px;white-space:nowrap}
+.tbc .bk{font-size:11px;font-weight:600;color:#7A3FC0;text-align:end;line-height:1.2}
+.tbc .bd{position:absolute;top:-7px;inset-inline-end:-6px;width:27px;height:27px;border-radius:50%;background:#C05F10;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--bg);z-index:2}
+.tbc.hasb .tm{margin-inline-end:12px}
+.tbc.s-free .ss{font-weight:500;color:var(--ink2)}
+.tbc.s-seat{background:#fff}
+.tbc.s-seat .ss{color:var(--ink2)}
+.tbc.s-prep{background:#FBE6D0;box-shadow:inset 0 0 0 1px #EFD4B7}
+.tbc.s-prep .ss{color:#954A05}
+.tbc.s-ready{background:#1A7044;color:#fff;box-shadow:0 10px 20px -10px rgba(26,112,68,.6)}
+.tbc.s-eat{background:#DFE6FB;box-shadow:inset 0 0 0 1px #C9D5F5}
+.tbc.s-eat .ss{color:#2347A8}
+.tbc.s-pay{background:#F5BC42;box-shadow:0 10px 20px -10px rgba(214,150,20,.7)}
+.tbc.s-pay::after,.tbl2.s-pay::after{content:"";position:absolute;inset:-4px;border-radius:24px;border:3px solid #D2410C;pointer-events:none;animation:billblink 1s ease-in-out infinite}
+@keyframes billblink{0%,45%{opacity:1}60%,85%{opacity:0}100%{opacity:1}}
+.tbls{padding:0 16px;display:grid;gap:9px}
+.tbl2{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:9px 14px 9px 9px;border-radius:20px;background:#fff;box-shadow:var(--sh1);text-align:start;animation:rise .4s var(--ease) both}
+.tbl2 .q{min-width:42px;height:42px;padding:0 8px;border-radius:13px;display:grid;place-items:center;font:700 15px/1 var(--fd);background:var(--bg);box-shadow:inset 0 0 0 1.5px #E3E0D9;flex:none}
+.tbl2.s-prep .q{background:#FBE6D0;box-shadow:none}.tbl2.s-ready .q{background:#1A7044;color:#fff;box-shadow:none}.tbl2.s-eat .q{background:#DFE6FB;box-shadow:none}.tbl2.s-pay .q{background:#F5BC42;box-shadow:none}
+.tbl2 b.t{display:block;font-size:14px;font-weight:600}
+.tbl2 small{font-size:12px;color:var(--ink3)}
+.tbt{height:78px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(18,18,17,.04),0 8px 18px -12px rgba(18,18,17,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:0 6px;transition:transform .2s var(--ease),background .2s,color .2s}
+.tbt:active{transform:scale(.96)}
+.tbt b{font-family:var(--fd);font-size:17px;font-weight:700;letter-spacing:-.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbt span{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2)}
+.tbt.add{background:none;box-shadow:inset 0 0 0 1.5px #DEDAD1;color:var(--ink2);font-size:12.5px;font-weight:500}
+.tbt.sf{background:var(--soft)}
+.tbt.sf.on{background:var(--ink);color:#fff}.tbt.sf.on span{color:rgba(255,255,255,.7)}
+.shic{width:42px;height:42px;border-radius:13px;background:linear-gradient(180deg,#C6E836,var(--y1));color:var(--ink);display:grid;place-items:center;flex:none;box-shadow:0 8px 16px -8px rgba(111,148,0,.7)}
+.shd.xl{align-items:center;margin-bottom:16px}
+.shd.xl .h2{font-size:20px}
+.tbcard{background:#fff;border-radius:22px;padding:14px 12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(18,18,17,.04),0 8px 18px -14px rgba(18,18,17,.2)}
+.tbcard .cl{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--ink2);text-transform:uppercase;margin-bottom:10px}
+.tbcard .cl i{width:24px;height:24px;border-radius:8px;background:var(--ysoft);color:var(--ink);display:grid;place-items:center}
+.tbcard .lb{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:14px 2px 7px}
+.tbcard .lb:first-child{margin-top:0}
+.tbcard .field{background:var(--soft);box-shadow:none}
+.tbcard .field.err{box-shadow:inset 0 0 0 2px var(--bad)}
+.tbcard .chips.wrap{gap:6px}
+.tbcard .chip{background:var(--soft);box-shadow:none;height:34px;min-width:32px;font-weight:600;color:var(--ink)}
+.tbcard .chip.on{background:var(--ink);color:#fff}
+.tbcard .chip .c{opacity:.55;font-weight:500}
+.tbcard .zl{font-size:12.5px;font-weight:600;color:var(--ink2);margin:14px 2px 8px}
+.tbcard .tbg{padding:0;gap:8px}
+.tbfab{position:absolute;inset-inline-end:16px;bottom:calc(100px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#bfe41f,var(--y1));color:var(--ink);display:grid;place-items:center;box-shadow:0 12px 24px -8px rgba(111,148,0,.8);z-index:4;transition:transform .2s var(--spring)}
+.tbfab:active{transform:scale(.9)}
+.tsum{display:grid;gap:6px;padding:12px 16px 0}
 .tsum div{background:#fff;border-radius:14px;padding:9px 4px 8px;text-align:center;box-shadow:var(--sh1);min-width:0}
 .tsum b{font-family:var(--fd);font-size:18px;display:block;font-weight:600;line-height:1.2}
 .tsum small{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:500;color:var(--ink2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.tsum .sw{width:8px;height:8px;border-radius:3px;flex:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink3)}
-.tsum .sw.seated{background:var(--ink);box-shadow:none}
-.tsum .sw.ordered{background:var(--y2);box-shadow:none}
-.tsum .sw.bill{background:var(--warn);box-shadow:none}
-.tsum .sw.reserved{background:var(--soft2);box-shadow:inset 0 0 0 1px var(--ink3)}
 .qrcard{background:#fff;border-radius:22px;padding:18px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--sh1)}
 .qrtent{width:100%;border-radius:22px;background:var(--band);color:#fff;padding:18px;text-align:center;position:relative;overflow:hidden}
 .qrtent .qrin{background:#fff;border-radius:16px;padding:12px;display:inline-block;margin:12px 0 8px}
@@ -1217,13 +1286,13 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 </div>
 
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v09e50af384';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v6f461c4c97';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    PIKAGO BUSINESS · sample Qatar data (prototype only)
    Mirrors the Pikago user app: same stores, order modes, delivery fees, offers, cuisines and birthday packages.
    ========================================================= */
 const S={lang:'en',stack:[],role:'owner',cat:'rest',online:true,open:true,busyTill:0,demo:false,branch:0,seq:47981,pending:0,signed:false,
-  pos:{lines:[],disc:0,type:'walk',table:null},setup:{},toured:false,chat:[],kdsSt:'all',ordTab:'live',ordMode:'all',ordQ:'',tblZone:'in',payTab:'week',
+  pos:{lines:[],disc:0,type:'walk',table:null},setup:{},toured:false,chat:[],kdsSt:'all',ordTab:'live',ordMode:'all',ordQ:'',payTab:'week',
   ads:null,orders:[],tables:[],menu:[],kds:[],shift:{open:true,float:300,cashSales:1840,cardSales:2265,by:['Mariam','مريم']},alertOn:false,auto:true,
   rDay:0,rTab:'up',rvF:'all',isTab:'open',ntF:'all',offTab:'live'};
 const app=document.getElementById('app'),screensEl=document.getElementById('screens'),tabbar=document.getElementById('tabbar');
@@ -1466,15 +1535,18 @@ const NEWORD={
 };
 
 /* ---------- tables ---------- */
-const ZONES=[['in','Indoor','الصالة'],['ter','Terrace','التراس'],['fam','Family','العائلات']];
+/* areas belong to the business: the owner adds and renames them, and adds tables, in Tables and areas */
+const ZONES0=[['in','Indoor','الصالة'],['ter','Terrace','التراس'],['fam','Family','العائلات']];
+let ZONES=ZONES0.map(z=>z.slice());
 function seedTables(){
+  ZONES=ZONES0.map(z=>z.slice());
   const T0=[
-   ['T1','in',2,18,30,70,70,1,'free'],['T2','in',4,128,26,96,78,0,'seated',3,8],['T3','in',4,250,26,96,78,0,'reserved'],
-   ['T4','in',6,18,150,150,84,0,'ordered',5,26,[['m4',2],['m7',1],['m10',3]]],['T5','in',2,206,152,70,70,1,'bill',2,64,[['m1',1],['m12',1],['m11',2]]],['T6','in',2,290,152,70,70,1,'free'],
-   ['T7','in',8,40,290,190,86,0,'ordered',7,41,[['m1',2],['m5',1],['m6',2],['m10',4]]],['T8','in',4,262,290,96,86,0,'free'],
-   ['P1','ter',4,24,40,90,90,1,'seated',2,4],['P2','ter',4,140,40,90,90,1,'ordered',4,18,[['m9',2],['m11',4]]],['P3','ter',4,256,40,90,90,1,'free'],['P4','ter',6,40,200,150,84,0,'free'],['P5','ter',4,230,200,110,84,0,'bill',3,55,[['m2',2],['m8',1]]],
-   ['F1','fam',6,24,40,150,90,0,'ordered',6,33,[['m1',1],['m4',2],['m6',1]]],['F2','fam',6,196,40,150,90,0,'reserved'],['F3','fam',8,60,200,250,96,0,'free']];
-  S.tables=T0.map(([id,zone,seats,x,y,w,h,round,stt,guests,mins,items])=>({id,zone,seats,x,y,w,h,round,st:stt,guests:guests||0,since:mins!=null?ago(mins):0,items:(items||[]).map(([i,q])=>({id:i,q})),qr:id==='P2',res:null}));
+   ['T1','in',2,'free'],['T2','in',4,'seated',3,8],['T3','in',4,'reserved'],['T4','in',6,'ordered',5,26,[['m4',2],['m7',1],['m10',3]]],['T5','in',2,'bill',2,64,[['m1',1],['m12',1],['m11',2]]],['T6','in',2,'free'],
+   ['T7','in',8,'ordered',7,41,[['m1',2],['m5',1],['m6',2],['m10',4]]],['T8','in',4,'free'],
+   ['P1','ter',4,'ordered',2,38,[['m4',1],['m11',2]]],['P2','ter',4,'ordered',4,18,[['m9',2],['m11',4]]],['P3','ter',4,'free'],['P4','ter',6,'free'],['P5','ter',4,'bill',3,55,[['m2',2],['m8',1]]],
+   ['F1','fam',6,'ordered',6,33,[['m1',1],['m4',2],['m6',1]]],['F2','fam',6,'reserved'],['F3','fam',8,'free']];
+  S.tables=T0.map(([id,zone,seats,stt,guests,mins,items])=>({id,zone,seats,st:stt,guests:guests||0,since:mins!=null?ago(mins):0,items:(items||[]).map(([i,q])=>({id:i,q})),qr:id==='P2',qrn:id==='P2',served:id==='P1',call:id==='T4',res:null}));
+  Object.assign(S,{tbTab:'t',tbF:'all',tbZ:'all',tbQ:'',tbList:false});
 }
 const tbl=id=>S.tables.find(x=>x.id===id);
 function seedKds(){
@@ -1650,7 +1722,7 @@ const IC={
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',split:'<path d="M12 3v18M5 8l-2 4 2 4M19 8l2 4-2 4"/>',
  box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/>',
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
- alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',locate:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',funnel:'<path d="M4 5h16l-6.2 7.4V19l-3.6-2v-4.6z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',locate:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
  image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',cake:'<path d="M4 21h16v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 1 4 1 5.3 0s2.7-1 4 0 3.3 1 6.7 0M12 11V7M12 4.5v.01"/>',
  sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',ticket:'<path d="M4 7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',bank:'<path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
@@ -2047,7 +2119,7 @@ A.demogo=()=>{S.demo=true;enterApp(true)};
 
 /* setup checklist: every step opens the real screen where the owner sets it up */
 const SETUP={
- rest:[['modes','store','Order modes & location','طرق الطلب والموقع','store'],['hours','clock','Opening hours & holidays','ساعات العمل والعطلات','hours'],['menu','book','Menu, options & photos','القائمة والخيارات والصور','menu'],['lanes','car','Drive-thru lanes & car pickup','مسارات السيارات والاستلام من السيارة',null],['delivery','truck','Delivery area & drivers','منطقة التوصيل والسائقون','delivery'],['tables','table','Tables & table QR codes','الطاولات ورموز QR','qrcodes'],['resv','cal','Table bookings & birthday packages','حجز الطاولات وباقات أعياد الميلاد','rset'],['kitchen','print','Kitchen printer & stations','طابعة المطبخ والأقسام',null],['staff','users','Staff & roles','الموظفون والصلاحيات','staff'],['billing','calc','Billing, receipts & payments','الفوترة والإيصالات والدفع','bset'],['bank','bank','Payout bank account','الحساب البنكي للتحويلات','payacc']],
+ rest:[['modes','store','Order modes & location','طرق الطلب والموقع','store'],['hours','clock','Opening hours & holidays','ساعات العمل والعطلات','hours'],['menu','book','Menu, options & photos','القائمة والخيارات والصور','menu'],['lanes','car','Drive-thru lanes & car pickup','مسارات السيارات والاستلام من السيارة',null],['delivery','truck','Delivery area & drivers','منطقة التوصيل والسائقون','delivery'],['tables','table','Tables & table QR codes','الطاولات ورموز QR','tareas'],['resv','cal','Table bookings & birthday packages','حجز الطاولات وباقات أعياد الميلاد','rset'],['kitchen','print','Kitchen printer & stations','طابعة المطبخ والأقسام',null],['staff','users','Staff & roles','الموظفون والصلاحيات','staff'],['billing','calc','Billing, receipts & payments','الفوترة والإيصالات والدفع','bset'],['bank','bank','Payout bank account','الحساب البنكي للتحويلات','payacc']],
  baqala:[['modes','store','Order modes, delivery fee & location','طرق الطلب ورسوم التوصيل والموقع','store'],['hours','clock','Opening hours & holidays','ساعات العمل والعطلات','hours'],['menu','scan','Catalogue by barcode','الكتالوج بالباركود','menu'],['lanes','car','Drive-thru lanes & car pickup','مسارات السيارات والاستلام من السيارة',null],['delivery','truck','Delivery area & drivers','منطقة التوصيل والسائقون','delivery'],['slots','clock','Delivery slots','مواعيد التوصيل',null],['staff','users','Staff & roles','الموظفون والصلاحيات','staff'],['billing','calc','Billing, receipts & payments','الفوترة والإيصالات والدفع','bset'],['bank','bank','Payout bank account','الحساب البنكي للتحويلات','payacc']],
  fresh:[['modes','store','Order modes, delivery fee & location','طرق الطلب ورسوم التوصيل والموقع','store'],['hours','clock','Opening hours & holidays','ساعات العمل والعطلات','hours'],['menu','book','Prices per kg & cutting options','الأسعار بالكيلو وخيارات التقطيع','menu'],['lanes','car','Drive-thru lanes & car pickup','مسارات السيارات والاستلام من السيارة',null],['delivery','truck','Delivery area & drivers','منطقة التوصيل والسائقون','delivery'],['slots','clock','Delivery slots','مواعيد التوصيل',null],['staff','users','Staff & roles','الموظفون والصلاحيات','staff'],['billing','calc','Billing, receipts & payments','الفوترة والإيصالات والدفع','bset'],['bank','bank','Payout bank account','الحساب البنكي للتحويلات','payacc']],
 };
@@ -2269,7 +2341,7 @@ function acceptOrder(o,prep,quiet){o.st='prep';o.prep=(prep||st().prep)+(st().bu
   if(o.ch!=='appt')S.kds.unshift({id:'k'+o.id,src:kdsSrc(o),ch:o.ch,t0:Date.now(),oid:o.id,note:o.note,items:oLines(o).map(l=>({id:l.id,q:l.q,done:false,note:l.note}))});
   let drv='';if(o.ch==='delivery'&&st().autoDrv&&o.driver==null){const f=drvFree();if(f!=null){o.driver=f;drv=' · '+L(DRIVERS[f].n)+T(' assigned',' مُسند')}}
   if(!quiet&&o.ch!=='appt'&&kotAuto())setTimeout(()=>kotSheet(o.code+' · '+chN(o),oLines(o),{o}),450);
-  if(o.qr&&o.table){const tb=tbl(o.table);if(tb){tb.st='ordered';tb.qr=true;if(!tb.since)tb.since=Date.now();oLines(o).forEach(l=>{const ex=tb.items.find(x=>x.id===l.id);ex?ex.q+=l.q:tb.items.push({id:l.id,q:l.q})})}}
+  if(o.qr&&o.table){const tb=tbl(o.table);if(tb){tb.st='ordered';tb.qr=true;tb.served=false;if(!tb.since)tb.since=Date.now();oLines(o).forEach(l=>{const ex=tb.items.find(x=>x.id===l.id);ex?ex.q+=l.q:tb.items.push({id:l.id,q:l.q})})}}
   S.ordTab='live';refreshUI();toast(o.ch==='appt'?T('Appointment confirmed · customer notified','تم تأكيد الموعد · أُبلغ العميل'):(S.cat==='rest'?T('Accepted · ticket sent to the kitchen','تم القبول · أُرسلت التذكرة للمطبخ'):T('Accepted · sent to packing','تم القبول · أُرسل للتجهيز'))+drv,'check')}
 function rejectSheet(o){openSheet(`${shd(T('Reject order','رفض الطلب')+' '+o.code+'?',T('The customer is refunded straight away. Choose a reason:','يُعاد المبلغ للعميل فوراً. اختر السبب:'))}<div class="list">${[T('Item sold out','الصنف نفد'),T('Too busy right now','مشغولون جداً الآن'),T('Closing soon','سنغلق قريباً'),o.ch==='delivery'?T('Address too far','العنوان بعيد'):T('Kitchen issue','مشكلة في المطبخ')].map((r,i)=>`<button class="li ${i?'':'on'}" data-a="rejr"><span class="radio ${i?'':'on'}"></span><span class="grow t">${r}</span></button>`).join('')}</div>`,`<button class="btn redl" style="background:var(--bad);color:#fff;box-shadow:none" data-a="dorej" data-v="${o.id}">${T('Reject & refund','رفض واسترداد')}</button>`)}
 A.rejr=el=>el.parentNode.querySelectorAll('.li').forEach(b=>{b.classList.toggle('on',b===el);b.querySelector('.radio').classList.toggle('on',b===el)});
@@ -2469,49 +2541,154 @@ A.ablater=()=>{if(!ALERT)return;closeAlert();refreshUI();toast(T('Waiting in Boo
 A.simbook=()=>newBooking();
 
 /* =========================================================
-   TABLES: floor plan per zone, table sheet, waiter add-items, move table, table QR codes
+   TABLES: table cards per area, seat guests, tables and areas setup, table sheet, waiter add-items, move table, table QR codes
    ========================================================= */
 const tTotal=tb=>tb.items.reduce((a,l)=>a+mi(l.id).p*l.q,0);
-const tStN=s=>({free:T('Free','متاحة'),seated:T('Seated','جالسون'),ordered:T('Ordered','طلبوا'),bill:T('Bill asked','طلبوا الفاتورة'),reserved:T('Booked','محجوزة')})[s];
-const tPill={free:'done',seated:'ink',ordered:'new',bill:'prep',reserved:'line'};
+/* what the card says: free, seated (no order yet), preparing, food ready, eating, to pay */
+const tInKitchen=tb=>S.kds.some(k=>k.tbl===tb.id||(k.oid&&(findO(k.oid)||{}).table===tb.id));
+const tStage=tb=>['free','reserved'].includes(tb.st)?'free':tb.st==='bill'?'pay':!tb.items.length?'seat':tInKitchen(tb)?'prep':tb.served?'eat':'ready';
+const tStageN=s=>({free:T('Free','متاحة'),seat:T('Seated','جالسون'),prep:T('Preparing','قيد التحضير'),ready:T('Food ready','الطعام جاهز'),eat:T('Eating','يأكلون'),pay:T('To pay','بانتظار الدفع')})[s];
+const tStageC={ready:'#1A7044',pay:'#E0A21B',prep:'#C05F10',eat:'#5B7FE0',seat:'#121211',free:'#C9C4BA'};
+const tPill={free:'line',seat:'ink',prep:'prep',ready:'ready',eat:'way',pay:'prep'};
 const zoneN=k=>{const z=ZONES.find(x=>x[0]===k);return z?T(z[1],z[2]):k};
 const minsSince=t=>Math.max(0,Math.round((Date.now()-t)/60000));
-function seatsHTML(tb){const n=tb.seats;let o='';
-  if(tb.round){for(let i=0;i<n;i++){const a=i/n*Math.PI*2-Math.PI/2;o+=`<i class="seat" style="left:calc(50% + ${Math.cos(a)*58}% - 7px);top:calc(50% + ${Math.sin(a)*58}% - 7px)"></i>`}}
-  else{const top=Math.ceil(n/2),bot=Math.floor(n/2);for(let i=0;i<top;i++)o+=`<i class="seat" style="left:calc(${(i+.5)/top*100}% - 7px);top:-11px"></i>`;for(let i=0;i<bot;i++)o+=`<i class="seat" style="left:calc(${(i+.5)/bot*100}% - 7px);bottom:-11px"></i>`}
-  return o}
-function tblSub(tb){if(tb.st==='free')return `${tb.seats} ${T('seats','مقاعد')}`;if(tb.st==='reserved'){const r=resv(tb.res);return r?fmtTime(r.h,r.m):T('Booked','محجوزة')}
-  if(tb.st==='seated')return `${tb.guests} · ${minsSince(tb.since)}${T('m','د')}`;if(tb.st==='bill')return T('Bill','الفاتورة');return money(tTotal(tb))}
-function tblHTML(tb,i){
-  return `<button class="tbl ${tb.st}" style="left:${tb.x/380*100}%;top:${tb.y}px;width:${tb.w/380*100}%;${tb.round?'aspect-ratio:1;':`height:${tb.h}px;`}border-radius:${tb.round?'50%':'16px'};animation-delay:${i*40}ms" data-a="tbl" data-v="${tb.id}" aria-label="${T('Table','طاولة')} ${tb.id}, ${tStN(tb.st)}">${seatsHTML(tb)}<span class="tt">${tb.id}<small class="num">${tblSub(tb)}</small></span>${tb.qr&&tb.st!=='free'?`<span class="qd">${ic('qr',11)}</span>`:''}</button>`}
-SEGH.zone=k=>{S.tblZone=k;rerenderKeep(topE())};
-SCR.tables={tab:1,
-  r:()=>{const z=S.tables.filter(t=>t.zone===S.tblZone);const all=S.tables;const c=s=>all.filter(t=>t.st===s).length;const busy=all.filter(t=>!['free','reserved'].includes(t.st)).length;
-   const right=S.role==='waiter'?`<button class="rolechip lt" data-a="rolepick"><span class="re">${ic('table',13)}</span>${roleN('waiter')}</button>`:`<button class="ib" data-a="nav" data-v="qrcodes" aria-label="${T('Table QR codes','رموز QR للطاولات')}">${ic('qr',20)}</button>`;
-   return `${hdr(T('Tables','الطاولات'),`${busy} ${T('of','من')} ${all.length} ${T('busy','مشغولة')} · ${L(biz().branches[S.branch])}`,`<button class="ib" data-a="nav" data-v="resv" aria-label="${T('Bookings','الحجوزات')}">${ic('cal',20)}</button>${right}`)}
-   <div class="pad">${seg('zone',ZONES.map(([k,en,ar])=>[k,T(en,ar)]),S.tblZone)}</div>
-   <div class="scroll"><div class="tsum">${[['free',T('Free','متاحة')],['seated',T('Seated','جالسون')],['ordered',T('Ordered','طلبوا')],['bill',T('Bill','الفاتورة')],['reserved',T('Booked','محجوزة')]].map(([k,l])=>`<div><b class="num">${c(k)}</b><small><i class="sw ${k}"></i>${l}</small></div>`).join('')}</div>
-   <div class="floor"><span class="lbl2" style="top:10px;inset-inline-start:14px">${zoneN(S.tblZone)}</span>${S.tblZone==='in'?`<i class="wall" style="left:2%;right:2%;bottom:8px;height:6px"></i><span class="lbl2" style="bottom:20px;left:50%;transform:translateX(-50%)">${T('Entrance','المدخل')}</span>`:''}${z.map(tblHTML).join('')}</div>
-   <div class="tabpad"></div></div>`},
-  m:el=>{placeKnobs(el);every(el,()=>el.querySelectorAll('.tbl.seated small').forEach((s,i)=>{const id=s.closest('.tbl').dataset.v;s.textContent=tblSub(tbl(id))}),30000)}
+const tDur=t=>{const m=minsSince(t);return m<60?`${m} ${T('min','د')}`:`${Math.floor(m/60)}${T('h','س')} ${m%60}${T('m','د')}`};
+const canT=()=>['owner','manager'].includes(S.role);
+const tFree=tb=>['free','reserved'].includes(tb.st);
+const seatsN=n=>isAr()?`${n} ${n>2&&n<11?'مقاعد':'مقعد'}`:`${n} ${n===1?'seat':'seats'}`;
+const tGuest=tb=>{const r=tb.st==='reserved'?resv(tb.res):tb.resvId&&resv(tb.resvId);return tb.gn||(r?L(hcN(r.cust)):'')};
+function tCard(tb,i){const s=tStage(tb),r=tb.st==='reserved'&&resv(tb.res),bd=tb.call?'bell':tb.qrn?'qr':'';
+  return `<button class="tbc s-${s} ${bd?'hasb':''}" style="animation-delay:${i*25}ms" data-a="tbl" data-v="${esc(tb.id)}" aria-label="${T('Table','طاولة')} ${esc(tb.id)}, ${tStageN(s)}"><span class="r"><span class="nm">${esc(tb.id)}</span>${s==='free'?'':`<span class="tm num" data-since="${tb.since}">${tDur(tb.since)}</span>`}</span><span class="ss">${tStageN(s)}</span><span class="r f"><span class="g num">${ic('users',14)} ${s==='free'?tb.seats:tb.guests}</span>${r?`<span class="bk">${T('Booked','محجوزة')} ${fmtTime(r.h,r.m)}</span>`:tb.items.length?`<span class="am num">${money(tTotal(tb))}</span>`:''}</span>${bd?`<span class="bd">${ic(bd,14)}</span>`:''}</button>`}
+function tRow(tb,i){const s=tStage(tb),r=tb.st==='reserved'&&resv(tb.res),g=tGuest(tb);
+  return `<button class="tbl2 s-${s}" style="animation-delay:${i*25}ms" data-a="tbl" data-v="${esc(tb.id)}"><span class="q">${esc(tb.id)}</span><span class="grow"><b class="t">${tStageN(s)}${g?' · '+esc(g):''}</b><small class="num">${s==='free'?seatsN(tb.seats):`${tb.guests} ${T('guests','ضيوف')} · <span data-since="${tb.since}">${tDur(tb.since)}</span>`}${r?` · ${T('Booked','محجوزة')} ${fmtTime(r.h,r.m)}`:''}</small></span>${tb.call?ic('bell',17):tb.qrn?ic('qr',17):''}${tb.items.length?`<b class="num" style="font-size:13.5px">${money(tTotal(tb))}</b>`:''}</button>`}
+const tbOff=()=>`<div class="empty"><div class="ei">${ic('table',28)}</div><b>${T('No tables yet','لا توجد طاولات بعد')}</b>${canT()?T('Add your tables, then seat guests and take orders here.','أضف طاولاتك، ثم أجلس الضيوف وخذ الطلبات هنا.'):T('Ask the owner or manager to add the tables.','اطلب من المالك أو المدير إضافة الطاولات.')}${canT()?`<button class="btn ink auto" style="margin:18px auto 0" data-a="tadd">${ic('plus',18)} ${T('Add table','أضف طاولة')}</button>`:''}</div>`;
+function tbList(){const q=(S.tbQ||'').trim().toLowerCase();const f=S.tbF;
+  const hit=S.tables.filter(tb=>(S.tbZ==='all'||tb.zone===S.tbZ)&&(f==='all'||tStage(tb)===f)&&(!q||tb.id.toLowerCase().includes(q)||tGuest(tb).toLowerCase().includes(q)));
+  if(!S.tables.length)return tbOff();
+  if(!hit.length)return `<div class="empty"><div class="ei">${ic('search',26)}</div><b>${T('No table found','لا توجد طاولة')}</b>${T('Try another name, or clear the filter.','جرّب اسماً آخر أو امسح الفلتر.')}<button class="btn line sm auto" style="margin:16px auto 0" data-a="tbclr">${T('Show all tables','عرض كل الطاولات')}</button></div>`;
+  let n=0;return ZONES.map(([k])=>{const l=hit.filter(x=>x.zone===k);if(!l.length)return '';const all=S.tables.filter(x=>x.zone===k);
+    return `<div class="tbz"><b>${esc(zoneN(k))}</b><span>${all.filter(tFree).length} ${T('of','من')} ${all.length} ${T('free','متاحة')}</span></div><div class="${S.tbList?'tbls':'tbg'}">${l.map(t=>(S.tbList?tRow:tCard)(t,n++)).join('')}</div>`}).join('')
+   +(canT()?`<div class="pad" style="padding-top:20px"><button class="btn line" data-a="nav" data-v="tareas">${ic('plus',18)} ${T('Add or edit tables','أضف أو عدّل الطاولات')}</button></div>`:'')}
+function tbFilters(){const c=k=>S.tables.filter(t=>tStage(t)===k).length;
+  return `<div class="tbfl"><div class="chips"><button class="chip ${S.tbF==='all'?'on':''}" data-a="tbf" data-v="all">${T('All','الكل')}</button>${['ready','pay','prep','eat','seat','free'].map(k=>[k,c(k)]).filter(([k,n])=>n||S.tbF===k).map(([k,n])=>`<button class="chip ${S.tbF===k?'on':''}" data-a="tbf" data-v="${k}"><i style="background:${tStageC[k]}"></i>${tStageN(k)} <span class="c num">${n}</span></button>`).join('')}</div>
+   <button class="fb ${S.tbZ!=='all'?'on':''}" data-a="tbarea" aria-label="${T('Choose an area','اختر منطقة')}">${ic('funnel',17)}</button><button class="fb ${S.tbList?'on':''}" data-a="tblist" aria-label="${S.tbList?T('Show as cards','عرض كبطاقات'):T('Show as a list','عرض كقائمة')}">${ic(S.tbList?'grid':'list',17)}</button></div>`}
+function tbAlerts(){return S.tables.filter(t=>t.qrn).map(t=>`<button class="tbal q" data-a="tbqr" data-v="${esc(t.id)}">${ic('qr',18)}<span class="grow">${T('New order from table','طلب جديد من الطاولة')} ${esc(t.id)}</span>${ic('right',17)}</button>`).join('')
+  +S.tables.filter(t=>t.call).map(t=>`<div class="tbal b"><span class="o">${ic('bell',19)}</span><span class="grow">${T(`Table ${esc(t.id)} is calling`,`الطاولة ${esc(t.id)} تنادي`)}</span><button class="btn ink sm auto" data-a="tbgo" data-v="${esc(t.id)}">${T('Going now','أنا في الطريق')}</button></div>`).join('')}
+SCR.tables={tab:1,lightbar:1,
+  r:()=>{const rv=S.tbTab==='r';const cnt=(S.resv||[]).filter(r=>r.day===0&&inRTab(r,'up')).length;
+   return `<div class="tbhd ${S.tbSm?'sm':''}"><div class="hrow"><div class="grow"><h1>${T('Tables','الطاولات')}</h1><div class="hs">${ic('pin',13)} ${L(biz().branches[S.branch])} · ${S.tables.filter(tFree).length} ${T('of','من')} ${S.tables.length} ${T('free','متاحة')}</div></div>${rv?calBtn('rdate',offIso(S.rDay),'future',offIso(0)):''}${S.role==='waiter'?`<button class="rolechip" data-a="rolepick"><span class="re">${ic('table',13)}</span>${roleN('waiter')}</button>`:`<button class="hb" data-a="tbmenu" aria-label="${T('More','المزيد')}">${ic('dots',20)}</button>`}</div>
+    ${rv?'':`<label class="hq">${ic('search',18)}<input id="tbq" value="${esc(S.tbQ||'')}" placeholder="${T('Table or guest name','الطاولة أو اسم الضيف')}" autocomplete="off" aria-label="${T('Table or guest name','الطاولة أو اسم الضيف')}"></label>`}</div>
+   <div class="tbseg"><button class="${rv?'':'on'}" data-a="tbtab" data-v="t">${T('Tables','الطاولات')}</button><button class="${rv?'on':''}" data-a="tbtab" data-v="r">${T('Reservations','الحجوزات')}${cnt?`<span class="n num">${cnt}</span>`:''}</button></div>
+   ${rv?`<div style="height:12px;flex:none"></div>${resvBody()}`:`<div class="scroll">${S.tables.length?tbFilters():''}${tbAlerts()}<div id="tbl">${tbList()}</div><div class="tabpad" style="height:170px"></div></div>`}
+   ${rv||S.tables.length?`<button class="tbfab" data-a="${rv?'rnew':'tseat'}" aria-label="${rv?T('Phone or walk-in booking','حجز هاتفي أو حضوري'):T('Seat guests','إجلاس الضيوف')}">${ic('plus',24)}</button>`:''}`},
+  m:el=>{const h=el.querySelector('.tbhd'),sc=el.querySelector('.scroll'),q=el.querySelector('#tbq');
+    if(q){q.addEventListener('input',()=>{S.tbQ=q.value;el.querySelector('#tbl').innerHTML=tbList()});
+      const sync=()=>{const y=sc.scrollTop,sm=h.classList.contains('sm');const on=sm?y>4:y>26&&sc.scrollHeight-sc.clientHeight>150;if(on!==sm&&document.activeElement!==q){h.classList.toggle('sm',on);S.tbSm=on}};
+      sc.addEventListener('scroll',sync,{passive:true});later(el,sync,60)}
+    every(el,()=>el.querySelectorAll('[data-since]').forEach(x=>{x.textContent=tDur(+x.dataset.since)}),30000)}
 };
+A.tbtab=(el,v)=>{if(S.tbTab===v)return;S.tbTab=v;S.tbSm=false;S.rDay=0;rerender(topE())};
+A.tbf=(el,v)=>{S.tbF=v;rerenderKeep(topE())};
+A.tblist=()=>{S.tbList=!S.tbList;rerenderKeep(topE())};
+A.tbclr=()=>{S.tbF='all';S.tbZ='all';S.tbQ='';rerenderKeep(topE())};
+A.tbarea=el=>popMenu(el,[['all',T('All areas','كل المناطق')],...ZONES.filter(z=>S.tables.some(t=>t.zone===z[0])).map(z=>[z[0],esc(zoneN(z[0]))])].map(([k,l])=>({l,a:'tbz',v:k,ck:S.tbZ===k})));
+A.tbz=(el,v)=>{S.tbZ=v;rerenderKeep(topE())};
+A.tbmenu=el=>popMenu(el,[...(canT()?[{l:T('Add table','أضف طاولة'),a:'tadd',i:'plus'},{l:T('Tables and areas','الطاولات والمناطق'),a:'nav',v:'tareas',i:'table'}]:[]),{l:T('Table QR codes','رموز QR للطاولات'),a:'nav',v:'qrcodes',i:'qr'},...(canT()?[{l:T('Booking settings','إعدادات الحجز'),a:'nav',v:'rset',i:'gear'}]:[])]);
+A.tbqr=(el,v)=>{tbl(v).qrn=false;rerenderKeep(topE());tableSheet(v)};
+A.tbgo=(el,v)=>{tbl(v).call=false;closeSheet();refreshUI();toast(T(`Table ${v} knows you are coming`,`عرفت الطاولة ${v} أنك قادم`),'check')};
+A.tserved=(el,v)=>{tbl(v).served=true;closeSheet();refreshUI();toast(T(`Food served at ${v}`,`قُدّم الطعام للطاولة ${v}`),'check')};
+
+/* ---------- seat guests ---------- */
+const shBig=(t,sub='')=>`<div class="shd xl"><span class="shic">${ic('table',21)}</span><div class="grow"><h2 class="h2">${t}</h2>${sub?`<p class="sub" style="margin-top:2px">${sub}</p>`:''}</div><button class="sx" data-a="close" aria-label="${T('Close','إغلاق')}">${ic('x',16)}</button></div>`;
+/* number chips with a Custom choice that opens a stepper */
+const numChips=(a,vals,cur,cus)=>`<div class="chips wrap">${vals.map(v=>`<button class="chip num ${!cus&&cur===v?'on':''}" style="width:32px;padding:0" data-a="${a}" data-v="${v}">${v}</button>`).join('')}<button class="chip ${cus?'on':''}" data-a="${a}" data-v="c">${T('Custom','مخصص')}</button></div>${cus?`<div style="margin-top:10px">${stepper(a+'s','',cur)}</div>`:''}`;
+const sgPool=()=>S.tables.filter(t=>t.st==='free'&&t.seats>=S.sg.g);
+A.tseat=()=>seatSheet();
+function seatSheet(id){const t=id&&tbl(id);S.sg={g:Math.min(2,t?t.seats:2),cus:0,t:id||null,z:t?t.zone:'all',more:0,nm:'',w:-1};openSheet(sgHTML(),sgFoot(),{lg:1})}
+const sgStaff=()=>STAFF.filter(s=>s.r==='waiter');
+const sgFoot=()=>`<div class="row" style="gap:10px"><button class="btn line" style="flex:1" data-a="sgo" data-v="s" ${S.sg.t?'':'disabled'}>${T('Only seat','إجلاس فقط')}</button><button class="btn ink" style="flex:1" data-a="sgo" data-v="o" ${S.sg.t?'':'disabled'}>${T('Take order','خذ الطلب')}</button></div>`;
+function sgHTML(){const g=S.sg,p=sgPool();const zs=ZONES.filter(z=>p.some(t=>t.zone===z[0]));if(g.z!=='all'&&!zs.some(z=>z[0]===g.z))g.z='all';
+  return `${shBig(T('Seat guests','إجلاس الضيوف'))}
+   <div class="tbcard"><div class="cl"><i>${ic('users',14)}</i>${T('How many guests?','كم عدد الضيوف؟')}</div>${numChips('sgg',[1,2,3,4,5,6,8],g.g,g.cus)}</div>
+   <div class="tbcard"><div class="cl"><i>${ic('table',14)}</i>${T('Which table?','أي طاولة؟')}</div>${p.length?`<div class="chips wrap"><button class="chip ${g.z==='all'?'on':''}" data-a="sgz" data-v="all">${T('All','الكل')} <span class="c num">${p.length}</span></button>${zs.map(z=>`<button class="chip ${g.z===z[0]?'on':''}" data-a="sgz" data-v="${z[0]}">${esc(zoneN(z[0]))} <span class="c num">${p.filter(t=>t.zone===z[0]).length}</span></button>`).join('')}</div>
+    ${zs.filter(z=>g.z==='all'||g.z===z[0]).map(z=>`${g.z==='all'?`<div class="zl">${esc(zoneN(z[0]))}</div>`:'<div style="height:12px"></div>'}<div class="tbg">${p.filter(t=>t.zone===z[0]).map(t=>`<button class="tbt sf ${g.t===t.id?'on':''}" data-a="sgt" data-v="${esc(t.id)}"><b>${esc(t.id)}</b><span>${ic('users',13)} ${seatsN(t.seats)}</span></button>`).join('')}</div>`).join('')}`
+    :`<p class="small muted" style="margin:0 2px">${T('No free table has enough seats right now.','لا توجد طاولة متاحة بمقاعد كافية الآن.')}</p>`}</div>
+   ${g.more?`<div class="tbcard"><label class="lb" for="sgnm">${T('Guest name','اسم الضيف')} <span class="muted" style="font-weight:500">${T('(optional)','(اختياري)')}</span></label><label class="field"><input id="sgnm" maxlength="40" value="${esc(g.nm)}" placeholder="${T('e.g. Khalid','مثال: خالد')}" autocomplete="off"></label><span class="lb">${T('Waiter','النادل')}</span><div class="chips wrap">${sgStaff().map((s,i)=>`<button class="chip ${g.w===i?'on':''}" data-a="sgw" data-v="${i}">${L(s.n).split(' ')[0]}</button>`).join('')}</div></div>`
+    :`<button class="btn soft" data-a="sgmore">${ic('user',18)} ${T('Add name or waiter','أضف الاسم أو النادل')}</button>`}`}
+function sgUp(){const i=document.getElementById('sgnm');if(i)S.sg.nm=i.value;const p=sgPool();if(!p.some(t=>t.id===S.sg.t))S.sg.t=null;sheetBody(sgHTML(),sgFoot())}
+A.sgg=(el,v)=>{const g=S.sg;if(v==='c')g.cus=1;else{g.cus=0;g.g=+v}sgUp()};
+A.sggs=(el,v)=>{S.sg.g=Math.max(1,Math.min(30,S.sg.g+ +v.split('|')[1]));sgUp()};
+A.sgz=(el,v)=>{S.sg.z=v;sgUp()};
+A.sgt=(el,v)=>{S.sg.t=v;sgUp()};
+A.sgw=(el,v)=>{S.sg.w=S.sg.w===+v?-1:+v;sgUp()};
+A.sgmore=()=>{S.sg.more=1;sgUp();const b=SHEET.sh.querySelector('.sbody');b.scrollTop=b.scrollHeight};
+A.sgo=(el,v)=>{const i=document.getElementById('sgnm');if(i)S.sg.nm=i.value;const g=S.sg,tb=tbl(g.t);if(!tb||tb.st!=='free')return;
+  Object.assign(tb,{st:'seated',guests:g.g,since:Date.now(),items:[],qr:false,qrn:false,call:false,served:false,gn:g.nm.trim(),w:STAFF.indexOf(sgStaff()[g.w])});closeSheet();refreshUI();toast(T('Guests seated at ','تم إجلاس الضيوف على ')+g.t,'users');if(v==='o')setTimeout(()=>push('waiter',{id:g.t}),380)};
+
+/* ---------- tables and areas: add, change and delete tables and areas (owner and manager) ---------- */
+const tKey=s=>String(s).toLowerCase().replace(/\s+/g,'');
+const tNm=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,' ').trim();
+const tTaken=(s,own)=>S.tables.some(t=>t.id!==own&&tKey(t.id)===tKey(s));
+/* next free names after the given one: R5, R6, R7 */
+function tNext(from,n){const m=/^(.*?)(\d+)$/.exec(from);let p=m?m[1]:from,k=m?+m[2]:1;const out=[];if(!m&&!tTaken(from)&&n===1)return [from];while(out.length<n){const s=p+k;if(!tTaken(s)&&!out.some(x=>tKey(x)===tKey(s)))out.push(s);k++}return out}
+function tSuggest(z){const l=S.tables.filter(t=>t.zone===z);const last=l.map(t=>/^(.*?)(\d+)$/.exec(t.id)).filter(Boolean).sort((a,b)=>+b[2]-+a[2])[0];if(last)return tNext(last[1]+(+last[2]+1),1)[0];
+  const zn=(ZONES.find(x=>x[0]===z)||['','T'])[1];const c=/^[a-z]/i.test(zn)?zn[0].toUpperCase():'T';return tNext(c+'1',1)[0]}
+SCR.tareas={lightbar:1,
+  r:()=>{const n=S.tables.length,s=S.tables.reduce((a,t)=>a+t.seats,0);
+   return `<div class="tbhd ct"><div class="hrow"><button class="hb" data-a="back" aria-label="${T('Back','رجوع')}">${icBack()}</button><h1>${T('Tables and areas','الطاولات والمناطق')}</h1><button class="hb e" data-a="nav" data-v="qrcodes" aria-label="${T('Table QR codes','رموز QR للطاولات')}">${ic('qr',19)}</button></div></div>
+   <div class="scroll"><p class="sub" style="padding:18px 20px 0">${n?(isAr()?`${n} طاولة، ${s} مقعداً إجمالاً`:`${n} ${n===1?'table':'tables'}, ${s} seats in all`):T('Add the areas and tables of this branch.','أضف مناطق وطاولات هذا الفرع.')}</p>
+   ${ZONES.map(([k])=>`<div class="tbz" style="padding-top:18px"><b>${esc(zoneN(k))}</b><button data-a="tarea" data-v="${k}">${T('Rename','إعادة تسمية')}</button></div><div class="tbg">${S.tables.filter(t=>t.zone===k).map(t=>`<button class="tbt" data-a="tedit" data-v="${esc(t.id)}"><b>${esc(t.id)}</b><span>${ic('users',13)} ${seatsN(t.seats)}</span></button>`).join('')}<button class="tbt add" data-a="tadd" data-v="${k}">${ic('plus',18)}${T('Add table','أضف طاولة')}</button></div>`).join('')}
+   <div class="pad" style="padding-top:20px"><button class="btn line" data-a="tarea" data-v="">${ic('plus',18)} ${T('Add an area','أضف منطقة')}</button></div><div class="gap"></div><div class="gap"></div></div>`}
+};
+A.tadd=(el,v)=>{closeSheet(true);if(!ZONES.length)return A.tarea(null,'');const z=v||(S.tbZ!=='all'?S.tbZ:ZONES[0][0]);S.ta={id:null,nm:tSuggest(z),auto:1,s:4,sc:0,z,n:1,nc:0,err:''};openSheet(taHTML(),taFoot())};
+A.tedit=(el,v)=>{const t=tbl(v);S.ta={id:v,nm:v,auto:0,s:t.seats,sc:![2,4,6,8].includes(t.seats),z:t.zone,n:1,nc:0,err:''};openSheet(taHTML(),taFoot())};
+const taFoot=()=>S.ta.id?`<div class="row" style="gap:10px"><button class="btn redl" style="flex:1" data-a="tdel" data-v="${esc(S.ta.id)}">${T('Delete','حذف')}</button><button class="btn ink" style="flex:2" data-a="tsv">${T('Save','حفظ')}</button></div>`:`<button class="btn ink" data-a="tsv">${S.ta.n>1?T(`Add ${S.ta.n} tables`,`أضف ${S.ta.n} طاولات`):T('Add table','أضف طاولة')}</button>`;
+function taHTML(){const a=S.ta;const ex=a.n>1&&tNm(a.nm)?tNext(tNm(a.nm),a.n):null;
+  return `${shBig(a.id?`${T('Table','طاولة')} ${esc(a.id)}`:T('Add table','أضف طاولة'))}<div class="tbcard" style="margin-bottom:4px"><label class="lb" for="tanm">${T('Table name or number','اسم الطاولة أو رقمها')}</label><label class="field ${a.err?'err':''}"><input id="tanm" maxlength="10" value="${esc(a.nm)}" autocomplete="off" autocapitalize="characters"></label>${a.err?`<div class="ferr">${a.err}</div>`:''}
+   <span class="lb">${T('Seats','المقاعد')}</span>${numChips('tas',[2,4,6,8],a.s,a.sc)}
+   <span class="lb">${T('Area','المنطقة')}</span><div class="chips wrap">${ZONES.map(z=>`<button class="chip ${z[0]===a.z?'on':''}" data-a="taz" data-v="${z[0]}">${esc(zoneN(z[0]))}</button>`).join('')}</div>
+   ${a.id?`<p class="small muted" style="margin:14px 2px 0">${T('If you change the name, print the table QR code again.','إذا غيّرت الاسم فاطبع رمز QR الطاولة من جديد.')}</p>`:`<span class="lb">${T('How many tables to add?','كم طاولة تريد إضافتها؟')}</span>${numChips('tan',[1,3,5,10],a.n,a.nc)}${ex?`<p class="small muted" style="margin:10px 2px 0" dir="auto">${T('Adds','ستُضاف')} <bdi>${esc(ex[0])}</bdi> ${T('to','إلى')} <bdi>${esc(ex[ex.length-1])}</bdi></p>`:''}`}</div>`}
+function taUp(){const i=document.getElementById('tanm');if(i&&i.value!==S.ta.nm){S.ta.nm=i.value;S.ta.auto=0}sheetBody(taHTML(),taFoot())}
+A.tas=(el,v)=>{if(v==='c')S.ta.sc=1;else{S.ta.sc=0;S.ta.s=+v}taUp()};
+A.tass=(el,v)=>{S.ta.s=Math.max(1,Math.min(30,S.ta.s+ +v.split('|')[1]));taUp()};
+A.tan=(el,v)=>{if(v==='c')S.ta.nc=1;else{S.ta.nc=0;S.ta.n=+v}taUp()};
+A.tans=(el,v)=>{S.ta.n=Math.max(1,Math.min(50,S.ta.n+ +v.split('|')[1]));taUp()};
+A.taz=(el,v)=>{taUp();S.ta.z=v;if(!S.ta.id&&S.ta.auto)S.ta.nm=tSuggest(v);sheetBody(taHTML(),taFoot())};
+A.tsv=()=>{taUp();const a=S.ta,nm=tNm(a.nm);a.err=!nm?T('Enter a name or number','أدخل اسماً أو رقماً'):!/^[A-Za-z0-9 ]{1,10}$/.test(nm)?T('Use English letters and numbers, so the QR code works','استخدم حروفاً إنجليزية وأرقاماً ليعمل رمز QR'):(a.id||a.n===1)&&tTaken(nm,a.id)?T('You already have a table with this name','لديك طاولة بهذا الاسم'):'';
+  if(a.err)return sheetBody(taHTML(),taFoot());
+  if(a.id){const t=tbl(a.id);if(t.guests>a.s)a.s=Math.max(a.s,t.guests);tRename(t,nm);t.seats=a.s;t.zone=a.z}
+  else{tNext(nm,a.n).forEach(id=>S.tables.push({id,zone:a.z,seats:a.s,st:'free',guests:0,since:0,items:[],qr:false,qrn:false,served:false,call:false,res:null}));markSetup('tables')}
+  tSaved();toast(a.id?T('Table saved','تم حفظ الطاولة'):a.n>1?T(`${a.n} tables added`,`أُضيفت ${a.n} طاولات`):T(`Table ${nm} added`,`أُضيفت الطاولة ${nm}`),'check')};
+function tSaved(){closeSheet();rerenderKeep(topE())}
+/* a new name follows the table everywhere: open orders, kitchen tickets, bookings and the open bill */
+function tRename(t,nm){const o=t.id;if(o===nm)return;t.id=nm;S.orders.forEach(x=>{if(x.table===o)x.table=nm});S.kds.forEach(k=>{if(k.tbl===o){k.tbl=nm;k.src=[`Table ${nm}`,`طاولة ${nm}`]}});(S.resv||[]).forEach(r=>{if(r.table===o)r.table=nm});if(S.pos.table===o)S.pos.table=nm;if(S.qrSel===o)S.qrSel=nm}
+A.tdel=(el,v)=>{const t=tbl(v);if(t.st!=='free')return toast(t.st==='reserved'?T('This table has a booking. Move the booking first.','على هذه الطاولة حجز. انقل الحجز أولاً.'):T('Guests are on this table. Free it first.','يوجد ضيوف على هذه الطاولة. حررها أولاً.'),'alert');
+  if((S.resv||[]).some(r=>r.table===v&&r.day>=0&&['pending','confirmed'].includes(r.st)))return toast(T('This table has a booking. Move the booking first.','على هذه الطاولة حجز. انقل الحجز أولاً.'),'alert');
+  openSheet(`${shd(T(`Delete table ${esc(v)}?`,`حذف الطاولة ${esc(v)}؟`),T('Its QR code stops working. Old bills stay in your reports.','سيتوقف رمز QR الخاص بها. تبقى الفواتير القديمة في تقاريرك.'))}`,`<div class="row" style="gap:10px"><button class="btn line" style="flex:1" data-a="tedit" data-v="${esc(v)}">${T('Keep it','إبقاء')}</button><button class="btn redl" style="flex:1" data-a="tdelok" data-v="${esc(v)}">${T('Delete','حذف')}</button></div>`)};
+A.tdelok=(el,v)=>{S.tables=S.tables.filter(t=>t.id!==v);if(S.qrSel===v)S.qrSel=null;tSaved();toast(T(`Table ${v} deleted`,`حُذفت الطاولة ${v}`),'check')};
+A.tarea=(el,v)=>{S.tz={k:v||null,err:0};openSheet(tzHTML(v?zoneN(v):''),tzFoot())};
+const tzFoot=()=>{const k=S.tz.k;return k?`<div class="row" style="gap:10px">${S.tables.some(t=>t.zone===k)?'':`<button class="btn redl" style="flex:1" data-a="tzdel">${T('Delete','حذف')}</button>`}<button class="btn ink" style="flex:2" data-a="tzsv">${T('Save','حفظ')}</button></div>`:`<button class="btn ink" data-a="tzsv">${T('Add area','أضف المنطقة')}</button>`};
+const tzHTML=val=>`${shBig(S.tz.k?T('Rename area','إعادة تسمية المنطقة'):T('New area','منطقة جديدة'))}<div class="tbcard" style="margin-bottom:4px"><label class="lb" for="tznm">${T('Area name','اسم المنطقة')}</label><label class="field ${S.tz.err?'err':''}"><input id="tznm" maxlength="24" value="${esc(val)}" placeholder="${T('Family room, garden','غرفة العائلة، الحديقة')}" autocomplete="off"></label>${S.tz.err?`<div class="ferr">${S.tz.err===1?T('Enter a name','أدخل اسماً'):T('You already have this area','لديك هذه المنطقة')}</div>`:''}</div>`;
+A.tzsv=()=>{const nm=document.getElementById('tznm').value.trim(),k=S.tz.k;S.tz.err=!nm?1:ZONES.some(z=>z[0]!==k&&[z[1],z[2]].some(x=>x.toLowerCase()===nm.toLowerCase()))?2:0;if(S.tz.err)return sheetBody(tzHTML(nm),tzFoot());
+  if(k){const z=ZONES.find(x=>x[0]===k);if(nm!==zoneN(k))z[1]=z[2]=nm}else ZONES.push(['z'+Date.now(),nm,nm]);tSaved();toast(k?T('Area renamed','تمت إعادة تسمية المنطقة'):T('Area added. Now add its tables.','أُضيفت المنطقة. أضف طاولاتها الآن.'),'check')};
+A.tzdel=()=>{if(ZONES.length<2)return toast(T('Keep at least one area','أبقِ منطقة واحدة على الأقل'),'alert');ZONES=ZONES.filter(z=>z[0]!==S.tz.k);if(S.tbZ===S.tz.k)S.tbZ='all';tSaved();toast(T('Area deleted','حُذفت المنطقة'),'check')};
+
+/* ---------- one table ---------- */
 A.tbl=(el,v)=>tableSheet(v);
-function tableHead(tb){return `<div class="shd"><span class="blogo" style="background:${({free:'#fff',seated:'#fff',ordered:'var(--ysoft)',bill:'var(--warnsoft)',reserved:'var(--soft)'})[tb.st]};box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--fd);font-weight:600;font-size:14px">${tb.id}</span><div class="grow"><h2 class="h2">${T('Table','طاولة')} ${tb.id}</h2><p class="sub" style="margin-top:3px">${tb.seats} ${T('seats','مقاعد')} · ${zoneN(tb.zone)}</p></div><span class="pill ${tPill[tb.st]}"><i></i>${tStN(tb.st)}</span><button class="sx" data-a="close" aria-label="${T('Close','إغلاق')}">${ic('x',16)}</button></div>`}
-function tableSheet(id){const tb=tbl(id);if(!tb)return;S.guests=Math.min(2,tb.seats);const head=tableHead(tb);
-  if(tb.st==='free')return openSheet(`${head}<label class="flbl">${T('Guests','عدد الضيوف')}</label>${stepper('gst','',S.guests,'gn')}
-    <label class="flbl">${T('Waiter','النادل')}</label><div class="chips wrap" style="padding:0">${STAFF.filter(s=>s.r==='waiter').map((s,i)=>`<button class="chip ${i?'':'on'}" data-a="chipone">${L(s.n).split(' ')[0]}</button>`).join('')}</div>
-    <div class="notice gray" style="margin-top:14px">${ic('qr',17)}<span>${st().qr?T('Guests can also scan the QR on this table to order and pay themselves.','يمكن للضيوف أيضاً مسح QR الطاولة للطلب والدفع بأنفسهم.'):T('Table QR ordering is off. Turn it on in Table QR codes.','الطلب عبر QR متوقف. فعّله من رموز QR.')}</span></div>`,`<button class="btn ink" data-a="seat" data-v="${id}">${T('Seat guests','إجلاس الضيوف')}</button>`);
+function tableHead(tb){const s=tStage(tb);return `<div class="shd xl"><span class="shic" style="${{ready:'background:#1A7044;color:#fff',prep:'background:#FBE6D0',eat:'background:#DFE6FB',pay:'background:#F5BC42'}[s]||'background:#fff'};box-shadow:${['free','seat'].includes(s)?'inset 0 0 0 1.5px var(--line)':'none'};font:700 15px/1 var(--fd);width:auto;min-width:42px;padding:0 8px">${esc(tb.id)}</span><div class="grow"><h2 class="h2">${T('Table','طاولة')} ${esc(tb.id)}</h2><p class="sub" style="margin-top:2px">${seatsN(tb.seats)} · ${esc(zoneN(tb.zone))}</p></div><span class="pill ${tb.st==='reserved'?'plum':tPill[s]}"><i></i>${tb.st==='reserved'?T('Booked','محجوزة'):tStageN(s)}</span><button class="sx" data-a="close" aria-label="${T('Close','إغلاق')}">${ic('x',16)}</button></div>`}
+function tableSheet(id){const tb=tbl(id);if(!tb)return;
+  if(tb.st==='free')return seatSheet(id);
+  const head=tableHead(tb),s=tStage(tb);
   if(tb.st==='reserved'){const r=resv(tb.res);return openSheet(`${head}${r?resvSummary(r):''}`,`<div class="row" style="gap:10px"><button class="btn line" style="flex:1" data-a="rcancel" data-v="${tb.res}">${T('Cancel','إلغاء')}</button><button class="btn ink" style="flex:2" data-a="rcheckin" data-v="${tb.res}">${T('Guests arrived · seat','وصل الضيوف · أجلسهم')}</button></div>`)}
   const its=tb.items.length?`<div class="card" style="padding:2px 14px">${tb.items.map(l=>{const m=mi(l.id);return `<div class="oline"><span class="th">${thumb(m)}</span><span class="grow" style="align-self:center">${fmtQ(l.q)}× ${L(m.n)}</span><b class="num" style="align-self:center">${money(m.p*l.q)}</b></div>`}).join('')}<div class="oline" style="font-weight:600"><span class="grow">${T('Total','الإجمالي')}</span><span class="num">${money(tTotal(tb))}</span></div></div>`:`<div class="empty" style="padding:18px 10px"><b>${T('No items yet','لا أصناف بعد')}</b>${T('Add items or let guests order by QR.','أضف أصنافاً أو دع الضيوف يطلبون عبر QR.')}</div>`;
   const r=tb.resvId&&resv(tb.resvId);
-  openSheet(`${head}<div class="mchips" style="margin:0 0 12px">${`<span>${ic('users',13)} ${tb.guests} ${T('guests','ضيوف')}</span><span>${ic('clock',13)} ${minsSince(tb.since)} ${T('min','د')}</span><span>${ic('user',13)} ${L(STAFF[3].n).split(' ')[0]}</span>`}${tb.qr?`<span style="background:var(--ink);color:var(--y1)">${ic('qr',13)} ${T('Ordered by QR','طلب عبر QR')}</span>`:''}</div>
+  openSheet(`${head}<div class="mchips" style="margin:0 0 12px">${`<span>${ic('users',13)} ${tb.guests} ${T('guests','ضيوف')}</span><span>${ic('clock',13)} ${minsSince(tb.since)} ${T('min','د')}</span>${tb.w===-1?'':`<span>${ic('user',13)} ${L((STAFF[tb.w]||STAFF[3]).n).split(' ')[0]}</span>`}${tb.gn?`<span>${ic('users',13)} ${esc(tb.gn)}</span>`:''}`}${tb.qr?`<span style="background:var(--ink);color:var(--y1)">${ic('qr',13)} ${T('Ordered by QR','طلب عبر QR')}</span>`:''}</div>
+   ${tb.call?`<div class="tbal b" style="width:100%;margin:0 0 12px"><span class="o">${ic('bell',19)}</span><span class="grow">${T('This table is calling','هذه الطاولة تنادي')}</span><button class="btn ink sm auto" data-a="tbgo" data-v="${esc(id)}">${T('Going now','أنا في الطريق')}</button></div>`:''}${s==='ready'?`<div class="tbal" style="width:100%;margin:0 0 12px;background:#E3F1E9;padding:9px 10px 9px 12px"><span style="width:40px;height:40px;border-radius:50%;background:#1A7044;color:#fff;display:grid;place-items:center">${ic('chef',19)}</span><span class="grow">${T('Food is ready','الطعام جاهز')}</span><button class="btn ink sm auto" data-a="tserved" data-v="${esc(id)}">${T('Served','تم التقديم')}</button></div>`:''}
    ${r?`<div class="notice plum" style="margin-bottom:12px">${ic('cal',17)}<span>${T('Booking','حجز')} ${r.code} · ${L(hcN(r.cust))}${r.bday?` · ${T('birthday','عيد ميلاد')} ${L(S.bday[r.bday.p].n)}`:''}</span></div>`:''}${its}
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button class="btn line sm" data-a="tqr" data-v="${id}">${ic('qr',17)} ${T('Table QR','رمز الطاولة')}</button><button class="btn line sm" data-a="tmove" data-v="${id}">${ic('swap',17)} ${T('Move table','نقل الطاولة')}</button>${tb.items.length?`<button class="btn line sm" data-a="tbillprint" data-v="${id}">${ic('print',17)} ${T('Print bill','طباعة الفاتورة')}</button><button class="btn line sm" data-a="tsplit" data-v="${id}">${ic('split',17)} ${T('Split bill','تقسيم الفاتورة')}</button>`:`<button class="btn line sm" data-a="tfree" data-v="${id}" style="grid-column:span 2">${ic('check',17)} ${T('Guests left · free table','غادر الضيوف · حرر الطاولة')}</button>`}</div>`,
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button class="btn line sm" data-a="tqr" data-v="${id}">${ic('qr',17)} ${T('Table QR','رمز الطاولة')}</button><button class="btn line sm" data-a="tmove" data-v="${id}">${ic('swap',17)} ${T('Move table','نقل الطاولة')}</button>${tb.items.length?`<button class="btn line sm" data-a="tbillprint" data-v="${id}">${ic('print',17)} ${T('Print bill','طباعة الفاتورة')}</button><button class="btn line sm" data-a="tsplit" data-v="${id}">${ic('split',17)} ${T('Split bill','تقسيم الفاتورة')}</button>`:`<button class="btn line sm" data-a="tfree" data-v="${id}" style="grid-column:span 2">${ic('check',17)} ${T('Guests left · free table','غادر الضيوف · حرر الطاولة')}</button>`}${s==='prep'?`<button class="btn line sm" data-a="tserved" data-v="${id}" style="grid-column:span 2">${ic('check',17)} ${T('Food served','تم تقديم الطعام')}</button>`:''}</div>`,
    `<div class="row" style="gap:10px"><button class="btn line" style="flex:1" data-a="addit" data-v="${id}">${ic('plus',18)} ${T('Add items','أضف أصناف')}</button>${tb.items.length&&S.role!=='waiter'?`<button class="btn ink" style="flex:1" data-a="tpay" data-v="${id}">${T('Take payment','استلام الدفع')}</button>`:tb.items.length?`<button class="btn ink" style="flex:1" data-a="tbillprint" data-v="${id}">${T('Ask for bill','طلب الفاتورة')}</button>`:''}</div>`)}
-A.gst=(el,v)=>{const max=SHEET&&SHEET.o.max||12;S.guests=Math.max(1,Math.min(max,S.guests+ +v.split('|')[1]));const g=document.getElementById('gn');if(!g)return;g.textContent=S.guests;g.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:250})};
-A.seat=(el,v)=>{const tb=tbl(v);tb.st='seated';tb.guests=S.guests;tb.since=Date.now();tb.items=[];tb.qr=false;closeSheet();refreshUI();toast(T('Guests seated at ','تم إجلاس الضيوف على ')+v,'users');setTimeout(()=>push('waiter',{id:v}),380)};
 A.tfree=(el,v)=>{freeTable(v);closeSheet();refreshUI();toast(T('Table ','الطاولة ')+v+T(' is free',' متاحة'),'check')};
-function freeTable(id){const tb=tbl(id);if(!tb)return;tb.st='free';tb.items=[];tb.guests=0;tb.since=0;tb.qr=false;tb.resvId=null;tb.res=null;
+function freeTable(id){const tb=tbl(id);if(!tb)return;tb.st='free';tb.items=[];tb.guests=0;tb.since=0;tb.qr=false;tb.resvId=null;tb.res=null;tb.qrn=tb.call=tb.served=false;tb.gn='';
   S.orders.filter(o=>o.ch==='dine'&&o.table===id&&!['done','rej'].includes(o.st)).forEach(o=>{o.st='done';o.doneH=0});
   const r=(S.resv||[]).find(x=>x.table===id&&x.st==='seated');if(r)r.st='done'}
 A.tqr=(el,v)=>openSheet(`<div style="text-align:center">${shd(T('Table','طاولة')+' '+v,T('Guests scan to see the menu, order and pay','يمسح الضيوف الرمز لرؤية القائمة والطلب والدفع'))}${qrTent(v)}</div>`,`<div class="row" style="gap:10px"><button class="btn line" style="flex:1" data-a="qrshare" data-v="${v}">${ic('share',17)} ${T('Share','مشاركة')}</button><button class="btn ink" style="flex:1" data-a="qrprint" data-v="${v}">${ic('print',17)} ${T('Print','طباعة')}</button></div>`);
@@ -2526,8 +2703,8 @@ A.tpay=(el,v)=>{const tb=tbl(v);S.pos={lines:tb.items.map(l=>({id:l.id,q:l.q})),
 A.addit=(el,v)=>{closeSheet(true);push('waiter',{id:v})};
 A.tmove=(el,v)=>{const tb=tbl(v);const free=S.tables.filter(x=>x.st==='free'&&x.seats>=tb.guests);
   openSheet(`${shd(T('Move table ','نقل الطاولة ')+v,T('Guests, items and the bill move together.','ينتقل الضيوف والأصناف والفاتورة معاً.'))}${free.length?`<div class="tpick">${free.map(x=>`<button data-a="tmoveto" data-v="${v}|${x.id}">${x.id}<small>${x.seats} · ${zoneN(x.zone)}</small></button>`).join('')}</div>`:`<div class="empty" style="padding:20px"><b>${T('No free table fits','لا توجد طاولة متاحة مناسبة')}</b></div>`}`)};
-A.tmoveto=(el,v)=>{const [a,b]=v.split('|');const A1=tbl(a),B1=tbl(b);Object.assign(B1,{st:A1.st,guests:A1.guests,since:A1.since,items:A1.items,qr:A1.qr,resvId:A1.resvId});
-  S.orders.forEach(o=>{if(o.table===a&&!['done','rej'].includes(o.st))o.table=b});Object.assign(A1,{st:'free',guests:0,since:0,items:[],qr:false,resvId:null});S.tblZone=B1.zone;closeSheet();refreshUI();toast(`${a} → ${b}`,'swap')};
+A.tmoveto=(el,v)=>{const [a,b]=v.split('|');const A1=tbl(a),B1=tbl(b);Object.assign(B1,{st:A1.st,guests:A1.guests,since:A1.since,items:A1.items,qr:A1.qr,resvId:A1.resvId,qrn:A1.qrn,call:A1.call,served:A1.served,gn:A1.gn,w:A1.w});S.kds.forEach(k=>{if(k.tbl===a){k.tbl=b;k.src=[`Table ${b}`,`طاولة ${b}`]}});
+  S.orders.forEach(o=>{if(o.table===a&&!['done','rej'].includes(o.st))o.table=b});Object.assign(A1,{st:'free',guests:0,since:0,items:[],qr:false,resvId:null,qrn:false,call:false,served:false,gn:''});closeSheet();refreshUI();toast(`${a} → ${b}`,'swap')};
 
 /* waiter: add items to a table and send a ticket to the kitchen */
 S.draft={};S.wCat=null;
@@ -2545,17 +2722,17 @@ A.wadd=(el,v)=>{S.draft[v]=(S.draft[v]||0)+1;const e=topE();let qb=el.querySelec
   const b=e.el.querySelector('[data-a="sendkot"]');b.disabled=false;e.el.querySelector('#wsum').textContent=`${draftN()} · ${money(draftT())}`;tick()};
 A.sendkot=(el,v)=>{const tb=tbl(v);const items=Object.entries(S.draft).map(([id,q])=>({id,q}));if(!tb||!items.length)return;
   items.forEach(it=>{const ex=tb.items.find(x=>x.id===it.id);ex?ex.q+=it.q:tb.items.push({...it});const m=mi(it.id);m.stock=Math.max(0,m.stock-it.q)});
-  if(tb.st==='free'){tb.guests=tb.guests||2;tb.since=Date.now()}tb.st='ordered';
+  if(tb.st==='free'){tb.guests=tb.guests||2;tb.since=Date.now()}tb.st='ordered';tb.served=false;
   const note=(S.wNote||'').trim();S.wNote='';
   S.kds.unshift({id:uid('k'),src:[`Table ${v}`,`طاولة ${v}`],ch:'dine',t0:Date.now(),tbl:v,note:note||null,items:items.map(i=>({id:i.id,q:i.q,done:false}))});S.draft={};pop();setTimeout(()=>{refreshUI();if(kotAuto())kotSheet(`${T('Table','طاولة')} ${v}`,items,{note,line:`${tb.guests} ${T('guests','ضيوف')} · ${L(STAFF[3].n).split(' ')[0]}`});else toast(T('Sent to the kitchen screen','أُرسل لشاشة المطبخ'),'chef')},420)};
 
 /* table QR codes: what guests scan in the user app (Scan table QR) */
 SCR.qrcodes={
-  r:()=>{const on=st().qr;const sel=S.qrSel||S.tables[0].id;
+  r:()=>{const on=st().qr;const sel=S.qrSel||(S.tables[0]||{}).id;
    return `${topbar(T('Table QR codes','رموز QR للطاولات'))}<div class="scroll pad"><div class="stg">
    <div class="list">${li({i:'qr',t:T('Table QR ordering','الطلب عبر QR الطاولة'),s:T('Guests scan, see your menu, order and pay from their phone.','يمسح الضيوف ويرون قائمتك ويطلبون ويدفعون من جوالهم.'),r:tog(on,'qrtog','',T('Table QR ordering','الطلب عبر QR'))})}
     ${on?`${li({i:'card',t:T('Guests pay from their phone','الدفع من جوال الضيف'),s:T('Card, Apple Pay, Google Pay or Pikago wallet','بطاقة أو Apple Pay أو Google Pay أو محفظة بيكاغو'),r:tog(S.qrPay!==false,'qrsub','qrPay')})}${li({i:'bell',t:T('“Call waiter” button','زر “نادِ النادل”'),s:T('Rings on the waiter’s phone','يرن على جوال النادل'),r:tog(S.qrCall!==false,'qrsub','qrCall')})}${li({i:'check',t:T('Auto-accept QR orders','قبول طلبات QR تلقائياً'),s:T('Ticket goes straight to the kitchen','تذهب التذكرة مباشرة للمطبخ'),r:tog(!!S.qrAuto,'qrsub','qrAuto')})}`:''}</div>
-   ${on?`${cap(T('Preview','معاينة'))}<div class="chips" style="padding:0 0 10px">${S.tables.map(t=>`<button class="chip ${t.id===sel?'on':''}" data-a="qrsel" data-v="${t.id}">${t.id}</button>`).join('')}</div>${qrTent(sel)}
+   ${!S.tables.length?tbOff():on?`${cap(T('Preview','معاينة'))}<div class="chips" style="padding:0 0 10px">${S.tables.map(t=>`<button class="chip ${t.id===sel?'on':''}" data-a="qrsel" data-v="${t.id}">${t.id}</button>`).join('')}</div>${qrTent(sel)}
    <div class="row" style="gap:10px;margin-top:12px"><button class="btn line sm" style="flex:1" data-a="qrshare" data-v="${sel}">${ic('copy',16)} ${T('Copy link','نسخ الرابط')}</button><button class="btn line sm" style="flex:1" data-a="qrprint" data-v="${sel}">${ic('print',16)} ${T('Print this','اطبع هذا')}</button></div>
    ${cap(T('All tables','كل الطاولات')+' · '+S.tables.length)}<div class="qgrid">${S.tables.map((t,i)=>`<button class="card" data-a="tqr" data-v="${t.id}" style="animation:rise .45s ${i*30}ms var(--ease) both">${qr(qrSeed(t.id),72)}<b style="display:block;font-size:13px;margin-top:4px;font-weight:600">${t.id}</b><small class="muted" style="font-size:11px">${zoneN(t.zone)}</small></button>`).join('')}</div>`
    :`<div class="empty"><div class="ei">${ic('qr',28)}</div><b>${T('QR ordering is off','الطلب عبر QR متوقف')}</b>${T('Guests who scan see your menu but cannot order.','من يمسح الرمز يرى القائمة فقط دون طلب.')}</div>`}
@@ -2610,17 +2787,18 @@ function rcard(r,i){const pre=resvSub(r);const tb=r.table;
   return `<button class="card rcard" style="animation-delay:${i*45}ms" data-a="rsheet" data-v="${r.id}"><div class="rt"><span class="tm"><b class="num">${fmtTime(r.h,r.m).split(' ')[0]}</b><small>${fmtTime(r.h,r.m).split(' ')[1]}</small></span><span class="grow" style="min-width:0"><b style="font-size:14.5px;font-weight:600;display:block">${L(hcN(r.cust))}</b><small class="muted" style="font-size:12px">${r.g} ${T('guests','ضيوف')} · ${zoneN(r.zone)} · ${r.code}</small></span>${rPill(r.st)}</div>
    <div class="rx"><span>${ic('table',13)} ${tb?T('Table ','طاولة ')+tb:T('No table yet','بدون طاولة')}</span>${r.src?`<span>${ic(r.src==='wi'?'users':'phone',13)} ${rSrc(r)}</span>`:''}${r.off?`<span class="b">${ic('sync',13)} ${T('Waiting to sync','بانتظار المزامنة')}</span>`:''}${r.pre.length?`<span class="p">${ic('bag',13)} ${T('Pre-order','طلب مسبق')} · ${money(pre)} · ${T('paid','مدفوع')}</span>`:''}${r.bday?`<span class="b">${ic('cake',13)} ${L(S.bday[r.bday.p].n)} · ${esc(r.bday.name)}</span>`:''}${L(r.note)?`<span>${ic('edit',13)} ${T('Note','ملاحظة')}</span>`:''}</div>
    ${r.sug&&['pending','confirmed'].includes(r.st)?`<div class="of"><span class="small muted grow">${r.sug?T(`You suggested ${fmtTime(...r.sug)}. Waiting for the guest.`,`اقترحت ${fmtTime(...r.sug)}. بانتظار الضيف.`):''}</span></div>`:r.st==='pending'?`<div class="of"><span class="small muted grow">${T('Waiting for you to confirm','بانتظار تأكيدك')}</span><span class="btn redl xs auto" data-a="rdecline" data-v="${r.id}">${T('Decline','رفض')}</span><span class="btn ink xs auto" data-a="rconfirm" data-v="${r.id}">${T('Confirm','تأكيد')}</span></div>`:r.st==='confirmed'&&r.day===0?`<div class="of"><span class="small muted grow">${T('Hold the table for','احجز الطاولة لمدة')} ${S.rset.hold} ${T('min after','د بعد')} ${fmtTime(r.h,r.m)}</span><span class="btn ink xs auto" data-a="rcheckin" data-v="${r.id}">${T('Check in','تسجيل الوصول')}</span></div>`:''}</button>`}
-SCR.resv={
-  r:()=>{const day=S.rDay;const list=(S.resv||[]).filter(r=>r.day===day&&inRTab(r,S.rTab)).sort((a,b)=>a.h*60+a.m-(b.h*60+b.m));const cnt=k=>(S.resv||[]).filter(r=>r.day===day&&inRTab(r,k)).length;
+function resvBody(){const day=S.rDay;const list=(S.resv||[]).filter(r=>r.day===day&&inRTab(r,S.rTab)).sort((a,b)=>a.h*60+a.m-(b.h*60+b.m));const cnt=k=>(S.resv||[]).filter(r=>r.day===day&&inRTab(r,k)).length;
    const dayAll=(S.resv||[]).filter(r=>r.day===day&&r.st!=='cancel');const guests=dayAll.reduce((a,r)=>a+r.g,0);const preT=dayAll.reduce((a,r)=>a+resvSub(r),0);
-   return `${topbar(T('Table bookings','حجوزات الطاولات'),`${calBtn('rdate',offIso(day),'future',offIso(0))}<button class="ib nb" data-a="nav" data-v="rset" aria-label="${T('Booking settings','إعدادات الحجز')}">${ic('gear',21)}</button>`)}${offBar()}
+   return `${offBar()}
    ${S.rset.on?'':`<div class="pad" style="margin-bottom:10px"><div class="notice warn">${ic('alert',17)}<span>${T('Bookings are paused. Customers cannot book a table.','الحجوزات متوقفة. لا يمكن للعملاء حجز طاولة.')}</span></div></div>`}
    <div class="days">${Array.from({length:15},(_,i)=>i+(day<-1||day>13?day-3:-1)).map(d=>{const has=(S.resv||[]).some(r=>r.day===d&&r.st!=='cancel');return `<button class="day ${d===day?'on':''}" data-a="rday" data-v="${d}"><small>${d===0?T('Today','اليوم'):dayName(d).slice(0,isAr()?6:3)}</small><b class="num">${dayNum(d)}</b>${has?'<i></i>':''}</button>`}).join('')}</div>
    ${day<-1||day>13?`<div class="row pad" style="margin-top:10px;gap:10px"><b class="grow" style="font-size:14px;font-weight:600">${rDayTxt(day)}</b><button class="chip" data-a="rday" data-v="0">${T('Back to today','العودة لليوم')}</button></div>`:''}
    <div class="tsum" style="grid-template-columns:repeat(3,1fr)"><div><b class="num">${dayAll.length}</b><small>${T('Bookings','حجوزات')}</small></div><div><b class="num">${guests}</b><small>${T('Guests','ضيوف')}</small></div><div><b class="num">${fmtN(preT)}</b><small>${T('Pre-orders '+CURR.c[0],'طلبات مسبقة '+CURR.c[1])}</small></div></div>
    <div class="ctabs" style="margin-top:12px">${[['up',T('Upcoming','القادمة')],['seated',T('Seated','جالسون')],['past',T('Past','السابقة')]].map(([k,l])=>`<button class="${S.rTab===k?'on':''}" data-a="rtab" data-v="${k}">${l} <b>${cnt(k)}</b></button>`).join('')}</div>
-   <div class="scroll" style="padding-top:12px">${list.length?list.map(rcard).join(''):`<div class="empty"><div class="ei">${ic('cal',28)}</div><b>${T('No bookings here','لا حجوزات هنا')}</b>${T('Take a phone booking with the + button.','سجّل حجزاً هاتفياً بزر +.')}</div>`}<div class="gap"></div><div style="height:70px"></div></div>
-   <div class="foot" style="position:absolute;inset-inline:0;bottom:0;background:none;box-shadow:none;border:0"><button class="btn ink" data-a="rnew">${ic('plus',18)} ${T('Phone or walk-in booking','حجز هاتفي أو حضوري')}</button></div>`}
+   <div class="scroll" style="padding-top:12px">${list.length?list.map(rcard).join(''):`<div class="empty"><div class="ei">${ic('cal',28)}</div><b>${T('No bookings here','لا حجوزات هنا')}</b>${T('Take a phone booking with the + button.','سجّل حجزاً هاتفياً بزر +.')}</div>`}<div class="gap"></div><div style="height:${topE()&&topE().name==='resv'?70:150}px"></div></div>`}
+SCR.resv={
+  r:()=>`${topbar(T('Table bookings','حجوزات الطاولات'),`${calBtn('rdate',offIso(S.rDay),'future',offIso(0))}<button class="ib nb" data-a="nav" data-v="rset" aria-label="${T('Booking settings','إعدادات الحجز')}">${ic('gear',21)}</button>`)}${resvBody()}
+   <div class="foot" style="position:absolute;inset-inline:0;bottom:0;background:none;box-shadow:none;border:0"><button class="btn ink" data-a="rnew">${ic('plus',18)} ${T('Phone or walk-in booking','حجز هاتفي أو حضوري')}</button></div>`
 };
 A.rday=(el,v)=>{S.rDay=+v;rerenderKeep(topE())};
 A.rdate=(el,v)=>A.rday(el,daysTo(v));
@@ -2650,7 +2828,7 @@ A.rnoshow=(el,v)=>{const r=resv(v);r.st='noshow';const tb=r.table&&tbl(r.table);
 A.rcheckin=(el,v,e)=>{e&&e.stopPropagation();const r=resv(v);const tid=(SHEET&&S.rPick)||r.table;if(!tid)return toast(T('Pick a table first','اختر طاولة أولاً'),'table');
   const tb=tbl(tid);if(tb.res&&tb.res!==r.id&&tb.st==='reserved')return toast(T('That table is booked by someone else','الطاولة محجوزة لشخص آخر'),'alert');
   if(['seated','ordered','bill'].includes(tb.st))return toast(T('That table is still busy','الطاولة ما زالت مشغولة'),'alert');
-  r.table=tid;r.st='seated';delete r.sug;Object.assign(tb,{st:r.pre.length?'ordered':'seated',guests:r.g,since:Date.now(),res:null,resvId:r.id,qr:false,items:r.pre.map(([id,q])=>({id,q}))});
+  r.table=tid;r.st='seated';delete r.sug;Object.assign(tb,{st:r.pre.length?'ordered':'seated',guests:r.g,since:Date.now(),res:null,resvId:r.id,qr:false,qrn:false,call:false,served:false,gn:'',items:r.pre.map(([id,q])=>({id,q}))});
   if(r.pre.length){const o=mkOrder({ch:'dine',table:tid,items:r.pre.map(([id,q])=>[id,q]),cust:r.cust,resv:r.id,pay:'online'});o.st='prep';o.t0=Date.now();S.orders.unshift(o);
     S.kds.unshift({id:'k'+o.id,src:[`Table ${tid} · booking`,`طاولة ${tid} · حجز`],ch:'dine',t0:Date.now(),oid:o.id,items:o.items.map(l=>({id:l.id,q:l.q,done:false}))})}
   closeSheet();refreshUI();toast(r.pre.length?T(`Seated at ${tid} · pre-order sent to the kitchen`,`تم الإجلاس على ${tid} · أُرسل الطلب المسبق للمطبخ`):T(`Seated at ${tid}`,`تم الإجلاس على ${tid}`),'check');
@@ -3626,7 +3804,7 @@ SCR.store={
     ${!isSvc()&&s.kot?li({i:'print',t:S.cat==='rest'?T('Kitchen tickets & printers','تذاكر المطبخ والطابعات'):T('Packing slips & printer','قوائم التجهيز والطابعة'),s:kotSum(),a:'kotset'}):''}
     ${li({i:'bolt',t:T('Auto-accept orders','قبول الطلبات تلقائياً'),s:T('Skip the alert and send tickets straight to the kitchen','تخطَّ التنبيه وأرسل التذاكر مباشرة للمطبخ'),r:tog(!!s.autoAcc,'sflag','autoAcc')})}
     ${li({i:'percent',t:T('Show my offers on my page','إظهار عروضي في صفحتي'),s:T('As a tag on your business and on your page','كوسم على نشاطك وفي صفحتك'),r:tog(s.showOff!==false,'sflag','showOff')})}
-    ${s.modes.dine&&S.cat==='rest'?li({i:'qr',t:T('Table QR codes','رموز QR للطاولات'),s:s.qr?T('On · guests order and pay from the table','مفعّل · يطلب الضيوف ويدفعون من الطاولة'):T('Off','متوقف'),a:'nav',v:'qrcodes'})+li({i:'cal',t:T('Table bookings','حجز الطاولات'),s:S.rset.on?T('On · pre-order and birthday packages','مفعّل · طلب مسبق وباقات أعياد ميلاد'):T('Paused','متوقف'),a:'nav',v:'rset'}):''}</div>
+    ${s.modes.dine&&S.cat==='rest'?li({i:'table',t:T('Tables and areas','الطاولات والمناطق'),s:S.tables.length?T(`${S.tables.length} tables · add, rename or delete`,`${S.tables.length} طاولة · إضافة أو تسمية أو حذف`):T('Add your tables','أضف طاولاتك'),a:'nav',v:'tareas'})+li({i:'qr',t:T('Table QR codes','رموز QR للطاولات'),s:s.qr?T('On · guests order and pay from the table','مفعّل · يطلب الضيوف ويدفعون من الطاولة'):T('Off','متوقف'),a:'nav',v:'qrcodes'})+li({i:'cal',t:T('Table bookings','حجز الطاولات'),s:S.rset.on?T('On · pre-order and birthday packages','مفعّل · طلب مسبق وباقات أعياد ميلاد'):T('Paused','متوقف'),a:'nav',v:'rset'}):''}</div>
    ${cap(T('Opening hours','ساعات العمل'))}<div class="list">${li({i:'clock',t:T('Hours, holidays & closing for a while','الساعات والعطلات والإغلاق المؤقت'),s:hrsSum(),a:'nav',v:'hours'})}</div>
    ${cap(T('About','نبذة'))}<label class="field"><textarea id="sabout">${esc(L(s.about))}</textarea></label>
    <div class="gap"></div></div></div>
