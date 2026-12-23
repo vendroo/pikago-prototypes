@@ -628,10 +628,10 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 .netchip i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(30,158,99,.2)}
 .netchip.off{background:var(--ink);color:#fff;box-shadow:none}
 .netchip.off i{background:var(--warn);box-shadow:0 0 0 3px rgba(224,122,18,.3);animation:blink 1.2s infinite}
-.posbar{position:absolute;inset-inline:16px;bottom:78px;z-index:30;display:flex;gap:8px;align-items:stretch;transform:translateY(160%);transition:transform .5s var(--spring)}
+.posbar{position:absolute;inset-inline:16px;bottom:78px;z-index:30;display:flex;gap:8px;align-items:stretch;transform:translateY(160%);opacity:0;transition:transform .5s var(--spring),opacity .2s}
 .posbar .pbtn{flex:1;min-width:0}
 .posbar .ib{width:56px;height:auto;border-radius:18px;flex:none}
-.posbar.show{transform:none}
+.posbar.show{transform:none;opacity:1}
 .posbar.lo{bottom:16px}
 .ci{display:flex;align-items:center;gap:12px;padding:12px 0}
 .ci+.ci{border-top:.5px solid rgba(18,18,17,.1)}
@@ -1217,7 +1217,7 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 </div>
 
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='va7bd2a8b57';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v09e50af384';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    PIKAGO BUSINESS · sample Qatar data (prototype only)
    Mirrors the Pikago user app: same stores, order modes, delivery fees, offers, cuisines and birthday packages.
@@ -1964,7 +1964,7 @@ S.cc=0;S.phone='5512 3456';
 SCR.login={
   r:()=>{const c=GCC[S.cc];return `${topbar('')}<div class="scroll pad"><div class="stg"><h1 class="h1" style="margin-top:6px">${T('Enter your mobile number','أدخل رقم جوالك')}</h1><p class="sub" style="margin-top:8px">${S.existing?T('Owners and staff sign in with their mobile number.','يدخل الملاك والموظفون برقم الجوال.'):T('We will send a 4 digit code by SMS. GCC numbers work too.','سنرسل رمزاً من 4 أرقام برسالة نصية. أرقام دول الخليج مقبولة.')}</p>
    <label class="flbl" for="ph">${T('Mobile number','رقم الجوال')}</label><div class="row" style="gap:8px"><button class="field" style="width:auto;flex:none;gap:6px;font-weight:600" data-a="ccpick" dir="ltr">${flag(c[0])} ${c[3]} ${ic('down',15)}</button><label class="field grow" id="phf" dir="ltr"><input id="ph" inputmode="tel" autocomplete="tel" value="${esc(S.phone)}" placeholder="5512 3456" aria-label="${T('Mobile number','رقم الجوال')}"></label></div><div class="ferr" id="pherr" hidden>${T('Enter a valid mobile number','أدخل رقم جوال صحيح')}</div>
-   <div class="notice gray" style="margin-top:16px">${ic('shield',18)}<span>${S.existing?T('Staff use the 4 digit PIN the owner gave them after the code.','يستخدم الموظفون الرمز من 4 أرقام الذي أعطاهم إياه المالك بعد رمز التحقق.'):T('Only the owner registers. You add staff after approval.','التسجيل للمالك فقط. تضيف الموظفين بعد الموافقة.')}</span></div></div></div>
+   <div class="notice gray" style="margin-top:16px">${ic('shield',18)}<span>${S.existing?T('Staff also type their own 4 digit PIN after the code.','يكتب الموظفون أيضاً رمزهم الخاص من 4 أرقام بعد رمز التحقق.'):T('Only the owner registers. You add staff after approval.','التسجيل للمالك فقط. تضيف الموظفين بعد الموافقة.')}</span></div></div></div>
    <div class="foot"><button class="btn ink" data-a="sendotp">${T('Send code','أرسل الرمز')}</button></div>`}
 };
 A.ccpick=()=>openSheet(`${shd(T('Choose country','اختر الدولة'),T('GCC numbers are welcome','أرقام دول الخليج مقبولة'))}<div class="list">${GCC.map((c,i)=>`<button class="li" data-a="ccset" data-v="${i}"><span style="font-size:22px;width:30px;text-align:center">${flag(c[0])}</span><span class="grow t">${T(c[1],c[2])}</span><span class="v" dir="ltr">${c[3]}</span>${i===S.cc?`<span style="color:var(--y3)">${ic('check',18)}</span>`:''}</button>`).join('')}</div>`);
@@ -1980,6 +1980,20 @@ SCR.otp={
     later(el,()=>{el.querySelector('#otp').classList.add('ok');el.querySelector('#otpmsg').innerHTML=`<b style="color:var(--ok)">${T('Verified','تم التحقق')}</b>`},1900);
     later(el,()=>{if(S.existing)enterApp(false);else push('bcat')},2600)}
 };
+/* staff sign-in: after the SMS code they choose their own 4 digit PIN, then type it at each sign-in */
+const spMode=()=>S.spFirst?'again':(S.spins||{})[S.role]?'enter':'new';
+const spHead=()=>{const n=L(biz().n),m=spMode();return m==='enter'?[T('Enter your PIN','أدخل رمزك'),T(`Your 4 digit PIN for ${n}.`,`رمزك المكوّن من 4 أرقام في ${n}.`)]:m==='again'?[T('Type it again','أعد كتابة الرمز'),T('The same 4 digits, to be sure.','الأرقام الأربعة نفسها للتأكد.')]:[T('Choose your PIN','اختر رمزك'),T(`4 digits only you know. You type it each time you sign in to ${n}.`,`4 أرقام تعرفها أنت فقط. تكتبها في كل مرة تدخل فيها إلى ${n}.`)]};
+SCR.staffpin={r:()=>`<div class="scroll pad"><div style="height:calc(var(--st) + 54px)"></div><div id="spin">${spBody()}</div></div>`};
+function spBody(){const [h,p]=spHead();return `<h1 class="h1">${h}</h1><p class="sub" style="margin:8px 0 0">${p}</p><div class="pind" id="spind" style="margin-top:26px">${pinDots()}</div>${pinpad().replace(/pinkey/g,'snkey')}${spMode()==='enter'?`<p class="small muted" style="text-align:center;margin-top:18px">${T('Forgot it? The owner or a manager can reset it in Staff.','نسيت الرمز؟ يمكن للمالك أو المدير إعادة تعيينه من الموظفين.')}</p>`:''}<p style="text-align:center;margin-top:22px"><button class="link" data-a="logout">${T('Log out','تسجيل الخروج')}</button></p>`}
+const spPaint=()=>{const e=document.getElementById('spin');if(e)e.innerHTML=spBody()};
+A.stafflogin=()=>{closeSheet(true);if(S.role==='owner')S.role='cashier';S.pinIn='';S.spFirst=null;S.signed=false;reset('staffpin',{},{slow:1});renderSide()};
+A.snkey=(el,v)=>{S.pinIn=S.pinIn||'';if(v==='del')S.pinIn=S.pinIn.slice(0,-1);else if(S.pinIn.length<4)S.pinIn+=v;const d=document.getElementById('spind');if(d)d.innerHTML=pinDots();
+  if(S.pinIn.length<4)return;const pin=S.pinIn,m=spMode();S.pinIn='';S.spins=S.spins||{};
+  if(m==='new'){S.spFirst=pin;setTimeout(spPaint,140);return}
+  if(m==='again'){if(S.spFirst!==pin){S.spFirst=null;spPaint();toast(T('The PINs are not the same. Choose again','الرمزان غير متطابقين. اختر من جديد'),'lock');return}
+    S.spFirst=null;S.spins[S.role]=pin;enterApp(false);toast(T('PIN saved','تم حفظ الرمز'),'lock');return}
+  if(S.spins[S.role]===pin){enterApp(false);return}
+  if(d){d.innerHTML=pinDots();d.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:240,iterations:2})}toast(T('Wrong PIN','رمز خاطئ'),'lock')};
 A.resend=()=>toast(T('A new code is on its way','رمز جديد في الطريق'),'send');
 SCR.bcat={
   r:()=>`${topbar(T('Step 1 of 3','الخطوة 1 من 3'))}<div class="scroll pad"><h1 class="h1" style="margin-top:6px">${T('What kind of business do you run?','ما نوع نشاطك التجاري؟')}</h1><p class="sub" style="margin:8px 0 16px">${T('Your app is set up for your category. You can add more later.','نجهز التطبيق حسب نشاطك. يمكنك إضافة أنشطة أخرى لاحقاً.')}</p>
@@ -2177,7 +2191,7 @@ const brDay=i=>Math.round(kpi('today')[0]*([1,.61,.47][i]||0));
 const brWk=i=>Math.round(kpi('week')[0]*([1,.66,.51][i]||0));
 A.branchpick=()=>openSheet(`${shd(T('Switch branch','تبديل الفرع'),T('Each branch has its own menu, staff, tables and reports.','لكل فرع قائمة وموظفون وطاولات وتقارير خاصة.'))}<div class="list">${biz().branches.map((b,i)=>`<button class="li" data-a="setbranch" data-v="${i}"><span class="lic k">${ic('branch',16)}</span><span class="grow"><span class="t">${L(b)}</span><div class="s">${money(brDay(i))} ${T('today','اليوم')}</div></span>${i===S.branch?`<span style="color:var(--y3)">${ic('check',18)}</span>`:''}</button>`).join('')}</div><button class="btn line sm" style="margin-top:12px" data-a="nav" data-v="branches">${ic('gear',16)} ${T('Manage branches','إدارة الفروع')}</button>`);
 A.setbranch=(el,v)=>{S.branch=+v;closeSheet();rerenderTop();toast(T('Switched to ','تم التبديل إلى ')+L(biz().branches[S.branch]),'branch')};
-A.rolepick=()=>openSheet(`${shd(T('Switch role','تبديل الدور'),T('Each person sees only what their role allows. Staff sign in with a 4 digit PIN.','كل شخص يرى ما يسمح به دوره. يدخل الموظفون برمز من 4 أرقام.'))}<div class="list">${ROLES.filter(r=>roleFits(r[0])).map(([k,en,ar,i])=>{const ok=roleOk(k);return `<button class="li" data-a="${ok?'setrole':'roleoff'}" data-v="${k}" ${ok?'':'style="opacity:.45"'}><span class="lic ${S.role===k?'k':''}">${ic(i,16)}</span><span class="grow"><span class="t">${roleN(k)}</span><div class="s">${ok?roleDesc(k):k==='driver'?T('Turn on Delivery in Store settings first','فعّل التوصيل من إعدادات المتجر أولاً'):T('Turn on Dine-in first','فعّل الصالة أولاً')}</div></span>${S.role===k?`<span style="color:var(--y3)">${ic('check',18)}</span>`:''}</button>`}).join('')}</div>`);
+A.rolepick=()=>openSheet(`${shd(T('Switch role','تبديل الدور'),T('Each person sees only what their role allows. Staff sign in with a 4 digit PIN.','كل شخص يرى ما يسمح به دوره. يدخل الموظفون برمز من 4 أرقام.'))}<div class="list">${ROLES.filter(r=>roleFits(r[0])).map(([k,en,ar,i])=>{const ok=roleOk(k);return `<button class="li" data-a="${ok?'setrole':'roleoff'}" data-v="${k}" ${ok?'':'style="opacity:.45"'}><span class="lic ${S.role===k?'k':''}">${ic(i,16)}</span><span class="grow"><span class="t">${roleN(k)}</span><div class="s">${ok?roleDesc(k):k==='driver'?T('Turn on Delivery in Store settings first','فعّل التوصيل من إعدادات المتجر أولاً'):T('Turn on Dine-in first','فعّل الصالة أولاً')}</div></span>${S.role===k?`<span style="color:var(--y3)">${ic('check',18)}</span>`:''}</button>`}).join('')}</div><button class="btn line" style="margin-top:14px" data-a="stafflogin">${ic('lock',17)} ${T('Try the staff sign-in','جرّب دخول الموظفين')}</button>`);
 function roleDesc(k){return ({owner:T('Everything, including payouts','كل شيء بما فيه التحويلات'),manager:T('Orders, menu, staff, bookings and reports','الطلبات والقائمة والموظفون والحجوزات والتقارير'),cashier:T('Billing, orders and shift cash','الفوترة والطلبات ونقد الوردية'),provider:T('Own appointments and bills','مواعيده وفواتيره'),waiter:T('Tables, bookings and sending orders to the kitchen','الطاولات والحجوزات وإرسال الطلبات للمطبخ'),kitchen:T('Kitchen display and tickets','شاشة المطبخ والتذاكر'),driver:T('Own deliveries','توصيلاته')})[k]}
 A.setrole=(el,v)=>{closeSheet(true);setRole(v)};
 A.roleoff=()=>toast(T('Not available for this store yet','غير متاح لهذا المتجر بعد'),'lock');
