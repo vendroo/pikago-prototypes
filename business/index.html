@@ -1294,7 +1294,7 @@ button.li:active,.li[data-a]:active{background:#EFEDE7;transition:none}
 </div>
 
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v5ba9caf2e5';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v526e3d6391';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    PIKAGO BUSINESS · sample Qatar data (prototype only)
    Mirrors the Pikago user app: same stores, order modes, delivery fees, offers, cuisines and birthday packages.
@@ -1571,12 +1571,12 @@ const BDAY0=[{n:['Classic','كلاسيك'],p:75,d:['Balloons and a name banner',
 const RSET0={pick:true,on:true,auto:false,slot:30,maxP:12,hold:15,lead:60,ahead:14,pre:true,bday:true,dep:0};
 function seedResv(){
   const R=[
-   {day:0,h:19,m:0,g:2,zone:'in',table:'T3',cust:1,st:'confirmed',pre:[['m1',1],['m7',1]],pay:'now',note:['Window seat if possible','طاولة بجانب النافذة إن أمكن']},
-   {day:0,h:20,m:30,g:6,zone:'fam',table:'F2',cust:2,st:'confirmed',pre:[['m1',2],['m6',2],['m10',4]],pay:'now',bday:{p:1,name:'Aarav',age:7}},
+   {day:0,h:19,m:0,g:2,zone:'in',table:'T3',cust:1,st:'confirmed',pre:[{id:'m1',q:1},{id:'m7',q:1}],pay:'now',note:['Window seat if possible','طاولة بجانب النافذة إن أمكن']},
+   {day:0,h:20,m:30,g:6,zone:'fam',table:'F2',cust:2,st:'confirmed',pre:[{id:'m1',q:2},{id:'m6',q:2},{id:'m10',q:4}],pay:'now',bday:{p:1,name:'Aarav',age:7}},
    {day:0,h:21,m:0,g:4,zone:'ter',table:null,cust:0,st:'pending',pre:[],note:['','']},
-   {day:0,h:13,m:30,g:3,zone:'in',table:'T2',cust:4,st:'seated',pre:[['m4',2]],pay:'now'},
+   {day:0,h:13,m:30,g:3,zone:'in',table:'T2',cust:4,st:'seated',pre:[{id:'m4',q:2}],pay:'now'},
    {day:0,h:12,m:0,g:2,zone:'in',table:'T6',cust:5,st:'done',pre:[]},
-   {day:1,h:20,m:0,g:8,zone:'fam',table:'F3',cust:3,st:'confirmed',pre:[['m1',3],['m4',2]],pay:'now',bday:{p:2,name:'Fatima',age:30}},
+   {day:1,h:20,m:0,g:8,zone:'fam',table:'F3',cust:3,st:'confirmed',pre:[{id:'m1',q:3},{id:'m4',q:2}],pay:'now',bday:{p:2,name:'Fatima',age:30}},
    {day:1,h:14,m:0,g:2,zone:'ter',table:'P1',cust:7,st:'pending',pre:[]},
    {day:2,h:19,m:30,g:5,zone:'in',table:'T4',cust:6,st:'confirmed',pre:[],bday:{p:0,name:'Maria',age:25}},
    {day:-1,h:20,m:0,g:4,zone:'in',table:'T8',cust:8,st:'noshow',pre:[]}];
@@ -1584,7 +1584,11 @@ function seedResv(){
   S.tables.forEach(tb=>{const r=S.resv.find(x=>x.day===0&&x.table===tb.id&&x.st==='confirmed');if(r&&tb.st==='reserved')tb.res=r.id;else if(tb.st==='reserved'){tb.st='free'}});
 }
 const resv=id=>(S.resv||[]).find(r=>r.id===id);
-const resvSub=r=>r.pre.reduce((a,[id,q])=>a+mi(id).p*q,0);
+const resvSub=r=>r.pre.reduce((a,l)=>a+(l.na?0:mi(l.id).p*l.q),0);
+const preLeft=r=>r.pre.filter(l=>!l.na);
+const prePaid=r=>r.pay==='now'?T('Paid','مدفوع'):T('Not paid','غير مدفوع');
+/* a booking's food reads like an order, so "not available" works the same on both */
+const resvFood=r=>({id:'f:'+r.id,code:r.code,cust:r.cust,items:r.pre,book:r});
 
 /* ---------- offers: the business's own discounts ---------- */
 const OFFERS0={
@@ -2338,7 +2342,7 @@ A.ordDt=(el,v)=>{S.ordDt=v;S.odmx=0;rerenderKeep(topE())};
 A.otab=(el,v)=>{S.ordTab=v;rerenderKeep(topE());const sc=topE().el.querySelector('.scroll');sc.scrollTop=0};
 A.omode=(el,v)=>{S.ordMode=v;rerenderKeep(topE())};
 A.simorder=()=>newOrder();
-const findO=id=>S.orders.find(o=>o.id===id);
+const findO=id=>String(id).startsWith('f:')?resvFood(resv(id.slice(2))):S.orders.find(o=>o.id===id);
 function refreshUI(){const e=topE();if(e&&['home','orders','order','kds','tables','resv','driver','more'].includes(e.name))rerenderKeep(e);renderTabs()}
 A.oaccept=(el,v,ev)=>{ev&&ev.stopPropagation();acceptOrder(findO(v))};
 A.oreject=(el,v,ev)=>{ev&&ev.stopPropagation();rejectSheet(findO(v))};
@@ -2450,11 +2454,14 @@ function aWho(o){const n=o.cust!=null?L(CUSTS[o.cust]):'';return [o.code,...(o.c
 function aTiles(o){
   return `<div class="ahi"><div><small>${ic(chIc(o),16)} ${o.ch==='appt'?T('Booking','حجز'):T('Order type','نوع الطلب')}</small><b>${chN(o)}</b></div><div><small>${ic(atVisit(o)?'clock':'check',15)} ${atVisit(o)?T('Not paid yet','لم يُدفع بعد'):T('Paid','مدفوع')}</small><b>${atVisit(o)?(o.dep?T('Deposit ','عربون ')+money(o.dep):T('At the visit','عند الزيارة')):pmTxt(o.pm)}</b></div></div>`}
 const bellHTML=i=>`<div class="bellwrap"><svg class="cdown" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" stroke="rgba(255,255,255,.1)"/><circle id="cdc" cx="70" cy="70" r="66" stroke="#ABD507" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="0"/></svg><div class="bellc">${ic(i,34)}</div></div>`;
-const respHTML=()=>`<div><span class="arsp" id="arsp">${ic('clock',15)}<span><b id="acnt">60</b>${T('s to respond','ث للرد')}</span></span></div>`;
+const respTxt=n=>n>60?`<b>${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}</b> ${T('to respond','للرد')}`:`<b>${n}</b>${T('s to respond','ث للرد')}`;
+const respHTML=()=>`<div><span class="arsp" id="arsp">${ic('clock',15)}<span id="acnt">${respTxt(60)}</span></span></div>`;
 /* 60 s ring shared by the order alert and the table booking alert */
-function alertTimer(onEnd){const el=ALERT.el,cdc=el.querySelector('#cdc');let left=60;
-  ALERT.t.push(setInterval(()=>{left--;el.querySelector('#acnt').textContent=left;el.querySelector('#arsp').classList.toggle('hurry',left<=10);cdc.style.transition='stroke-dashoffset 1s linear';cdc.style.strokeDashoffset=(414.7*(1-left/60));if(left%3===0)ding();if(left<=0)onEnd()},1000));
+function alertTimer(onEnd){const el=ALERT.el,cdc=el.querySelector('#cdc');ALERT.left=ALERT.full=60;
+  ALERT.t.push(setInterval(()=>{const left=--ALERT.left;el.querySelector('#acnt').innerHTML=respTxt(left);el.querySelector('#arsp').classList.toggle('hurry',left<=10);cdc.style.transition='stroke-dashoffset 1s linear';cdc.style.strokeDashoffset=(414.7*(1-left/ALERT.full));if(left<=60&&left%3===0)ding();if(left<=0)onEnd()},1000));
   try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+/* staff are checking an item: 2 more minutes, once per alert, quiet until the last minute */
+function alertMore(){if(!ALERT||ALERT.more)return;ALERT.more=1;ALERT.left+=120;ALERT.full=ALERT.left;const e=ALERT.el;e.querySelector('#acnt').innerHTML=respTxt(ALERT.left);e.querySelector('#arsp').classList.remove('hurry');e.querySelector('#cdc').style.strokeDashoffset=0}
 function newOrder(){
   if(S.alertOn)return;const L0=(NEWORD[S.cat]||[]).filter(t=>st().modes[t.ch]&&(!t.qr||st().qr)&&(t.ch!=='delivery'||zoneOk(AREA_KM[t.area])));if(!L0.length)return toast(T('Turn on an order mode in Store settings','فعّل طريقة طلب من إعدادات المتجر'),'store');
   S.nIdx=S.nIdx||0;const tpl=L0[S.nIdx%L0.length];S.nIdx++;
@@ -2477,29 +2484,32 @@ function newOrder(){
 function aItems(o){return o.items.map(l=>{const m=mi(l.id);return `<div class="ail ${l.na?'na':''}"><span><b>${fmtQ(l.q)}×</b>${L(m.n)}${l.note?` <span style="opacity:.6;font-size:12px">· ${L(l.note)}</span>`:''}${naNote(l)?`<small>${naNote(l)}</small>`:''}</span><span class="num" style="opacity:.75">${money(m.p*l.q)}</span></div>`}).join('')+(o.note?`<div class="small" style="margin-top:8px;color:var(--y1)">${L(o.note)}</div>`:'')}
 /* ---------- item not available: remove + refund, or suggest a replacement the customer approves in the Pikago app ---------- */
 const naNote=l=>l.na?T('Not available · refunded','غير متوفر · تم الاسترداد'):l.rep?T(`Waiting for the customer · ${L(mi(l.rep).n)} suggested`,`بانتظار العميل · اقترحت ${L(mi(l.rep).n)}`):l.was?(d=>T(`Customer chose this instead of ${L(mi(l.was).n)}${d>0?` · ${money(d)} more`:d<0?` · ${money(-d)} refunded`:''}`,`اختاره العميل بدلاً من ${L(mi(l.was).n)}${d>0?` · ${money(d)} زيادة`:d<0?` · تم رد ${money(-d)}`:''}`))(r2((mi(l.id).p-mi(l.was).p)*l.q)):'';
-const naOpen=o=>!!(ALERT&&ALERT.o===o);
+const naOpen=o=>!!ALERT&&(o.book?ALERT.r===o.book:ALERT.o===o);
 function naAlts(o,l){const m=mi(l.id),used=o.items.map(x=>x.id);return S.menu.filter(x=>x.on&&x.stock>0&&x.c===m.c&&x.c!=='pkg'&&!used.includes(x.id)).sort((a,b)=>Math.abs(a.p-m.p)-Math.abs(b.p-m.p)).slice(0,3)}
-function naRefresh(o){if(naOpen(o)){const e=ALERT.el;e.querySelector('#abox').innerHTML=aItems(o);e.querySelector('#atot').textContent=money(oTotal(o))}refreshUI();
+function naRefresh(o){const nb=naOpen(o)&&ALERT.el.querySelector('.anab');if(nb)nb.style.display=o.items.some(l=>!l.na&&!l.rep)?'':'none';
+  if(o.book){if(naOpen(o)){ALERT.el.querySelector('#abox').innerHTML=bItems(o.book);ALERT.el.querySelector('#apre').innerHTML=preTile(o.book)}else if(['pending','confirmed'].includes(o.book.st))setTimeout(()=>resvSheet(o.book.id),320);return refreshUI()}
+  if(naOpen(o)){const e=ALERT.el;e.querySelector('#abox').innerHTML=aItems(o);e.querySelector('#atot').textContent=money(oTotal(o))}refreshUI();
   const k=S.kds.find(x=>x.oid===o.id);if(k)k.items=oLines(o).map(l=>{const ex=k.items.find(y=>y.id===l.id);return ex||{id:l.id,q:l.q,done:false,note:l.note}})}
-A.napick=()=>{if(!ALERT)return;const o=ALERT.o;const L0=o.items.map((l,i)=>[l,i]).filter(([l])=>!l.na&&!l.rep);
+A.napick=()=>{if(!ALERT)return;const o=ALERT.o||resvFood(ALERT.r);alertMore();if(ALERT.o)o.more=1;const L0=o.items.map((l,i)=>[l,i]).filter(([l])=>!l.na&&!l.rep);
   openSheet(`${shd(T('Which item is not available?','أي صنف غير متوفر؟'),o.code)}<div class="list">${L0.map(([l,i])=>{const m=mi(l.id);return `<button class="li" data-a="naitem" data-v="${o.id}|${i}"><span class="lic g" style="font-size:16px">${thumb(m)}</span><span class="grow"><span class="t">${qUnit(m,l.q)} ${L(m.n)}</span></span><b class="num">${money(m.p*l.q)}</b>${ic('right',18,'chev flipx')}</button>`}).join('')}</div>`,'',{top:1})};
 A.naitem=(el,v)=>{const [id,i]=v.split('|');naSheet(findO(id),+i)};
 function naSheet(o,i){const l=o.items[i],m=mi(l.id),amt=r2(m.p*l.q);const last=oLines(o).length<=1;const alts=naAlts(o,l);const who=o.cust!=null?L(CUSTS[o.cust]).split(' ')[0]:T('The customer','العميل');
+  const rm=li({i:'trash',c:'r',t:T(`Remove it and refund ${money(amt)}`,`احذفه واسترد ${money(amt)}`),s:last?T('The table stays booked','تبقى الطاولة محجوزة'):T(`New total ${money(r2(oTotal(o)-amt))} · refunded straight away`,`الإجمالي الجديد ${money(r2(oTotal(o)-amt))} · يُسترد فوراً`),a:'nadel',v:`${o.id}|${i}`});
   openSheet(`${shd(T(`${L(m.n)} not available`,`${L(m.n)} غير متوفر`),T(`Choose what to tell ${who}`,`اختر ما تخبر به ${who}`))}
-   ${last?`<div class="notice warn">${ic('alert',17)}<span>${T('This is the only item in the order. Reject the order and the customer gets a full refund, or suggest something else.','هذا هو الصنف الوحيد في الطلب. ارفض الطلب ليسترد العميل المبلغ كاملاً، أو اقترح بديلاً.')}</span></div>`:
-   `<div class="list">${li({i:'trash',c:'r',t:T(`Remove it and refund ${money(amt)}`,`احذفه واسترد ${money(amt)}`),s:T(`New total ${money(r2(oTotal(o)-amt))} · refunded straight away`,`الإجمالي الجديد ${money(r2(oTotal(o)-amt))} · يُسترد فوراً`),a:'nadel',v:`${o.id}|${i}`})}</div>`}
+   ${last&&!o.book?`<div class="notice warn">${ic('alert',17)}<span>${T('This is the only item in the order. Reject the order and the customer gets a full refund, or suggest something else.','هذا هو الصنف الوحيد في الطلب. ارفض الطلب ليسترد العميل المبلغ كاملاً، أو اقترح بديلاً.')}</span></div>`:
+   `<div class="list">${rm}</div>`}
    ${alts.length?`${cap(T('Or suggest instead','أو اقترح بديلاً'))}<div class="list">${alts.map(x=>{const d=r2((x.p-m.p)*l.q);return li({i:'swap',c:'g',t:`${qUnit(x,l.q)} ${L(x.n)}`,s:d?(d>0?T(`${money(d)} more · customer approves first`,`${money(d)} زيادة · يوافق العميل أولاً`):T(`${money(-d)} less · customer approves first`,`${money(-d)} أقل · يوافق العميل أولاً`)):T('Same price · customer approves first','نفس السعر · يوافق العميل أولاً'),a:'narep',v:`${o.id}|${i}|${x.id}`,r:`<b class="num" style="font-size:13px">${money(x.p*l.q)}</b>`})}).join('')}</div>`:''}
-   <p class="small muted" style="margin:12px 4px 0">${T(`A suggestion is only made if ${who} accepts it in the Pikago app. If they decline or don’t answer in 5 minutes, ${last?'the order is cancelled and refunded in full.':'the item is removed and refunded.'}`,`لا يُعتمد البديل إلا إذا وافق عليه ${who} في تطبيق بيكاغو. عند الرفض أو عدم الرد خلال 5 دقائق ${last?'يُلغى الطلب ويُسترد المبلغ كاملاً.':'يُحذف الصنف ويُسترد مبلغه.'}`)}</p>`,
-   last?`<button class="btn" style="background:var(--bad);color:#fff" data-a="nareject" data-v="${o.id}">${T('Reject order & refund','رفض الطلب واسترداد')}</button>`:'',{top:naOpen(o)})}
-A.nadel=(el,v)=>{const [id,i]=v.split('|');const o=findO(id),l=o.items[+i];if(oLines(o).length<=1)return;l.na=1;closeSheet();naRefresh(o);
+   <p class="small muted" style="margin:12px 4px 0">${T(`A suggestion is only made if ${who} accepts it in the Pikago app. If they decline or don’t answer in 5 minutes, ${last&&!o.book?'the order is cancelled and refunded in full.':'the item is removed and refunded.'}`,`لا يُعتمد البديل إلا إذا وافق عليه ${who} في تطبيق بيكاغو. عند الرفض أو عدم الرد خلال 5 دقائق ${last&&!o.book?'يُلغى الطلب ويُسترد المبلغ كاملاً.':'يُحذف الصنف ويُسترد مبلغه.'}`)}</p>`,
+   last&&!o.book?`<button class="btn" style="background:var(--bad);color:#fff" data-a="nareject" data-v="${o.id}">${T('Reject order & refund','رفض الطلب واسترداد')}</button>`:'',{top:naOpen(o)})}
+A.nadel=(el,v)=>{const [id,i]=v.split('|');const o=findO(id),l=o.items[+i];if(oLines(o).length<=1&&!o.book)return;l.na=1;delete l.rep;closeSheet();naRefresh(o);
   toast(T(`${money(r2(mi(l.id).p*l.q))} refunded · customer notified`,`تم استرداد ${money(r2(mi(l.id).p*l.q))} · أُبلغ العميل`),'refund')};
 A.narep=(el,v)=>{const [id,i,rid]=v.split('|');const o=findO(id),l=o.items[+i];l.rep=rid;closeSheet();naRefresh(o);
   toast(T('Suggestion sent · waiting for the customer','أُرسل الاقتراح · بانتظار العميل'),'send');
   /* demo: customers accept, and every third one declines; a declined item is refunded, and an order left with nothing is cancelled */
   const no=(S.repN=(S.repN||0)+1)%3===0;
-  setTimeout(()=>{if(!l.rep||['rej','done'].includes(o.st))return;
+  setTimeout(()=>{if(!l.rep||['rej','done'].includes(o.st)||(o.book&&!['pending','confirmed'].includes(o.book.st)))return;
     if(no){delete l.rep;const nm=o.cust!=null?L(CUSTS[o.cust]).split(' ')[0]:T('Customer','العميل');
-      if(oLines(o).length<=1){o.st='rej';o.doneH=0;S.kds=S.kds.filter(k=>k.oid!==o.id);if(naOpen(o))closeAlert();refreshUI();toast(T(`${nm} declined · order cancelled and refunded`,`رفض ${nm} · أُلغي الطلب واستُرد المبلغ`),'refund');return}
+      if(oLines(o).length<=1&&!o.book){o.st='rej';o.doneH=0;S.kds=S.kds.filter(k=>k.oid!==o.id);if(naOpen(o))closeAlert();refreshUI();toast(T(`${nm} declined · order cancelled and refunded`,`رفض ${nm} · أُلغي الطلب واستُرد المبلغ`),'refund');return}
       l.na=1;naRefresh(o);toast(T(`${nm} declined · ${money(r2(mi(l.id).p*l.q))} refunded`,`رفض ${nm} · تم استرداد ${money(r2(mi(l.id).p*l.q))}`),'refund');return}
     l.was=l.id;l.id=l.rep;delete l.rep;naRefresh(o);toast(T(`${o.cust!=null?L(CUSTS[o.cust]).split(' ')[0]:T('Customer','العميل')} accepted ${L(mi(l.id).n)}`,`وافق ${o.cust!=null?L(CUSTS[o.cust]).split(' ')[0]:'العميل'} على ${L(mi(l.id).n)}`),'check')},3500)};
 A.nareject=(el,v)=>{const o=findO(v);closeSheet(true);if(naOpen(o))closeAlert();setTimeout(()=>rejectSheet(o),200)};
@@ -2508,14 +2518,14 @@ A.aprep=(el,v)=>{ALERT.prep=+v;el.parentNode.querySelectorAll('button').forEach(
 A.aacc=()=>{if(!ALERT)return;const {o,prep}=ALERT;closeAlert();acceptOrder(o,prep)};
 /* Later: close the alert, the order waits in New orders; it is missed (refunded) if nobody answers within 5 minutes */
 A.alater=()=>{if(!ALERT)return;const o=ALERT.o;closeAlert();S.ordTab='live';refreshUI();
-  setTimeout(()=>{if(o.st!=='new')return;o.st='rej';o.missed=1;o.doneH=0;refreshUI();toast(T(`${o.code} missed · customer refunded`,`فات ${o.code} · تم رد المبلغ للعميل`),'bell')},300000);
+  setTimeout(()=>{if(o.st!=='new')return;o.st='rej';o.missed=1;o.doneH=0;refreshUI();toast(T(`${o.code} missed · customer refunded`,`فات ${o.code} · تم رد المبلغ للعميل`),'bell')},o.more?420000:300000);
   toast(T('Waiting in New orders · answer within 5 min','بانتظارك في الطلبات الجديدة · رد خلال 5 دقائق'),'clock')};
 A.arej=()=>{if(!ALERT)return;const o=ALERT.o;closeAlert();setTimeout(()=>rejectSheet(o),200)};
 
 /* =========================================================
    TABLE BOOKING ALERT: rings like a new order. Confirm with a table, decline, or leave it in Bookings
    ========================================================= */
-const NEWRES=[{g:4,zone:'in',pick:1,cust:6,pre:[['m1',2],['m10',4]],note:['A quiet corner, please.','زاوية هادئة لو سمحت.']},{g:2,zone:'ter',cust:3,pre:[]},{g:6,zone:'fam',pick:1,cust:1,pre:[['m1',2],['m7',2]],bday:{p:1,name:'Sara',age:9}},{g:3,zone:'in',cust:8,pre:[],note:['One child seat, please.','كرسي أطفال لو سمحت.']}];
+const NEWRES=[{g:4,zone:'in',pick:1,cust:6,pre:[{id:'m1',q:2},{id:'m10',q:4}],note:['A quiet corner, please.','زاوية هادئة لو سمحت.']},{g:2,zone:'ter',cust:3,pre:[]},{g:6,zone:'fam',pick:1,cust:1,pre:[{id:'m1',q:2},{id:'m7',q:2}],bday:{p:1,name:'Sara',age:9}},{g:3,zone:'in',cust:8,pre:[],note:['One child seat, please.','كرسي أطفال لو سمحت.']}];
 /* first free time slot at least 90 minutes from now, or 7 PM tomorrow */
 function nextSlot(i){const n=new Date(),s=S.rset.slot;let t=Math.ceil((n.getHours()*60+n.getMinutes()+90)/s)*s+i*s;t=Math.max(t,12*60);return t>22*60+30?{day:1,h:19+(i%3),m:0}:{day:0,h:Math.floor(t/60),m:t%60}}
 /* free tables for a booking, best first: the one the guest chose, then their area, then the smallest that fits */
@@ -2531,6 +2541,8 @@ function tgHTML(){const {r,tid,open}=TG,al=!!ALERT||S.alertOn,fs=freeList(r),x=t
   return `<div class="tln">${ic(tid===r.tg?'user':'table',20)}<span class="grow"><b>${T('Table ','طاولة ')}${tid}</b><small>${why} · ${x.seats} ${T('seats','مقاعد')} · ${zoneN(x.zone)}</small></span>${fs.some(t=>t.id!==tid)?`<button class="btn sm ${al?'glass':'line'}" data-a="tgopen">${T('Change','تغيير')}</button>`:''}</div>`}
 A.tgopen=()=>{if(!TG)return;TG.open=1;const e=document.getElementById('tgv');e.innerHTML=tgHTML();e.scrollIntoView({behavior:'smooth',block:'nearest'})};
 A.tgpick=(el,v)=>{if(!TG)return;TG.tid=v;TG.open=0;TG.set(v);document.getElementById('tgv').innerHTML=tgHTML()};
+const preTile=r=>{const p=resvSub(r);return `<small>${ic(p?(r.pay==='now'?'check':'clock'):'bag',15)} ${T('Food pre-order','طلب طعام مسبق')}</small><b class="num">${p?`${money(p)} · ${prePaid(r)}`:T('None','لا يوجد')}</b>`};
+const bItems=r=>`${aItems(resvFood(r))}${r.bday?`<div class="abl">${ic('cake',16)}<span>${T('Birthday decoration','زينة عيد ميلاد')} · ${L(S.bday[r.bday.p].n)} · ${esc(r.bday.name)}</span></div>`:''}${L(r.note)?`<div class="abl">${ic('edit',16)}<span>${esc(L(r.note))}</span></div>`:''}`;
 function newBooking(){
   if(S.alertOn)return;if(S.cat!=='rest'||!st().modes.dine)return toast(T('Turn on Dine-in in Store settings first','فعّل الصالة من إعدادات المتجر أولاً'),'store');
   S.resN=S.resN||0;const i=S.resN++;const tpl=JSON.parse(JSON.stringify(NEWRES[i%NEWRES.length]));
@@ -2541,13 +2553,12 @@ function newBooking(){
   const tid=freeFor(r);
   if(S.rset.auto&&tid){ding();haptic();r.st='confirmed';setResvTable(r,tid);refreshUI();toast(T(`${r.code} · ${r.g} guests, ${fmtTime(r.h,r.m)} · table ${tid} confirmed automatically`,`${r.code} · ${r.g} ضيوف، ${fmtTime(r.h,r.m)} · أُكّدت طاولة ${tid} تلقائياً`),'cal');scheduleAuto(nextGap());return}
   refreshUI();S.alertOn=true;renderTabs();closeSheet(true);
-  const pre=resvSub(r);
   const el=document.createElement('div');el.className='alert';el.setAttribute('role','alertdialog');el.setAttribute('aria-label',T('New table booking','حجز طاولة جديد'));
   el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="badge glass">${T('NEW TABLE BOOKING','حجز طاولة جديد')}</span><span class="small" style="opacity:.6">${clockAgo(0)}</span></div>
    ${bellHTML('cal')}
    <div style="text-align:center"><div class="big num" style="color:#fff">${fmtTime(r.h,r.m)}</div><div style="margin-top:4px;font-weight:600;opacity:.85;font-size:14px">${dayName(r.day,1)} · ${L(hcN(r.cust))} · ${r.code}</div>
-   <div class="ahi"><div><small>${ic('users',16)} ${T('Table for','طاولة لـ')}</small><b>${r.g} ${T('guests','ضيوف')}${r.tg?` · ${zoneN(r.zone)}`:''}</b></div><div><small>${ic(r.pre.length?'check':'bag',15)} ${T('Food pre-order','طلب طعام مسبق')}</small><b class="num">${r.pre.length?money(pre):T('None','لا يوجد')}</b></div></div>${respHTML()}</div>
-   ${r.pre.length||r.bday||L(r.note)?`<div class="abox">${r.pre.map(([id,q])=>`<div class="ail"><span><b>${q}×</b>${L(mi(id).n)}</span><span class="num" style="opacity:.75">${money(mi(id).p*q)}</span></div>`).join('')}${r.bday?`<div class="abl">${ic('cake',16)}<span>${T('Birthday decoration','زينة عيد ميلاد')} · ${L(S.bday[r.bday.p].n)} · ${esc(r.bday.name)}</span></div>`:''}${L(r.note)?`<div class="abl">${ic('edit',16)}<span>${esc(L(r.note))}</span></div>`:''}</div>`:''}
+   <div class="ahi"><div><small>${ic('users',16)} ${T('Table for','طاولة لـ')}</small><b>${r.g} ${T('guests','ضيوف')}${r.tg?` · ${zoneN(r.zone)}`:''}</b></div><div id="apre">${preTile(r)}</div></div>${respHTML()}</div>
+   ${r.pre.length||r.bday||L(r.note)?`<div class="abox" id="abox">${bItems(r)}</div>`:''}${r.pre.length?`<button class="anab" data-a="napick">${ic('ban',16)} ${T('An item is not available?','صنف غير متوفر؟')}</button>`:''}
    <div style="margin-top:14px">${giveTable(r,tid,v=>{ALERT.tid=v})}</div>
    <div style="flex:1;min-height:12px"></div><div class="row" style="gap:10px;margin-top:16px"><button class="btn glass" style="flex:1" data-a="abno">${T('Decline','رفض')}</button><button class="btn yel" style="flex:2" data-a="abok" ${tid?'':'disabled'}>${T('Confirm booking','تأكيد الحجز')}</button></div>
    <button class="btn glass sm" style="margin-top:10px;background:none;opacity:.8" data-a="ablater">${ic('clock',16)} ${T('Later · keep it in Bookings','لاحقاً · يبقى في الحجوزات')}</button>`;
@@ -2555,7 +2566,7 @@ function newBooking(){
   alertTimer(()=>{closeAlert();refreshUI();toast(T(`${r.code} is waiting in Bookings`,`${r.code} بانتظارك في الحجوزات`),'cal')});
 }
 A.abok=()=>{if(!ALERT||!ALERT.r||!ALERT.tid)return;const {r,tid}=ALERT;r.st='confirmed';setResvTable(r,tid);closeAlert();refreshUI();toast(T(`Confirmed · table ${tid} · customer notified`,`تم التأكيد · طاولة ${tid} · تم إبلاغ العميل`),'check')};
-A.abno=()=>{if(!ALERT||!ALERT.r)return;const r=ALERT.r;r.st='cancel';closeAlert();refreshUI();toast(r.pre.length?T('Declined · customer notified, pre-order refunded','تم الرفض · تم إبلاغ العميل ورد الطلب المسبق'):T('Declined · customer notified','تم الرفض · تم إبلاغ العميل'),'x')};
+A.abno=()=>{if(!ALERT||!ALERT.r)return;const r=ALERT.r;r.st='cancel';closeAlert();refreshUI();toast(resvSub(r)?T('Declined · customer notified, pre-order refunded','تم الرفض · تم إبلاغ العميل ورد الطلب المسبق'):T('Declined · customer notified','تم الرفض · تم إبلاغ العميل'),'x')};
 A.ablater=()=>{if(!ALERT)return;closeAlert();refreshUI();toast(T('Waiting in Bookings · the customer sees "Waiting to confirm"','بانتظارك في الحجوزات · يرى العميل "بانتظار التأكيد"'),'clock')};
 A.simbook=()=>newBooking();
 
@@ -2804,7 +2815,7 @@ const offIso=o=>{const x=new Date();x.setDate(x.getDate()+o);return isoD(x)};
 const rDayTxt=o=>o>=0&&o<=1?dayName(o,1):`${dayName(o,1)} ${dTxt(offIso(o))}`;
 function rcard(r,i){const pre=resvSub(r);const tb=r.table;
   return `<button class="card rcard" style="animation-delay:${i*45}ms" data-a="rsheet" data-v="${r.id}"><div class="rt"><span class="tm"><b class="num">${fmtTime(r.h,r.m).split(' ')[0]}</b><small>${fmtTime(r.h,r.m).split(' ')[1]}</small></span><span class="grow" style="min-width:0"><b style="font-size:14.5px;font-weight:600;display:block">${L(hcN(r.cust))}</b><small class="muted" style="font-size:12px">${r.g} ${T('guests','ضيوف')} · ${zoneN(r.zone)} · ${r.code}</small></span>${rPill(r.st)}</div>
-   <div class="rx"><span>${ic('table',13)} ${tb?T('Table ','طاولة ')+tb:T('No table yet','بدون طاولة')}</span>${r.src?`<span>${ic(r.src==='wi'?'users':'phone',13)} ${rSrc(r)}</span>`:''}${r.off?`<span class="b">${ic('sync',13)} ${T('Waiting to sync','بانتظار المزامنة')}</span>`:''}${r.pre.length?`<span class="p">${ic('bag',13)} ${T('Pre-order','طلب مسبق')} · ${money(pre)} · ${T('paid','مدفوع')}</span>`:''}${r.bday?`<span class="b">${ic('cake',13)} ${L(S.bday[r.bday.p].n)} · ${esc(r.bday.name)}</span>`:''}${L(r.note)?`<span>${ic('edit',13)} ${T('Note','ملاحظة')}</span>`:''}</div>
+   <div class="rx"><span>${ic('table',13)} ${tb?T('Table ','طاولة ')+tb:T('No table yet','بدون طاولة')}</span>${r.src?`<span>${ic(r.src==='wi'?'users':'phone',13)} ${rSrc(r)}</span>`:''}${r.off?`<span class="b">${ic('sync',13)} ${T('Waiting to sync','بانتظار المزامنة')}</span>`:''}${pre?`<span class="p">${ic('bag',13)} ${T('Pre-order','طلب مسبق')} · ${money(pre)} · ${r.pay==='now'?T('paid','مدفوع'):T('not paid','غير مدفوع')}</span>`:''}${r.bday?`<span class="b">${ic('cake',13)} ${L(S.bday[r.bday.p].n)} · ${esc(r.bday.name)}</span>`:''}${L(r.note)?`<span>${ic('edit',13)} ${T('Note','ملاحظة')}</span>`:''}</div>
    ${r.sug&&['pending','confirmed'].includes(r.st)?`<div class="of"><span class="small muted grow">${r.sug?T(`You suggested ${fmtTime(...r.sug)}. Waiting for the guest.`,`اقترحت ${fmtTime(...r.sug)}. بانتظار الضيف.`):''}</span></div>`:r.st==='pending'?`<div class="of"><span class="small muted grow">${T('Waiting for you to confirm','بانتظار تأكيدك')}</span><span class="btn redl xs auto" data-a="rdecline" data-v="${r.id}">${T('Decline','رفض')}</span><span class="btn ink xs auto" data-a="rconfirm" data-v="${r.id}">${T('Confirm','تأكيد')}</span></div>`:r.st==='confirmed'&&r.day===0?`<div class="of"><span class="small muted grow">${T('Hold the table for','احجز الطاولة لمدة')} ${S.rset.hold} ${T('min after','د بعد')} ${fmtTime(r.h,r.m)}</span><span class="btn ink xs auto" data-a="rcheckin" data-v="${r.id}">${T('Check in','تسجيل الوصول')}</span></div>`:''}</button>`}
 function resvBody(){const day=S.rDay;const list=(S.resv||[]).filter(r=>r.day===day&&inRTab(r,S.rTab)).sort((a,b)=>a.h*60+a.m-(b.h*60+b.m));const cnt=k=>(S.resv||[]).filter(r=>r.day===day&&inRTab(r,k)).length;
    const dayAll=(S.resv||[]).filter(r=>r.day===day&&r.st!=='cancel');const guests=dayAll.reduce((a,r)=>a+r.g,0);const preT=dayAll.reduce((a,r)=>a+resvSub(r),0);
@@ -2826,7 +2837,7 @@ const resvWhere=r=>`${r.g} ${T('guests','ضيوف')} · ${zoneN(r.table?tbl(r.ta
 function resvSummary(r){const pre=resvSub(r);const pk=r.bday&&S.bday[r.bday.p];
   return `<div class="list">${li({i:'user',t:L(hcN(r.cust)),s:`${r.code} · ${rSrc(r)}${r.tel?` · <span dir="ltr">${esc(r.tel)}</span>`:''}`,r:`<button class="ib sm" data-a="callc" aria-label="${T('Call','اتصال')}">${ic('phone',16)}</button>`})}${li({i:'clock',t:`${rDayTxt(r.day)} · ${fmtTime(r.h,r.m)}`,s:`<span id="rsvw">${resvWhere(r)}</span>`})}${!r.src?li({i:'hourglass',t:T('Told about waiting','أُبلغ عن الانتظار'),s:T('The guest saw that a booked table can be delayed at busy times','رأى الضيف أن الطاولة المحجوزة قد تتأخر وقت الازدحام')}):''}</div>
    ${L(r.note)?`<div class="notice" style="margin-top:10px">${ic('edit',17)}<span>${esc(L(r.note))}</span></div>`:''}
-   ${r.pre.length?`${cap(T('Food pre-order','طلب طعام مسبق'))}<div class="card" style="padding:2px 14px">${r.pre.map(([id,q])=>{const m=mi(id);return `<div class="oline"><span class="th">${thumb(m)}</span><span class="grow" style="align-self:center">${q}× ${L(m.n)}</span><b class="num" style="align-self:center">${money(m.p*q)}</b></div>`}).join('')}<div class="oline" style="font-weight:600"><span class="grow">${T('Paid in the app','مدفوع في التطبيق')}</span><span class="num">${money(pre)}</span></div></div><p class="small muted" style="margin:6px 4px 0">${T('Sent to the kitchen when you check the guests in.','يُرسل للمطبخ عند تسجيل وصول الضيوف.')}</p>`:''}
+   ${r.pre.length?`${cap(T('Food pre-order','طلب طعام مسبق'))}<div class="card" style="padding:2px 14px">${r.pre.map((l,i)=>{const m=mi(l.id);return `<div class="oline ${l.na?'na':''}"><span class="th">${thumb(m)}</span><span class="grow" style="align-self:center"><span style="font-weight:500">${qUnit(m,l.q)} ${L(m.n)}</span>${naNote(l)?`<small class="nax" style="color:${l.na?'var(--bad)':'var(--ydeep)'}">${naNote(l)}</small>`:''}${['pending','confirmed'].includes(r.st)&&!l.na&&!l.rep?`<button class="nab" data-a="naitem" data-v="f:${r.id}|${i}">${ic('ban',13)} ${T('Not available','غير متوفر')}</button>`:''}</span><b class="num" style="align-self:center">${money(m.p*l.q)}</b></div>`}).join('')}${pre?`<div class="oline" style="font-weight:600"><span class="grow">${r.pay==='now'?T('Paid in the app','مدفوع في التطبيق'):T('Not paid yet','لم يُدفع بعد')}</span><span class="num">${money(pre)}</span></div>`:''}</div>${pre?`<p class="small muted" style="margin:6px 4px 0">${T('Sent to the kitchen when you check the guests in.','يُرسل للمطبخ عند تسجيل وصول الضيوف.')}</p>`:''}`:''}
    ${pk?`${cap(T('Birthday decoration','زينة عيد الميلاد'))}<div class="list"><div class="pkg"><span class="pv">${ic('cake',22)}</span><span class="grow"><b style="font-size:14px;font-weight:600;display:block">${L(pk.n)} · ${esc(r.bday.name)}${r.bday.age?`, ${r.bday.age}`:''}</b><small class="muted" style="font-size:12px">${L(pk.d)}</small></span><b class="num">${money(pk.p)}</b></div></div><p class="small muted" style="margin:6px 4px 0">${T('Paid at the restaurant. Shown on the bill, not in the app total.','يُدفع في المطعم. يظهر في الفاتورة وليس في إجمالي التطبيق.')}</p>`:''}`}
 function tablesFor(r){return S.tables.filter(t=>t.seats>=r.g).map(t=>{const clash=(S.resv||[]).some(x=>x!==r&&x.day===r.day&&x.table===t.id&&['confirmed','seated'].includes(x.st)&&Math.abs((x.h*60+x.m)-(r.h*60+r.m))<120);const busyNow=r.day===0&&['seated','ordered','bill'].includes(t.st)&&Math.abs((new Date().getHours()*60+new Date().getMinutes())-(r.h*60+r.m))<90;return {t,off:clash||busyNow||(r.src==='wi'&&r.st!=='seated'&&t.st!=='free')}})}
 function resvSheet(id){const r=resv(id);if(!r)return;S.rPick=r.table||null;
@@ -2847,10 +2858,10 @@ A.rnoshow=(el,v)=>{const r=resv(v);r.st='noshow';const tb=r.table&&tbl(r.table);
 A.rcheckin=(el,v,e)=>{e&&e.stopPropagation();const r=resv(v);const tid=(SHEET&&S.rPick)||r.table;if(!tid)return toast(T('Pick a table first','اختر طاولة أولاً'),'table');
   const tb=tbl(tid);if(tb.res&&tb.res!==r.id&&tb.st==='reserved')return toast(T('That table is booked by someone else','الطاولة محجوزة لشخص آخر'),'alert');
   if(['seated','ordered','bill'].includes(tb.st))return toast(T('That table is still busy','الطاولة ما زالت مشغولة'),'alert');
-  r.table=tid;r.st='seated';delete r.sug;Object.assign(tb,{st:r.pre.length?'ordered':'seated',guests:r.g,since:Date.now(),res:null,resvId:r.id,qr:false,qrn:false,call:false,served:false,gn:'',items:r.pre.map(([id,q])=>({id,q}))});
-  if(r.pre.length){const o=mkOrder({ch:'dine',table:tid,items:r.pre.map(([id,q])=>[id,q]),cust:r.cust,resv:r.id,pay:'online'});o.st='prep';o.t0=Date.now();S.orders.unshift(o);
+  r.table=tid;r.st='seated';delete r.sug;Object.assign(tb,{st:preLeft(r).length?'ordered':'seated',guests:r.g,since:Date.now(),res:null,resvId:r.id,qr:false,qrn:false,call:false,served:false,gn:'',items:preLeft(r).map(l=>({id:l.id,q:l.q}))});
+  if(preLeft(r).length){const o=mkOrder({ch:'dine',table:tid,items:preLeft(r).map(l=>[l.id,l.q]),cust:r.cust,resv:r.id,pay:'online'});o.st='prep';o.t0=Date.now();S.orders.unshift(o);
     S.kds.unshift({id:'k'+o.id,src:[`Table ${tid} · booking`,`طاولة ${tid} · حجز`],ch:'dine',t0:Date.now(),oid:o.id,items:o.items.map(l=>({id:l.id,q:l.q,done:false}))})}
-  closeSheet();refreshUI();toast(r.pre.length?T(`Seated at ${tid} · pre-order sent to the kitchen`,`تم الإجلاس على ${tid} · أُرسل الطلب المسبق للمطبخ`):T(`Seated at ${tid}`,`تم الإجلاس على ${tid}`),'check');
+  closeSheet();refreshUI();toast(preLeft(r).length?T(`Seated at ${tid} · pre-order sent to the kitchen`,`تم الإجلاس على ${tid} · أُرسل الطلب المسبق للمطبخ`):T(`Seated at ${tid}`,`تم الإجلاس على ${tid}`),'check');
   if(r.bday)setTimeout(()=>toast(T('Birthday setup: ','تجهيز عيد الميلاد: ')+L(S.bday[r.bday.p].n),'cake'),2600)};
 A.ropentbl=(el,v)=>{closeSheet(true);setTimeout(()=>tableSheet(v),60)};
 A.rtime=(el,v)=>{const r=resv(v);const opts=[-60,-30,30,60,90].map(d=>{const t=r.h*60+r.m+d;return [Math.floor(t/60),t%60]}).filter(([h])=>h>=11&&h<=23);
