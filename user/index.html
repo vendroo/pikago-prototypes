@@ -10633,6 +10633,9 @@ strong {
 .pml.dbr .pmr {
   min-height: 58px;
 }
+.pml.dbr .pmr:disabled {
+  opacity: 0.5;
+}
 .dkm {
   font-size: 12px;
   color: var(--ink2);
@@ -10643,10 +10646,8 @@ strong {
   padding: 10px 14px;
 }
 .tpk {
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: var(--sh1);
   padding: 12px;
+  border-top: 1px solid var(--line);
 }
 .chips.tpz {
   padding: 0 0 12px;
@@ -10718,72 +10719,6 @@ strong {
 }
 .tb.on .ch i {
   background: var(--ink);
-}
-.tb.bk {
-  background: repeating-linear-gradient(135deg, #f1eee7 0 6px, #e8e3d9 6px 12px);
-  box-shadow: none;
-  color: var(--ink3);
-}
-.tb[disabled] {
-  pointer-events: none;
-}
-.tb[disabled]:not(.bk) {
-  opacity: 0.4;
-}
-.tlg {
-  display: flex;
-  gap: 14px;
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--ink2);
-}
-.tlg span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.tlg i {
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1.5px var(--line);
-}
-.tlg i.on {
-  background: var(--y1);
-  box-shadow: inset 0 0 0 1.5px var(--ink);
-}
-.tlg i.bk {
-  background: repeating-linear-gradient(135deg, #f1eee7 0 3px, #e0dacd 3px 6px);
-  box-shadow: none;
-}
-.tsel {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--soft);
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--ink2);
-}
-.tsel.on {
-  background: var(--ysoft);
-  color: var(--ink);
-}
-.tsel.on > svg {
-  color: var(--y3);
-}
-.tany {
-  flex: none;
-  height: 30px;
-  padding: 0 11px;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 12px;
-  font-weight: 600;
 }
 .dpo {
   display: flex;
@@ -11894,7 +11829,7 @@ strong {
   </div>
 </div>
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v839ad19dbc';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v5ba9caf2e5';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    DATA (sample Qatar data, prototype only)
    ========================================================= */
@@ -11913,7 +11848,7 @@ const CATS=[
 const STORES=[
  {id:'mourjan',cat:'rest',n:['Al Mourjan Grill','مشويات المرجان'],cu:['Lebanese · Grills','لبناني · مشويات'],area:['Corniche','الكورنيش'],r:4.7,rc:'2.1k',eta:'25–35',e:'🍢',bg:'radial-gradient(130% 120% at 24% 14%,#F6F1EA 0%,#E5D9CB 78%)',menu:'arabic',modes:['drive','pickup','dine'],tables:true,offer:['20% off grills','خصم 20% على المشويات']},
  {id:'saffron',cat:'rest',n:['Saffron Lane','سفرون لين'],cu:['Indian · Biryani','هندي · برياني'],area:['Al Sadd','السد'],r:4.8,rc:'3.4k',eta:'30–40',e:'🍛',bg:'radial-gradient(130% 120% at 24% 14%,#F7F1E5 0%,#E7D9C1 78%)',menu:'indian',modes:['drive','pickup','dine','delivery'],dlv:true,tables:true},
- {id:'majboos',cat:'rest',n:['Bait Al Majboos','بيت المجبوس'],cu:['Qatari · Traditional','قطري · شعبي'],area:['Souq Waqif','سوق واقف'],r:4.9,rc:'1.8k',eta:'35–45',e:'🍖',bg:'radial-gradient(130% 120% at 24% 14%,#F7F1E5 0%,#E7D9C1 78%)',menu:'arabic',modes:['drive','pickup','dine','delivery'],dlv:true,tables:true,offer:['Free luqaimat with machboos','لقيمات مجانية مع المجبوس']},
+ {id:'majboos',cat:'rest',tpick:0,n:['Bait Al Majboos','بيت المجبوس'],cu:['Qatari · Traditional','قطري · شعبي'],area:['Souq Waqif','سوق واقف'],r:4.9,rc:'1.8k',eta:'35–45',e:'🍖',bg:'radial-gradient(130% 120% at 24% 14%,#F7F1E5 0%,#E7D9C1 78%)',menu:'arabic',modes:['drive','pickup','dine','delivery'],dlv:true,tables:true,offer:['Free luqaimat with machboos','لقيمات مجانية مع المجبوس']},
  {id:'sakura',cat:'rest',n:['Sakura Roll','ساكورا رول'],cu:['Japanese · Sushi','ياباني · سوشي'],area:['The Pearl','اللؤلؤة'],r:4.6,rc:'960',eta:'30–40',e:'🍣',bg:'radial-gradient(130% 120% at 24% 14%,#EFF3F3 0%,#D5DEDF 78%)',menu:'sushi',modes:['drive','pickup','dine'],tables:true},
  {id:'smash',cat:'rest',n:['Doha Smash','دوحة سماش'],cu:['Burgers · Fries','برجر · بطاطس'],area:['Lusail','لوسيل'],r:4.7,rc:'2.7k',eta:'20–30',e:'🍔',bg:'radial-gradient(130% 120% at 24% 14%,#F3F2EF 0%,#DFDBD3 78%)',menu:'burger',modes:['drive','pickup','delivery'],dlv:true,offer:['Meal deal QAR 35','وجبة بـ 35 ر.ق']},
  {id:'karak',cat:'rest',n:['Karak & Co.','كرك آند كو'],cu:['Café · Karak','مقهى · كرك'],area:['Katara','كتارا'],r:4.8,rc:'5.2k',eta:'15–25',e:'☕',bg:'radial-gradient(130% 120% at 24% 14%,#F6F1EA 0%,#E5D9CB 78%)',menu:'cafe',modes:['drive','pickup','delivery'],dlv:true},
@@ -13299,17 +13234,21 @@ const ZONES_T=[[2,2,4,4,4,6],[2,4,4,2,4,6],[4,6,6,4,8,6],[8,10,12]];
 const tblsOf=z=>ZONES_T[z].map((n,i)=>({no:z*10+i+1,s:n}));
 const tIdx=d=>{if(!d.time)return 0;const i=TIMES.table.findIndex(([h,m])=>h+':'+m===d.time);return i+1};
 const tBooked=(d,no)=>(no*7+d.day*3+tIdx(d)*2)%5===0;
-function dFix(d){if(!d.tb)return;const x=tblsOf(d.seat||0).find(y=>y.no===d.tb);if(!x||tBooked(d,x.no)||x.s<d.party)d.tb=null}
+/* tables free at the picked time that seat the group */
+const freeT=(d,z)=>tblsOf(z).filter(x=>x.s>=d.party&&!tBooked(d,x.no));
+const pickedT=d=>d.tb?freeT(d,Math.floor((d.tb-1)/10)).find(x=>x.no===d.tb):null;
+function dFix(d){if(!d.tb||!d.time||pickedT(d))return;const n=d.tb;d.tb=null;d.tpo=1;toast(L([`Table ${n} is not free. Pick another one.`,`الطاولة ${n} غير متاحة. اختر طاولة أخرى.`]),'info')}
 const BDAY=[{n:['Classic','كلاسيك'],p:75,d:['Balloons and a name banner','بالونات ولافتة بالاسم']},{n:['Deluxe','ديلوكس'],p:150,d:['Balloons, flowers, banner and candles','بالونات وورود ولافتة وشموع']},{n:['Grand','فاخر'],p:250,d:['Full table setup, photo corner and a birthday song','تجهيز كامل للطاولة وركن تصوير وأغنية عيد ميلاد']}];
-function tablePicker(d){const z=d.seat||0,ts=tblsOf(z),sel=d.tb?ts.find(x=>x.no===d.tb):null,zn=t('seats').split('|');
-  return `<div class="tpk">
-  <div class="chips tpz">${zn.map((x,i)=>`<button class="chip ${z===i?'on':''}" data-a="dset" data-v="seat|${i}">${x}</button>`).join('')}</div>
+/* Your table: "Any table" is on from the start. "Choose my table" opens the floor with only the free tables that fit. */
+function tablePicker(d,s){const zn=t('seats').split('|');
+  if(s.tpick===0)return `<div class="pml dbr"><div class="pmr on"><span class="grow"><b>${L(['Any table','أي طاولة'])}</b><small>${L(['This restaurant chooses the best free table for you','يختار هذا المطعم أفضل طاولة متاحة لك'])}</small></span>${ic('check',18,'',2.4)}</div></div>`;
+  const zs=d.time?zn.map((x,i)=>i).filter(i=>freeT(d,i).length):[],open=!!d.tpo&&zs.length>0,sel=d.time?pickedT(d):null,z=zs.includes(d.seat||0)?d.seat||0:zs[0];
+  const sub=sel?`<em>${t('table')} ${sel.no}</em> · ${sel.s} ${L(['seats','مقاعد'])} · ${zn[Math.floor((sel.no-1)/10)]}`:!d.time?L(['Pick a time first to see the free tables','اختر الوقت أولاً لترى الطاولات المتاحة']):!zs.length?L(['No free table to choose at this time','لا توجد طاولة متاحة للاختيار في هذا الوقت']):open?L(['Tap a table below','اضغط على طاولة بالأسفل']):L(['See the free tables for your time','شاهد الطاولات المتاحة في وقتك']);
+  return `<div class="pml dbr"><button class="pmr ${open?'':'on'}" data-a="dset" data-v="tpo|0" aria-pressed="${!open}"><span class="grow"><b>${L(['Any table','أي طاولة'])}</b><small>${L(['The restaurant gives you the best free one','يختار لك المطعم أفضل طاولة متاحة'])}</small></span><i class="radio"></i></button>
+  <button class="pmr ${open?'on':''}" data-a="dset" data-v="tpo|1" aria-pressed="${open}" ${zs.length?'':'disabled'}><span class="grow"><b>${L(['Choose my table','أختار طاولتي'])}</b><small>${sub}</small></span><i class="radio"></i></button>
+  ${open?`<div class="tpk"><div class="chips tpz">${zs.map(i=>`<button class="chip ${z===i?'on':''}" data-a="dset" data-v="seat|${i}">${zn[i]}</button>`).join('')}</div>
   <div class="tfl"><div class="tflh"><span>${L(['Entrance','المدخل'])}</span><span>${L(['Window side','جهة النافذة'])}</span></div>
-   <div class="tgr">${ts.map(x=>{const bk=tBooked(d,x.no),small=x.s<d.party,on=d.tb===x.no;
-    return `<button class="tb ${on?'on':''} ${bk?'bk':''}" data-a="dset" data-v="tb|${x.no}" ${bk||small?'disabled':''} aria-pressed="${on}" aria-label="${t('table')} ${x.no}"><span class="ch">${'<i></i>'.repeat(Math.ceil(x.s/2))}</span><b class="num">${x.no}</b><small>${bk?L(['Booked','محجوزة']):small?L(['Too small','صغيرة']):`${x.s} ${L(['seats','مقاعد'])}`}</small><span class="ch">${'<i></i>'.repeat(Math.floor(x.s/2))}</span></button>`}).join('')}</div></div>
-  <div class="tlg"><span><i></i>${L(['Free','متاحة'])}</span><span><i class="on"></i>${L(['Yours','طاولتك'])}</span><span><i class="bk"></i>${L(['Booked','محجوزة'])}</span></div>
-  <div class="tsel ${sel?'on':''}">${ic(sel?'check':'spark',16,'',2.4)}<span class="grow">${sel?`<b>${t('table')} ${sel.no}</b> · ${sel.s} ${L(['seats','مقاعد'])} · ${zn[z]}`:L(['No table picked. The restaurant gives you the best free one.','لم تختر طاولة. سيختار المطعم أفضل طاولة متاحة.'])}</span>${sel?`<button class="tany" data-a="dset" data-v="tb|0">${L(['Any table','أي طاولة'])}</button>`:''}</div>
- </div>`}
+   <div class="tgr">${freeT(d,z).map(x=>{const on=d.tb===x.no;return `<button class="tb ${on?'on':''}" data-a="dset" data-v="tb|${x.no}" aria-pressed="${on}" aria-label="${t('table')} ${x.no}"><span class="ch">${'<i></i>'.repeat(Math.ceil(x.s/2))}</span><b class="num">${x.no}</b><small>${x.s} ${L(['seats','مقاعد'])}</small><span class="ch">${'<i></i>'.repeat(Math.floor(x.s/2))}</span></button>`}).join('')}</div></div></div>`:''}</div>`}
 const dReadyHTML=(d,n)=>`<div class="dpo"><span class="dpi">${ic('clock',18,'',2.2)}</span><div class="grow"><b>${L([`${n} ${n===1?'dish':'dishes'} pre-ordered`,`${n} ${n===1?'طبق':'أطباق'} بطلب مسبق`])}</b><small>${L(['Cooked to be ready when you sit down, so there is no wait.','يُحضّر ليكون جاهزاً عند جلوسك، بدون انتظار.'])}</small></div></div>
   <div class="seg dsg"><button class="${d.ready?'':'on'}" data-a="dset" data-v="ready|0">${L(['Ready when I arrive','جاهز عند وصولي'])}</button><button class="${d.ready?'on':''}" data-a="dset" data-v="ready|1">${L(['15 min after I sit','بعد 15 د من جلوسي'])}</button><i class="knob"></i></div>`;
 function bdayHTML(d){return `<div class="dbd ${d.bday?'on':''}">
@@ -13327,8 +13266,8 @@ function dinePanel(s){const d=dineSt(s),bl=BR[s.id]||[brOf(s,0)],n=cartCount();
   <div class="slots" style="margin-top:10px">${TIMES.table.map(([h,m],i)=>{const dis=(i*7+d.day*3)%5===0,v=h+':'+m;return `<button class="slot ${d.time===v?'on':''}" ${dis?'disabled':''} data-a="dset" data-v="time|${v}">${fmtTime(h,m)}</button>`}).join('')}</div>
   <div style="margin-top:12px">${waitNote()}</div>
   <div class="card row dgs"><div class="grow"><b>${t('guests')}</b></div><div class="stepper lg" style="height:44px;animation:none"><button data-a="dset" data-v="party|-1" aria-label="−">${ic('minus',18,'',2.5)}</button><b class="num">${d.party}</b><button data-a="dset" data-v="party|1" aria-label="+">${ic('plus',18,'',2.5)}</button></div></div>
-  <h4 class="dh">${L(['Pick your table','اختر طاولتك'])}</h4>
-  ${tablePicker(d)}
+  <h4 class="dh">${L(['Your table','طاولتك'])}</h4>
+  ${tablePicker(d,s)}
   <h4 class="dh">${L(['Your food','طعامك'])}</h4>
   ${dReadyHTML(d,n)}
   <button class="dadd" data-a="back">${ic('plus',16,'',2.4)} ${L(['Add more dishes to your pre-order','أضف أطباقاً أخرى لطلبك المسبق'])}</button>
@@ -13339,11 +13278,13 @@ A.dset=(el,v)=>{const e=topE(),d=dState();if(!d)return;const [k,raw]=v.split('|'
   if(k==='party')d.party=Math.min(20,Math.max(1,d.party+(+raw)));
   else if(k==='time')d.time=raw;
   else if(k==='tb'){const n=+raw;d.tb=n&&d.tb!==n?n:null}
+  else if(k==='tpo'){d.tpo=+raw;if(!d.tpo)d.tb=null}
   else d[k]=+raw;
   if(k==='day'&&e.name==='cart'&&d.time){const i=TIMES.table.findIndex(([h,m])=>h+':'+m===d.time);if((i*7+d.day*3)%5===0)d.time=null}
   dFix(d);
   if(e.name==='cart')cartUpd(['mode']);else rerenderKeep(e);
   if(k==='tb'&&d.tb){const b=topE().el.querySelector('.tb.on');b&&b.animate([{transform:'scale(.9)'},{transform:'scale(1.06)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'})}
+  if(k==='tpo'&&d.tpo){const b=topE().el.querySelector('.tpk');b&&b.scrollIntoView({behavior:'smooth',block:'nearest'})}
   if(k==='bday'&&d.bday){const b=topE().el.querySelector('.dbb');b&&b.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 /* Book a Table: pre-order dishes (sheet picker) */
 const preLines=p=>{const s=store(p.id);return Object.entries(p.pre||{}).filter(([,q])=>q>0).map(([iid,q])=>({it:findItem(s,iid),iid,q})).filter(x=>x.it)};
@@ -13749,7 +13690,7 @@ SCR.slot={
    if(k==='table'){
     head=`<div class="card row" style="padding:16px"><span class="cth thumb" style="width:52px;height:52px;border-radius:16px;font-size:28px;background:${s.bg}">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted">${L(s.cu)} · ${L(s.area)}</div></div></div>`;
     mid=`<div class="card row" style="padding:14px 16px;margin:14px 16px 0"><div class="grow"><b>${t('guests')}</b></div><div class="stepper lg" style="height:46px;animation:none"><button data-a="party" data-v="-1" aria-label="−">${ic('minus',18,'',2.5)}</button><b class="num" id="pv">${p.party}</b><button data-a="party" data-v="1" aria-label="+">${ic('plus',18,'',2.5)}</button></div></div>
-     <h3 class="h3" style="margin:20px 16px 10px">${L(['Pick your table','اختر طاولتك'])}</h3><div class="pad" id="tpk">${tablePicker(p)}</div>`}
+`}
    const price=slotPrice(p);const lbl=k==='table'?t('reserveBtn'):t('confirmBooking');return `
   <div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><div class="ttl">${k==='table'?t('reserve'):t('bookAppt')}</div><span style="width:44px"></span></div>
   <div class="scroll"><div class="stg">
@@ -13762,7 +13703,8 @@ SCR.slot={
    ${k==='svc'?`<div class="pad" style="--i:6">${s.cat==='clinic'?`<label class="flbl" for="rsn" style="margin-top:24px">${t('reason')}</label><div class="field" style="height:auto"><textarea id="rsn" placeholder="${t('reasonPh')}">${esc(p.note||'')}</textarea></div>`:`<label class="flbl" for="rsn" style="margin-top:24px">${L(['Notes for the team','ملاحظات للفريق'])} <span class="muted" style="font-weight:500">${L(['(optional)','(اختياري)'])}</span></label><div class="field" style="height:auto"><textarea id="rsn" placeholder="${s.cat==='pet'?L(['e.g. nervous around dryers','مثال: يخاف من المجفف']):L(['e.g. shoulder length, ash brown','مثال: بطول الكتف، بني رمادي'])}">${esc(p.note||'')}</textarea></div>`}
      ${slotPrice(p)?`<h3 class="h3" style="margin:22px 0 10px">${L(['Payment','الدفع'])}</h3><div class="seg"><button class="${p.pt?'':'on'}" data-a="pick" data-v="pt|0">${s.dep?L([`Deposit ${s.dep}%`,`عربون ${s.dep}%`]):L(['Pay at visit','الدفع عند الزيارة'])}</button><button class="${p.pt?'on':''}" data-a="pick" data-v="pt|1">${L(['Pay in full now','ادفع كاملاً الآن'])}</button><i class="knob"></i></div>`:''}
      <p class="small muted" id="svpc" style="margin:10px 2px 0">${svPayCap(p)}</p></div>`:''}
-   ${k==='table'?`<h3 class="h3" style="margin:22px 16px 10px;--i:6">${L(['Pre-order food','اطلب الطعام مسبقاً'])} <span class="muted" style="font-weight:500;font-size:12px">${L(['(optional)','(اختياري)'])}</span></h3><div class="pad" id="pre" style="--i:6">${preHTML(p)}</div>
+   ${k==='table'?`<h3 class="h3" style="margin:20px 16px 10px;--i:6">${L(['Your table','طاولتك'])}</h3><div class="pad" id="tpk" style="--i:6">${tablePicker(p,s)}</div>
+   <h3 class="h3" style="margin:22px 16px 10px;--i:6">${L(['Pre-order food','اطلب الطعام مسبقاً'])} <span class="muted" style="font-weight:500;font-size:12px">${L(['(optional)','(اختياري)'])}</span></h3><div class="pad" id="pre" style="--i:6">${preHTML(p)}</div>
    <h3 class="h3" style="margin:22px 16px 10px;--i:7">${L(['Celebrating?','هل تحتفل؟'])}</h3><div class="pad" style="--i:7">${bdayHTML(p)}</div>
    <div class="pad" style="--i:8"><label class="flbl" for="spc" style="margin-top:22px">${t('special')}</label><div class="field" style="height:auto"><textarea id="spc" placeholder="${L(['e.g. high chair, quiet corner','مثال: كرسي أطفال، ركن هادئ'])}">${esc(p.spc||'')}</textarea></div></div>`:''}
   </div><div style="height:30px"></div></div>
@@ -13772,12 +13714,12 @@ SCR.slot={
 A.pick=(el,v)=>{const [g,val]=v.split('|');const e=topE();e.p[g]=g==='time'?val:+val;
   el.parentElement.querySelectorAll('[data-a="pick"]').forEach(b=>b.classList.toggle('on',b===el));
   if(el.parentElement.classList.contains('seg'))placeKnob(el.parentElement);
-  if(g==='day'){e.p.time=null;const tg=e.el.querySelector('#tg');tg.innerHTML=timesHTML(e.p);tg.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:EASE})}
-  if(e.p.kind==='table'&&(g==='day'||g==='time')){dFix(e.p);const tp=e.el.querySelector('#tpk');if(tp)tp.innerHTML=tablePicker(e.p)}
+  if(g==='day'){if(e.p.kind!=='table'||(tIdx(e.p)*7-7+e.p.day*3)%5===0)e.p.time=null;const tg=e.el.querySelector('#tg');tg.innerHTML=timesHTML(e.p);tg.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:EASE})}
+  if(e.p.kind==='table'&&(g==='day'||g==='time')){dFix(e.p);const tp=e.el.querySelector('#tpk');if(tp)tp.innerHTML=tablePicker(e.p,store(e.p.id))}
   if(e.p.kind==='svc'&&g==='pt'){const c=e.el.querySelector('#svpc');if(c)c.textContent=svPayCap(e.p);const f=e.el.querySelector('#sb span:last-child');if(f)f.textContent=svFoot(e.p)}
   const sb=e.el.querySelector('#sb');if(sb)sb.disabled=!e.p.time};
 A.party=(el,v)=>{const e=topE();e.p.party=Math.min(20,Math.max(1,e.p.party+(+v)));const pv=e.el.querySelector('#pv');pv.textContent=e.p.party;pv.classList.remove('bump');void pv.offsetWidth;pv.classList.add('bump');const sb=e.el.querySelector('#sb span:last-child');if(sb&&!(e.p.kind==='table'&&preTotal(e.p)))sb.textContent=`${e.p.party} ${t('guests')}`;
-  if(e.p.kind==='table'){dFix(e.p);const tp=e.el.querySelector('#tpk');if(tp)tp.innerHTML=tablePicker(e.p)}};
+  if(e.p.kind==='table'){dFix(e.p);const tp=e.el.querySelector('#tpk');if(tp)tp.innerHTML=tablePicker(e.p,store(e.p.id))}};
 A.slotgo=el=>{if(!S.user){A.tocheckout();return}const e=topE(),p=e.p,s=store(p.id);el.innerHTML='<span class="spin"></span>';el.style.justifyContent='center';el.style.pointerEvents='none';
   setTimeout(()=>{const [h,m]=p.time.split(':').map(Number);const code='BK-'+(2300+Math.floor(Math.random()*600));const price=slotPrice(p);
     const svc=p.kind==='svc',sc=svc?svCalc(s,p.sel):null;
