@@ -10636,6 +10636,12 @@ strong {
 .pml.dbr .pmr:disabled {
   opacity: 0.5;
 }
+.ci.no .cth {
+  opacity: 0.45;
+}
+.ci .cino {
+  color: var(--bad);
+}
 .dkm {
   font-size: 12px;
   color: var(--ink2);
@@ -11829,7 +11835,7 @@ strong {
   </div>
 </div>
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v1b84e64167';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v5015230152';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    DATA (sample Qatar data, prototype only)
    ========================================================= */
@@ -12227,8 +12233,8 @@ const promoLbl=c=>{const p=PROMOS[c];return !p?'':p.t==='pct'?L([`${p.v}% off ap
 /* Venue branches and locations. Restaurants offer drive-thru, pick-up and dine-in (some also deliver); baqalas and fresh shops add delivery with their own drivers. */
 const BR={
  mourjan:[{n:['Corniche','الكورنيش'],xy:[722,776],a:['Corniche St, Al Dafna · Bldg 14','شارع الكورنيش، الدفنة · مبنى 14'],km:1.2,min:5},{n:['The Pearl','اللؤلؤة'],xy:[838,412],a:['Porto Arabia, Tower 8','بورتو أرابيا، برج 8'],km:6.4,min:14},{n:['Lusail Marina','مارينا لوسيل'],xy:[726,252],a:['Marina Promenade, Lusail','ممشى المارينا، لوسيل'],km:9.8,min:18}],
- saffron:[{n:['Al Sadd','السد'],xy:[470,858],a:['Suhaim Bin Hamad St, Al Sadd','شارع سحيم بن حمد، السد'],km:2.4,min:8},{n:['Msheireb','مشيرب'],xy:[574,878],a:['Msheireb Downtown, Sikkat Wadi','مشيرب قلب الدوحة، سكة وادي'],km:3.1,min:10}],
- majboos:[{n:['Souq Waqif','سوق واقف'],xy:[630,888],a:['Souq Waqif, Al Jasra St','سوق واقف، شارع الجسرة'],km:3,min:10},{n:['Al Wakra Souq','سوق الوكرة'],xy:[734,1288],a:['Al Wakra Old Souq','سوق الوكرة القديم'],km:16.5,min:24}],
+ saffron:[{n:['Al Sadd','السد'],xy:[470,858],a:['Suhaim Bin Hamad St, Al Sadd','شارع سحيم بن حمد، السد'],km:2.4,min:8},{n:['Msheireb','مشيرب'],xy:[574,878],a:['Msheireb Downtown, Sikkat Wadi','مشيرب قلب الدوحة، سكة وادي'],km:3.1,min:10,no:['b6']}],
+ majboos:[{n:['Souq Waqif','سوق واقف'],xy:[630,888],a:['Souq Waqif, Al Jasra St','سوق واقف، شارع الجسرة'],km:3,min:10},{n:['Al Wakra Souq','سوق الوكرة'],xy:[734,1288],a:['Al Wakra Old Souq','سوق الوكرة القديم'],km:16.5,min:24,off:1}],
  sakura:[{n:['The Pearl','اللؤلؤة'],xy:[852,470],a:['Medina Centrale, The Pearl','مدينا سنترال، اللؤلؤة'],km:6.1,min:14},{n:['West Bay','الخليج الغربي'],xy:[768,702],a:['City Center Doha, West Bay','سيتي سنتر الدوحة، الخليج الغربي'],km:2.9,min:9}],
  smash:[{n:['Lusail','لوسيل'],xy:[664,318],a:['Lusail Blvd, Plot 21','بوليفارد لوسيل، قطعة 21'],km:11.2,min:17}],
  karak:[{n:['Katara','كتارا'],xy:[700,566],a:['Katara Cultural Village, Bldg 41','الحي الثقافي كتارا، مبنى 41'],km:4.6,min:11}],
@@ -12243,7 +12249,12 @@ const BR={
  paws:[{n:['Al Waab','الوعب'],xy:[372,968],a:['Al Waab St, near Villaggio','شارع الوعب، قرب فيلاجيو'],km:7.8,min:15}],
  tails:[{n:['Lusail','لوسيل'],xy:[672,330],a:['Fox Hills, Lusail · Bldg 18','فوكس هيلز، لوسيل · مبنى 18'],km:10.6,min:16}]};
 const brOf=(s,i)=>{const l=BR[s.id]||[{n:s.area,a:s.area,km:3,min:9}];return l[Math.max(0,Math.min(i||0,l.length-1))]};
-const kmTxt=s=>`${brOf(s,0).km} ${t('km')}`;
+/* The branch this cart goes to: the nearest open one until the customer picks another. A branch can be closed (off) or out of an item (no). */
+const brFirst=s=>{const l=BR[s.id]||[];let k=-1;l.forEach((b,i)=>{if(!b.off&&(k<0||b.km<l[k].km))k=i});return Math.max(0,k)};
+const cartBr=s=>S.cart.bs===s.id?S.cart.br:brFirst(s);
+const cartWhere=s=>`${['pickup','drive','dine'].includes(S.cart.mode)&&!seated(s)?L(brOf(s,cartBr(s)).n):L(s.area)} · ★ ${s.r}`;
+const brNo=(s,iid)=>['pickup','drive','dine'].includes(S.cart.mode)&&!seated(s)&&(brOf(s,cartBr(s)).no||[]).includes(iid);
+const kmTxt=s=>`${brOf(s,cartBr(s)).km} ${t('km')}`;
 const etaTxt=s=>s.slots?'':`<i class="sep"></i>${s.eta} ${t('min')}`;
 
 /* =========================================================
@@ -13021,7 +13032,7 @@ const slotLbl=([a,b])=>`${((a+11)%12)+1}–${fmtTime(b,0).replace(':00','')}`;
 const COLORS=[['white','#FFFFFF'],['black','#16161A'],['silver','#C3C7CE'],['grey','#6B7280'],['red','#C8102E'],['blue','#1F4FD1'],['beige','#D8C3A5']];
 const COLN={white:['White','أبيض'],black:['Black','أسود'],silver:['Silver','فضي'],grey:['Grey','رمادي'],red:['Red','أحمر'],blue:['Blue','أزرق'],beige:['Beige','بيج']};
 function modesFor(s){return HWORD.filter(m=>s.modes.includes(m))}
-function linesHTML(s){return S.cart.lines.map((l,i)=>{const it=findItem(s,l.iid);const d=lineDesc(it,l.sel);return `<div class="ci" data-li="${i}"><span class="cth" style="background:${s.bg}">${emo(it.e)}</span><div class="grow"><b>${L(it.n)}</b>${d?`<small>${d}</small>`:''}<b class="num" style="margin-top:4px;font-size:14px">${money(l.unit*l.qty)}</b></div><div class="cqty"><button data-a="ldec" data-v="${i}" aria-label="−">${ic(l.qty>1?'minus':'trash',15,'',2.4)}</button><b class="num">${l.qty}</b><button data-a="linc" data-v="${i}" aria-label="+">${ic('plus',15,'',2.5)}</button></div></div>`}).join('')}
+function linesHTML(s){return S.cart.lines.map((l,i)=>{const it=findItem(s,l.iid);const d=lineDesc(it,l.sel);const no=brNo(s,l.iid);return `<div class="ci${no?' no':''}" data-li="${i}"><span class="cth" style="background:${s.bg}">${emo(it.e)}</span><div class="grow"><b>${L(it.n)}</b>${no?`<small class="cino">${L([`Not available at ${brOf(s,cartBr(s)).n[0]}`,`غير متاح في ${brOf(s,cartBr(s)).n[1]}`])}</small>`:d?`<small>${d}</small>`:''}<b class="num" style="margin-top:4px;font-size:14px">${money(l.unit*l.qty)}</b></div><div class="cqty"><button data-a="ldec" data-v="${i}" aria-label="−">${ic(l.qty>1?'minus':'trash',15,'',2.4)}</button><b class="num">${l.qty}</b><button data-a="linc" data-v="${i}" aria-label="+">${ic('plus',15,'',2.5)}</button></div></div>`}).join('')}
 const cartN=()=>{const n=cartCount();return isAr()?`${n} ${n===1?'صنف':'أصناف'}`:`${n} ${n===1?'item':'items'}`};
 const cartUps=s=>{const inCart=new Set(S.cart.lines.map(l=>l.iid));const c=[];menuOf(s).forEach(([,its])=>its.forEach(it=>{if(!inCart.has(it.id)&&c.length<8)c.push(it)}));
   return c.length?`<div class="cuw"><div class="cuh2"><b>${L(['Often ordered together','يُطلب معها عادةً'])}</b><small>${L(['Add in one tap','أضف بضغطة'])}</small></div><div class="cups">${c.map(it=>`<button class="cup" data-a="cadd" data-v="${it.id}" aria-label="${L(['Add','إضافة'])} ${L(it.n)}"><span class="cupe" style="background:${s.bg}">${emo(it.e)}<i>${ic('plus',15,'',2.6)}</i></span><span class="cupt"><b>${L(it.n)}</b><small class="num">${money(it.p)}</small></span></button>`).join('')}</div></div>`:''};
@@ -13038,14 +13049,17 @@ function billHTML(withPts){const x=totals(),cs=store(S.cart.sid),bd=S.cart.mode=
   <div class="r t"><span>${t('total')}</span><span class="num">${money(withPts?x.total:x.total+x.pts)}</span></div>
   ${bd?`<div class="bdr">${fi('cake')}<span class="grow"><b>${L(['Birthday decoration','زينة عيد ميلاد'])} · ${L(BDAY[bd.pkg].n)}</b><small>${L(['Paid at the restaurant, not in the app','يُدفع في المطعم وليس في التطبيق'])}</small></span><span class="num">${money(BDAY[bd.pkg].p)}</span></div>`:''}
   ${x.disc?`<div class="csave">${ic('tag',14,'',2.4)} ${L(['You saved','وفّرت'])} ${money(x.disc)}</div>`:`<p class="cvat">${L(['Taxes included','شامل الضريبة'])}</p>`}`}
+/* Which branch: the same list for pickup, drive-thru and dine-in. Hidden for places with one branch. */
+function brPick(s){const l=BR[s.id]||[],c=cartBr(s);return l.length<2?'':`<h4 class="dh" style="margin-top:4px">${L(['Choose a branch','اختر الفرع'])}</h4><div class="pml dbr" style="margin-bottom:10px">${l.map((b,i)=>`<button class="pmr" data-a="cbr" data-v="${i}" aria-pressed="${c===i}" ${b.off?'disabled':''}><span class="grow"><b>${L(b.n)}</b><small>${b.off?L(['Closed now','مغلق الآن']):L(b.a)}</small></span><span class="dkm num">${b.km} ${t('km')}</span><i class="radio ${c===i?'on':''}"></i></button>`).join('')}</div>`}
+A.cbr=(el,v)=>{const s=store(S.cart.sid);S.cart.bs=s.id;S.cart.br=+v;const d=dineSt(s);if(d.br!==+v){d.br=+v;d.tb=null}cartUpd(['lines','mode'])};
 function modePanel(s){const m=S.cart.mode,ad=ADDR[S.addr];
   if(m==='delivery')return `<button class="card row tap" style="padding:14px 16px;width:100%;text-align:start" data-a="addr"><span class="loc"><span class="pin">${ic('pin',18)}</span></span><div class="grow"><b>${L(ad.l)}</b><div class="small muted" style="margin-top:2px;line-height:1.4">${L(ad.a)}</div></div><span class="link">${t('change')}</span></button>
    ${s.slots?`<h3 class="h3" style="margin:18px 0 10px">${t('slot')}</h3><div class="days" style="padding:2px 0">${[0,1,2,3].map(i=>{const d=dayInfo(i);return `<button class="day ${S.cart.day===i?'on':''}" data-a="cday" data-v="${i}"><small>${d.wd}</small><b>${d.dn}</b></button>`}).join('')}</div>
    <div class="slots" style="margin-top:10px">${SLOTS.map((sl,i)=>`<button class="slot ${S.cart.slot===i&&!(S.cart.day===0&&i<4)?'on':''}" ${S.cart.day===0&&i<4?'disabled':''} data-a="cslot" data-v="${i}">${slotLbl(sl)}</button>`).join('')}</div>`
    :`<div class="notice" style="margin-top:10px;background:#fff">${ic('bike',20)}<span>${t('arriving')} <b>${s.eta} ${t('min')}</b></span></div>`}`;
-  if(m==='pickup')return `${venueMap(s,0,'pickup')}<div class="notice" style="margin-top:10px;background:#fff">${ic('bag',20)}<span>${t('readyIn')}</span></div>`;
+  if(m==='pickup')return `${brPick(s)}${venueMap(s,cartBr(s),'pickup')}<div class="notice" style="margin-top:10px;background:#fff">${ic('bag',20)}<span>${t('readyIn')}</span></div>`;
   if(m==='dine')return seated(s)?`<div class="card row" style="padding:14px 16px"><span style="font-size:30px">${emo('🍽️')}</span><div class="grow"><b>${t('table')} ${S.table.no}</b><div class="small muted" style="margin-top:2px">${t('dineAt')}</div></div></div>`:dinePanel(s);
-  if(m==='drive')return `${venueMap(s,0,'drive')}<div style="margin-top:12px">${carPanel()}</div>`;
+  if(m==='drive')return `${brPick(s)}${venueMap(s,cartBr(s),'drive')}<div style="margin-top:12px">${carPanel()}</div>`;
   return '';
 }
 /* ---------- Venue location card: checkout for drive-thru, pick-up and dine-in ----------
@@ -13122,7 +13136,7 @@ const mtlCount=(el,n,m)=>{const b=el.querySelector('.mtc b');if(b)b.textContent=
 /* Store page place details: nearest branch, its address, km away and opening hours, in one slim row. Orders go through Pikago, so directions live only at checkout and on order tracking; the row opens the shop's own map (its branches only). */
 const SHRS={mourjan:1,saffron:23,majboos:24,sakura:23,smash:2,karak:2,sadd:24,omran:23,wakra:22,golden:22};
 const sHrs=s=>{const h=SHRS[s.id]??23;return h===24?L(['Open 24 hours','مفتوح 24 ساعة']):`${L(['Open until','مفتوح حتى'])} ${fmtTime(h%24,0)}`};
-function spl(s){const b=smNear(s),n=(BR[s.id]||[]).length;
+function spl(s){const i=cartBr(s),b={...brOf(s,i),i},n=(BR[s.id]||[]).length;
   return `<button class="splc" data-a="sdir" data-v="${s.id}|${b.i}"><span class="pi">${ic('pin',19,'',2.2)}</span><span class="mn"><b>${L(b.a)}</b><small><bdi class="num">${b.km} ${t('km')}</bdi> ${L(['away','عنك'])} · <span class="ok">${sHrs(s)}</span>${n>1?` · ${L([n+' branches',n+' فروع'])}`:''}</small></span><span class="mp">${ic('map',14,'',2.2)} ${L(['Map','الخريطة'])}</span></button>`}
 A.sdir=(el,v)=>{const [sid,i]=v.split('|'),s=store(sid);push('smap',{id:s.cat,only:sid,br:+i||0,sel:sid})};
 /* Shop map: route line from you to the chosen branch, drawn in as the map opens, with drive time and distance on the line. */
@@ -13132,7 +13146,7 @@ function sdSheet(p){const s=store(p.only),l=BR[s.id]||[],b=l[p.br]||l[0];
   return `<div class="sdh"><span class="smrl" style="background:${s.bg}">${sfi(s)}</span><div class="grow"><small>${L(['Location','الموقع'])}</small><b>${L(s.n)}</b><span class="ad">${ic('pin',12,'',2.4)} ${L(b.a)}</span></div></div>
   <div class="sdst"><div><b><bdi class="num">${b.km} ${t('km')}</bdi></b><small>${L(['Away','المسافة'])}</small></div><div><b><bdi class="num">${b.min} ${t('min')}</bdi></b><small>${L(['By car','بالسيارة'])}</small></div><div><b class="ok">${t('open')}</b><small>${(SHRS[s.id]??23)===24?L(['24 hours','24 ساعة']):sHrs(s).replace(L(['Open until','مفتوح حتى'])+' ',L(['until ','حتى ']))}</small></div></div>
   ${l.length>1?`<p class="sdbh">${L(['Branches','الفروع'])} · <span class="num">${l.length}</span></p>${l.map((x,i)=>`<button class="sdbr ${i===p.br?'on':''}" data-a="sdbr" data-v="${i}"><span class="ri">${i===p.br?ic('check',12,'',3.2):''}</span><span class="grow"><b>${L(x.n)}</b><small>${L(x.a)}</small></span><span class="km"><bdi>${x.km} ${t('km')}</bdi> · <bdi>${x.min} ${t('min')}</bdi></span></button>`).join('')}`:''}`}
-A.sdbr=(el,v)=>{const e=topE(),p=e.p;p.br=+v;e.el.querySelector('#sdin').innerHTML=sdSheet(p);const st=e.el._sm;if(st){st.route();const b=BR[p.only][p.br];st.fit([b.xy,SM_ME],1.6,560)}};
+A.sdbr=(el,v)=>{const e=topE(),p=e.p;p.br=+v;if(!BR[p.only][+v].off&&(S.cart.sid===p.only||!S.cart.lines.length)){S.cart.bs=p.only;S.cart.br=+v}e.el.querySelector('#sdin').innerHTML=sdSheet(p);const st=e.el._sm;if(st){st.route();const b=BR[p.only][p.br];st.fit([b.xy,SM_ME],1.6,560)}};
 function smLine(s,m){if(s.slots)return t('slotsLbl');if(m==='delivery')return `${s.eta} ${t('min')} · ${t('delivery')}`;if(m==='dine')return t('r_tables');if(m==='drive')return t('r_curb');return `${L(['Ready in','جاهز خلال'])} ${parseInt(s.eta)||15} ${t('min')}`}
 function smRow(s,m,i){const b=smNear(s),n=(BR[s.id]||[]).length;
   return `<div class="smr ${S.smSel===s.id?'on':''}" data-v="${s.id}" style="--i:${i}"><button class="smrb" data-a="smrow" data-v="${s.id}"><span class="smrl" style="background:${s.bg}">${sfi(s)}</span><span class="smrm"><b>${L(s.n)}</b>
@@ -13229,7 +13243,7 @@ A.smme=()=>{const e=topE(),st=e.el._sm;if(!st)return;st.fly(SM_ME[0],SM_ME[1],Ma
    Dine-in (not seated by QR): branch + map, arrival day and time, guests, table picker, food timing for the pre-ordered cart, optional birthday decoration.
    Book a Table shares the table picker, food pre-order and birthday decoration. Decoration is paid at the restaurant and never added to the app total. */
 const seated=s=>!!(S.table&&s&&S.table.sid===s.id);
-const dineSt=s=>{let d=S.cart.dine;if(!d||d.sid!==s.id)d=S.cart.dine={sid:s.id,br:0,day:0,time:null,party:2,seat:0,tb:null,ready:0,bday:0,pkg:1,bnm:''};return d};
+const dineSt=s=>{let d=S.cart.dine;if(!d||d.sid!==s.id)d=S.cart.dine={sid:s.id,br:cartBr(s),day:0,time:null,party:2,seat:0,tb:null,ready:0,bday:0,pkg:1,bnm:''};return d};
 const ZONES_T=[[2,2,4,4,4,6],[2,4,4,2,4,6],[4,6,6,4,8,6],[8,10,12]];
 const tblsOf=z=>ZONES_T[z].map((n,i)=>({no:z*10+i+1,s:n}));
 const tIdx=d=>{if(!d.time)return 0;const i=TIMES.table.findIndex(([h,m])=>h+':'+m===d.time);return i+1};
@@ -13257,10 +13271,9 @@ function bdayHTML(d){return `<div class="dbd ${d.bday?'on':''}">
    <label class="flbl" for="bnm">${L(['Name on the banner','الاسم على اللافتة'])}</label><div class="field"><input id="bnm" maxlength="24" placeholder="${L(['e.g. Mariam','مثال: مريم'])}" value="${esc(d.bnm||'')}" autocomplete="off"></div>
    <p class="dbn">${ic('info',15,'',2.2)}<span>${L([`You pay ${money(BDAY[d.pkg].p)} directly to the restaurant on the day. It is not charged in the app.`,`تدفع ${money(BDAY[d.pkg].p)} مباشرة للمطعم يوم الحجز. لا يُخصم في التطبيق.`])}</span></p></div>`:''}
  </div>`}
-function dinePanel(s){const d=dineSt(s),bl=BR[s.id]||[brOf(s,0)],n=cartCount();
-  return `<h4 class="dh">${L(['Choose a location','اختر الفرع'])}</h4>
-  ${bl.length>1?`<div class="pml dbr">${bl.map((b,i)=>`<button class="pmr" data-a="dset" data-v="br|${i}"><span class="grow"><b>${L(b.n)}</b><small>${L(b.a)}</small></span><span class="dkm num">${b.km} ${t('km')}</span><i class="radio ${d.br===i?'on':''}"></i></button>`).join('')}</div>`:''}
-  <div style="margin-top:10px">${venueMap(s,d.br,'dine')}</div>
+function dinePanel(s){const d=dineSt(s),n=cartCount();
+  return `${brPick(s)}
+  ${venueMap(s,d.br,'dine')}
   <h4 class="dh" id="dtime">${L(['When are you coming?','متى ستصل؟'])}</h4>
   <div class="days" style="padding:2px 0">${[0,1,2,3].map(i=>{const di=dayInfo(i);return `<button class="day ${d.day===i?'on':''}" data-a="dset" data-v="day|${i}"><small>${di.wd}</small><b>${di.dn}</b></button>`}).join('')}</div>
   <div class="slots" style="margin-top:10px">${TIMES.table.map(([h,m],i)=>{const dis=(i*7+d.day*3)%5===0,v=h+':'+m;return `<button class="slot ${d.time===v?'on':''}" ${dis?'disabled':''} data-a="dset" data-v="time|${v}">${fmtTime(h,m)}</button>`}).join('')}</div>
@@ -13319,7 +13332,7 @@ SCR.cart={
    const s=store(S.cart.sid),modes=modesFor(s);return `
   <div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><div class="ttl">${t('yourCart')}</div><button class="ib" data-a="cartmenu" aria-haspopup="menu" aria-label="${L(['Cart options','خيارات السلة'])}">${ic('more',19)}</button></div>
   <div class="scroll pad">
-   <div class="card cord"><div class="csh"><span class="csi">${ic('store',17,'',2)}</span><div class="grow"><em>${L(['Ordering from','الطلب من'])}</em><b>${L(s.n)}</b><small>${L(s.area)} · ★ ${s.r}</small></div><span class="cno" id="cnh">${cartN()}</span></div>
+   <div class="card cord"><div class="csh"><span class="csi">${ic('store',17,'',2)}</span><div class="grow"><em>${L(['Ordering from','الطلب من'])}</em><b>${L(s.n)}</b><small id="cbn">${cartWhere(s)}</small></div><span class="cno" id="cnh">${cartN()}</span></div>
     <div id="lines">${linesHTML(s)}</div>
     <button class="cadm" data-a="back"><span class="cadi">${ic('plus',15,'',2.6)}</span>${t('addMore')}${ic('right',16,'chev flipx')}</button></div>
    <div id="ups">${cartUps(s)}</div>
@@ -13344,7 +13357,7 @@ A.cut=el=>{S.cart.nocut=!S.cart.nocut;el.querySelector('.toggle').classList.togg
 A.door=el=>{S.cart.door=!S.cart.door;el.querySelector('.toggle').classList.toggle('on',S.cart.door)};
 A.cpuse=(el,v)=>{if(!v)return A.promorem();const c=promoCheck(v);if(c.e){toast(c.e,'x');return}S.cart.promo=v;cartUpd(['promo']);confetti();toast(promoLbl(v),'tag')};
 A.cadd=(el,v)=>{const s=store(S.cart.sid),n=mkLine(s,v,1),ex=S.cart.lines.find(l=>l.key===n.key);ex?ex.qty++:S.cart.lines.push(n);cartUpd(['lines']);toast(`${L(findItem(s,v).n)} · ${L(['added','أضيف'])}`,'check')};
-function cartUpd(parts){const e=topE();if(!e||e.name!=='cart')return;const el=e.el,s=store(S.cart.sid);
+function cartUpd(parts){const e=topE();if(!e||e.name!=='cart')return;const el=e.el,s=store(S.cart.sid);const wh=el.querySelector('#cbn');if(wh)wh.textContent=cartWhere(s);
   if(!S.cart.lines.length){rerender(e);return}
   if(parts.includes('lines')){el.querySelector('#lines').innerHTML=linesHTML(s);el.querySelector('#ups').innerHTML=cartUps(s);el.querySelector('#cn2').textContent=cartN();el.querySelector('#cnh').textContent=cartN()}
   if(parts.includes('mode')){el.querySelector('#modep').innerHTML=modePanel(s);el.querySelector('#cext').innerHTML=cextHTML();placeKnobs(el)}
@@ -13357,17 +13370,18 @@ A.ldec=(el,v)=>{const l=S.cart.lines[+v];if(l.qty>1){l.qty--;cartUpd(['lines']);
   setTimeout(()=>{S.cart.lines.splice(+v,1);cartUpd(['lines'])},300)};
 A.cartmenu=el=>popMenu(el,[{l:L(['Add more items','أضف المزيد']),i:'plus',a:'back'},{l:L(['Clear cart','إفراغ السلة']),i:'trash',a:'cartclear',bad:1}]);
 A.cartclear=()=>{S.cart.lines=[];S.cart.promo=null;rerenderTop()};
-A.mode=(el,v)=>{S.cart.mode=v;S.pmode=v;const sg=el.parentElement;sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));placeKnob(sg);const cp=topE().el.querySelector('#ccap');if(cp){cp.textContent=cmdCap(store(S.cart.sid),v);cp.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE})}cartUpd(['mode'])};
+A.mode=(el,v)=>{S.cart.mode=v;S.pmode=v;const sg=el.parentElement;sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));placeKnob(sg);cartUpd(['lines']);const cp=topE().el.querySelector('#ccap');if(cp){cp.textContent=cmdCap(store(S.cart.sid),v);cp.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE})}cartUpd(['mode'])};
 A.cday=(el,v)=>{S.cart.day=+v;if(S.cart.day===0&&S.cart.slot<4)S.cart.slot=4;cartUpd(['mode'])};
 A.cslot=(el,v)=>{S.cart.slot=+v;el.parentElement.querySelectorAll('.slot').forEach(b=>b.classList.toggle('on',b===el))};
 A.promoapply=()=>{const v=(app.querySelector('#promo').value||'').trim().toUpperCase();const c=promoCheck(v);if(c.e){toast(c.e,'x');return}S.cart.promo=v;cartUpd(['promo']);confetti();toast(promoLbl(v),'tag')};
 A.promorem=()=>{S.cart.promo=null;cartUpd(['promo'])};
 A.tocheckout=()=>{if(!S.user){openSheet(`<div style="text-align:center">${logo(64)}<h2 class="h2" style="margin-top:12px">${t('loginNeed')}</h2><p class="sub" style="margin-top:6px">${t('loginNeedS')}</p></div>`,`<button class="btn ink" data-a="tologin">${t('login')}</button>`);return}
-  const cs=store(S.cart.sid),e=topE();if(e&&e.name==='cart'&&cs&&S.cart.mode==='dine'&&!seated(cs)&&!dineSt(cs).time){const h=e.el.querySelector('#dtime'),sl=e.el.querySelector('#modep .slots');h&&h.scrollIntoView({behavior:'smooth',block:'start'});sl&&sl.animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:340,delay:250});toast(L(['Choose when you are coming','اختر وقت وصولك']),'clock');return}
+  const cs=store(S.cart.sid),e=topE(),bad=cs&&S.cart.lines.find(l=>brNo(cs,l.iid));if(bad){const w=e.el.querySelector('.ci.no');w&&w.scrollIntoView({behavior:'smooth',block:'center'});toast(L(['Remove the item or pick another branch','احذف الصنف أو اختر فرعاً آخر']),'info');return}
+  if(e&&e.name==='cart'&&cs&&S.cart.mode==='dine'&&!seated(cs)&&!dineSt(cs).time){const h=e.el.querySelector('#dtime'),sl=e.el.querySelector('#modep .slots');h&&h.scrollIntoView({behavior:'smooth',block:'start'});sl&&sl.animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:340,delay:250});toast(L(['Choose when you are coming','اختر وقت وصولك']),'clock');return}
   push('pay')};
 A.tologin=()=>{closeSheet(true);push('login')};
 A.tohome=()=>reset('home');
-function whereTxt(s){const m=S.cart.mode;if(m==='delivery')return L(ADDR[S.addr].a)+(s.slots?` · ${dayInfo(S.cart.day).wd} ${slotLbl(SLOTS[S.cart.slot])}`:'');if(m==='pickup')return `${L(s.n)} · ${L(s.area)}`;if(m==='dine'){if(seated(s))return `${t('table')} ${S.table.no}`;const d=dineSt(s),[h,mm]=(d.time||'19:0').split(':').map(Number);return `${L(brOf(s,d.br).n)} · ${dayInfo(d.day).wd} ${fmtTime(h,mm)} · ${d.party} ${t('guests')} · ${d.tb?`${t('table')} ${d.tb}`:L(['Any table','أي طاولة'])}`}return `${L(COLN[S.car.color])} ${S.car.model} · ${S.car.plate}`}
+function whereTxt(s){const m=S.cart.mode;if(m==='delivery')return L(ADDR[S.addr].a)+(s.slots?` · ${dayInfo(S.cart.day).wd} ${slotLbl(SLOTS[S.cart.slot])}`:'');if(m==='pickup')return `${L(s.n)} · ${L(brOf(s,cartBr(s)).n)}`;if(m==='dine'){if(seated(s))return `${t('table')} ${S.table.no}`;const d=dineSt(s),[h,mm]=(d.time||'19:0').split(':').map(Number);return `${L(brOf(s,d.br).n)} · ${dayInfo(d.day).wd} ${fmtTime(h,mm)} · ${d.party} ${t('guests')} · ${d.tb?`${t('table')} ${d.tb}`:L(['Any table','أي طاولة'])}`}return `${L(brOf(s,cartBr(s)).n)} · ${L(COLN[S.car.color])} ${S.car.model} · ${S.car.plate}`}
 /* Saved cards and payment options. Cards are tokenised by the payment gateway; the app keeps brand, last 4 and expiry only. Flutter: CardFormField + gateway SDK tokenise. */
 const CARDS=[{id:'c1',br:'visa',last:'4242',exp:'08/28',nm:'Hamad Al Marri'},{id:'c2',br:'mc',last:'8810',exp:'11/27',nm:'Hamad Al Marri'}];
 const PAYX={apple:1,gpay:0};let PAY_DEF='c1';
@@ -13455,7 +13469,7 @@ A.placeorder=el=>{const x=totals();if(S.pay==='wallet'&&S.wallet<x.total){toast(
      S.books.unshift({code,sid:s.id,what,when,price:0,up:1,pre:{n:cartCount(),total:x.total,paid:true,lines:S.cart.lines.map(l=>[l.iid,l.qty])},bday:d.bday?{pkg:d.pkg,nm:d.bnm||''}:null});
      S.cart.lines=[];S.cart.promo=null;S.cart.usePts=false;S.cart.dine=null;
      push('success',{kind:'table',pre:1,detail:[`${s.n[0]} · ${when[0]}`,`${s.n[1]} · ${when[1]}`],earn},{up:true,base:'home'});return}
-    S.active={id,sid:s.id,lines:S.cart.lines.map(l=>({...l})),mode,total:x.total,status:0,done:false,times:[nowClock()],table:S.table&&S.table.sid===s.id?S.table.no:(S.cart.tableNo||7),car:{...S.car},arrived:false};
+    S.active={id,sid:s.id,br:cartBr(s),lines:S.cart.lines.map(l=>({...l})),mode,total:x.total,status:0,done:false,times:[nowClock()],table:S.table&&S.table.sid===s.id?S.table.no:(S.cart.tableNo||7),car:{...S.car},arrived:false};
     S.orders.unshift({id,sid:s.id,lines:S.cart.lines.map(l=>[l.iid,l.qty]),ln:S.cart.lines.map(l=>({...l})),sub:x.sub,disc:x.disc,pc:x.dl,pts:x.pts,fee:x.fee,pay:S.pay,where:both(()=>whereTxt(s)),total:x.total,date:['Just now','الآن'],mode,live:true,times:[nowClock()]});
     S.cart.lines=[];S.cart.promo=null;S.cart.usePts=false;
     startOrder();
@@ -13560,7 +13574,7 @@ SCR.track={
     else extra=`<div style="text-align:center;padding:6px 0 4px"><button class="herebtn" data-a="imhere" ${o.status<2?'disabled style="opacity:.45;filter:grayscale(.6)"':''}>${ic('car',30)}<span>${t('imHere')}</span></button><p class="sub small">${o.status<2?t('st_prep'):t('imHereS')}</p></div>`;
    }
    if(m==='dine')extra=`<div class="row" style="gap:10px"><button class="btn line grow" style="height:48px;font-size:13.5px" data-a="waiter">${ic('bell',18)} ${t('callWaiter')}</button><button class="btn line grow" style="height:48px;font-size:13.5px" data-a="waiter">${ic('receipt',18)} ${t('askBill')}</button></div>`;
-   if(m==='pickup')extra=`<div class="card row" style="padding:14px 16px"><span class="cth thumb" style="width:46px;height:46px;border-radius:14px;font-size:24px;background:${s.bg}">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted">${L(s.area)}</div></div><button class="chip on" data-a="vdir" data-v="${s.id}|0">${ic('nav',14)} ${t('directions')}</button></div>`;
+   if(m==='pickup')extra=`<div class="card row" style="padding:14px 16px"><span class="cth thumb" style="width:46px;height:46px;border-radius:14px;font-size:24px;background:${s.bg}">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted">${L(brOf(s,o.br).n)}</div></div><button class="chip on" data-a="vdir" data-v="${s.id}|${o.br||0}">${ic('nav',14)} ${t('directions')}</button></div>`;
    return `
   <div class="scroll" style="display:flex;flex-direction:column">${top}
    <div class="tsheet ${way?'tsw':''}" ${way?'':'style="margin-top:-30px"'}>
