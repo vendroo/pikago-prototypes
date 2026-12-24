@@ -11833,7 +11833,7 @@ strong {
   </div>
 </div>
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v0ddcab0030';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v29ccee8f60';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    DATA (sample Qatar data, prototype only)
    ========================================================= */
@@ -12556,10 +12556,15 @@ SCR.otp={
 /* =========================================================
    HOME
    ========================================================= */
+/* Paid places (Business app > Ads, approved in Admin): the category ad puts a place first with "Featured", the search ad puts it first with "Sponsored" when the search matches its words. */
+const CAT_AD={rest:'mourjan'};
+const SRCH_AD={sid:'mourjan',kw:['grill','kebab','مشويات','مشاوي','كباب']};
+const adBdg=x=>`<span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--ysoft);color:var(--pgd);font-size:10.5px;font-weight:600;${x===1?'position:absolute;bottom:12px;inset-inline-start:12px;font-family:inherit;line-height:1;filter:none;transform:none;animation:none':'margin-bottom:4px'}">${x===1?L(['Featured','مميز']):L(['Sponsored','إعلان'])}</span>`;
+const adFirst=(l,sid)=>{const i=l.findIndex(s=>s.id===sid);return i<0?l:[{...l[i],ad:1},...l.slice(0,i),...l.slice(i+1)]};
 function storeCard(s,wide){
   const svc=isSvcS(s);
   return `<button class="scard tap" ${wide?'style="flex:none;width:100%"':''} data-a="store" data-v="${s.id}">
-   <div class="simg" style="background:${s.bg};${wide?'height:136px':''}"><span>${emo(s.e)}</span>${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
+   <div class="simg" style="background:${s.bg};${wide?'height:136px':''}"><span>${emo(s.e)}</span>${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}${s.ad?adBdg(1):''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
    <div class="smeta"><div class="n">${L(s.n)}</div>
     <div class="m">${starRow(s)}<i class="sep"></i>${L(s.cu)}</div>
     <div class="m">${svc?`${ic('cal',14)} ${t('nextAvail')}: <b>${L(s.next)}</b>`:`${ic('clock',14)} ${s.slots?t('slotsLbl'):`${s.eta} ${t('min')}`}<i class="sep"></i>${s.slots?L(shopN(s,brFirst(s))):kmTxt(s)}`}</div>
@@ -12807,14 +12812,14 @@ function rFoot(s,m,i){
   return `${ic('store',14)} ${t('r_tables')}`}
 function rCard(s,m,i){const mm=rmode(m);
   return `<button class="rcard" style="--mc:${mm[2]};--mc2:${mm[3]}" data-a="rstore" data-v="${s.id}">
-   <div class="ri" style="background:${s.bg}"><span class="e">${emo(s.e)}</span>${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
+   <div class="ri" style="background:${s.bg}"><span class="e">${emo(s.e)}</span>${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}${s.ad?adBdg(1):''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
    <div class="rb"><div class="rn">${L(s.n)}</div><div class="rm2">${starRow(s)}<i class="sep"></i>${L(s.cu)}<i class="sep"></i>${L(shopN(s,brFirst(s)))}<i class="sep"></i><bdi class="num">${kmTxt(s)}</bdi></div>
     <div class="rf"><span class="rpill">${rFoot(s,m,i)}</span><span class="rgo">${ic('right',16,'flipx',2.6)}</span></div></div></button>`}
 /* Restaurant filters: sort (Top rated / Fastest), Offers (active promotions) and Cuisine (L_CUIS, matched by cuStores). */
 const RF0=()=>({o:'top',off:0,cu:-1});
 const rfOn=()=>{const f=S.rf||RF0();return (f.o!=='top')+f.off+(f.cu>=0)};
 function rFiltered(m){const f=S.rf||(S.rf=RF0());let l=rList(m);if(f.off)l=l.filter(s=>s.offer);if(f.cu>=0){const ok=new Set(cuStores(f.cu).map(s=>s.id));l=l.filter(s=>ok.has(s.id))}
-  return l.slice().sort(f.o==='fast'?(a,b)=>(parseInt(a.eta)||99)-(parseInt(b.eta)||99):(a,b)=>b.r-a.r)}
+  return adFirst(l.slice().sort(f.o==='fast'?(a,b)=>(parseInt(a.eta)||99)-(parseInt(b.eta)||99):(a,b)=>b.r-a.r),CAT_AD.rest)}
 function rFiltHTML(){const f=S.rf||(S.rf=RF0());const offN=rList(S.rmode||'drive').filter(s=>s.offer).length;
   return `<div class="chips rfl"><button class="chip ${f.o==='top'?'on':''}" data-a="rsort" data-v="top">${ic('star',14,'',2.2)} ${t('fTop')}</button><button class="chip ${f.o==='fast'?'on':''}" data-a="rsort" data-v="fast">${ic('bolt',14,'',2.2)} ${t('fFast')}</button><button class="chip rof ${f.off?'on':''}" data-a="roff">${ic('tag',14,'',2.2)} ${t('fOffers')}<i class="num">${offN}</i></button>${rfOn()?`<button class="chip rclr" data-a="rfclr">${ic('x',12,'',3)} ${L(['Clear','مسح'])}</button>`:''}<i class="rdv"></i>${L_CUIS.map(([e,n],i)=>`<button class="chip rcc ${f.cu===i?'on':''}" data-a="rcu" data-v="${i}">${fi(e)}${L(n)}</button>`).join('')}</div>`}
 function rFill(el){const m=S.rmode||'drive';const list=rFiltered(m);
@@ -12857,8 +12862,9 @@ SCR.search={
     const run=v=>{v=v.trim().toLowerCase();if(!v){idle();return}sr.innerHTML=`<div style="padding-top:14px">${skel(1)}</div>`;clearTimeout(tm);
       tm=setTimeout(()=>{const ss=STORES.filter(s=>storeOn(s)&&(s.n.join(' ')+' '+s.cu.join(' ')).toLowerCase().includes(v)).flatMap(s=>{const l=BR[s.id]||[];return l.length>1&&!isSvcS(s)&&s.n.join(' ').toLowerCase().includes(v)?l.map((b,i)=>({s,b,i})).sort((x,y)=>x.b.km-y.b.km):[{s}]});const ds=[];STORES.forEach(s=>{if(!s.menu||!storeOn(s))return;menuOf(s).forEach(([,its])=>its.forEach(it=>{if(it.n.join(' ').toLowerCase().includes(v)&&ds.length<8&&!ds.find(d=>d.it.id===it.id))ds.push({s,it})}))});
        const sv=[];STORES.forEach(s=>{if(isSvcS(s)&&storeOn(s))svItems(s).forEach(x=>{if(x.n.join(' ').toLowerCase().includes(v)&&sv.length<8)sv.push({s,x})})});
+       const adP=v.length>1&&storeOn(store(SRCH_AD.sid))&&SRCH_AD.kw.some(k=>k.includes(v)||v.includes(k));if(adP){const a=ss.filter(x=>x.s.id===SRCH_AD.sid),r=ss.filter(x=>x.s.id!==SRCH_AD.sid);ss.splice(0,ss.length,...(a.length?a:[{s:store(SRCH_AD.sid)}]).map(x=>({...x,ad:1})),...r)}
        sr.innerHTML=(!ss.length&&!ds.length&&!sv.length)?`<div class="empty"><div class="em">${ic('search',30)}</div>${t('noRes')}</div>`:`<div class="pad stg">
-       ${ss.length?`<h3 class="h3" style="margin:14px 0 10px">${t('stores')}</h3><div class="list">${ss.map(({s,b,i})=>`<button class="li" data-a="${b?'shop':'store'}" data-v="${s.id}${b?`|${i}`:''}" ${b&&b.off?'disabled':''}><span class="lic" style="font-size:20px;background:${s.bg}">${emo(s.e)}</span><span class="grow"><span class="t">${L(s.n)}</span><span class="s" style="display:block">${b?`${L(b.n)} · ${b.off?L(['Closed now','مغلق الآن']):`<bdi class="num">${b.km} ${t('km')}</bdi>`}`:L(s.cu)}</span></span>${ic('right',18,'chev flipx')}</button>`).join('')}</div>`:''}
+       ${ss.length?`<h3 class="h3" style="margin:14px 0 10px">${t('stores')}</h3><div class="list">${ss.map(({s,b,i,ad})=>`<button class="li" data-a="${b?'shop':'store'}" data-v="${s.id}${b?`|${i}`:''}" ${b&&b.off?'disabled':''}><span class="lic" style="font-size:20px;background:${s.bg}">${emo(s.e)}</span><span class="grow">${ad?`<span style="display:block">${adBdg()}</span>`:''}<span class="t">${L(s.n)}</span><span class="s" style="display:block">${b?`${L(b.n)} · ${b.off?L(['Closed now','مغلق الآن']):`<bdi class="num">${b.km} ${t('km')}</bdi>`}`:L(s.cu)}</span></span>${ic('right',18,'chev flipx')}</button>`).join('')}</div>`:''}
        ${ds.length?`<h3 class="h3" style="margin:22px 0 10px">${t('dishes')}</h3><div class="list">${ds.map(({s,it})=>`<button class="li" data-a="sdish" data-v="${s.id}|${it.id}"><span class="lic" style="font-size:20px">${emo(it.e)}</span><span class="grow"><span class="t">${L(it.n)}</span><span class="s" style="display:block">${L(s.n)}</span></span><b class="small">${money(it.p)}</b></button>`).join('')}</div>`:''}
        ${sv.length?`<h3 class="h3" style="margin:22px 0 10px">${t('services')}</h3><div class="list">${sv.map(({s,x})=>`<button class="li" data-a="ssvc" data-v="${s.id}|${x.id}"><span class="lic" style="background:${s.bg}">${ic('cal',18)}</span><span class="grow"><span class="t">${L(x.n)}</span><span class="s" style="display:block">${L(s.n)} · ${durTxt(x)}</span></span><b class="small">${money(x.p)}</b></button>`).join('')}</div>`:''}</div>`},380)};
     q.addEventListener('input',()=>run(q.value));idle();setTimeout(()=>{try{q.focus({preventScroll:true})}catch(e){}},450);el._run=run;el._q=q;}
