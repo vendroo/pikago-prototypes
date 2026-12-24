@@ -2879,6 +2879,9 @@ svg {
   background: #efede7;
   transition: none;
 }
+.li:disabled {
+  opacity: 0.5;
+}
 .li + .li::before {
   content: "";
   position: absolute;
@@ -10633,20 +10636,22 @@ strong {
 .pml.dbr .pmr {
   min-height: 58px;
 }
-.dkm {
-  font-size: 12px;
-  color: var(--ink2);
-  flex: none;
+.pml.dbr .pmr:disabled {
+  opacity: 0.5;
+}
+.ci.no .cth {
+  opacity: 0.45;
+}
+.ci .cino {
+  color: var(--bad);
 }
 .card.dgs {
   margin-top: 12px;
   padding: 10px 14px;
 }
 .tpk {
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: var(--sh1);
   padding: 12px;
+  border-top: 1px solid var(--line);
 }
 .chips.tpz {
   padding: 0 0 12px;
@@ -10718,72 +10723,6 @@ strong {
 }
 .tb.on .ch i {
   background: var(--ink);
-}
-.tb.bk {
-  background: repeating-linear-gradient(135deg, #f1eee7 0 6px, #e8e3d9 6px 12px);
-  box-shadow: none;
-  color: var(--ink3);
-}
-.tb[disabled] {
-  pointer-events: none;
-}
-.tb[disabled]:not(.bk) {
-  opacity: 0.4;
-}
-.tlg {
-  display: flex;
-  gap: 14px;
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--ink2);
-}
-.tlg span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.tlg i {
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1.5px var(--line);
-}
-.tlg i.on {
-  background: var(--y1);
-  box-shadow: inset 0 0 0 1.5px var(--ink);
-}
-.tlg i.bk {
-  background: repeating-linear-gradient(135deg, #f1eee7 0 3px, #e0dacd 3px 6px);
-  box-shadow: none;
-}
-.tsel {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--soft);
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--ink2);
-}
-.tsel.on {
-  background: var(--ysoft);
-  color: var(--ink);
-}
-.tsel.on > svg {
-  color: var(--y3);
-}
-.tany {
-  flex: none;
-  height: 30px;
-  padding: 0 11px;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 12px;
-  font-weight: 600;
 }
 .dpo {
   display: flex;
@@ -11894,7 +11833,7 @@ strong {
   </div>
 </div>
 <script>
-(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v6f461c4c97';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
+(function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='v29ccee8f60';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
    DATA (sample Qatar data, prototype only)
    ========================================================= */
@@ -11913,7 +11852,7 @@ const CATS=[
 const STORES=[
  {id:'mourjan',cat:'rest',n:['Al Mourjan Grill','مشويات المرجان'],cu:['Lebanese · Grills','لبناني · مشويات'],area:['Corniche','الكورنيش'],r:4.7,rc:'2.1k',eta:'25–35',e:'🍢',bg:'radial-gradient(130% 120% at 24% 14%,#F6F1EA 0%,#E5D9CB 78%)',menu:'arabic',modes:['drive','pickup','dine'],tables:true,offer:['20% off grills','خصم 20% على المشويات']},
  {id:'saffron',cat:'rest',n:['Saffron Lane','سفرون لين'],cu:['Indian · Biryani','هندي · برياني'],area:['Al Sadd','السد'],r:4.8,rc:'3.4k',eta:'30–40',e:'🍛',bg:'radial-gradient(130% 120% at 24% 14%,#F7F1E5 0%,#E7D9C1 78%)',menu:'indian',modes:['drive','pickup','dine','delivery'],dlv:true,tables:true},
- {id:'majboos',cat:'rest',n:['Bait Al Majboos','بيت المجبوس'],cu:['Qatari · Traditional','قطري · شعبي'],area:['Souq Waqif','سوق واقف'],r:4.9,rc:'1.8k',eta:'35–45',e:'🍖',bg:'radial-gradient(130% 120% at 24% 14%,#F7F1E5 0%,#E7D9C1 78%)',menu:'arabic',modes:['drive','pickup','dine','delivery'],dlv:true,tables:true,offer:['Free luqaimat with machboos','لقيمات مجانية مع المجبوس']},
+ {id:'majboos',cat:'rest',tpick:0,n:['Bait Al Majboos','بيت المجبوس'],cu:['Qatari · Traditional','قطري · شعبي'],area:['Souq Waqif','سوق واقف'],r:4.9,rc:'1.8k',eta:'35–45',e:'🍖',bg:'radial-gradient(130% 120% at 24% 14%,#F7F1E5 0%,#E7D9C1 78%)',menu:'arabic',modes:['drive','pickup','dine','delivery'],dlv:true,tables:true,offer:['Free luqaimat with machboos','لقيمات مجانية مع المجبوس']},
  {id:'sakura',cat:'rest',n:['Sakura Roll','ساكورا رول'],cu:['Japanese · Sushi','ياباني · سوشي'],area:['The Pearl','اللؤلؤة'],r:4.6,rc:'960',eta:'30–40',e:'🍣',bg:'radial-gradient(130% 120% at 24% 14%,#EFF3F3 0%,#D5DEDF 78%)',menu:'sushi',modes:['drive','pickup','dine'],tables:true},
  {id:'smash',cat:'rest',n:['Doha Smash','دوحة سماش'],cu:['Burgers · Fries','برجر · بطاطس'],area:['Lusail','لوسيل'],r:4.7,rc:'2.7k',eta:'20–30',e:'🍔',bg:'radial-gradient(130% 120% at 24% 14%,#F3F2EF 0%,#DFDBD3 78%)',menu:'burger',modes:['drive','pickup','delivery'],dlv:true,offer:['Meal deal QAR 35','وجبة بـ 35 ر.ق']},
  {id:'karak',cat:'rest',n:['Karak & Co.','كرك آند كو'],cu:['Café · Karak','مقهى · كرك'],area:['Katara','كتارا'],r:4.8,rc:'5.2k',eta:'15–25',e:'☕',bg:'radial-gradient(130% 120% at 24% 14%,#F6F1EA 0%,#E5D9CB 78%)',menu:'cafe',modes:['drive','pickup','delivery'],dlv:true},
@@ -12292,8 +12231,8 @@ const promoLbl=c=>{const p=PROMOS[c];return !p?'':p.t==='pct'?L([`${p.v}% off ap
 /* Venue branches and locations. Restaurants offer drive-thru, pick-up and dine-in (some also deliver); baqalas and fresh shops add delivery with their own drivers. */
 const BR={
  mourjan:[{n:['Corniche','الكورنيش'],xy:[722,776],a:['Corniche St, Al Dafna · Bldg 14','شارع الكورنيش، الدفنة · مبنى 14'],km:1.2,min:5},{n:['The Pearl','اللؤلؤة'],xy:[838,412],a:['Porto Arabia, Tower 8','بورتو أرابيا، برج 8'],km:6.4,min:14},{n:['Lusail Marina','مارينا لوسيل'],xy:[726,252],a:['Marina Promenade, Lusail','ممشى المارينا، لوسيل'],km:9.8,min:18}],
- saffron:[{n:['Al Sadd','السد'],xy:[470,858],a:['Suhaim Bin Hamad St, Al Sadd','شارع سحيم بن حمد، السد'],km:2.4,min:8},{n:['Msheireb','مشيرب'],xy:[574,878],a:['Msheireb Downtown, Sikkat Wadi','مشيرب قلب الدوحة، سكة وادي'],km:3.1,min:10}],
- majboos:[{n:['Souq Waqif','سوق واقف'],xy:[630,888],a:['Souq Waqif, Al Jasra St','سوق واقف، شارع الجسرة'],km:3,min:10},{n:['Al Wakra Souq','سوق الوكرة'],xy:[734,1288],a:['Al Wakra Old Souq','سوق الوكرة القديم'],km:16.5,min:24}],
+ saffron:[{n:['Al Sadd','السد'],xy:[470,858],a:['Suhaim Bin Hamad St, Al Sadd','شارع سحيم بن حمد، السد'],km:2.4,min:8},{n:['Msheireb','مشيرب'],xy:[574,878],a:['Msheireb Downtown, Sikkat Wadi','مشيرب قلب الدوحة، سكة وادي'],km:3.1,min:10,no:['b6']}],
+ majboos:[{n:['Souq Waqif','سوق واقف'],xy:[630,888],a:['Souq Waqif, Al Jasra St','سوق واقف، شارع الجسرة'],km:3,min:10},{n:['Al Wakra Souq','سوق الوكرة'],xy:[734,1288],a:['Al Wakra Old Souq','سوق الوكرة القديم'],km:16.5,min:24,off:1}],
  sakura:[{n:['The Pearl','اللؤلؤة'],xy:[852,470],a:['Medina Centrale, The Pearl','مدينا سنترال، اللؤلؤة'],km:6.1,min:14},{n:['West Bay','الخليج الغربي'],xy:[768,702],a:['City Center Doha, West Bay','سيتي سنتر الدوحة، الخليج الغربي'],km:2.9,min:9}],
  smash:[{n:['Lusail','لوسيل'],xy:[664,318],a:['Lusail Blvd, Plot 21','بوليفارد لوسيل، قطعة 21'],km:11.2,min:17}],
  karak:[{n:['Katara','كتارا'],xy:[700,566],a:['Katara Cultural Village, Bldg 41','الحي الثقافي كتارا، مبنى 41'],km:4.6,min:11}],
@@ -12308,7 +12247,16 @@ const BR={
  paws:[{n:['Al Waab','الوعب'],xy:[372,968],a:['Al Waab St, near Villaggio','شارع الوعب، قرب فيلاجيو'],km:7.8,min:15}],
  tails:[{n:['Lusail','لوسيل'],xy:[672,330],a:['Fox Hills, Lusail · Bldg 18','فوكس هيلز، لوسيل · مبنى 18'],km:10.6,min:16}]};
 const brOf=(s,i)=>{const l=BR[s.id]||[{n:s.area,a:s.area,km:3,min:9}];return l[Math.max(0,Math.min(i||0,l.length-1))]};
-const kmTxt=s=>`${brOf(s,0).km} ${t('km')}`;
+/* Each branch is its own shop. Lists show a business once, as its nearest open shop; searching its name lists every shop. The shop opened is where the order goes, so nothing asks for a branch later. A shop can be closed (off) or out of an item (no). */
+const brFirst=s=>{const l=BR[s.id]||[];let k=-1;l.forEach((b,i)=>{if(!b.off&&(k<0||b.km<l[k].km))k=i});return Math.max(0,k)};
+const cartBr=s=>S.cart.lines.length&&S.cart.bs===s.id?S.cart.br:brFirst(s);
+const viewBr=s=>S.shop&&S.shop.id===s.id&&!seated(s)?S.shop.i:cartBr(s);
+const inCart=s=>S.cart.sid===s.id&&S.cart.lines.length>0&&(seated(s)||cartBr(s)===viewBr(s));
+const shopN=(s,i)=>(BR[s.id]||[]).length>1?brOf(s,i).n:s.area;
+const shopNm=(s,i)=>(BR[s.id]||[]).length>1?`${L(s.n)}, ${L(brOf(s,i).n)}`:L(s.n);
+const cartWhere=s=>`${L(shopN(s,cartBr(s)))} · ★ ${s.r}`;
+const brNo=(s,iid,i=cartBr(s))=>!seated(s)&&(brOf(s,i).no||[]).includes(iid);
+const kmTxt=(s,i=brFirst(s))=>`${brOf(s,i).km} ${t('km')}`;
 const etaTxt=s=>s.slots?'':`<i class="sep"></i>${s.eta} ${t('min')}`;
 
 /* =========================================================
@@ -12608,13 +12556,18 @@ SCR.otp={
 /* =========================================================
    HOME
    ========================================================= */
+/* Paid places (Business app > Ads, approved in Admin): the category ad puts a place first with "Featured", the search ad puts it first with "Sponsored" when the search matches its words. */
+const CAT_AD={rest:'mourjan'};
+const SRCH_AD={sid:'mourjan',kw:['grill','kebab','مشويات','مشاوي','كباب']};
+const adBdg=x=>`<span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--ysoft);color:var(--pgd);font-size:10.5px;font-weight:600;${x===1?'position:absolute;bottom:12px;inset-inline-start:12px;font-family:inherit;line-height:1;filter:none;transform:none;animation:none':'margin-bottom:4px'}">${x===1?L(['Featured','مميز']):L(['Sponsored','إعلان'])}</span>`;
+const adFirst=(l,sid)=>{const i=l.findIndex(s=>s.id===sid);return i<0?l:[{...l[i],ad:1},...l.slice(0,i),...l.slice(i+1)]};
 function storeCard(s,wide){
   const svc=isSvcS(s);
   return `<button class="scard tap" ${wide?'style="flex:none;width:100%"':''} data-a="store" data-v="${s.id}">
-   <div class="simg" style="background:${s.bg};${wide?'height:136px':''}"><span>${emo(s.e)}</span>${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
+   <div class="simg" style="background:${s.bg};${wide?'height:136px':''}"><span>${emo(s.e)}</span>${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}${s.ad?adBdg(1):''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
    <div class="smeta"><div class="n">${L(s.n)}</div>
     <div class="m">${starRow(s)}<i class="sep"></i>${L(s.cu)}</div>
-    <div class="m">${svc?`${ic('cal',14)} ${t('nextAvail')}: <b>${L(s.next)}</b>`:`${ic('clock',14)} ${s.slots?t('slotsLbl'):`${s.eta} ${t('min')}`}<i class="sep"></i>${s.slots?L(s.area):kmTxt(s)}`}</div>
+    <div class="m">${svc?`${ic('cal',14)} ${t('nextAvail')}: <b>${L(s.next)}</b>`:`${ic('clock',14)} ${s.slots?t('slotsLbl'):`${s.eta} ${t('min')}`}<i class="sep"></i>${s.slots?L(shopN(s,brFirst(s))):kmTxt(s)}`}</div>
    </div></button>`;
 }
 function liveCard(){
@@ -12734,9 +12687,9 @@ function homeHTML(){const ad=ADDR[S.addr];const ads=HOME_AD.filter(adLive);const
    <div class="vcu">${L_CUIS.slice(0,8).map(([e,n,v,bg],i)=>`<button class="vcu1" data-a="cuis" data-v="${i}"><span class="vcuc" style="--t:${bg}">${fi(e)}</span><span>${L(n)}</span></button>`).join('')}</div></section>
   ${top?`<section class="vsec2 vin" style="--i:4"><div class="vsh2"><div><h2>${L(['Top rated near you','الأعلى تقييماً بالقرب منك'])}</h2></div>${vAll('cat','rest')}</div>
    <button class="vfeat" data-a="store" data-v="${top.id}"><span class="vfi" style="background:${top.bg}">${top.offer?`<span class="vbadge">${ic('tag',12,'',2.4)} ${L(top.offer)}</span>`:''}<span class="vheart heart ${S.favs.has(top.id)?'on':''}" data-a="fav" data-v="${top.id}" role="button" aria-label="${t('favs')}">${ic('heart',17)}</span><span class="vfart">${sfi(top)}</span></span>
-    <span class="vfb2"><span class="vft"><b>${L(top.n)}</b><span class="vrate">${ic('star',12,'',2.4)} ${top.r}</span></span><span class="vfm">${L(top.cu)} · ${L(top.area)}</span>
+    <span class="vfb2"><span class="vft"><b>${L(top.n)}</b><span class="vrate">${ic('star',12,'',2.4)} ${top.r}</span></span><span class="vfm">${L(top.cu)} · ${L(shopN(top,brFirst(top)))}</span>
      <span class="vfp"><span>${ic('clock',13,'',2.2)} ${top.eta} ${t('min')}</span><span>${(()=>{const ms=HWORD.filter(m=>top.modes.includes(m));return `${ic(rmode(ms[0])[1],13,'',2.2)} ${ms.slice(0,2).map(m=>t(m)).join(' · ')}${ms.length>2?` +${ms.length-2}`:''}`})()}</span><span class="num">${ic('pin',13,'',2.2)} ${kmTxt(top)}</span></span></span></button>
-   <div class="vrows">${more.map((s,i)=>`<button class="vrow" data-a="store" data-v="${s.id}"><span class="vrt" style="background:${s.bg}">${sfi(s)}</span><span class="mn"><b>${L(s.n)}</b><small>${L(s.cu)} · ${L(s.area)}</small></span><span class="vrr"><span class="vrate">${ic('star',11,'',2.4)} ${s.r}</span><small>${s.eta} ${t('min')}</small></span></button>`).join('')}</div></section>`:''}
+   <div class="vrows">${more.map((s,i)=>`<button class="vrow" data-a="store" data-v="${s.id}"><span class="vrt" style="background:${s.bg}">${sfi(s)}</span><span class="mn"><b>${L(s.n)}</b><small>${L(s.cu)} · ${L(shopN(s,brFirst(s)))}</small></span><span class="vrr"><span class="vrate">${ic('star',11,'',2.4)} ${s.r}</span><small>${s.eta} ${t('min')}</small></span></button>`).join('')}</div></section>`:''}
   <section class="vsec2 vin" style="--i:5"><div class="vsh2"><div><h2>${L(['Skip the wait','بدون انتظار'])}</h2></div></div>
    <div class="vqa">${[['ftable','',['Al Mourjan Grill · tonight','مشويات المرجان · الليلة'],['Reserve a table','احجز طاولة'],'table','',''],['qr','',['Order from your seat','اطلب من مقعدك'],['Scan table QR','امسح رمز الطاولة'],'qr','','lm'],['tab','orders',['Karak & Co. · 2 items','كرك آند كو · منتجان'],['Reorder','أعد الطلب'],'karak','',''],['vmode','pickup',['Ready in 15 min','جاهز خلال 15 دقيقة'],['Pick up on the way','استلم في طريقك'],'latte','','']].map(([a,v,k,n,art,bg,cl])=>`<button class="tap ${cl}" data-a="${a}" ${v?`data-v="${v}"`:''} ${bg?`style="--qt:${bg}"`:''}><small>${L(k)}</small><b>${L(n)}</b><span class="qa">${fi(art)}</span></button>`).join('')}</div></section>
   <div style="height:140px"></div>
@@ -12853,20 +12806,20 @@ const RMODES=[['drive','car','#7B5CFA','#ECE6FF','r_sv'],['pickup','bag','#21A06
 const rmode=m=>RMODES.find(x=>x[0]===m);
 const rList=m=>STORES.filter(s=>s.cat==='rest'&&s.modes.includes(m));
 function rFoot(s,m,i){
-  if(m==='delivery')return s.slots?`${ic('clock',14)} ${t('slotsLbl')} · ${L(s.area)}`:`${ic('bike',14)} ${s.eta} ${t('min')} · ${s.cat==='rest'?L(['Delivered by the restaurant','يوصّله المطعم']):L(['Delivered by the store','يوصّله المتجر'])}`;
+  if(m==='delivery')return s.slots?`${ic('clock',14)} ${t('slotsLbl')} · ${L(shopN(s,brFirst(s)))}`:`${ic('bike',14)} ${s.eta} ${t('min')} · ${s.cat==='rest'?L(['Delivered by the restaurant','يوصّله المطعم']):L(['Delivered by the store','يوصّله المتجر'])}`;
   if(m==='pickup')return `${ic('bag',14)} ${t('r_ready')}`;
   if(m==='drive')return `${ic('car',14)} ${t('r_curb')}`;
   return `${ic('store',14)} ${t('r_tables')}`}
 function rCard(s,m,i){const mm=rmode(m);
   return `<button class="rcard" style="--mc:${mm[2]};--mc2:${mm[3]}" data-a="rstore" data-v="${s.id}">
-   <div class="ri" style="background:${s.bg}"><span class="e">${emo(s.e)}</span>${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
-   <div class="rb"><div class="rn">${L(s.n)}</div><div class="rm2">${starRow(s)}<i class="sep"></i>${L(s.cu)}<i class="sep"></i>${L(s.area)}<i class="sep"></i><bdi class="num">${kmTxt(s)}</bdi></div>
+   <div class="ri" style="background:${s.bg}"><span class="e">${emo(s.e)}</span>${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}${s.ad?adBdg(1):''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
+   <div class="rb"><div class="rn">${L(s.n)}</div><div class="rm2">${starRow(s)}<i class="sep"></i>${L(s.cu)}<i class="sep"></i>${L(shopN(s,brFirst(s)))}<i class="sep"></i><bdi class="num">${kmTxt(s)}</bdi></div>
     <div class="rf"><span class="rpill">${rFoot(s,m,i)}</span><span class="rgo">${ic('right',16,'flipx',2.6)}</span></div></div></button>`}
 /* Restaurant filters: sort (Top rated / Fastest), Offers (active promotions) and Cuisine (L_CUIS, matched by cuStores). */
 const RF0=()=>({o:'top',off:0,cu:-1});
 const rfOn=()=>{const f=S.rf||RF0();return (f.o!=='top')+f.off+(f.cu>=0)};
 function rFiltered(m){const f=S.rf||(S.rf=RF0());let l=rList(m);if(f.off)l=l.filter(s=>s.offer);if(f.cu>=0){const ok=new Set(cuStores(f.cu).map(s=>s.id));l=l.filter(s=>ok.has(s.id))}
-  return l.slice().sort(f.o==='fast'?(a,b)=>(parseInt(a.eta)||99)-(parseInt(b.eta)||99):(a,b)=>b.r-a.r)}
+  return adFirst(l.slice().sort(f.o==='fast'?(a,b)=>(parseInt(a.eta)||99)-(parseInt(b.eta)||99):(a,b)=>b.r-a.r),CAT_AD.rest)}
 function rFiltHTML(){const f=S.rf||(S.rf=RF0());const offN=rList(S.rmode||'drive').filter(s=>s.offer).length;
   return `<div class="chips rfl"><button class="chip ${f.o==='top'?'on':''}" data-a="rsort" data-v="top">${ic('star',14,'',2.2)} ${t('fTop')}</button><button class="chip ${f.o==='fast'?'on':''}" data-a="rsort" data-v="fast">${ic('bolt',14,'',2.2)} ${t('fFast')}</button><button class="chip rof ${f.off?'on':''}" data-a="roff">${ic('tag',14,'',2.2)} ${t('fOffers')}<i class="num">${offN}</i></button>${rfOn()?`<button class="chip rclr" data-a="rfclr">${ic('x',12,'',3)} ${L(['Clear','مسح'])}</button>`:''}<i class="rdv"></i>${L_CUIS.map(([e,n],i)=>`<button class="chip rcc ${f.cu===i?'on':''}" data-a="rcu" data-v="${i}">${fi(e)}${L(n)}</button>`).join('')}</div>`}
 function rFill(el){const m=S.rmode||'drive';const list=rFiltered(m);
@@ -12907,16 +12860,18 @@ SCR.search={
     const idle=()=>{sr.innerHTML=`<div class="pad stg"><h3 class="h3" style="margin:14px 0 12px">${t('recent')}</h3><div class="row" style="flex-wrap:wrap;gap:8px">${RECENT.map(r=>`<button class="chip" data-a="srq" data-v="${esc(L(r))}">${ic('clock',14)}${L(r)}</button>`).join('')}</div>
       <h3 class="h3" style="margin:26px 0 6px">${t('trending')}</h3><div class="list">${[['b1','saffron'],['a2','mourjan'],['d2','karak'],['c1','smash']].map(([iid,sid],i)=>{const it=findItem(store(sid),iid);return `<button class="li" data-a="sdish" data-v="${sid}|${iid}"><span class="lic" style="font-size:20px">${emo(it.e)}</span><span class="grow"><span class="t">${L(it.n)}</span><span class="s" style="display:block">${L(store(sid).n)}</span></span><b class="small muted">#${i+1}</b></button>`}).join('')}</div></div>`};
     const run=v=>{v=v.trim().toLowerCase();if(!v){idle();return}sr.innerHTML=`<div style="padding-top:14px">${skel(1)}</div>`;clearTimeout(tm);
-      tm=setTimeout(()=>{const ss=STORES.filter(s=>storeOn(s)&&(s.n.join(' ')+' '+s.cu.join(' ')).toLowerCase().includes(v));const ds=[];STORES.forEach(s=>{if(!s.menu||!storeOn(s))return;menuOf(s).forEach(([,its])=>its.forEach(it=>{if(it.n.join(' ').toLowerCase().includes(v)&&ds.length<8&&!ds.find(d=>d.it.id===it.id))ds.push({s,it})}))});
+      tm=setTimeout(()=>{const ss=STORES.filter(s=>storeOn(s)&&(s.n.join(' ')+' '+s.cu.join(' ')).toLowerCase().includes(v)).flatMap(s=>{const l=BR[s.id]||[];return l.length>1&&!isSvcS(s)&&s.n.join(' ').toLowerCase().includes(v)?l.map((b,i)=>({s,b,i})).sort((x,y)=>x.b.km-y.b.km):[{s}]});const ds=[];STORES.forEach(s=>{if(!s.menu||!storeOn(s))return;menuOf(s).forEach(([,its])=>its.forEach(it=>{if(it.n.join(' ').toLowerCase().includes(v)&&ds.length<8&&!ds.find(d=>d.it.id===it.id))ds.push({s,it})}))});
        const sv=[];STORES.forEach(s=>{if(isSvcS(s)&&storeOn(s))svItems(s).forEach(x=>{if(x.n.join(' ').toLowerCase().includes(v)&&sv.length<8)sv.push({s,x})})});
+       const adP=v.length>1&&storeOn(store(SRCH_AD.sid))&&SRCH_AD.kw.some(k=>k.includes(v)||v.includes(k));if(adP){const a=ss.filter(x=>x.s.id===SRCH_AD.sid),r=ss.filter(x=>x.s.id!==SRCH_AD.sid);ss.splice(0,ss.length,...(a.length?a:[{s:store(SRCH_AD.sid)}]).map(x=>({...x,ad:1})),...r)}
        sr.innerHTML=(!ss.length&&!ds.length&&!sv.length)?`<div class="empty"><div class="em">${ic('search',30)}</div>${t('noRes')}</div>`:`<div class="pad stg">
-       ${ss.length?`<h3 class="h3" style="margin:14px 0 10px">${t('stores')}</h3><div class="list">${ss.map(s=>`<button class="li" data-a="store" data-v="${s.id}"><span class="lic" style="font-size:20px;background:${s.bg}">${emo(s.e)}</span><span class="grow"><span class="t">${L(s.n)}</span><span class="s" style="display:block">${L(s.cu)}</span></span>${ic('right',18,'chev flipx')}</button>`).join('')}</div>`:''}
+       ${ss.length?`<h3 class="h3" style="margin:14px 0 10px">${t('stores')}</h3><div class="list">${ss.map(({s,b,i,ad})=>`<button class="li" data-a="${b?'shop':'store'}" data-v="${s.id}${b?`|${i}`:''}" ${b&&b.off?'disabled':''}><span class="lic" style="font-size:20px;background:${s.bg}">${emo(s.e)}</span><span class="grow">${ad?`<span style="display:block">${adBdg()}</span>`:''}<span class="t">${L(s.n)}</span><span class="s" style="display:block">${b?`${L(b.n)} · ${b.off?L(['Closed now','مغلق الآن']):`<bdi class="num">${b.km} ${t('km')}</bdi>`}`:L(s.cu)}</span></span>${ic('right',18,'chev flipx')}</button>`).join('')}</div>`:''}
        ${ds.length?`<h3 class="h3" style="margin:22px 0 10px">${t('dishes')}</h3><div class="list">${ds.map(({s,it})=>`<button class="li" data-a="sdish" data-v="${s.id}|${it.id}"><span class="lic" style="font-size:20px">${emo(it.e)}</span><span class="grow"><span class="t">${L(it.n)}</span><span class="s" style="display:block">${L(s.n)}</span></span><b class="small">${money(it.p)}</b></button>`).join('')}</div>`:''}
        ${sv.length?`<h3 class="h3" style="margin:22px 0 10px">${t('services')}</h3><div class="list">${sv.map(({s,x})=>`<button class="li" data-a="ssvc" data-v="${s.id}|${x.id}"><span class="lic" style="background:${s.bg}">${ic('cal',18)}</span><span class="grow"><span class="t">${L(x.n)}</span><span class="s" style="display:block">${L(s.n)} · ${durTxt(x)}</span></span><b class="small">${money(x.p)}</b></button>`).join('')}</div>`:''}</div>`},380)};
     q.addEventListener('input',()=>run(q.value));idle();setTimeout(()=>{try{q.focus({preventScroll:true})}catch(e){}},450);el._run=run;el._q=q;}
 };
 A.srq=(el,v)=>{const e=topE();e.el._q.value=v;e.el._run(v)};
 A.ssvc=(el,v)=>{const [sid,id]=v.split('|');push('svstore',{id:sid,sel:[id]})};
+A.shop=(el,v)=>{const [sid,i]=v.split('|');S.pmode=null;push('store',{id:sid,br:+i})};
 A.sdish=(el,v)=>{const [sid,iid]=v.split('|');push('store',{id:sid});setTimeout(()=>openItem(sid,iid),480)};
 IC.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>';
 IC.swap='<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>';
@@ -12954,12 +12909,12 @@ function totals(){const sub=subtotal();const dn=discNow(),disc=dn?dn.d:0;const p
 function mkLine(s,iid,qty,sel){const it=findItem(s,iid);sel=sel||defSel(it);return {key:iid+'|'+JSON.stringify(sel),iid,qty,sel,unit:lineUnit(it,sel)}}
 function addLine(sid,it,sel,qty,fromRect){
   const s=store(sid);
-  if(S.cart.sid&&S.cart.sid!==sid&&S.cart.lines.length){
-    openSheet(`<h2 class="h2">${t('newCart')}</h2><p class="sub" style="margin-top:8px">${t('newCartS')} <b>${L(store(S.cart.sid).n)}</b>. ${t('newCartS2')}</p>`,
+  if(S.cart.lines.length&&!inCart(s)){
+    openSheet(`<h2 class="h2">${t('newCart')}</h2><p class="sub" style="margin-top:8px">${t('newCartS')} <b>${(c=>c===s?shopNm(c,cartBr(c)):L(c.n))(store(S.cart.sid))}</b>. ${t('newCartS2')}</p>`,
      `<div style="display:flex;flex-direction:column;gap:10px"><button class="btn ink" data-a="newcart">${t('startNew')}</button><button class="btn line" data-a="close">${t('keep')}</button></div>`);
     PENDING=()=>{S.cart.lines=[];S.cart.promo=null;addLine(sid,it,sel,qty,null)};return;
   }
-  const fresh=!S.cart.lines.length||S.cart.sid!==sid;S.cart.sid=sid;
+  const fresh=!S.cart.lines.length;if(fresh){S.cart.br=viewBr(s);S.cart.bs=sid;S.cart.dine=null}S.cart.sid=sid;
   if(fresh&&S.pmode&&s.modes.includes(S.pmode)&&!seated(s))S.cart.mode=S.pmode;
   if(!s.modes.includes(S.cart.mode))S.cart.mode=(S.table&&S.table.sid===sid)?'dine':s.modes[0];
   if(S.table&&S.table.sid===sid&&S.cart.lines.length===0)S.cart.mode='dine';
@@ -12981,7 +12936,7 @@ function flyR(fr,toEl,emoji){
   f.animate([{transform:`translate(${x0}px,${y0}px) scale(1.1)`},{transform:`translate(${mx}px,${my}px) scale(1.3) rotate(-18deg)`,offset:.42},{transform:`translate(${x1}px,${y1}px) scale(.3) rotate(8deg)`,opacity:.6}],{duration:700,easing:'cubic-bezier(.45,.05,.4,1)',fill:'forwards'})
    .onfinish=()=>{f.remove();toEl.classList.remove('bump');void toEl.offsetWidth;toEl.classList.add('bump');haptic()};
 }
-function ctl(s,it){const q=itemQty(it.id);
+function ctl(s,it){const q=inCart(s)?itemQty(it.id):0;
   return q?`<div class="stepper"><button data-a="qdec" data-v="${it.id}" aria-label="−">${ic('minus',16,'',2.5)}</button><b class="num">${q}</b><button data-a="qinc" data-v="${it.id}" aria-label="+">${ic('plus',16,'',2.5)}</button></div>`
    :`<button class="addb" data-a="qadd" data-v="${it.id}" aria-label="${t('add')}">${ic('plus',20,'',2.6)}</button>`}
 const cartbarHTML=()=>`<button class="btn ink split" data-a="go" data-v="cart"><span class="row" style="gap:12px"><span class="cc num">${cartCount()}</span><span>${t('viewCart')}</span></span><span class="tot num">${money(subtotal())}</span></button>`;
@@ -12999,7 +12954,7 @@ A.hwset=(el,v)=>{const e=topE(),s=store(e.p.id);if(hwMode(s)===v)return;S.pmode=
 function refreshStore(iid,elIn){
   const e=elIn?S.stack.find(x=>x.el===elIn):topE();if(!e||e.name!=='store')return;const el=e.el,s=store(e.p.id);hwPaint(el,s);
   el.querySelectorAll('[data-ctl]').forEach(c=>{if(iid&&c.dataset.ctl!==iid)return;c.innerHTML=ctl(s,findItem(s,c.dataset.ctl))});
-  const cb=el.querySelector('.cartbar');const show=S.cart.sid===s.id&&S.cart.lines.length>0;
+  const cb=el.querySelector('.cartbar');const show=inCart(s);
   const tot=cb.querySelector('.tot'),cc=cb.querySelector('.cc');
   if(show&&tot&&cb.classList.contains('show')){tot.textContent=money(subtotal());cc.textContent=cartCount()}else cb.innerHTML=cartbarHTML();
   cb.classList.toggle('show',show);
@@ -13050,17 +13005,17 @@ function heroScroll(el){
   return sc;
 }
 SCR.store={
-  r:p=>{const s=store(p.id),secs=menuOf(s),dineHere=S.table&&S.table.sid===s.id;return `
+  r:p=>{const s=store(p.id);if(p.br==null)p.br=cartBr(s);S.shop={id:s.id,i:p.br};const vb=viewBr(s),secs=menuOf(s).map(([n,its])=>[n,its.filter(it=>!brNo(s,it.id,vb))]).filter(x=>x[1].length),dineHere=S.table&&S.table.sid===s.id;return `
   <div class="scroll">
    ${heroHTML(s)}
    <div class="card sinfo">
-    <div class="row" style="justify-content:space-between;align-items:flex-start"><div class="grow"><h1 class="h2">${L(s.n)}</h1><p class="sub" style="margin-top:4px">${L(s.cu)} · ${L(s.area)}</p></div><span class="badge ok">● ${t('open')}</span></div>
-    <div class="stats"><div><b><span class="star">★</span> ${s.r}</b><small>${s.rc} ${t('rating')}</small></div><div><b class="num">${s.slots?fmtTime(18,0).replace(':00',''):s.eta}</b><small>${s.slots?t('slot'):t('min')}</small></div><div><b class="num">${kmTxt(s)}</b><small>${L(['Away','المسافة'])}</small></div></div>
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><div class="grow"><h1 class="h2">${L(s.n)}</h1><p class="sub" style="margin-top:4px">${L(s.cu)} · ${L(shopN(s,vb))}</p></div><span class="badge ok">● ${t('open')}</span></div>
+    <div class="stats"><div><b><span class="star">★</span> ${s.r}</b><small>${s.rc} ${t('rating')}</small></div><div><b class="num">${s.slots?fmtTime(18,0).replace(':00',''):s.eta}</b><small>${s.slots?t('slot'):t('min')}</small></div><div><b class="num">${kmTxt(s,vb)}</b><small>${L(['Away','المسافة'])}</small></div></div>
    </div>
    ${dineHere?'':`<div class="card hwb">${hwHTML(s)}</div>`}
    <div class="pad" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
     ${dineHere?notice(ic('store',18),`${t('tableNote')} <b>${t('table')} ${S.table.no}</b>. ${t('dineAt')}`,'#fff'):''}
-    ${s.tables&&!dineHere?`<div class="hwd ${hwMode(s)==='dine'?'open':''}" id="hwd"><div class="hwdi"><div class="row" style="gap:10px"><button class="btn line grow" style="height:48px;font-size:14px;padding:0 12px" data-a="go" data-v="slot" data-p='{"id":"${s.id}","kind":"table"}'>${ic('cal',18)} ${t('reserve')}</button><button class="btn line grow" style="height:48px;font-size:14px;padding:0 12px" data-a="go" data-v="scan">${ic('qr',18)} ${t('scanQr')}</button></div></div></div>`:''}
+    ${s.tables&&!dineHere?`<div class="hwd ${hwMode(s)==='dine'?'open':''}" id="hwd"><div class="hwdi"><div class="row" style="gap:10px"><button class="btn line grow" style="height:48px;font-size:14px;padding:0 12px" data-a="go" data-v="slot" data-p='{"id":"${s.id}","kind":"table","br":${vb}}'>${ic('cal',18)} ${t('reserve')}</button><button class="btn line grow" style="height:48px;font-size:14px;padding:0 12px" data-a="go" data-v="scan">${ic('qr',18)} ${t('scanQr')}</button></div></div></div>`:''}
     ${s.slots?notice(ic('clock',18),t('slotNote'),'#fff'):''}
     ${s.offer?notice(ic('tag',18),`<b>${L(s.offer)}</b>`):''}
     ${BR[s.id]&&storeOn(s)?spl(s):''}
@@ -13070,11 +13025,11 @@ SCR.store={
    <div style="height:120px"></div>
   </div>
   ${herobarHTML(s)}
-  <div class="cartbar ${S.cart.sid===s.id&&S.cart.lines.length?'show':''}">${cartbarHTML()}</div>`},
+  <div class="cartbar ${inCart(s)?'show':''}">${cartbarHTML()}</div>`},
   m:(el)=>{placeKnobs(el);const sc=heroScroll(el);const chips=[...el.querySelectorAll('#stc .chip')],secs=[...el.querySelectorAll('[data-sec]')];let cur=0;
     sc.addEventListener('scroll',()=>{const y=sc.scrollTop+130+parseInt(getComputedStyle(app).getPropertyValue('--st'));let i=0;secs.forEach((s,j)=>{if(s.offsetTop<=y)i=j});
       if(i!==cur){cur=i;chips.forEach((c,j)=>c.classList.toggle('on',j===i));const c=chips[i],box=c.parentElement;box.scrollTo({left:c.offsetLeft-box.clientWidth/2+c.offsetWidth/2,behavior:'smooth'})}},{passive:true});},
-  show:el=>refreshStore(null,el)
+  show:(el,p)=>{S.shop={id:p.id,i:p.br};refreshStore(null,el)}
 };
 A.secgo=(el,v)=>{const e=topE();const sec=e.el.querySelector(`[data-sec="${v}"]`),sc=e.el.querySelector('.scroll');sc.scrollTo({top:sec.offsetTop-120-parseInt(getComputedStyle(app).getPropertyValue('--st')),behavior:'smooth'})};
 
@@ -13086,9 +13041,9 @@ const slotLbl=([a,b])=>`${((a+11)%12)+1}–${fmtTime(b,0).replace(':00','')}`;
 const COLORS=[['white','#FFFFFF'],['black','#16161A'],['silver','#C3C7CE'],['grey','#6B7280'],['red','#C8102E'],['blue','#1F4FD1'],['beige','#D8C3A5']];
 const COLN={white:['White','أبيض'],black:['Black','أسود'],silver:['Silver','فضي'],grey:['Grey','رمادي'],red:['Red','أحمر'],blue:['Blue','أزرق'],beige:['Beige','بيج']};
 function modesFor(s){return HWORD.filter(m=>s.modes.includes(m))}
-function linesHTML(s){return S.cart.lines.map((l,i)=>{const it=findItem(s,l.iid);const d=lineDesc(it,l.sel);return `<div class="ci" data-li="${i}"><span class="cth" style="background:${s.bg}">${emo(it.e)}</span><div class="grow"><b>${L(it.n)}</b>${d?`<small>${d}</small>`:''}<b class="num" style="margin-top:4px;font-size:14px">${money(l.unit*l.qty)}</b></div><div class="cqty"><button data-a="ldec" data-v="${i}" aria-label="−">${ic(l.qty>1?'minus':'trash',15,'',2.4)}</button><b class="num">${l.qty}</b><button data-a="linc" data-v="${i}" aria-label="+">${ic('plus',15,'',2.5)}</button></div></div>`}).join('')}
+function linesHTML(s){return S.cart.lines.map((l,i)=>{const it=findItem(s,l.iid);const d=lineDesc(it,l.sel);const no=brNo(s,l.iid);return `<div class="ci${no?' no':''}" data-li="${i}"><span class="cth" style="background:${s.bg}">${emo(it.e)}</span><div class="grow"><b>${L(it.n)}</b>${no?`<small class="cino">${L([`Not available at ${brOf(s,cartBr(s)).n[0]}`,`غير متاح في ${brOf(s,cartBr(s)).n[1]}`])}</small>`:d?`<small>${d}</small>`:''}<b class="num" style="margin-top:4px;font-size:14px">${money(l.unit*l.qty)}</b></div><div class="cqty"><button data-a="ldec" data-v="${i}" aria-label="−">${ic(l.qty>1?'minus':'trash',15,'',2.4)}</button><b class="num">${l.qty}</b><button data-a="linc" data-v="${i}" aria-label="+">${ic('plus',15,'',2.5)}</button></div></div>`}).join('')}
 const cartN=()=>{const n=cartCount();return isAr()?`${n} ${n===1?'صنف':'أصناف'}`:`${n} ${n===1?'item':'items'}`};
-const cartUps=s=>{const inCart=new Set(S.cart.lines.map(l=>l.iid));const c=[];menuOf(s).forEach(([,its])=>its.forEach(it=>{if(!inCart.has(it.id)&&c.length<8)c.push(it)}));
+const cartUps=s=>{const has=new Set(S.cart.lines.map(l=>l.iid));const c=[];menuOf(s).forEach(([,its])=>its.forEach(it=>{if(!has.has(it.id)&&!brNo(s,it.id)&&c.length<8)c.push(it)}));
   return c.length?`<div class="cuw"><div class="cuh2"><b>${L(['Often ordered together','يُطلب معها عادةً'])}</b><small>${L(['Add in one tap','أضف بضغطة'])}</small></div><div class="cups">${c.map(it=>`<button class="cup" data-a="cadd" data-v="${it.id}" aria-label="${L(['Add','إضافة'])} ${L(it.n)}"><span class="cupe" style="background:${s.bg}">${emo(it.e)}<i>${ic('plus',15,'',2.6)}</i></span><span class="cupt"><b>${L(it.n)}</b><small class="num">${money(it.p)}</small></span></button>`).join('')}</div></div>`:''};
 /* Cart mode switch: one compact segmented row + one caption line for the selected mode. Flutter: SegmentedButton-like row with a sliding white thumb. */
 const CMD=[['delivery','bike'],['pickup','bag',['Collect at the counter · ready in about 15 min','استلم من الكاونتر · جاهز خلال 15 د تقريباً']],['dine','store',['Book a table · food ready when you arrive','احجز طاولة · طعامك جاهز عند وصولك']],['drive','car',['Staff bring it to your car','يحضره الموظف إلى سيارتك']]];
@@ -13108,9 +13063,9 @@ function modePanel(s){const m=S.cart.mode,ad=ADDR[S.addr];
    ${s.slots?`<h3 class="h3" style="margin:18px 0 10px">${t('slot')}</h3><div class="days" style="padding:2px 0">${[0,1,2,3].map(i=>{const d=dayInfo(i);return `<button class="day ${S.cart.day===i?'on':''}" data-a="cday" data-v="${i}"><small>${d.wd}</small><b>${d.dn}</b></button>`}).join('')}</div>
    <div class="slots" style="margin-top:10px">${SLOTS.map((sl,i)=>`<button class="slot ${S.cart.slot===i&&!(S.cart.day===0&&i<4)?'on':''}" ${S.cart.day===0&&i<4?'disabled':''} data-a="cslot" data-v="${i}">${slotLbl(sl)}</button>`).join('')}</div>`
    :`<div class="notice" style="margin-top:10px;background:#fff">${ic('bike',20)}<span>${t('arriving')} <b>${s.eta} ${t('min')}</b></span></div>`}`;
-  if(m==='pickup')return `${venueMap(s,0,'pickup')}<div class="notice" style="margin-top:10px;background:#fff">${ic('bag',20)}<span>${t('readyIn')}</span></div>`;
+  if(m==='pickup')return `${venueMap(s,cartBr(s),'pickup')}<div class="notice" style="margin-top:10px;background:#fff">${ic('bag',20)}<span>${t('readyIn')}</span></div>`;
   if(m==='dine')return seated(s)?`<div class="card row" style="padding:14px 16px"><span style="font-size:30px">${emo('🍽️')}</span><div class="grow"><b>${t('table')} ${S.table.no}</b><div class="small muted" style="margin-top:2px">${t('dineAt')}</div></div></div>`:dinePanel(s);
-  if(m==='drive')return `${venueMap(s,0,'drive')}<div style="margin-top:12px">${carPanel()}</div>`;
+  if(m==='drive')return `${venueMap(s,cartBr(s),'drive')}<div style="margin-top:12px">${carPanel()}</div>`;
   return '';
 }
 /* ---------- Venue location card: checkout for drive-thru, pick-up and dine-in ----------
@@ -13187,7 +13142,7 @@ const mtlCount=(el,n,m)=>{const b=el.querySelector('.mtc b');if(b)b.textContent=
 /* Store page place details: nearest branch, its address, km away and opening hours, in one slim row. Orders go through Pikago, so directions live only at checkout and on order tracking; the row opens the shop's own map (its branches only). */
 const SHRS={mourjan:1,saffron:23,majboos:24,sakura:23,smash:2,karak:2,sadd:24,omran:23,wakra:22,golden:22};
 const sHrs=s=>{const h=SHRS[s.id]??23;return h===24?L(['Open 24 hours','مفتوح 24 ساعة']):`${L(['Open until','مفتوح حتى'])} ${fmtTime(h%24,0)}`};
-function spl(s){const b=smNear(s),n=(BR[s.id]||[]).length;
+function spl(s){const i=viewBr(s),b={...brOf(s,i),i},n=(BR[s.id]||[]).length;
   return `<button class="splc" data-a="sdir" data-v="${s.id}|${b.i}"><span class="pi">${ic('pin',19,'',2.2)}</span><span class="mn"><b>${L(b.a)}</b><small><bdi class="num">${b.km} ${t('km')}</bdi> ${L(['away','عنك'])} · <span class="ok">${sHrs(s)}</span>${n>1?` · ${L([n+' branches',n+' فروع'])}`:''}</small></span><span class="mp">${ic('map',14,'',2.2)} ${L(['Map','الخريطة'])}</span></button>`}
 A.sdir=(el,v)=>{const [sid,i]=v.split('|'),s=store(sid);push('smap',{id:s.cat,only:sid,br:+i||0,sel:sid})};
 /* Shop map: route line from you to the chosen branch, drawn in as the map opens, with drive time and distance on the line. */
@@ -13294,22 +13249,26 @@ A.smme=()=>{const e=topE(),st=e.el._sm;if(!st)return;st.fly(SM_ME[0],SM_ME[1],Ma
    Dine-in (not seated by QR): branch + map, arrival day and time, guests, table picker, food timing for the pre-ordered cart, optional birthday decoration.
    Book a Table shares the table picker, food pre-order and birthday decoration. Decoration is paid at the restaurant and never added to the app total. */
 const seated=s=>!!(S.table&&s&&S.table.sid===s.id);
-const dineSt=s=>{let d=S.cart.dine;if(!d||d.sid!==s.id)d=S.cart.dine={sid:s.id,br:0,day:0,time:null,party:2,seat:0,tb:null,ready:0,bday:0,pkg:1,bnm:''};return d};
+const dineSt=s=>{let d=S.cart.dine;if(!d||d.sid!==s.id)d=S.cart.dine={sid:s.id,br:cartBr(s),day:0,time:null,party:2,seat:0,tb:null,ready:0,bday:0,pkg:1,bnm:''};return d};
 const ZONES_T=[[2,2,4,4,4,6],[2,4,4,2,4,6],[4,6,6,4,8,6],[8,10,12]];
 const tblsOf=z=>ZONES_T[z].map((n,i)=>({no:z*10+i+1,s:n}));
 const tIdx=d=>{if(!d.time)return 0;const i=TIMES.table.findIndex(([h,m])=>h+':'+m===d.time);return i+1};
 const tBooked=(d,no)=>(no*7+d.day*3+tIdx(d)*2)%5===0;
-function dFix(d){if(!d.tb)return;const x=tblsOf(d.seat||0).find(y=>y.no===d.tb);if(!x||tBooked(d,x.no)||x.s<d.party)d.tb=null}
+/* tables free at the picked time that seat the group */
+const freeT=(d,z)=>tblsOf(z).filter(x=>x.s>=d.party&&!tBooked(d,x.no));
+const pickedT=d=>d.tb?freeT(d,Math.floor((d.tb-1)/10)).find(x=>x.no===d.tb):null;
+function dFix(d){if(!d.tb||!d.time||pickedT(d))return;const n=d.tb;d.tb=null;d.tpo=1;toast(L([`Table ${n} is not free. Pick another one.`,`الطاولة ${n} غير متاحة. اختر طاولة أخرى.`]),'info')}
 const BDAY=[{n:['Classic','كلاسيك'],p:75,d:['Balloons and a name banner','بالونات ولافتة بالاسم']},{n:['Deluxe','ديلوكس'],p:150,d:['Balloons, flowers, banner and candles','بالونات وورود ولافتة وشموع']},{n:['Grand','فاخر'],p:250,d:['Full table setup, photo corner and a birthday song','تجهيز كامل للطاولة وركن تصوير وأغنية عيد ميلاد']}];
-function tablePicker(d){const z=d.seat||0,ts=tblsOf(z),sel=d.tb?ts.find(x=>x.no===d.tb):null,zn=t('seats').split('|');
-  return `<div class="tpk">
-  <div class="chips tpz">${zn.map((x,i)=>`<button class="chip ${z===i?'on':''}" data-a="dset" data-v="seat|${i}">${x}</button>`).join('')}</div>
+/* Your table: "Any table" is on from the start. "Choose my table" opens the floor with only the free tables that fit. */
+function tablePicker(d,s){const zn=t('seats').split('|');
+  if(s.tpick===0)return `<div class="pml dbr"><div class="pmr on"><span class="grow"><b>${L(['Any table','أي طاولة'])}</b><small>${L(['This restaurant chooses the best free table for you','يختار هذا المطعم أفضل طاولة متاحة لك'])}</small></span>${ic('check',18,'',2.4)}</div></div>`;
+  const zs=d.time?zn.map((x,i)=>i).filter(i=>freeT(d,i).length):[],open=!!d.tpo&&zs.length>0,sel=d.time?pickedT(d):null,z=zs.includes(d.seat||0)?d.seat||0:zs[0];
+  const sub=sel?`<em>${t('table')} ${sel.no}</em> · ${sel.s} ${L(['seats','مقاعد'])} · ${zn[Math.floor((sel.no-1)/10)]}`:!d.time?L(['Pick a time first to see the free tables','اختر الوقت أولاً لترى الطاولات المتاحة']):!zs.length?L(['No free table to choose at this time','لا توجد طاولة متاحة للاختيار في هذا الوقت']):open?L(['Tap a table below','اضغط على طاولة بالأسفل']):L(['See the free tables for your time','شاهد الطاولات المتاحة في وقتك']);
+  return `<div class="pml dbr"><button class="pmr ${open?'':'on'}" data-a="dset" data-v="tpo|0" aria-pressed="${!open}"><span class="grow"><b>${L(['Any table','أي طاولة'])}</b><small>${L(['The restaurant gives you the best free one','يختار لك المطعم أفضل طاولة متاحة'])}</small></span><i class="radio"></i></button>
+  <button class="pmr ${open?'on':''}" data-a="dset" data-v="tpo|1" aria-pressed="${open}" ${zs.length?'':'disabled'}><span class="grow"><b>${L(['Choose my table','أختار طاولتي'])}</b><small>${sub}</small></span><i class="radio"></i></button>
+  ${open?`<div class="tpk"><div class="chips tpz">${zs.map(i=>`<button class="chip ${z===i?'on':''}" data-a="dset" data-v="seat|${i}">${zn[i]}</button>`).join('')}</div>
   <div class="tfl"><div class="tflh"><span>${L(['Entrance','المدخل'])}</span><span>${L(['Window side','جهة النافذة'])}</span></div>
-   <div class="tgr">${ts.map(x=>{const bk=tBooked(d,x.no),small=x.s<d.party,on=d.tb===x.no;
-    return `<button class="tb ${on?'on':''} ${bk?'bk':''}" data-a="dset" data-v="tb|${x.no}" ${bk||small?'disabled':''} aria-pressed="${on}" aria-label="${t('table')} ${x.no}"><span class="ch">${'<i></i>'.repeat(Math.ceil(x.s/2))}</span><b class="num">${x.no}</b><small>${bk?L(['Booked','محجوزة']):small?L(['Too small','صغيرة']):`${x.s} ${L(['seats','مقاعد'])}`}</small><span class="ch">${'<i></i>'.repeat(Math.floor(x.s/2))}</span></button>`}).join('')}</div></div>
-  <div class="tlg"><span><i></i>${L(['Free','متاحة'])}</span><span><i class="on"></i>${L(['Yours','طاولتك'])}</span><span><i class="bk"></i>${L(['Booked','محجوزة'])}</span></div>
-  <div class="tsel ${sel?'on':''}">${ic(sel?'check':'spark',16,'',2.4)}<span class="grow">${sel?`<b>${t('table')} ${sel.no}</b> · ${sel.s} ${L(['seats','مقاعد'])} · ${zn[z]}`:L(['No table picked. The restaurant gives you the best free one.','لم تختر طاولة. سيختار المطعم أفضل طاولة متاحة.'])}</span>${sel?`<button class="tany" data-a="dset" data-v="tb|0">${L(['Any table','أي طاولة'])}</button>`:''}</div>
- </div>`}
+   <div class="tgr">${freeT(d,z).map(x=>{const on=d.tb===x.no;return `<button class="tb ${on?'on':''}" data-a="dset" data-v="tb|${x.no}" aria-pressed="${on}" aria-label="${t('table')} ${x.no}"><span class="ch">${'<i></i>'.repeat(Math.ceil(x.s/2))}</span><b class="num">${x.no}</b><small>${x.s} ${L(['seats','مقاعد'])}</small><span class="ch">${'<i></i>'.repeat(Math.floor(x.s/2))}</span></button>`}).join('')}</div></div></div>`:''}</div>`}
 const dReadyHTML=(d,n)=>`<div class="dpo"><span class="dpi">${ic('clock',18,'',2.2)}</span><div class="grow"><b>${L([`${n} ${n===1?'dish':'dishes'} pre-ordered`,`${n} ${n===1?'طبق':'أطباق'} بطلب مسبق`])}</b><small>${L(['Cooked to be ready when you sit down, so there is no wait.','يُحضّر ليكون جاهزاً عند جلوسك، بدون انتظار.'])}</small></div></div>
   <div class="seg dsg"><button class="${d.ready?'':'on'}" data-a="dset" data-v="ready|0">${L(['Ready when I arrive','جاهز عند وصولي'])}</button><button class="${d.ready?'on':''}" data-a="dset" data-v="ready|1">${L(['15 min after I sit','بعد 15 د من جلوسي'])}</button><i class="knob"></i></div>`;
 function bdayHTML(d){return `<div class="dbd ${d.bday?'on':''}">
@@ -13318,17 +13277,15 @@ function bdayHTML(d){return `<div class="dbd ${d.bday?'on':''}">
    <label class="flbl" for="bnm">${L(['Name on the banner','الاسم على اللافتة'])}</label><div class="field"><input id="bnm" maxlength="24" placeholder="${L(['e.g. Mariam','مثال: مريم'])}" value="${esc(d.bnm||'')}" autocomplete="off"></div>
    <p class="dbn">${ic('info',15,'',2.2)}<span>${L([`You pay ${money(BDAY[d.pkg].p)} directly to the restaurant on the day. It is not charged in the app.`,`تدفع ${money(BDAY[d.pkg].p)} مباشرة للمطعم يوم الحجز. لا يُخصم في التطبيق.`])}</span></p></div>`:''}
  </div>`}
-function dinePanel(s){const d=dineSt(s),bl=BR[s.id]||[brOf(s,0)],n=cartCount();
-  return `<h4 class="dh">${L(['Choose a location','اختر الفرع'])}</h4>
-  ${bl.length>1?`<div class="pml dbr">${bl.map((b,i)=>`<button class="pmr" data-a="dset" data-v="br|${i}"><span class="grow"><b>${L(b.n)}</b><small>${L(b.a)}</small></span><span class="dkm num">${b.km} ${t('km')}</span><i class="radio ${d.br===i?'on':''}"></i></button>`).join('')}</div>`:''}
-  <div style="margin-top:10px">${venueMap(s,d.br,'dine')}</div>
+function dinePanel(s){const d=dineSt(s),n=cartCount();
+  return `${venueMap(s,d.br,'dine')}
   <h4 class="dh" id="dtime">${L(['When are you coming?','متى ستصل؟'])}</h4>
   <div class="days" style="padding:2px 0">${[0,1,2,3].map(i=>{const di=dayInfo(i);return `<button class="day ${d.day===i?'on':''}" data-a="dset" data-v="day|${i}"><small>${di.wd}</small><b>${di.dn}</b></button>`}).join('')}</div>
   <div class="slots" style="margin-top:10px">${TIMES.table.map(([h,m],i)=>{const dis=(i*7+d.day*3)%5===0,v=h+':'+m;return `<button class="slot ${d.time===v?'on':''}" ${dis?'disabled':''} data-a="dset" data-v="time|${v}">${fmtTime(h,m)}</button>`}).join('')}</div>
   <div style="margin-top:12px">${waitNote()}</div>
   <div class="card row dgs"><div class="grow"><b>${t('guests')}</b></div><div class="stepper lg" style="height:44px;animation:none"><button data-a="dset" data-v="party|-1" aria-label="−">${ic('minus',18,'',2.5)}</button><b class="num">${d.party}</b><button data-a="dset" data-v="party|1" aria-label="+">${ic('plus',18,'',2.5)}</button></div></div>
-  <h4 class="dh">${L(['Pick your table','اختر طاولتك'])}</h4>
-  ${tablePicker(d)}
+  <h4 class="dh">${L(['Your table','طاولتك'])}</h4>
+  ${tablePicker(d,s)}
   <h4 class="dh">${L(['Your food','طعامك'])}</h4>
   ${dReadyHTML(d,n)}
   <button class="dadd" data-a="back">${ic('plus',16,'',2.4)} ${L(['Add more dishes to your pre-order','أضف أطباقاً أخرى لطلبك المسبق'])}</button>
@@ -13339,11 +13296,13 @@ A.dset=(el,v)=>{const e=topE(),d=dState();if(!d)return;const [k,raw]=v.split('|'
   if(k==='party')d.party=Math.min(20,Math.max(1,d.party+(+raw)));
   else if(k==='time')d.time=raw;
   else if(k==='tb'){const n=+raw;d.tb=n&&d.tb!==n?n:null}
+  else if(k==='tpo'){d.tpo=+raw;if(!d.tpo)d.tb=null}
   else d[k]=+raw;
   if(k==='day'&&e.name==='cart'&&d.time){const i=TIMES.table.findIndex(([h,m])=>h+':'+m===d.time);if((i*7+d.day*3)%5===0)d.time=null}
   dFix(d);
   if(e.name==='cart')cartUpd(['mode']);else rerenderKeep(e);
   if(k==='tb'&&d.tb){const b=topE().el.querySelector('.tb.on');b&&b.animate([{transform:'scale(.9)'},{transform:'scale(1.06)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'})}
+  if(k==='tpo'&&d.tpo){const b=topE().el.querySelector('.tpk');b&&b.scrollIntoView({behavior:'smooth',block:'nearest'})}
   if(k==='bday'&&d.bday){const b=topE().el.querySelector('.dbb');b&&b.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 /* Book a Table: pre-order dishes (sheet picker) */
 const preLines=p=>{const s=store(p.id);return Object.entries(p.pre||{}).filter(([,q])=>q>0).map(([iid,q])=>({it:findItem(s,iid),iid,q})).filter(x=>x.it)};
@@ -13378,7 +13337,7 @@ SCR.cart={
    const s=store(S.cart.sid),modes=modesFor(s);return `
   <div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><div class="ttl">${t('yourCart')}</div><button class="ib" data-a="cartmenu" aria-haspopup="menu" aria-label="${L(['Cart options','خيارات السلة'])}">${ic('more',19)}</button></div>
   <div class="scroll pad">
-   <div class="card cord"><div class="csh"><span class="csi">${ic('store',17,'',2)}</span><div class="grow"><em>${L(['Ordering from','الطلب من'])}</em><b>${L(s.n)}</b><small>${L(s.area)} · ★ ${s.r}</small></div><span class="cno" id="cnh">${cartN()}</span></div>
+   <div class="card cord"><div class="csh"><span class="csi">${ic('store',17,'',2)}</span><div class="grow"><em>${L(['Ordering from','الطلب من'])}</em><b>${L(s.n)}</b><small id="cbn">${cartWhere(s)}</small></div><span class="cno" id="cnh">${cartN()}</span></div>
     <div id="lines">${linesHTML(s)}</div>
     <button class="cadm" data-a="back"><span class="cadi">${ic('plus',15,'',2.6)}</span>${t('addMore')}${ic('right',16,'chev flipx')}</button></div>
    <div id="ups">${cartUps(s)}</div>
@@ -13403,7 +13362,7 @@ A.cut=el=>{S.cart.nocut=!S.cart.nocut;el.querySelector('.toggle').classList.togg
 A.door=el=>{S.cart.door=!S.cart.door;el.querySelector('.toggle').classList.toggle('on',S.cart.door)};
 A.cpuse=(el,v)=>{if(!v)return A.promorem();const c=promoCheck(v);if(c.e){toast(c.e,'x');return}S.cart.promo=v;cartUpd(['promo']);confetti();toast(promoLbl(v),'tag')};
 A.cadd=(el,v)=>{const s=store(S.cart.sid),n=mkLine(s,v,1),ex=S.cart.lines.find(l=>l.key===n.key);ex?ex.qty++:S.cart.lines.push(n);cartUpd(['lines']);toast(`${L(findItem(s,v).n)} · ${L(['added','أضيف'])}`,'check')};
-function cartUpd(parts){const e=topE();if(!e||e.name!=='cart')return;const el=e.el,s=store(S.cart.sid);
+function cartUpd(parts){const e=topE();if(!e||e.name!=='cart')return;const el=e.el,s=store(S.cart.sid);const wh=el.querySelector('#cbn');if(wh)wh.textContent=cartWhere(s);
   if(!S.cart.lines.length){rerender(e);return}
   if(parts.includes('lines')){el.querySelector('#lines').innerHTML=linesHTML(s);el.querySelector('#ups').innerHTML=cartUps(s);el.querySelector('#cn2').textContent=cartN();el.querySelector('#cnh').textContent=cartN()}
   if(parts.includes('mode')){el.querySelector('#modep').innerHTML=modePanel(s);el.querySelector('#cext').innerHTML=cextHTML();placeKnobs(el)}
@@ -13416,17 +13375,18 @@ A.ldec=(el,v)=>{const l=S.cart.lines[+v];if(l.qty>1){l.qty--;cartUpd(['lines']);
   setTimeout(()=>{S.cart.lines.splice(+v,1);cartUpd(['lines'])},300)};
 A.cartmenu=el=>popMenu(el,[{l:L(['Add more items','أضف المزيد']),i:'plus',a:'back'},{l:L(['Clear cart','إفراغ السلة']),i:'trash',a:'cartclear',bad:1}]);
 A.cartclear=()=>{S.cart.lines=[];S.cart.promo=null;rerenderTop()};
-A.mode=(el,v)=>{S.cart.mode=v;S.pmode=v;const sg=el.parentElement;sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));placeKnob(sg);const cp=topE().el.querySelector('#ccap');if(cp){cp.textContent=cmdCap(store(S.cart.sid),v);cp.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE})}cartUpd(['mode'])};
+A.mode=(el,v)=>{S.cart.mode=v;S.pmode=v;const sg=el.parentElement;sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));placeKnob(sg);cartUpd(['lines']);const cp=topE().el.querySelector('#ccap');if(cp){cp.textContent=cmdCap(store(S.cart.sid),v);cp.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE})}cartUpd(['mode'])};
 A.cday=(el,v)=>{S.cart.day=+v;if(S.cart.day===0&&S.cart.slot<4)S.cart.slot=4;cartUpd(['mode'])};
 A.cslot=(el,v)=>{S.cart.slot=+v;el.parentElement.querySelectorAll('.slot').forEach(b=>b.classList.toggle('on',b===el))};
 A.promoapply=()=>{const v=(app.querySelector('#promo').value||'').trim().toUpperCase();const c=promoCheck(v);if(c.e){toast(c.e,'x');return}S.cart.promo=v;cartUpd(['promo']);confetti();toast(promoLbl(v),'tag')};
 A.promorem=()=>{S.cart.promo=null;cartUpd(['promo'])};
 A.tocheckout=()=>{if(!S.user){openSheet(`<div style="text-align:center">${logo(64)}<h2 class="h2" style="margin-top:12px">${t('loginNeed')}</h2><p class="sub" style="margin-top:6px">${t('loginNeedS')}</p></div>`,`<button class="btn ink" data-a="tologin">${t('login')}</button>`);return}
-  const cs=store(S.cart.sid),e=topE();if(e&&e.name==='cart'&&cs&&S.cart.mode==='dine'&&!seated(cs)&&!dineSt(cs).time){const h=e.el.querySelector('#dtime'),sl=e.el.querySelector('#modep .slots');h&&h.scrollIntoView({behavior:'smooth',block:'start'});sl&&sl.animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:340,delay:250});toast(L(['Choose when you are coming','اختر وقت وصولك']),'clock');return}
+  const cs=store(S.cart.sid),e=topE(),bad=cs&&S.cart.lines.find(l=>brNo(cs,l.iid));if(bad){const w=e.el.querySelector('.ci.no');w&&w.scrollIntoView({behavior:'smooth',block:'center'});toast(L(['Remove the item that is not available','احذف الصنف غير المتاح']),'info');return}
+  if(e&&e.name==='cart'&&cs&&S.cart.mode==='dine'&&!seated(cs)&&!dineSt(cs).time){const h=e.el.querySelector('#dtime'),sl=e.el.querySelector('#modep .slots');h&&h.scrollIntoView({behavior:'smooth',block:'start'});sl&&sl.animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:340,delay:250});toast(L(['Choose when you are coming','اختر وقت وصولك']),'clock');return}
   push('pay')};
 A.tologin=()=>{closeSheet(true);push('login')};
 A.tohome=()=>reset('home');
-function whereTxt(s){const m=S.cart.mode;if(m==='delivery')return L(ADDR[S.addr].a)+(s.slots?` · ${dayInfo(S.cart.day).wd} ${slotLbl(SLOTS[S.cart.slot])}`:'');if(m==='pickup')return `${L(s.n)} · ${L(s.area)}`;if(m==='dine'){if(seated(s))return `${t('table')} ${S.table.no}`;const d=dineSt(s),[h,mm]=(d.time||'19:0').split(':').map(Number);return `${L(brOf(s,d.br).n)} · ${dayInfo(d.day).wd} ${fmtTime(h,mm)} · ${d.party} ${t('guests')} · ${d.tb?`${t('table')} ${d.tb}`:L(['Any table','أي طاولة'])}`}return `${L(COLN[S.car.color])} ${S.car.model} · ${S.car.plate}`}
+function whereTxt(s){const m=S.cart.mode;if(m==='delivery')return L(ADDR[S.addr].a)+(s.slots?` · ${dayInfo(S.cart.day).wd} ${slotLbl(SLOTS[S.cart.slot])}`:'');if(m==='pickup')return `${L(s.n)} · ${L(brOf(s,cartBr(s)).n)}`;if(m==='dine'){if(seated(s))return `${t('table')} ${S.table.no}`;const d=dineSt(s),[h,mm]=(d.time||'19:0').split(':').map(Number);return `${L(brOf(s,d.br).n)} · ${dayInfo(d.day).wd} ${fmtTime(h,mm)} · ${d.party} ${t('guests')} · ${d.tb?`${t('table')} ${d.tb}`:L(['Any table','أي طاولة'])}`}return `${L(brOf(s,cartBr(s)).n)} · ${L(COLN[S.car.color])} ${S.car.model} · ${S.car.plate}`}
 /* Saved cards and payment options. Cards are tokenised by the payment gateway; the app keeps brand, last 4 and expiry only. Flutter: CardFormField + gateway SDK tokenise. */
 const CARDS=[{id:'c1',br:'visa',last:'4242',exp:'08/28',nm:'Hamad Al Marri'},{id:'c2',br:'mc',last:'8810',exp:'11/27',nm:'Hamad Al Marri'}];
 const PAYX={apple:1,gpay:0};let PAY_DEF='c1';
@@ -13514,7 +13474,7 @@ A.placeorder=el=>{const x=totals();if(S.pay==='wallet'&&S.wallet<x.total){toast(
      S.books.unshift({code,sid:s.id,what,when,price:0,up:1,pre:{n:cartCount(),total:x.total,paid:true,lines:S.cart.lines.map(l=>[l.iid,l.qty])},bday:d.bday?{pkg:d.pkg,nm:d.bnm||''}:null});
      S.cart.lines=[];S.cart.promo=null;S.cart.usePts=false;S.cart.dine=null;
      push('success',{kind:'table',pre:1,detail:[`${s.n[0]} · ${when[0]}`,`${s.n[1]} · ${when[1]}`],earn},{up:true,base:'home'});return}
-    S.active={id,sid:s.id,lines:S.cart.lines.map(l=>({...l})),mode,total:x.total,status:0,done:false,times:[nowClock()],table:S.table&&S.table.sid===s.id?S.table.no:(S.cart.tableNo||7),car:{...S.car},arrived:false};
+    S.active={id,sid:s.id,br:cartBr(s),lines:S.cart.lines.map(l=>({...l})),mode,total:x.total,status:0,done:false,times:[nowClock()],table:S.table&&S.table.sid===s.id?S.table.no:(S.cart.tableNo||7),car:{...S.car},arrived:false};
     S.orders.unshift({id,sid:s.id,lines:S.cart.lines.map(l=>[l.iid,l.qty]),ln:S.cart.lines.map(l=>({...l})),sub:x.sub,disc:x.disc,pc:x.dl,pts:x.pts,fee:x.fee,pay:S.pay,where:both(()=>whereTxt(s)),total:x.total,date:['Just now','الآن'],mode,live:true,times:[nowClock()]});
     S.cart.lines=[];S.cart.promo=null;S.cart.usePts=false;
     startOrder();
@@ -13619,7 +13579,7 @@ SCR.track={
     else extra=`<div style="text-align:center;padding:6px 0 4px"><button class="herebtn" data-a="imhere" ${o.status<2?'disabled style="opacity:.45;filter:grayscale(.6)"':''}>${ic('car',30)}<span>${t('imHere')}</span></button><p class="sub small">${o.status<2?t('st_prep'):t('imHereS')}</p></div>`;
    }
    if(m==='dine')extra=`<div class="row" style="gap:10px"><button class="btn line grow" style="height:48px;font-size:13.5px" data-a="waiter">${ic('bell',18)} ${t('callWaiter')}</button><button class="btn line grow" style="height:48px;font-size:13.5px" data-a="waiter">${ic('receipt',18)} ${t('askBill')}</button></div>`;
-   if(m==='pickup')extra=`<div class="card row" style="padding:14px 16px"><span class="cth thumb" style="width:46px;height:46px;border-radius:14px;font-size:24px;background:${s.bg}">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted">${L(s.area)}</div></div><button class="chip on" data-a="vdir" data-v="${s.id}|0">${ic('nav',14)} ${t('directions')}</button></div>`;
+   if(m==='pickup')extra=`<div class="card row" style="padding:14px 16px"><span class="cth thumb" style="width:46px;height:46px;border-radius:14px;font-size:24px;background:${s.bg}">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted">${L(brOf(s,o.br).n)}</div></div><button class="chip on" data-a="vdir" data-v="${s.id}|${o.br||0}">${ic('nav',14)} ${t('directions')}</button></div>`;
    return `
   <div class="scroll" style="display:flex;flex-direction:column">${top}
    <div class="tsheet ${way?'tsw':''}" ${way?'':'style="margin-top:-30px"'}>
@@ -13646,7 +13606,7 @@ SCR.track={
       if(eta&&o.status===3)eta.textContent=Math.max(1,Math.round(12*(1-p)))+' '+t('min');requestAnimationFrame(tick)};tick();}
 };
 A.trate=(el,v)=>{openRate(S.active);const b=SHEET&&SHEET.sh.querySelector(`.starb[data-v="${v}"]`);if(b)A.star(b,v)};
-A.treorder=()=>{const o=S.active;if(!o)return;const s=store(o.sid);S.cart.sid=s.id;S.cart.lines=o.lines.map(l=>mkLine(s,l.iid,l.qty));S.cart.mode=o.mode;S.cart.promo=null;push('cart')};
+A.treorder=()=>{const o=S.active;if(!o)return;const s=store(o.sid);S.cart.sid=s.id;S.cart.bs=s.id;S.cart.br=o.br||0;S.cart.lines=o.lines.map(l=>mkLine(s,l.iid,l.qty));S.cart.mode=o.mode;S.cart.promo=null;push('cart')};
 A.tkx=el=>el.parentElement.classList.toggle('open');
 A.imhere=el=>{const o=S.active;o.arrived=true;haptic();rerenderKeep(topE());toast(t('bringing'),'car');clearTimeout(OT);OT=setTimeout(advance,5000)};
 A.waiter=()=>toast(t('waiterComing'),'bell');
@@ -13747,9 +13707,9 @@ SCR.slot={
      ${s.cat==='clinic'?`<h3 class="h3" style="margin:20px 16px 10px">${t('patient')}</h3><div class="chips"><button class="chip on">${ic('user',15)} ${t('me')}</button><button class="chip" data-a="soon">${ic('plus',15)} ${t('family')}</button></div>`:''}
      ${s.cat==='pet'?`<h3 class="h3" style="margin:20px 16px 10px">${L(['Which pet?','أي حيوان؟'])}</h3><div class="chips">${PETS.map((x,i)=>`<button class="chip ${p.pet===i?'on':''}" data-a="pick" data-v="pet|${i}">${L(x.n)} · ${L(x.k).split(' · ')[0]}</button>`).join('')}<button class="chip" data-a="soon">${ic('plus',15)} ${L(['Add pet','إضافة حيوان'])}</button></div>`:''}`}
    if(k==='table'){
-    head=`<div class="card row" style="padding:16px"><span class="cth thumb" style="width:52px;height:52px;border-radius:16px;font-size:28px;background:${s.bg}">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted">${L(s.cu)} · ${L(s.area)}</div></div></div>`;
+    head=`<div class="card row" style="padding:16px"><span class="cth thumb" style="width:52px;height:52px;border-radius:16px;font-size:28px;background:${s.bg}">${emo(s.e)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted">${L(s.cu)} · ${L(shopN(s,p.br??cartBr(s)))}</div></div></div>`;
     mid=`<div class="card row" style="padding:14px 16px;margin:14px 16px 0"><div class="grow"><b>${t('guests')}</b></div><div class="stepper lg" style="height:46px;animation:none"><button data-a="party" data-v="-1" aria-label="−">${ic('minus',18,'',2.5)}</button><b class="num" id="pv">${p.party}</b><button data-a="party" data-v="1" aria-label="+">${ic('plus',18,'',2.5)}</button></div></div>
-     <h3 class="h3" style="margin:20px 16px 10px">${L(['Pick your table','اختر طاولتك'])}</h3><div class="pad" id="tpk">${tablePicker(p)}</div>`}
+`}
    const price=slotPrice(p);const lbl=k==='table'?t('reserveBtn'):t('confirmBooking');return `
   <div class="topbar"><button class="ib nb" data-a="back" aria-label="Back">${icBack()}</button><div class="ttl">${k==='table'?t('reserve'):t('bookAppt')}</div><span style="width:44px"></span></div>
   <div class="scroll"><div class="stg">
@@ -13762,7 +13722,8 @@ SCR.slot={
    ${k==='svc'?`<div class="pad" style="--i:6">${s.cat==='clinic'?`<label class="flbl" for="rsn" style="margin-top:24px">${t('reason')}</label><div class="field" style="height:auto"><textarea id="rsn" placeholder="${t('reasonPh')}">${esc(p.note||'')}</textarea></div>`:`<label class="flbl" for="rsn" style="margin-top:24px">${L(['Notes for the team','ملاحظات للفريق'])} <span class="muted" style="font-weight:500">${L(['(optional)','(اختياري)'])}</span></label><div class="field" style="height:auto"><textarea id="rsn" placeholder="${s.cat==='pet'?L(['e.g. nervous around dryers','مثال: يخاف من المجفف']):L(['e.g. shoulder length, ash brown','مثال: بطول الكتف، بني رمادي'])}">${esc(p.note||'')}</textarea></div>`}
      ${slotPrice(p)?`<h3 class="h3" style="margin:22px 0 10px">${L(['Payment','الدفع'])}</h3><div class="seg"><button class="${p.pt?'':'on'}" data-a="pick" data-v="pt|0">${s.dep?L([`Deposit ${s.dep}%`,`عربون ${s.dep}%`]):L(['Pay at visit','الدفع عند الزيارة'])}</button><button class="${p.pt?'on':''}" data-a="pick" data-v="pt|1">${L(['Pay in full now','ادفع كاملاً الآن'])}</button><i class="knob"></i></div>`:''}
      <p class="small muted" id="svpc" style="margin:10px 2px 0">${svPayCap(p)}</p></div>`:''}
-   ${k==='table'?`<h3 class="h3" style="margin:22px 16px 10px;--i:6">${L(['Pre-order food','اطلب الطعام مسبقاً'])} <span class="muted" style="font-weight:500;font-size:12px">${L(['(optional)','(اختياري)'])}</span></h3><div class="pad" id="pre" style="--i:6">${preHTML(p)}</div>
+   ${k==='table'?`<h3 class="h3" style="margin:20px 16px 10px;--i:6">${L(['Your table','طاولتك'])}</h3><div class="pad" id="tpk" style="--i:6">${tablePicker(p,s)}</div>
+   <h3 class="h3" style="margin:22px 16px 10px;--i:6">${L(['Pre-order food','اطلب الطعام مسبقاً'])} <span class="muted" style="font-weight:500;font-size:12px">${L(['(optional)','(اختياري)'])}</span></h3><div class="pad" id="pre" style="--i:6">${preHTML(p)}</div>
    <h3 class="h3" style="margin:22px 16px 10px;--i:7">${L(['Celebrating?','هل تحتفل؟'])}</h3><div class="pad" style="--i:7">${bdayHTML(p)}</div>
    <div class="pad" style="--i:8"><label class="flbl" for="spc" style="margin-top:22px">${t('special')}</label><div class="field" style="height:auto"><textarea id="spc" placeholder="${L(['e.g. high chair, quiet corner','مثال: كرسي أطفال، ركن هادئ'])}">${esc(p.spc||'')}</textarea></div></div>`:''}
   </div><div style="height:30px"></div></div>
@@ -13772,12 +13733,12 @@ SCR.slot={
 A.pick=(el,v)=>{const [g,val]=v.split('|');const e=topE();e.p[g]=g==='time'?val:+val;
   el.parentElement.querySelectorAll('[data-a="pick"]').forEach(b=>b.classList.toggle('on',b===el));
   if(el.parentElement.classList.contains('seg'))placeKnob(el.parentElement);
-  if(g==='day'){e.p.time=null;const tg=e.el.querySelector('#tg');tg.innerHTML=timesHTML(e.p);tg.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:EASE})}
-  if(e.p.kind==='table'&&(g==='day'||g==='time')){dFix(e.p);const tp=e.el.querySelector('#tpk');if(tp)tp.innerHTML=tablePicker(e.p)}
+  if(g==='day'){if(e.p.kind!=='table'||(tIdx(e.p)*7-7+e.p.day*3)%5===0)e.p.time=null;const tg=e.el.querySelector('#tg');tg.innerHTML=timesHTML(e.p);tg.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:EASE})}
+  if(e.p.kind==='table'&&(g==='day'||g==='time')){dFix(e.p);const tp=e.el.querySelector('#tpk');if(tp)tp.innerHTML=tablePicker(e.p,store(e.p.id))}
   if(e.p.kind==='svc'&&g==='pt'){const c=e.el.querySelector('#svpc');if(c)c.textContent=svPayCap(e.p);const f=e.el.querySelector('#sb span:last-child');if(f)f.textContent=svFoot(e.p)}
   const sb=e.el.querySelector('#sb');if(sb)sb.disabled=!e.p.time};
 A.party=(el,v)=>{const e=topE();e.p.party=Math.min(20,Math.max(1,e.p.party+(+v)));const pv=e.el.querySelector('#pv');pv.textContent=e.p.party;pv.classList.remove('bump');void pv.offsetWidth;pv.classList.add('bump');const sb=e.el.querySelector('#sb span:last-child');if(sb&&!(e.p.kind==='table'&&preTotal(e.p)))sb.textContent=`${e.p.party} ${t('guests')}`;
-  if(e.p.kind==='table'){dFix(e.p);const tp=e.el.querySelector('#tpk');if(tp)tp.innerHTML=tablePicker(e.p)}};
+  if(e.p.kind==='table'){dFix(e.p);const tp=e.el.querySelector('#tpk');if(tp)tp.innerHTML=tablePicker(e.p,store(e.p.id))}};
 A.slotgo=el=>{if(!S.user){A.tocheckout();return}const e=topE(),p=e.p,s=store(p.id);el.innerHTML='<span class="spin"></span>';el.style.justifyContent='center';el.style.pointerEvents='none';
   setTimeout(()=>{const [h,m]=p.time.split(':').map(Number);const code='BK-'+(2300+Math.floor(Math.random()*600));const price=slotPrice(p);
     const svc=p.kind==='svc',sc=svc?svCalc(s,p.sel):null;
@@ -13922,7 +13883,7 @@ function ordersHTML(){const o=S.active;const live=o&&!o.done?1:0;if(S.vot==null)
  </div><div class="tabpad"></div></div>`}
 A.vot=(el,v)=>{S.vot=+v;el.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));const ol=topE().el.querySelector('#vol');ol.innerHTML=vOrdList();ol.querySelectorAll('.vlc,.vlive,.vgh').forEach((n,i)=>{n.style.animation=`rise .38s ${i*.04}s var(--ease) both`})};
 SCR.orders={tab:1,r:()=>ordersHTML(),m:el=>{el.querySelector('#oq').addEventListener('input',e=>{OQ=e.target.value;refreshOrd()})}};
-A.reorder=(el,v)=>{const o=S.orders.find(x=>x.id===v);const s=store(o.sid);S.cart.sid=s.id;S.cart.lines=o.lines.map(([iid,q])=>mkLine(s,iid,q));S.cart.mode=s.modes.includes(o.mode)?o.mode:s.modes[0];S.cart.promo=null;push('cart')};
+A.reorder=(el,v)=>{const o=S.orders.find(x=>x.id===v);const s=store(o.sid);S.cart.sid=s.id;S.cart.bs=null;S.cart.lines=o.lines.map(([iid,q])=>mkLine(s,iid,q));S.cart.mode=s.modes.includes(o.mode)?o.mode:s.modes[0];S.cart.promo=null;push('cart')};
 /* ---- Wallet (dark summary card + stat strip + list cards) ---- */
 function walletHTML(){const pct=Math.min(100,S.points/3000*100);
  return `<div class="vfh"><div class="fht"><span>Pikago Pay</span><h1>${t('wallet')}</h1></div>${langSw()}</div>
@@ -14479,7 +14440,7 @@ A.aichip=(el,v)=>{
   if(v==='aiPetBtn'){addMsg({who:'me',txt:t('aiPetBtn')});return push('svstore',{id:'paws',sel:['s4']})}
   userSay(t(v));
 };
-A.aiadd=(el,v)=>{const [sid,iid]=v.split('|');const s=store(sid),it=findItem(s,iid);if(S.cart.sid!==sid){S.cart.lines=[];S.cart.promo=null}S.cart.sid=sid;if(!s.modes.includes(S.cart.mode))S.cart.mode=s.modes[0];
+A.aiadd=(el,v)=>{const [sid,iid]=v.split('|');const s=store(sid),it=findItem(s,iid);if(S.cart.sid!==sid){S.cart.lines=[];S.cart.promo=null}if(!S.cart.lines.length){S.cart.bs=sid;S.cart.br=brFirst(s)}S.cart.sid=sid;if(!s.modes.includes(S.cart.mode))S.cart.mode=s.modes[0];
   const ln=mkLine(s,iid,1);const ex=S.cart.lines.find(l=>l.key===ln.key);ex?ex.qty++:S.cart.lines.push(ln);el.innerHTML=ic('check',18,'',3);el.style.background='var(--ink)';el.style.color='var(--y1)';
   toast(t('added'),'bag');botSay({k:'aiAdded',chips:['aiGoCart']},700)};
 A.aibook=(el,v)=>{const [h,m]=v.split(':').map(Number);addMsg({who:'me',txt:fmtTime(h,m)});const code='BK-'+(2300+Math.floor(Math.random()*600));
@@ -14495,7 +14456,7 @@ function renderSide(){const sd=document.getElementById('side');sd.dir=isAr()?'rt
   <div class="lbl">${t('jump')}</div><div class="jump">${jumps().map(j=>`<button data-j="${j}">${t('j_'+j)}</button>`).join('')}</div>
   <div class="lbl">${L(['Not launched yet','لم تُطلق بعد'])}</div><p style="margin:0 0 10px;font-size:13px">${L(['Clinic, Salon and Pet care are built but switched off in Admin. Preview them here.','العيادة والصالون ورعاية الحيوانات جاهزة لكنها متوقفة في لوحة الإدارة. عاينها هنا.'])}</p>${offPrev('jump pcats')}`}
 document.getElementById('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.l)setLang(b.dataset.l);if(b.dataset.j)jump(b.dataset.j);if(b.dataset.pcat)prevCat(b.dataset.pcat)});
-function sampleCart(sid,list,mode){const s=store(sid);S.cart.sid=sid;S.cart.lines=list.map(([iid,q])=>mkLine(s,iid,q));S.cart.mode=mode;S.cart.promo=null}
+function sampleCart(sid,list,mode){const s=store(sid);S.cart.sid=sid;S.cart.bs=null;S.cart.lines=list.map(([iid,q])=>mkLine(s,iid,q));S.cart.mode=mode;S.cart.promo=null}
 function jump(j){
   closeSheet(true);if(!S.user&&j!=='splash'&&j!=='login')S.user={name:'Hamad Al Marri',phone:'+974 5512 3456'};
   const home=()=>reset('home',{},{none:1});const N={none:1};
