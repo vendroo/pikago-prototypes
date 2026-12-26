@@ -2110,12 +2110,6 @@ svg {
   letter-spacing: 0;
   color: var(--ink2);
 }
-.vnvi.rt {
-  color: #f2a100;
-}
-.vnvi.rt svg {
-  fill: currentColor;
-}
 .vpl.bad {
   background: #fde8e8;
   color: var(--bad);
@@ -8970,8 +8964,7 @@ width:62px;
   place-items: center;
   flex: none;
 }
-.och::before,
-.vlive::before {
+.och::before {
   content:"";
   position:absolute;
   inset:0;
@@ -8979,8 +8972,7 @@ width:62px;
   pointer-events:none;
   background:linear-gradient(90deg,rgba(11,22,17,.9) 14%,rgba(11,22,17,.5) 52%,rgba(11,22,17,0) 88%);
 }
-[dir="rtl"] .och::before,
-[dir="rtl"] .vlive::before {
+[dir="rtl"] .och::before {
   background:linear-gradient(270deg,rgba(11,22,17,.9) 14%,rgba(11,22,17,.5) 52%,rgba(11,22,17,0) 88%);
 }
 .och {
@@ -8999,8 +8991,7 @@ width:62px;
 .och.tall {
   min-height:118px;
 }
-.och .phw,
-.vlive .phw {
+.och .phw {
   border-radius:0;
 }
 .och > *:not(.phw) {
@@ -9030,20 +9021,6 @@ width:62px;
   line-height:1.4;
   color:rgba(255,255,255,.78);
 }
-.ocn .vpl {
-  margin-top:8px;
-}
-.ocgo {
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  flex:none;
-  background:rgba(11,22,17,.55);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-}
 .vlc:has(> .och) {
   overflow:hidden;
 }
@@ -9051,33 +9028,125 @@ width:62px;
   width:calc(100% + 28px);
   margin:-14px -14px 0;
 }
-.ocb {
+.oct {
   display:flex;
-  align-items:flex-start;
-  gap:14px;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  text-align:start;
 }
-.ocb .vlci {
+.oct .cth,
+.vlive .cth {
+  position:relative;
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.oct .cth {
+  align-self:flex-start;
+}
+.oct .cth > *,
+.vlive .cth > *:not(.vdot) {
+  border-radius:16px;
+}
+.octn {
   flex:1;
+  min-width:0;
+}
+.octr {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.octr b {
+  flex:1;
+  min-width:0;
+  font:700 16px/1.3 var(--fd);
+  letter-spacing:-.02em;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.octr b.num {
+  flex:none;
+}
+[dir="rtl"] .octr b {
+  letter-spacing:0;
+}
+.octr small {
+  flex:1;
+  min-width:0;
+  margin-top:3px;
+  font-size:12.5px;
+  line-height:1.4;
+  color:var(--ink2);
+}
+.octr svg {
+  flex:none;
+  color:var(--ink3);
+}
+.octn .vpl {
+  margin-top:7px;
+}
+.vlc > .vlci {
   margin:0;
   font-size:13.5px;
 }
-.ocb > b {
+.vlc > .vlna,
+.vlc > .vstr {
+  margin:0;
+}
+.ocf {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.ocf .olk {
+  flex:1;
+  min-width:0;
+  line-height:1.35;
+}
+.ocf .olk svg {
   flex:none;
-  font:700 16px/1.3 var(--fd);
-  letter-spacing:-.02em;
+}
+.oca {
+  height:40px;
+  padding:0 13px;
+  border-radius:14px;
+  background:var(--mist);
+  color:var(--ink);
+  font-size:13px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:none;
+}
+.oca svg {
+  color:var(--pine);
+}
+.oca.rt svg {
+  color:#f2a100;
+  fill:currentColor;
+}
+.oca.re {
+  margin-inline-start:auto;
+  padding:0 16px;
+  background:var(--ink);
+  color:#fff;
+}
+.oca.re svg {
+  color:var(--y1);
 }
 .vwhen small {
   display:block;
   margin-top:1px;
   color:var(--ink2);
-}
-.vlive {
-  position:relative;
-  overflow:hidden;
-}
-.vlive > *:not(.phw) {
-  position:relative;
-  z-index:2;
 }
 .pfh {
   display:flex;
@@ -9281,13 +9350,6 @@ width:62px;
 }
 [dir="rtl"] .lh.lt::before {
   background:linear-gradient(270deg,rgba(11,22,17,.86) 18%,rgba(11,22,17,.42) 62%,rgba(11,22,17,.12));
-}
-.vlive::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  background:linear-gradient(0deg,rgba(11,22,17,.82) 14%,rgba(11,22,17,0) 62%);
 }
 .lh.lt .ib .vbd {
   top:9px;
@@ -9521,6 +9583,9 @@ width:62px;
   font-size: 12px;
 }
 .vlive .vdot {
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -10888,7 +10953,6 @@ width:62px;
   color: var(--y3);
   font-weight: 600;
 }
-.vnvi.off,
 .btn.off {
   opacity: 0.38;
 }
@@ -14261,14 +14325,14 @@ const ordLeft=x=>Math.max(1,Math.ceil(ORD_WIN-ordHrs(x)));
 const ordFind=id=>S.orders.find(x=>x.id===id)||null;
 const ordWin=x=>x.live?'':ordOpen(x)?`<div class="olk ok">${ic('clock',13,'',2.4)}<span>${L([`Rating and help open for ${ordLeft(x)} more ${ordLeft(x)===1?'hour':'hours'}`,`التقييم والمساعدة متاحان لمدة ${ordLeft(x)} ساعة أخرى`])}</span></div>`:`<div class="olk">${ic('lock',13,'',2.4)}<span>${L(['Rating and help closed 24 h after completion','أُغلق التقييم والمساعدة بعد 24 ساعة من الاكتمال'])}</span></div>`;
 A.ordlock=()=>toast(L(['Closed 24 h after completion','مغلق بعد 24 ساعة من الاكتمال']),'lock');
-/* Photo strip on top of an order or booking card: place name over the calm side of its photo. */
-const ocHead=(s,sub,a='',pill='')=>`<${a?'button':'div'} class="och" ${a}>${wide(s)}<span class="ocn"><b>${L(s.n)}</b><small>${sub}</small>${pill}</span>${a?`<span class="ocgo">${ic('right',16,'flipx',2.6)}</span>`:''}</${a?'button':'div'}>`;
+/* Top of an order or booking card: a small photo of the place, its name with the amount at the end, and one quiet line. */
+const ocHead=(s,sub,a='',end='',pill='')=>`<${a?'button':'div'} class="oct" ${a}><span class="cth" style="background:${s.bg}">${sfi(s)}</span><span class="octn"><span class="octr"><b>${L(s.n)}</b>${end}</span><span class="octr"><small>${sub}</small>${a?ic('right',16,'flipx',2.2):''}</span>${pill}</span></${a?'button':'div'}>`;
 function vOrderCard(x,i){const s=store(x.sid);const ls=ordLines(x),nan=ls.filter(l=>l.na).length;const sum=ls.filter(l=>!l.na).map(l=>`${l.q} × ${L(l.it.n)}`).join(', ');const op=ordOpen(x);
- return `<div class="vlc" style="--i:${i}">${ocHead(s,`${L(x.date)} · <bdi class="num" dir="ltr">#${x.id}</bdi>`,`data-a="ordd" data-v="${x.id}" aria-label="${L(['Order details','تفاصيل الطلب'])} #${x.id}"`,x.st==='cancel'?`<span class="vpl bad">${L(['Cancelled','ملغي'])}</span>`:'')}
-  <div class="ocb"><span class="vlci">${sum}</span><b class="num">${money(x.total)}</b></div>${nan&&x.rf?`<span class="vlna">${ic('ban',12,'',2.4)} ${L([`${nan} ${nan===1?'item':'items'} not available · ${money(x.rf)} refunded`,`${nan} ${nan===1?'صنف غير متوفر':'أصناف غير متوفرة'} · تم استرداد ${money(x.rf)}`])}</span>`:''}
+ return `<div class="vlc" style="--i:${i}">${ocHead(s,`${L(x.date)} · <bdi class="num" dir="ltr">#${x.id}</bdi>`,`data-a="ordd" data-v="${x.id}" aria-label="${L(['Order details','تفاصيل الطلب'])} #${x.id}"`,`<b class="num">${money(x.total)}</b>`,x.st==='cancel'?`<span class="vpl bad">${L(['Cancelled','ملغي'])}</span>`:'')}
+  <span class="vlci">${sum}</span>${nan&&x.rf?`<span class="vlna">${ic('ban',12,'',2.4)} ${L([`${nan} ${nan===1?'item':'items'} not available · ${money(x.rf)} refunded`,`${nan} ${nan===1?'صنف غير متوفر':'أصناف غير متوفرة'} · تم استرداد ${money(x.rf)}`])}</span>`:''}
   ${x.rating&&x.st!=='cancel'?`<div class="vstr">${'★'.repeat(x.rating.s)}<span>${L(RLBL[x.rating.s-1])}</span>${x.rating.tags.slice(0,2).map(g=>`<em>${g}</em>`).join('')}</div>`:''}
-  ${ordWin(x)}
-  <div class="vnb" ${x.st==='cancel'?'style="grid-template-columns:44px 1fr"':''}>${x.st==='cancel'?'':`<button class="vnvi ${x.rating?'on rt':''} ${op?'':'off'}" data-a="${op?'rateold':'ordlock'}" data-v="${x.id}" aria-label="${t('rate')}" ${op?'':'aria-disabled="true"'}>${ic('star',18)}</button>`}<button class="vnvi ${op?'':'off'}" data-a="${op?'helpo':'ordlock'}" data-v="${x.id}" aria-label="${L(['Get help','طلب مساعدة'])}" ${op?'':'aria-disabled="true"'}>${ic('headset',18)}</button><button class="vnvd y" data-a="reorder" data-v="${x.id}">${ic('bag',16)} ${t('reorder')}</button></div></div>`}
+  ${op?ordWin(x):''}
+  <div class="ocf">${op?`${x.st==='cancel'?'':`<button class="oca ${x.rating?'rt':''}" data-a="rateold" data-v="${x.id}">${ic('star',16)} ${t('rate')}</button>`}<button class="oca" data-a="helpo" data-v="${x.id}" aria-label="${L(['Get help','طلب مساعدة'])}">${ic('headset',16)} ${t('help')}</button>`:ordWin(x)}<button class="oca re" data-a="reorder" data-v="${x.id}">${ic('bag',15)} ${t('reorder')}</button></div></div>`}
 /* Order details: items, prices, status, payment and order info. Opened from the order history and from a wallet transaction. */
 const payLbl=k=>{if(k==='apple')return {n:t('applePay'),m:`<span class="bm ap">${APPLE}</span>`};if(k==='gpay')return {n:'Google Pay',m:'<span class="bm gp">G</span>'};if(k==='wallet')return {n:t('walletPay'),m:`<span class="bm wl">${logo(18)}</span>`};
   const c=CARDS.find(c=>'card:'+c.id===k);return c?{n:cardName(c),m:brandMark(c.br)}:{n:L(['Card','بطاقة']),m:brandMark('')}};
@@ -14343,7 +14407,7 @@ A.bkreok=()=>{const r=S.bkr,b=r&&S.books.find(x=>x.code===r.code);if(!b||r.t<0)r
   b.when=both(()=>`${d===0?L(['Today','اليوم']):d===1?L(['Tomorrow','غداً']):dayInfo(d).full} · ${fmtTime(h,m)}`);b.pend=1;closeSheet();
   toast(L(['New time sent. The place will confirm.','تم إرسال الموعد الجديد. سيؤكده المكان.']),'check');const e=topE();if(e&&e.name==='orders')refreshOrd()};
 function vLive(){const o=S.active;if(!o||o.done)return '';const s=store(o.sid),st=STEPS[o.mode];
- return `<button class="vlive" data-a="go" data-v="track">${wide(s)}<span class="row" style="gap:12px;width:100%"><span class="vdot"></span><span class="grow"><b style="display:block;font-size:14px">${naPend(o)?L(['Action needed: item not available','مطلوب ردك: صنف غير متوفر']):t(st[o.status])}</b><span class="t2">${L(s.n)} · <bdi dir="ltr">#${o.id}</bdi></span></span><span class="vfb y" style="flex:none;height:36px;padding:0 14px;font-size:13px">${t('track')}</span></span>${trkBars(st.length,o.status)}</button>`}
+ return `<button class="vlive" data-a="go" data-v="track"><span class="row" style="gap:12px;width:100%"><span class="cth" style="background:${s.bg}">${sfi(s)}<i class="vdot"></i></span><span class="grow"><b style="display:block;font-size:14px">${naPend(o)?L(['Action needed: item not available','مطلوب ردك: صنف غير متوفر']):t(st[o.status])}</b><span class="t2">${L(s.n)} · <bdi dir="ltr">#${o.id}</bdi></span></span><span class="vfb y" style="flex:none;height:36px;padding:0 14px;font-size:13px">${t('track')}</span></span>${trkBars(st.length,o.status)}</button>`}
 function vOrdList(){const o=S.active;const live=o&&!o.done;const past=ordFiltered(live?o.id:null);const v=S.vot;
  if(v===0)return live?`<div class="vg"><div class="vgh"><i class="on"></i><h2>${L(['Happening now','قيد التنفيذ الآن'])}</h2><em>1</em></div>${vLive()}</div>`:`<div class="empty"><div class="em">${ic('receipt',30)}</div>${L(['No live orders right now','لا توجد طلبات جارية الآن'])}</div>`;
  if(v===2)return S.books.length?`<div class="vg"><div class="vgh"><i style="background:#2D5BD0"></i><h2>${t('upcoming')}</h2><em>${S.books.filter(b=>b.up).length}</em></div>${S.books.map(vBookCard).join('')}</div>${myPkgs()}`:`<div class="empty"><div class="em">${ic('cal',30)}</div>${t('noBooks')}</div>`;
