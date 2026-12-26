@@ -467,8 +467,11 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .ocard.isnew{box-shadow:0 0 0 2px var(--y1),0 18px 30px -20px rgba(111,148,0,.55)}
 .ocard .oh{display:flex;align-items:center;gap:13px;padding:14px 14px 0}
 .ocard .oh>.grow{min-width:0}
-.ocard .oc{font-family:var(--fd);font-weight:500;font-size:16.5px;letter-spacing:-.025em;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;line-height:1.25}
-.ocard .om{font-size:12.5px;color:var(--ink3);font-weight:400;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ocard .oc{font-family:var(--fd);font-weight:500;font-size:16.5px;letter-spacing:-.025em;font-variant-numeric:tabular-nums;flex:1;min-width:0;white-space:nowrap;line-height:1.25}
+.ocard .or1{display:flex;align-items:center;gap:6px}
+.ocard .or2{display:flex;align-items:center;gap:8px;min-height:18px;margin-top:4px}
+.omode{display:inline-flex;align-items:center;gap:5px;height:25px;padding:0 9px 0 8px;border-radius:9px;background:var(--y1);color:var(--ink);font-size:12.5px;font-weight:500;white-space:nowrap;flex:none}
+.ocard .om{flex:1;min-width:0;font-size:12.5px;color:var(--ink3);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ocard .om b{font-weight:500;color:var(--ink2)}
 .ocard .om svg,.lrow .om svg{vertical-align:-2px}
 .ocard .oi{font-size:13.5px;color:var(--ink2);margin:12px 14px 0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -488,7 +491,6 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .oend{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 .ocard .timer,.lrow .timer{height:25px;padding:0 9px;border-radius:9px;background:var(--soft);color:var(--ink2);font-size:12.5px}
 .oend .timer{height:26px;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:12.5px;align-self:flex-start}
-.ocard .oh>.pill{align-self:flex-start}
 .ocard .timer.late,.lrow .timer.late{background:var(--badsoft);color:var(--bad)}.oend .timer.late{background:var(--badsoft);color:var(--bad)}
 .timer{font-variant-numeric:tabular-nums;font-weight:500;font-size:12px;display:inline-flex;align-items:center;gap:4px;color:var(--ink2);transition:background .3s,color .3s}
 .timer.late{color:var(--bad)}
@@ -1342,7 +1344,6 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .oth img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .oth>b{position:absolute;bottom:-4px;inset-inline-end:-5px;min-width:22px;height:20px;padding:0 5px;border-radius:7px;background:var(--dk);color:#fff;box-shadow:0 0 0 2px #fff;font-size:10.5px;font-weight:500;display:grid;place-items:center}
 [dir=rtl] .ctabs button{padding:0 15px 0 9px}
-.ocard .oh>.timer{align-self:flex-start}
 .oline .th img{width:100%;height:100%;object-fit:cover}
 .prevc .pvh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,17,.1) 20%,rgba(11,22,17,.78))}
 .prevc .pvh>.blogo,.prevc .pvh>div{position:relative;z-index:1}
@@ -2522,10 +2523,10 @@ function billAppt(o){if(!S.shift.open){toast(T('Open a shift first','افتح و
 const oLim=o=>o.st==='prep'&&o.ch!=='appt'?(o.prep||15):25;
 const isLate=o=>['new','prep'].includes(o.st)&&(Date.now()-o.t0)>oLim(o)*60000;
 /* one meta line for order cards and Home rows: mode in bold, then who (QR shows the table, drive-thru the customer; the car is on the status row) */
-function oMeta(o){const who=o.qr?T('Table ','طاولة ')+o.table:o.ch==='drive'?(o.cust!=null?L(CUSTS[o.cust]):''):whoTxt(o);return [`<b>${chN(o)}</b>`,o.ch==='delivery'&&o.km?`${ic('pin',12)} ${o.km} ${T('km','كم')}`:'',who,o.slot?L(o.slot):''].filter(Boolean).join(' · ')}
-function ocard(o,i=0){const n=nextAct(o);const late=isLate(o);const meta=oMeta(o);
+function oMeta(o,chip){const who=o.qr?T('Table ','طاولة ')+o.table:o.ch==='drive'?(o.cust!=null?L(CUSTS[o.cust]):''):whoTxt(o);return [chip?'':`<b>${chN(o)}</b>`,o.ch==='delivery'&&o.km?`${ic('pin',12)} ${o.km} ${T('km','كم')}`:'',who,o.slot?L(o.slot):''].filter(Boolean).join(' · ')}
+function ocard(o,i=0){const n=nextAct(o);const late=isLate(o);const chip=o.ch!=='appt',meta=oMeta(o,chip);
   return `<div class="card ocard ${o.st==='new'?'isnew':''}" style="animation-delay:${i*45}ms" data-a="order" data-v="${o.id}" role="button" tabindex="0">
-  <div class="oh">${oThumb(o)}<div class="grow"><div class="oc">${o.code}${o.resv?`<span class="badge" style="background:var(--plumsoft);color:var(--plum)">${T('Pre-order','طلب مسبق')}</span>`:''}</div><div class="om">${meta}</div></div>${o.st==='new'||o.st==='prep'?`<span class="timer ${late?'late':''}" data-t0="${o.t0}" data-lim="${oLim(o)}">${ic('clock',13)} ${mmss(Date.now()-o.t0)}</span>`:oPill(o)}</div>
+  <div class="oh">${oThumb(o)}<div class="grow"><div class="or1"><span class="oc">${o.code}</span>${chip?`<span class="omode">${ic(chIc(o),14)}${chN(o)}</span>`:''}${o.st==='new'||o.st==='prep'?`<span class="timer ${late?'late':''}" data-t0="${o.t0}" data-lim="${oLim(o)}">${ic('clock',13)} ${mmss(Date.now()-o.t0)}</span>`:chip?'':oPill(o)}</div><div class="or2"><span class="om">${meta}</span>${o.resv?`<span class="badge" style="background:var(--plumsoft);color:var(--plum)">${T('Pre-order','طلب مسبق')}</span>`:''}${chip&&!['new','prep'].includes(o.st)?oPill(o):''}</div></div></div>
   <p class="oi">${itemsTxt(o)}</p>
   ${o.ch==='drive'&&o.car!=null&&!['done','rej'].includes(o.st)?`<div class="ost ${o.arrived?'hot':''}">${ic('car',16)}<span class="ot">${o.arrived?`<b>${T('Customer has arrived','وصل العميل')}</b> · ${T('Lane','المسار')} ${o.lane||1}`:`${carTxt(o)} · ${T('6 min away','على بعد 6 دقائق')}`}</span>${plate(CARS[o.car][2])}</div>`:''}${o.ch==='delivery'&&o.driver!=null&&['prep','ready','way'].includes(o.st)?`<div class="ost">${ic('bike',16)}<span class="ot"><b style="font-weight:500;color:var(--ink)">${L(DRIVERS[o.driver].n)}</b> · ${o.st==='way'?T('on the way','في الطريق'):T('assigned, waiting for the order','مُسند، بانتظار الطلب')}</span></div>`:''}
   <div class="of"><b class="amt">${money(oTotal(o))}</b><span class="opay">${payTxt(o)}${o.ch==='delivery'?` · ${o.fee?T('fee ','رسوم ')+fmtN(o.fee):T('free delivery','توصيل مجاني')}`:''}</span><span class="grow"></span>
