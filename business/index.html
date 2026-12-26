@@ -611,15 +611,16 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .tart .on .cs{fill:#33443a}
 .tart .on .cb{fill:var(--ink)}
 .tseen{padding:6px 0 14px}
-.tbc{position:relative;height:178px;border-radius:22px;padding:14px 13px 12px;display:flex;flex-direction:column;text-align:start;min-width:0;transition:transform .2s var(--ease);animation:rise .4s var(--ease) both;background:#fff;box-shadow:0 1px 2px rgba(13,21,18,.04),0 8px 18px -12px rgba(13,21,18,.18)}
+.tbc{position:relative;height:146px;border-radius:20px;padding:11px 12px 10px;display:flex;flex-direction:column;text-align:start;min-width:0;transition:transform .2s var(--ease);animation:rise .4s var(--ease) both;background:#fff;box-shadow:0 1px 2px rgba(13,21,18,.04),0 8px 18px -12px rgba(13,21,18,.18)}
 .tbc:active{transform:scale(.96)}
 .tbc .r{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
 .tbc .tm{font-size:11.5px;white-space:nowrap;opacity:.78;flex:none}
 .tbc .tart+.r{margin-top:auto}
+.tbc .tart b{font-size:17px}
 .tbc .ss{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;min-width:0}
 .tbc .ss i{width:7px;height:7px;border-radius:50%;flex:none}
 .tbc .ss span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbc .f{margin-top:5px;min-height:18px;font-size:12.5px}
+.tbc .f{margin-top:3px;min-height:18px;font-size:12.5px}
 .tbc .g{display:inline-flex;align-items:center;gap:4px;opacity:.8;flex:none}
 .tbc .am{font-weight:500;font-size:12.5px;white-space:nowrap}
 .tbc .bk{font-size:11px;font-weight:500;color:var(--ink2);text-align:end;line-height:1.2}
@@ -628,8 +629,12 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .tbc.s-ready{box-shadow:inset 0 0 0 2px var(--y1),0 8px 18px -12px rgba(13,21,18,.18)}
 .tbc.s-ready .ss{color:var(--ydeep)}
 .tbc.s-ready .tp{fill:var(--y1);stroke:none}
-.tbc.s-pay::after,.tbl2.s-pay::after{content:"";position:absolute;inset:-4px;border-radius:24px;border:3px solid #D2410C;pointer-events:none;animation:billblink 1s ease-in-out infinite}
-@keyframes billblink{0%,45%{opacity:1}60%,85%{opacity:0}100%{opacity:1}}
+.tbc.s-pay{box-shadow:inset 0 0 0 2px #D2410C,0 8px 18px -12px rgba(13,21,18,.18)}
+.tbl2.s-pay{box-shadow:inset 0 0 0 2px #D2410C,var(--sh1)}
+/* Rings rippling out of a table that waits for its bill, like the "I'm here" button in the User app. */
+.s-pay::before,.s-pay::after{content:"";position:absolute;inset:0;border-radius:20px;border:2px solid #D2410C;pointer-events:none;animation:billring 2.4s ease-out infinite}
+.s-pay::after{animation-delay:-1.2s}
+@keyframes billring{from{inset:0;border-radius:20px;opacity:.9}to{inset:-10px;border-radius:30px;opacity:0}}
 .tbls{padding:0 16px;display:grid;gap:9px}
 .tbl2{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:9px 14px 9px 9px;border-radius:20px;background:#fff;box-shadow:var(--sh1);text-align:start;animation:rise .4s var(--ease) both}
 .tbl2 .q{min-width:42px;height:42px;padding:0 8px;border-radius:13px;display:grid;place-items:center;font:500 15px/1 var(--fd);background:var(--bg);box-shadow:inset 0 0 0 1.5px #dbe2d8;flex:none}
@@ -2814,7 +2819,7 @@ function tArt(tb,o={}){const n=Math.max(1,tb.seats),g=Math.min(n,o.g??tb.guests)
   return `<span class="tart" style="width:${(w*u).toFixed(1)}px;height:${(h*u).toFixed(1)}px"><svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${a.join('')}<rect class="tp" x="${C}" y="${C}" width="${W}" height="${H}" rx="${n<3?29:18}"/></svg><b style="max-width:${((W-10)*u).toFixed(1)}px">${esc(tb.id)}</b></span>`}
 const tBtn=(t,cls,attr)=>`<button class="tbt ${cls}" ${attr}>${tArt(t,{u:.62,g:0})}<span>${seatsN(t.seats)}</span></button>`;
 function tCard(tb,i){const s=tStage(tb),r=tb.st==='reserved'&&resv(tb.res),bd=tb.call?'bell':tb.qrn?'qr':'';
-  return `<button class="tbc s-${s} ${bd?'hasb':''}" style="animation-delay:${i*25}ms" data-a="tbl" data-v="${esc(tb.id)}" aria-label="${T('Table','طاولة')} ${esc(tb.id)}, ${tStageN(s)}">${tArt(tb)}<span class="r"><span class="ss"><i style="background:${tStageC[s]}"></i><span>${tStageN(s)}</span></span>${s==='free'?'':`<span class="tm num" data-since="${tb.since}">${tDur(tb.since)}</span>`}</span><span class="r f"><span class="g num">${ic('users',14)} ${s==='free'?seatsN(tb.seats):`${tb.guests} ${T('of','من')} ${tb.seats}`}</span>${r?`<span class="bk">${T('Booked','محجوزة')} ${fmtTime(r.h,r.m)}</span>`:tb.items.length?`<span class="am num">${money(tTotal(tb))}</span>`:''}</span>${bd?`<span class="bd">${ic(bd,14)}</span>`:''}</button>`}
+  return `<button class="tbc s-${s} ${bd?'hasb':''}" style="animation-delay:${i*25}ms" data-a="tbl" data-v="${esc(tb.id)}" aria-label="${T('Table','طاولة')} ${esc(tb.id)}, ${tStageN(s)}">${tArt(tb,{u:.84})}<span class="r"><span class="ss"><i style="background:${tStageC[s]}"></i><span>${tStageN(s)}</span></span>${s==='free'?'':`<span class="tm num" data-since="${tb.since}">${tDur(tb.since)}</span>`}</span><span class="r f"><span class="g num">${ic('users',14)} ${s==='free'?seatsN(tb.seats):`${tb.guests} ${T('of','من')} ${tb.seats}`}</span>${r?`<span class="bk">${T('Booked','محجوزة')} ${fmtTime(r.h,r.m)}</span>`:tb.items.length?`<span class="am num">${money(tTotal(tb))}</span>`:''}</span>${bd?`<span class="bd">${ic(bd,14)}</span>`:''}</button>`}
 function tRow(tb,i){const s=tStage(tb),r=tb.st==='reserved'&&resv(tb.res),g=tGuest(tb);
   return `<button class="tbl2 s-${s}" style="animation-delay:${i*25}ms" data-a="tbl" data-v="${esc(tb.id)}"><span class="q">${esc(tb.id)}</span><span class="grow"><b class="t">${tStageN(s)}${g?' · '+esc(g):''}</b><small class="num">${s==='free'?seatsN(tb.seats):`${tb.guests} ${T('guests','ضيوف')} · <span data-since="${tb.since}">${tDur(tb.since)}</span>`}${r?` · ${T('Booked','محجوزة')} ${fmtTime(r.h,r.m)}`:''}</small></span>${tb.call?ic('bell',17):tb.qrn?ic('qr',17):''}${tb.items.length?`<b class="num" style="font-size:13.5px">${money(tTotal(tb))}</b>`:''}</button>`}
 const tbOff=()=>`<div class="empty"><div class="ei">${ic('table',28)}</div><b>${T('No tables yet','لا توجد طاولات بعد')}</b>${canT()?T('Add your tables, then seat guests and take orders here.','أضف طاولاتك، ثم أجلس الضيوف وخذ الطلبات هنا.'):T('Ask the owner or manager to add the tables.','اطلب من المالك أو المدير إضافة الطاولات.')}${canT()?`<button class="btn ink auto" style="margin:18px auto 0" data-a="tadd">${ic('plus',18)} ${T('Add table','أضف طاولة')}</button>`:''}</div>`;
