@@ -279,9 +279,9 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .lh .row{gap:8px;margin-top:18px}
 .lh .row .ib{width:48px;height:48px;border-radius:16px}
 .lh .ib .dot{box-shadow:0 0 0 2px var(--dk)}
-.pfh{display:flex;align-items:center;gap:14px;width:100%;margin-top:22px;color:#fff;text-align:start}
-.pfh b{display:block;font:700 21px/1.18 var(--fd);letter-spacing:-.028em}
-.pfh small{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.78)}
+.pfh{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;color:#fff;text-align:start}
+.pfh b{display:block;font:700 19px/1.2 var(--fd);letter-spacing:-.024em}
+.pfh small{display:block;margin-top:3px;font-size:13px;color:rgba(255,255,255,.78)}
 [dir=rtl] .pfh b,[dir=rtl] .ocn b{letter-spacing:0;line-height:1.4}
 .hdr2{display:flex;align-items:flex-end;gap:12px;padding:calc(var(--st) + 10px) 16px 12px;flex:none}
 .hdr2 .sub{margin-top:5px}
@@ -336,29 +336,27 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .chip.ghost{background:none;box-shadow:none;padding:0 10px;font-size:13.5px;font-weight:600;color:var(--ink2)}
 .chip.ghost:first-child{padding-inline-start:0}
 .chip.ghost+.chip.ghost{border-inline-start:1px solid var(--line);border-radius:0}
-.agh{margin:0 2px 9px;font:700 16px/1.2 var(--fd);letter-spacing:-.018em;color:var(--ink)}
+.agh{margin:0 4px 10px;font:600 15px/1.2 var(--fd);letter-spacing:-.012em;color:var(--ink2)}
 .ag{background:#fff;border-radius:22px;box-shadow:var(--sh1);overflow:hidden}
-.ar{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:9px 14px;text-align:start;transition:background .15s}
+.ar{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:10px 16px;text-align:start;transition:background .15s}
 .ar:active{background:var(--soft)}
-.ar+.ar::before{content:"";position:absolute;top:0;inset-inline:56px 0;height:.5px;background:rgba(13,21,18,.12)}
-.ari{width:36px;height:36px;border-radius:12px;background:var(--mist);color:var(--pine);display:grid;place-items:center;flex:none}
+.ar+.ar::before{content:"";position:absolute;top:0;inset-inline:50px 16px;height:.5px;background:rgba(13,21,18,.1)}
+.ari{width:20px;display:grid;place-items:center;color:var(--pine);flex:none}
 .art{flex:1;min-width:0;font-size:15px;font-weight:500;line-height:1.3}
 .art b{display:block;font:600 17px/1.25 var(--fd)}.art small{display:block;font-size:13px;color:var(--ink3);font-weight:500;margin-top:2px}
 .arv{font-size:14px;color:var(--ink3);font-weight:500;white-space:nowrap;flex:none}
 .ar .chev{color:#a7b2aa;flex:none}
 .ar .toggle{margin-inline-start:auto}
-.ame{padding:14px;gap:14px}.ame.sm{padding:10px 14px}.ame.sm .art b{font-size:15px}
-.ag .ame+.ar::before,.ar.ame+.ar::before{inset-inline-start:14px}
+.ame{padding:14px 16px;gap:14px}.ame.sm{padding:12px 16px}.ame.sm .art b{font-size:15px}
+.ar.ame+.ar::before{inset-inline-start:16px}
 .cv{font-size:12.5px;color:var(--ink3)}
-.mbd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--y1);color:var(--ink);font-size:11px;font-weight:700;display:inline-grid;place-items:center;flex:none}
-.mbd.bad{background:var(--bad);color:#fff}.mbd.warn{background:#F59E0B;color:#fff}
-.alog{display:block;width:100%;margin-top:18px;height:50px;border-radius:16px;background:#fff;box-shadow:var(--sh1);color:var(--bad);font-size:15px;font-weight:600}
-.alog:active{background:var(--soft)}
-.bst{background:#fff;border-radius:24px;box-shadow:var(--sh1);overflow:hidden}
-.bsl{width:58px;height:58px;border-radius:20px;background:var(--y1);color:var(--ink);display:grid;place-items:center;font:700 23px/1 var(--fd);flex:none}
-.bss{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;padding:10px 10px 10px 16px;border-radius:20px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:start;font-size:14px;font-weight:600;color:#fff}
-[dir=rtl] .bss{padding:10px 16px 10px 10px}
-.bsc{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:var(--y1);color:var(--ink);font-size:13.5px;font-weight:700}
+.mbd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--soft);color:var(--ink);font-size:11px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.mbd.bad{background:var(--badsoft);color:var(--bad)}
+.ar.alog .ari,.ar.alog .art{color:var(--bad)}
+.bsl{width:48px;height:48px;border-radius:16px;background:var(--y1);color:var(--ink);display:grid;place-items:center;font:700 20px/1 var(--fd);flex:none}
+.bss{display:inline-flex;align-items:center;gap:10px;max-width:100%;height:40px;margin-top:14px;padding:0 14px 0 16px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:start;font-size:13.5px;font-weight:600;color:#fff}
+.bss svg{opacity:.7}
+[dir=rtl] .bss{padding:0 16px 0 14px}
 .bsx{width:34px;height:34px;border-radius:50%;background:rgba(11,22,17,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;color:#fff;flex:none}
 .bzl{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--ink);display:grid;place-items:center;font:700 16px/1 var(--fd);flex:none}
 .bzl.on{background:var(--ink);color:var(--y1)}
@@ -368,32 +366,22 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .waitorb.ok span{background:var(--ink);color:var(--y1)}
 .waitorb.ok::before{display:none}
 .bzh{font-size:12.5px;font-weight:600;color:var(--ink3);margin:16px 2px 8px}
-.bsa{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.bsa button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 4px 14px;font-size:12.5px;font-weight:600;color:var(--ink)}
-.bsa button:active{background:var(--soft)}
-.bai{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:var(--mist);color:var(--pine)}.bai .mbd{position:absolute;top:-5px;inset-inline-end:-5px;height:19px;min-width:19px;padding:0 5px;font-size:10.5px;box-shadow:0 0 0 2px #fff}
 .csr{flex:none;width:100%}
-.ccard{background:#fff;border-radius:24px;box-shadow:var(--sh1);overflow:hidden}
-.mwrap{display:flex;flex-direction:column;gap:18px;padding:0 16px}
-.mres{display:flex;flex-direction:column;gap:18px}
-.och{position:relative;display:flex;align-items:flex-end;gap:10px;width:100%;min-height:92px;padding:14px;color:#fff;text-align:start;background:var(--dk);overflow:hidden}
-.och>.phw{position:absolute;inset:0;border-radius:0}
-.och>*:not(.phw){position:relative;z-index:2}
-.och::before,.atp::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(11,22,17,.9) 14%,rgba(11,22,17,.5) 52%,rgba(11,22,17,0) 88%)}
-[dir=rtl] .och::before{background:linear-gradient(270deg,rgba(11,22,17,.9) 14%,rgba(11,22,17,.5) 52%,rgba(11,22,17,0) 88%)}
-.ocn{flex:1;min-width:0}
-.ocn b{display:block;max-width:76%;font:700 18px/1.2 var(--fd);letter-spacing:-.024em}
-.atgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.atp{position:relative;min-height:124px;padding:14px;border-radius:24px;background:var(--dk);color:#fff;box-shadow:var(--sh1);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-align:start;animation:rise .45s var(--ease) both;transition:transform .15s var(--ease)}
-.atp:active{transform:scale(.97)}
-.atp:first-child:nth-last-child(odd){grid-column:1/-1}
-.atp>.phw{position:absolute;inset:0;border-radius:0}
-.atp>*:not(.phw){position:relative;z-index:2}
-.atp::before{background:linear-gradient(0deg,rgba(11,22,17,.94) 18%,rgba(11,22,17,.3) 78%)}
-.atp .ai{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff;background:rgba(11,22,17,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.atp .atn{position:absolute;top:14px;inset-inline-end:14px;min-width:26px;height:26px;padding:0 8px;border-radius:13px;text-align:center;font:700 13px/26px var(--fd);letter-spacing:0;color:var(--ink);background:var(--y1)}
-.atp .atn.r{color:#fff;background:var(--bad)}
-.atp .t{font:700 16px/1.25 var(--fd);letter-spacing:-.02em}
+.mwrap{display:flex;flex-direction:column;gap:24px;padding:0 16px}
+.mres{display:flex;flex-direction:column;gap:24px}
+.mfig{display:flex;background:#fff;border-radius:22px;box-shadow:var(--sh1);overflow:hidden}
+.mfig button{position:relative;flex:1;min-width:0;padding:16px;text-align:start;transition:background .15s}
+.mfig button:active{background:var(--soft)}
+.mfig button+button::before{content:"";position:absolute;inset-block:16px;inset-inline-start:0;width:.5px;background:rgba(13,21,18,.14)}
+.mfig .h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.mfig .h svg{color:#a7b2aa}
+.mfig b{display:block;margin-top:14px;font:700 clamp(17px,5.4vw,21px)/1.2 var(--fd);letter-spacing:-.03em;white-space:nowrap}
+.mfig small{display:block;margin-top:3px;font-size:13px;color:var(--ink3)}
+.mneed{display:flex;gap:8px;margin:0 -16px;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none}
+.mneed::-webkit-scrollbar{display:none}
+.mneed button{display:flex;align-items:center;gap:9px;flex:none;height:44px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:var(--sh1);font-size:14px;font-weight:600;white-space:nowrap;transition:transform .15s var(--ease)}
+.mneed button:active{transform:scale(.97)}
+.mneed .mbd{background:var(--y1);color:var(--ink)}.mneed .mbd.bad{background:var(--bad);color:#fff}
 .qa{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 20px;margin-bottom:-14px;scroll-snap-type:x proximity;scroll-padding-inline:16px}
 .qa::-webkit-scrollbar{display:none}
 .qa button{flex:0 0 78px;height:92px;border-radius:20px;background:#fff;box-shadow:var(--sh1);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:600;text-align:center;line-height:1.2;transition:transform .2s var(--ease)}
@@ -543,7 +531,9 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .ail small{color:var(--y1);opacity:1}
 .ail.na small{color:#FF8A8E}
 .alert .anab{margin-top:10px;width:100%;height:40px;border-radius:12px;background:rgba(255,255,255,.07);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
-.oline .nab{display:flex;width:max-content;align-items:center;gap:5px;height:28px;padding:0 10px;margin-top:7px;border-radius:9px;background:var(--soft);color:var(--ink2);font-size:11.5px;font-weight:600}
+.nab{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;border-top:1px solid var(--line);color:var(--pine);font-size:14px;font-weight:600;text-align:start}
+.nab:active{opacity:.7}
+.nab .chev{color:#a7b2aa}
 .oline.na .grow>span:first-child,.oline.na b.num{opacity:.5;text-decoration:line-through}
 .scrim.top{z-index:86}.sheet.top{z-index:87}
 .preps{display:flex;gap:8px;margin-top:8px}
@@ -555,7 +545,8 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 @keyframes grow{from{transform:scaleX(0)}}
 .ostl{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--ink3)}
 .oline{display:flex;gap:12px;padding:12px 0;font-size:14px;align-items:flex-start}
-.oline+.oline{border-top:1px solid var(--line)}
+.oline+.oline,.nab+.oline{border-top:1px solid var(--line)}
+.oline:has(.th){align-items:center}
 .oline .q{font-weight:600;min-width:30px}
 .oline small{display:block;color:var(--ink3);font-size:12px;margin-top:2px}
 .oline .th{width:52px;height:52px;border-radius:15px;background:var(--soft);display:grid;place-items:center;flex:none;font-size:22px;overflow:hidden}
@@ -2585,7 +2576,7 @@ SCR.order={
    ${o.note?`<div class="notice" style="margin-top:12px">${ic('edit',17)}<span>${L(o.note)}</span></div>`:''}
    ${o.ret&&o.ret.st==='ok'?`<div class="notice" style="margin-top:12px">${ic('undo',17)}<span>${T(`Returned at the counter · ${money(o.ret.amt)} refunded · commission ${money(o.ret.com)} not charged`,`أُرجع عند الكاشير · أُعيد ${money(o.ret.amt)} · لم تُحتسب عمولة ${money(o.ret.com)}`)}</span></div>`:''}
    ${o.driver!=null&&o.ch==='delivery'?`<div class="list" style="margin-top:12px"><div class="li">${avatar(DRIVERS[o.driver].e,DRIVERS[o.driver].c,36)}<span class="grow"><span class="t">${L(DRIVERS[o.driver].n)}</span><div class="s">${o.st==='way'?T(`On the way · about ${(zoneAt(o.km)||{eta:20}).eta>20?Math.round((zoneAt(o.km)||{eta:20}).eta/2):9} min`,`في الطريق · حوالي ${(zoneAt(o.km)||{eta:20}).eta>20?Math.round((zoneAt(o.km)||{eta:20}).eta/2):9} د`):o.st==='done'?T('Delivered','تم التوصيل'):o.st==='rej'?T('Order cancelled','أُلغي الطلب'):T('Assigned · picks up when ready','مُسند · يستلم عند الجاهزية')}</div></span>${['prep','ready','way'].includes(o.st)?`<button class="btn line xs auto" data-a="oassign" data-v="${o.id}" style="margin-inline-end:6px">${T('Change','تغيير')}</button>`:''}<button class="ib sm" data-a="callc" aria-label="${T('Call','اتصال')}">${ic('phone',16)}</button></div></div>`:o.ch==='delivery'&&o.st==='prep'?`<button class="btn line sm" style="margin-top:12px" data-a="oassign" data-v="${o.id}">${ic('bike',16)} ${T('Assign a driver now','أسند سائقاً الآن')}</button>`:''}
-   ${cap(o.ch==='appt'?T('Services','الخدمات'):T('Items','الأصناف'))}<div class="card" style="padding:2px 14px">${o.items.map((l,li)=>{const m=mi(l.id);const rf=(o.rf||[]).includes(li);return `<div class="oline ${l.na?'na':''}"><span class="th">${thumb(m)}</span><span class="grow"><span style="font-weight:500">${qUnit(m,l.q)} ${L(m.n)}</span>${l.note?`<small>${L(l.note)}</small>`:''}${rf?`<small style="color:var(--bad);font-weight:600">${T('Refunded','مسترد')}</small>`:''}${naNote(l)?`<small class="nax" style="color:${l.na?'var(--bad)':'var(--ydeep)'}">${naNote(l)}</small>`:''}${['new','prep'].includes(o.st)&&o.ch!=='appt'&&!l.na&&!l.rep?`<button class="nab" data-a="naitem" data-v="${o.id}|${li}">${ic('ban',13)} ${T('Not available','غير متوفر')}</button>`:''}</span><b class="num" style="font-weight:600;${rf?'text-decoration:line-through;opacity:.5':''}">${money(m.p*l.q)}</b></div>`}).join('')}</div>
+   ${cap(o.ch==='appt'?T('Services','الخدمات'):T('Items','الأصناف'))}<div class="card" style="padding:2px 14px">${o.items.map((l,li)=>{const m=mi(l.id);const rf=(o.rf||[]).includes(li);return `<div class="oline ${l.na?'na':''}"><span class="th">${thumb(m)}</span><span class="grow"><span style="font-weight:500">${qUnit(m,l.q)} ${L(m.n)}</span>${l.note?`<small>${L(l.note)}</small>`:''}${rf?`<small style="color:var(--bad);font-weight:600">${T('Refunded','مسترد')}</small>`:''}${naNote(l)?`<small class="nax" style="color:${l.na?'var(--bad)':'var(--ydeep)'}">${naNote(l)}</small>`:''}</span><b class="num" style="font-weight:600;${rf?'text-decoration:line-through;opacity:.5':''}">${money(m.p*l.q)}</b></div>`}).join('')}${['new','prep'].includes(o.st)&&o.ch!=='appt'&&o.items.some(l=>!l.na&&!l.rep)?naBtn(o.id):''}</div>
    <div class="card" style="padding:12px 14px;margin-top:12px"><div class="kv"><span>${o.ch==='appt'?T('Services','الخدمات'):T('Items','الأصناف')}</span><span class="num">${money(sub+oNa(o))}</span></div>${oNa(o)?`<div class="kv r"><span>${T('Not available · refunded','غير متوفر · مسترد')}</span><span class="num">− ${money(oNa(o))}</span></div>`:''}${o.ch==='delivery'?`<div class="kv ${o.fee?'':'d'}"><span>${T('Delivery fee (you keep it)','رسوم التوصيل (لك)')}${o.km?` · ${o.km} ${T('km','كم')}`:''}</span><span class="num">${o.fee?money(o.fee):T('Free','مجاني')}</span></div>`:''}${o.disc?`<div class="kv d"><span>${T('Offer','العرض')}</span><span class="num">− ${money(o.disc)}</span></div>`:''}<div class="kv t"><span>${atVisit(o)&&o.st!=='done'?T('Customer pays','يدفع العميل'):T('Customer paid','دفع العميل')}</span><span class="num">${money(oTotal(o))}</span></div>${rfa?`<div class="kv r"><span>${T('Refunded to the customer','مسترد للعميل')}</span><span class="num">− ${money(rfa)}</span></div>`:''}<div class="dash" style="margin:10px 0"></div>${o.st==='rej'?`<div class="kv"><b>${o.cancel?T('Cancelled · customer refunded','ملغي · تم رد المبلغ'):T('Rejected · customer refunded','مرفوض · تم رد المبلغ')}</b><b class="num">${money(0)}</b></div>`:`<div class="kv"><span>${bkd?T('Pikago commission (none on booking food)','عمولة بيكاغو (لا عمولة على طعام الحجز)'):T(`Pikago commission ${COMM}% (items only)`,`عمولة بيكاغو ${COMM}% (الأصناف فقط)`)}</span><span class="num">${bkd?'':'− '}${money(comX)}</span></div><div class="kv"><b>${T('You receive','تستلم')}</b><b class="num">${money(oTotal(o)-rfa-comX)}</b></div>`}</div>
    <p class="small muted" style="margin-top:8px">${atVisit(o)?T('Paid at the visit: commission is taken from your next payout.','يُدفع عند الزيارة: تُخصم العمولة من التحويل القادم.'):T(`Paid with ${pmTxt(o.pm)} · settled in the Thursday payout.`,`مدفوع عبر ${pmTxt(o.pm)} · يُسوّى في تحويل الخميس.`)}</p>
    ${o.st==='done'?`${cap(T('Customer feedback','رأي العميل'))}${o.rating?`<div class="card pd"><div class="row" style="gap:10px">${starsH(o.rating.s,16)}<span class="grow"></span><small class="muted">${T('Rated','قيّم')} ${agoTxt(Math.max(5,(o.doneH||0)*60-20))}</small></div>${L(o.rating.txt)?`<p style="margin:8px 0 0;font-size:13.5px">${esc(L(o.rating.txt))}</p>`:''}<div class="chips wrap" style="margin-top:8px">${o.rating.tags.map(t=>`<span class="chip" style="height:26px">${L(t)}</span>`).join('')}</div></div>`:open?`<div class="lock">${ic('clock',17)}<span>${T('The customer can rate this order or ask for help until','يمكن للعميل تقييم الطلب أو طلب المساعدة حتى')} ${clockAgo(-(24-(o.doneH||0))*60)} ${T('tomorrow (24 h after completion).','غداً (24 ساعة بعد الاكتمال).')}</span></div>`:`<div class="lock">${ic('lock',17)}<span>${T('Ratings and help closed 24 h after completion.','أُغلق التقييم والمساعدة بعد 24 ساعة من الاكتمال.')}</span></div>`}
@@ -2685,10 +2676,12 @@ function naRefresh(o){const nb=naOpen(o)&&ALERT.el.querySelector('.anab');if(nb)
   if(o.book){if(naOpen(o)){ALERT.el.querySelector('#abox').innerHTML=bItems(o.book);ALERT.el.querySelector('#apre').innerHTML=preTile(o.book)}else if(['pending','confirmed'].includes(o.book.st))setTimeout(()=>resvSheet(o.book.id),320);return refreshUI()}
   if(naOpen(o)){const e=ALERT.el;e.querySelector('#abox').innerHTML=aItems(o);e.querySelector('#atot').textContent=money(oTotal(o))}refreshUI();
   const k=S.kds.find(x=>x.oid===o.id);if(k)k.items=oLines(o).map(l=>{const ex=k.items.find(y=>y.id===l.id);return ex||{id:l.id,q:l.q,done:false,note:l.note}})}
-A.napick=()=>{if(!ALERT)return;const o=ALERT.o||resvFood(ALERT.r);alertMore();if(ALERT.o)o.more=1;const L0=o.items.map((l,i)=>[l,i]).filter(([l])=>!l.na&&!l.rep);
+const naBtn=id=>`<button class="nab" data-a="napick" data-v="${id}">${ic('ban',18)}<span class="grow">${T('An item is not available?','صنف غير متوفر؟')}</span>${ic('right',16,'chev flipx')}</button>`;
+A.napick=(el,v)=>{if(!v&&!ALERT)return;const o=v?findO(v):ALERT.o||resvFood(ALERT.r);if(!v){alertMore();if(ALERT.o)o.more=1}const L0=o.items.map((l,i)=>[l,i]).filter(([l])=>!l.na&&!l.rep);
+  if(L0.length===1)return naSheet(o,L0[0][1]);
   openSheet(`${shd(T('Which item is not available?','أي صنف غير متوفر؟'),o.code)}<div class="list">${L0.map(([l,i])=>{const m=mi(l.id);return `<button class="li" data-a="naitem" data-v="${o.id}|${i}"><span class="lic g" style="font-size:16px">${thumb(m)}</span><span class="grow"><span class="t">${qUnit(m,l.q)} ${L(m.n)}</span></span><b class="num">${money(m.p*l.q)}</b>${ic('right',18,'chev flipx')}</button>`}).join('')}</div>`,'',{top:1})};
 A.naitem=(el,v)=>{const [id,i]=v.split('|');naSheet(findO(id),+i)};
-function naSheet(o,i){const l=o.items[i],m=mi(l.id),amt=r2(m.p*l.q);const last=oLines(o).length<=1;const alts=naAlts(o,l);const who=o.cust!=null?L(CUSTS[o.cust]).split(' ')[0]:T('The customer','العميل');
+function naSheet(o,i){const l=o.items[i],m=mi(l.id),amt=r2(m.p*l.q);const last=oLines(o).length<=1;const alts=naAlts(o,l);const who=o.cust!=null?L(CUSTS[o.cust]).split(' ')[0]:T('the customer','العميل');
   const rm=li({i:'trash',c:'r',t:T(`Remove it and refund ${money(amt)}`,`احذفه واسترد ${money(amt)}`),s:last?T('The table stays booked','تبقى الطاولة محجوزة'):T(`New total ${money(r2(oTotal(o)-amt))} · refunded straight away`,`الإجمالي الجديد ${money(r2(oTotal(o)-amt))} · يُسترد فوراً`),a:'nadel',v:`${o.id}|${i}`});
   openSheet(`${shd(T(`${L(m.n)} not available`,`${L(m.n)} غير متوفر`),T(`Choose what to tell ${who}`,`اختر ما تخبر به ${who}`))}
    ${last&&!o.book?`<div class="notice warn">${ic('alert',17)}<span>${T('This is the only item in the order. Reject the order and the customer gets a full refund, or suggest something else.','هذا هو الصنف الوحيد في الطلب. ارفض الطلب ليسترد العميل المبلغ كاملاً، أو اقترح بديلاً.')}</span></div>`:
@@ -3032,7 +3025,7 @@ const resvWhere=r=>`${r.g} ${T('guests','ضيوف')} · ${zoneN(r.table?tbl(r.ta
 function resvSummary(r){const pre=resvSub(r);const pk=r.bday&&S.bday[r.bday.p];
   return `<div class="list">${li({i:'user',t:L(hcN(r.cust)),s:`${r.code} · ${rSrc(r)}${r.tel?` · <span dir="ltr">${esc(r.tel)}</span>`:''}`,r:`<button class="ib sm" data-a="callc" aria-label="${T('Call','اتصال')}">${ic('phone',16)}</button>`})}${li({i:'clock',t:`${rDayTxt(r.day)} · ${fmtTime(r.h,r.m)}`,s:`<span id="rsvw">${resvWhere(r)}</span>`})}${!r.src?li({i:'hourglass',t:T('Told about waiting','أُبلغ عن الانتظار'),s:T('The guest saw that a booked table can be delayed at busy times','رأى الضيف أن الطاولة المحجوزة قد تتأخر وقت الازدحام')}):''}</div>
    ${L(r.note)?`<div class="notice" style="margin-top:10px">${ic('edit',17)}<span>${esc(L(r.note))}</span></div>`:''}
-   ${r.pre.length?`${cap(T('Food pre-order','طلب طعام مسبق'))}<div class="card" style="padding:2px 14px">${r.pre.map((l,i)=>{const m=mi(l.id);return `<div class="oline ${l.na?'na':''}"><span class="th">${thumb(m)}</span><span class="grow" style="align-self:center"><span style="font-weight:500">${qUnit(m,l.q)} ${L(m.n)}</span>${naNote(l)?`<small class="nax" style="color:${l.na?'var(--bad)':'var(--ydeep)'}">${naNote(l)}</small>`:''}${['pending','confirmed'].includes(r.st)&&!l.na&&!l.rep?`<button class="nab" data-a="naitem" data-v="f:${r.id}|${i}">${ic('ban',13)} ${T('Not available','غير متوفر')}</button>`:''}</span><b class="num" style="align-self:center">${money(m.p*l.q)}</b></div>`}).join('')}${pre?`<div class="oline" style="font-weight:600"><span class="grow">${r.pay==='now'?T('Paid in the app','مدفوع في التطبيق'):T('Not paid yet','لم يُدفع بعد')}</span><span class="num">${money(pre)}</span></div>`:''}</div>${pre?`<p class="small muted" style="margin:6px 4px 0">${T('Sent to the kitchen when you check the guests in.','يُرسل للمطبخ عند تسجيل وصول الضيوف.')}</p>`:''}`:''}
+   ${r.pre.length?`${cap(T('Food pre-order','طلب طعام مسبق'))}<div class="card" style="padding:2px 14px">${r.pre.map((l,i)=>{const m=mi(l.id);return `<div class="oline ${l.na?'na':''}"><span class="th">${thumb(m)}</span><span class="grow"><span style="font-weight:500">${qUnit(m,l.q)} ${L(m.n)}</span>${naNote(l)?`<small class="nax" style="color:${l.na?'var(--bad)':'var(--ydeep)'}">${naNote(l)}</small>`:''}</span><b class="num">${money(m.p*l.q)}</b></div>`}).join('')}${['pending','confirmed'].includes(r.st)&&r.pre.some(l=>!l.na&&!l.rep)?naBtn('f:'+r.id):''}${pre?`<div class="oline" style="font-weight:600"><span class="grow">${r.pay==='now'?T('Paid in the app','مدفوع في التطبيق'):T('Not paid yet','لم يُدفع بعد')}</span><span class="num">${money(pre)}</span></div>`:''}</div>${pre?`<p class="small muted" style="margin:6px 4px 0">${T('Sent to the kitchen when you check the guests in.','يُرسل للمطبخ عند تسجيل وصول الضيوف.')}</p>`:''}`:''}
    ${pk?`${cap(T('Birthday decoration','زينة عيد الميلاد'))}<div class="list"><div class="pkg"><span class="pv">${ic('cake',22)}</span><span class="grow"><b style="font-size:14px;font-weight:600;display:block">${L(pk.n)} · ${esc(r.bday.name)}${r.bday.age?`, ${r.bday.age}`:''}</b><small class="muted" style="font-size:12px">${L(pk.d)}</small></span><b class="num">${money(pk.p)}</b></div></div><p class="small muted" style="margin:6px 4px 0">${T('Paid at the restaurant. Shown on the bill, not in the app total.','يُدفع في المطعم. يظهر في الفاتورة وليس في إجمالي التطبيق.')}</p>`:''}`}
 function tablesFor(r){return S.tables.filter(t=>t.seats>=r.g).map(t=>{const clash=(S.resv||[]).some(x=>x!==r&&x.day===r.day&&x.table===t.id&&['confirmed','seated'].includes(x.st)&&Math.abs((x.h*60+x.m)-(r.h*60+r.m))<120);const busyNow=r.day===0&&['seated','ordered','bill'].includes(t.st)&&Math.abs((new Date().getHours()*60+new Date().getMinutes())-(r.h*60+r.m))<90;return {t,off:clash||busyNow||(r.src==='wi'&&r.st!=='seated'&&t.st!=='free')}})}
 function resvSheet(id){const r=resv(id);if(!r)return;S.rPick=r.table||null;
@@ -4972,13 +4965,12 @@ function moreData(){const r=S.role,own=r==='owner'||r==='manager',rest=S.cat==='
      R('backup','cloud',T('Backup & data','النسخ الاحتياطي والبيانات'),S.bills.some(b=>b.off)?T('Waiting to sync','بانتظار المزامنة'):T('Backed up','محفوظ')),
      Object.assign(R('','play',T('Demo mode','الوضع التجريبي')),{tog:1})]]].map(([id,h,i,rows])=>[id,h,i,rows.filter(Boolean)]).filter(g=>g[3].length)}
 const mBadge=x=>x.b?`<span class="mbd ${x.bc}">${x.b}</span>`:'';
-const mRow=x=>x.tog?`<div class="ar"><span class="ari">${ic(x.i,17)}</span><span class="art">${x.t}</span>${tog(S.demo,'demotog','',x.t)}</div>`:`<button class="ar" data-a="${x.a}" ${x.a==='nav'?`data-v="${x.k}"`:''}><span class="ari">${ic(x.i,17)}</span><span class="art">${x.t}</span>${x.v?`<span class="arv">${x.v}</span>`:''}${mBadge(x)}${ic('right',16,'chev flipx')}</button>`;
-const mGroups=(G,skip=[])=>G.filter(g=>!skip.includes(g[0])).map(([id,h,i,rows])=>`<h4 class="agh">${h}</h4><div class="ag">${rows.map(mRow).join('')}</div>`).join('');
+const mRow=x=>x.tog?`<div class="ar"><span class="ari">${ic(x.i,20)}</span><span class="art">${x.t}</span>${tog(S.demo,'demotog','',x.t)}</div>`:`<button class="ar" data-a="${x.a}" ${x.a==='nav'?`data-v="${x.k}"`:''}><span class="ari">${ic(x.i,20)}</span><span class="art">${x.t}</span>${x.v?`<span class="arv">${x.v}</span>`:''}${mBadge(x)}${ic('right',16,'chev flipx')}</button>`;
 const mProto=()=>`<div><h4 class="agh">${T('Prototype only','للنموذج فقط')}</h4><div class="ag">${mRow({k:'',i:'store',t:T('Business type','نوع النشاط'),v:L(cat(S.cat).n),a:'catpick'})}${mRow({k:'',i:S.online?'wifi':'wifioff',t:T('Connection','الاتصال'),v:S.online?T('Online','متصل'):T('Offline','غير متصل'),a:'nettile'})}${S.demo?mRow({k:'',i:'undo',t:T('Reset demo data','إعادة البيانات التجريبية'),a:'demoreset'}):''}</div></div>`;
-const mOut=()=>`<button class="alog" data-a="logout">${T('Log out','تسجيل الخروج')}</button><p class="foot-note">Pikago Business · ${T('prototype','نموذج تجريبي')} v5</p><div class="tabpad"></div>`;
+const mOut=()=>`<p class="foot-note">Pikago Business · ${T('prototype','نموذج تجريبي')} v5</p><div class="tabpad"></div>`;
 const mMe=()=>{const r=S.role;return r==='owner'?STAFF[0]:STAFF.find(s=>s.r===r)||STAFF[0]};
 const mHdr=()=>hdr(T('More','المزيد'),'',`<button class="ib" data-a="nav" data-v="notifs" aria-label="${T('Notifications','الإشعارات')}">${ic('bell',20)}${unreadN()?'<span class="dot"></span>':''}</button>`,'Pstore',moreStore());
-/* More page: store card, search, "Needs you" tiles, then area cards */
+/* More page: store header, search, two figures, "Needs you" chips, then plain lists */
 /* businesses owned by the signed-in owner (sample: the three launched ones) */
 /* logo letter: skip the Al / ال prefix so Al Mourjan, Al Sadd, Al Wakra read M, S, W */
 const bInit=b=>{const w=L(b.n).trim().split(/\s+/);const x=(w.length>1&&/^(al|el|ال.*)$/i.test(w[0])&&w[0].length<=3?w[1]:/^ال./.test(w[0])&&w[0].length>3?w[0].slice(2):w[0])||'P';return esc(x[0].toUpperCase())};
@@ -5047,23 +5039,24 @@ A.nbgo=()=>{const q=S.nbok;if(!q)return;S.nbok=null;setCat(q.c,true);S.signed=tr
 function moreStore(){const s=storeState(),[stT]=statusTxt(),own=S.role==='owner'||S.role==='manager';
   const multi=myBiz().length>1&&S.role==='owner',hd=`<span class="bsl">${bInit(biz())}</span><span class="grow"><b>${L(biz().n)}</b><small>${brN()} · ${biz().r}★ (${biz().rc})</small></span>`;
   return `${multi?`<button class="pfh" data-a="bizpick" aria-label="${T('Switch business','تبديل النشاط')}">${hd}<span class="bsx">${ic('down',16)}</span></button>`:`<div class="pfh">${hd}</div>`}
-   ${own||can('store')?`<button class="bss" data-a="statusmenu"><span class="odot ${s==='on'?'':s}"></span><span class="grow">${stT}</span><span class="bsc">${T('Change','تغيير')}</span></button>`:''}`}
-function moreCuts(){const own=S.role==='owner'||S.role==='manager';
-  const sc=[can('store')?['store','store',T('Settings','الإعدادات')]:null,['menu','book',isSvc()?T('Services','الخدمات'):T('Menu','القائمة')],can('store')?['hours','clock',T('Hours','الساعات')]:null,own?['profile','file',T('Documents','المستندات'),docAttn()]:null].filter(Boolean);
-  return `<div class="bst"><div class="bsa">${sc.map(([k,i,l,b])=>`<button data-a="nav" data-v="${k}"><span class="bai">${ic(i,20)}${b?`<span class="mbd warn">${b}</span>`:''}</span>${l}</button>`).join('')}</div></div>`}
+   ${own||can('store')?`<button class="bss" data-a="statusmenu" aria-label="${stT}, ${T('Change','تغيير')}"><span class="odot ${s==='on'?'':s}"></span><span>${stT}</span>${ic('down',14)}</button>`:''}`}
+/* today's sales and the next payout, side by side */
+function moreFig(){const F=[can('sales')?['reports',T('Reports','التقارير'),money(kpi('today')[0]),T('Sales today','مبيعات اليوم')]:null,
+   S.role==='owner'?['earnings',T('Earnings','الأرباح'),dTxt(isoD(nextPayDay())),T('Next payout','التحويل القادم')]:null].filter(Boolean);
+  return F.length?`<div class="mfig">${F.map(([k,h,v,c])=>`<button data-a="nav" data-v="${k}"><span class="h">${h}${ic('right',14,'flipx')}</span><b class="num">${v}</b><small>${c}</small></button>`).join('')}</div>`:''}
 const mAttn=G=>G.flatMap(g=>g[3]).filter(x=>x.b&&x.k!=='notifs');
 function moreBody(G,q){
   if(q){const hits=G.flatMap(g=>g[3]).filter(x=>(x.t+' '+x.v).toLowerCase().includes(q));return hits.length?`<div class="ag">${hits.map(mRow).join('')}</div>`:`<p class="small muted" style="text-align:center;margin:18px 0">${T('Nothing found','لا نتائج')}</p>`}
-  const at=mAttn(G),AP={profile:'Pstore',reviews:'Hmachboos',issues:'Phelp',ads:'Pads'},CP={cust:'Pads',team:'Pstaff',bill:'Ppos',money:'Pmoney',app:'Phelp'};
-  return `${at.length?`<div><h4 class="agh">${T('Needs you','يحتاجك')}</h4><div class="atgrid">${at.map((x,j)=>`<button class="atp" style="animation-delay:${j*40}ms" data-a="nav" data-v="${x.k}" aria-label="${x.t}, ${x.b}">${phc(AP[x.k]||'Pbell','phw')}<span class="ai">${ic(x.i,17)}</span><span class="t">${x.t}</span><b class="atn ${x.bc==='bad'?'r':''} num">${x.b}</b></button>`).join('')}</div></div>`:''}
-   ${G.filter(g=>g[0]!=='store').map(([id,h,i,rows])=>`<section class="ccard"><div class="och">${phc(CP[id],'phw')}<span class="ocn"><b>${h}</b></span></div>${rows.map(mRow).join('')}</section>`).join('')}
+  const at=mAttn(G),fig=moreFig();
+  return `${fig}${at.length?`<div><h4 class="agh">${T('Needs you','يحتاجك')}</h4><div class="mneed">${at.map(x=>`<button data-a="nav" data-v="${x.k}" aria-label="${x.t}, ${x.b}">${x.t}<span class="mbd ${x.bc==='bad'?'bad':''} num">${x.b}</span></button>`).join('')}</div></div>`:''}
+   ${G.filter(g=>g[0]!=='money').map(([id,h,i,rows])=>`<div><h4 class="agh">${h}</h4><div class="ag">${rows.map(mRow).join('')}</div></div>`).join('')}
    ${mProto()}`}
 SCR.more={tab:1,
   r:()=>{const G=moreData(),me=mMe(),q=(S.moreQ||'').trim().toLowerCase();
-   return `${mHdr()}<div class="scroll"><div class="mwrap">${moreCuts()}
+   return `${mHdr()}<div class="scroll"><div class="mwrap">
     <label class="search csr">${ic('search',18)}<input id="moreq" value="${esc(S.moreQ||'')}" placeholder="${T('Search settings and tools','ابحث في الإعدادات والأدوات')}" aria-label="${T('Search','بحث')}"></label>
     <div id="mres" class="mres">${moreBody(G,q)}</div>
-    <div><h4 class="agh">${T('Signed in','تسجيل الدخول')}</h4><div class="ag"><button class="ar ame sm" data-a="rolepick">${avatar(me.e,me.c,36)}<span class="art"><b>${L(me.n)}</b><small>${roleN(S.role)}</small></span><span class="arv">${T('Switch role','تبديل الدور')}</span>${ic('right',16,'chev flipx')}</button></div></div>
+    <div><h4 class="agh">${T('Signed in','تسجيل الدخول')}</h4><div class="ag"><button class="ar ame sm" data-a="rolepick">${avatar(me.e,me.c,36)}<span class="art"><b>${L(me.n)}</b><small>${roleN(S.role)}</small></span><span class="arv">${T('Switch role','تبديل الدور')}</span>${ic('right',16,'chev flipx')}</button><button class="ar alog" data-a="logout"><span class="ari">${ic('logout',20,'flipx')}</span><span class="art">${T('Log out','تسجيل الخروج')}</span></button></div></div>
     ${mOut()}</div></div>`},
   m:el=>{const q=el.querySelector('#moreq');q.addEventListener('input',()=>{S.moreQ=q.value;el.querySelector('#mres').innerHTML=moreBody(moreData(),q.value.trim().toLowerCase())})}
 };
