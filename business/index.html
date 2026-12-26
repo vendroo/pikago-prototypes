@@ -225,6 +225,7 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .chev{color:var(--ink3)}
 .notice{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border-radius:17px;background:var(--ysoft);font-size:12.5px;font-weight:400;line-height:1.45;color:#3B4A0B}
 .notice svg{flex:none;margin-top:1px}
+.ntl{transition:opacity .25s}.ntl.off{opacity:.5}
 .notice.gray{background:var(--mist);color:var(--ink2)}
 .notice.ok{background:var(--oksoft);color:#11643E}
 .notice.warn{background:var(--warnsoft);color:#8A4708}
@@ -1850,15 +1851,15 @@ function seedIssues(){const o=S.orders.find(x=>x.issue==='i1');if(isSvc()){const
   {id:'i5',oid:null,code:'PK-47941',cust:4,type:'missing',items:[S.menu[0].id],txt:['Main dish missing.','الطبق الرئيسي ناقص.'],photos:0,amt:mi(S.menu[0].id).p,chg:mi(S.menu[0].id).p,st:'refunded',min:4300,dl:4,dsp:{st:'won',why:['The order was complete when it left','الطلب كان مكتملاً عند خروجه'],ph:2,min:4000}},
   {id:'i3',oid:null,code:'PK-47955',cust:2,type:'late',items:[],txt:['Took 50 minutes.','استغرق 50 دقيقة.'],photos:0,amt:0,chg:0,st:'declined',min:2600,dl:0,res:['Pikago declined: picked up 40 min after ready','رفضت بيكاغو: تم الاستلام بعد 40 دقيقة من التجهيز']}]}
 function seedNotifs(){S.notifs=[
-  {id:'n1',i:'receipt',k:'ord',t:['New order waiting','طلب جديد بانتظارك'],d:['Accept it before the timer ends.','اقبله قبل انتهاء الوقت.'],min:2,un:1,go:'orders'},
-  {id:'n2',i:'alert',k:'cus',t:['Pikago refunded a customer','استردت بيكاغو لعميل'],d:['Missing item on a recent order. You can dispute the charge within 7 days.','صنف ناقص في طلب حديث. يمكنك الاعتراض على الخصم خلال 7 أيام.'],min:20,un:1,go:'issues'},
-  {id:'n3',i:'star',k:'cus',t:['New 2-star review','تقييم جديد بنجمتين'],d:['A reply helps. Customers see your answer.','الرد يساعد. العملاء يرون ردك.'],min:300,un:1,go:'reviews'},
-  {id:'n4',i:'cal',k:'ord',t:['Booking request','طلب حجز'],d:['4 guests tonight at 9:00 PM, terrace.','4 ضيوف الليلة 9:00 م، التراس.'],min:40,un:S.cat==='rest'?1:0,go:'resv'},
-  {id:'n5',i:'mega',k:'pk',t:['Your ad is under review','إعلانك قيد المراجعة'],d:[(ADT[S.cat]||ADT.rest).review[0][0]+'. Usually within 4 hours.',(ADT[S.cat]||ADT.rest).review[0][1]+'. عادةً خلال 4 ساعات.'],min:180,un:0,go:'ads'},
-  {id:'n5b',i:'edit',k:'pk',t:['Pikago asked for a change to your ad','طلبت بيكاغو تعديل إعلانك'],d:[(ADT[S.cat]||ADT.rest).changes[3][0],(ADT[S.cat]||ADT.rest).changes[3][1]],min:420,un:1,go:'ads'},
-  {id:'n6',i:'wallet',k:'pk',t:['Payout sent','تم التحويل'],d:['QAR 18,240 to QNB ···· 4471.','18,240 ر.ق إلى QNB ···· 4471.'],min:4300,un:0,go:'earnings'},
-  {id:'n7',i:'box',k:'ord',t:['Low stock','مخزون قليل'],d:['3 items are almost sold out.','3 أصناف على وشك النفاد.'],min:90,un:0,go:'menu'}];
-  S.nset={ord:true,chg:true,late:true,cus:true,stock:true,shift:true,pk:true,ads:true,news:false,sound:true,rep:true,tone:0,ch:{sms:true,wa:true,mail:true},quiet:false,qf:23*60,qt:7*60,sum:true,st:23*60};}
+  {id:'n1',tp:'ord',i:'receipt',k:'ord',t:['New order waiting','طلب جديد بانتظارك'],d:['Accept it before the timer ends.','اقبله قبل انتهاء الوقت.'],min:2,un:1,go:'orders'},
+  {id:'n2',tp:'cus',i:'alert',k:'cus',t:['Pikago refunded a customer','استردت بيكاغو لعميل'],d:['Missing item on a recent order. You can dispute the charge within 7 days.','صنف ناقص في طلب حديث. يمكنك الاعتراض على الخصم خلال 7 أيام.'],min:20,un:1,go:'issues'},
+  {id:'n3',tp:'cus',i:'star',k:'cus',t:['New 2-star review','تقييم جديد بنجمتين'],d:['A reply helps. Customers see your answer.','الرد يساعد. العملاء يرون ردك.'],min:300,un:1,go:'reviews'},
+  {id:'n4',tp:'book',i:'cal',k:'ord',t:['Booking request','طلب حجز'],d:['4 guests tonight at 9:00 PM, terrace.','4 ضيوف الليلة 9:00 م، التراس.'],min:40,un:S.cat==='rest'?1:0,go:'resv'},
+  {id:'n5',tp:'ads',i:'mega',k:'pk',t:['Your ad is under review','إعلانك قيد المراجعة'],d:[(ADT[S.cat]||ADT.rest).review[0][0]+'. Usually within 4 hours.',(ADT[S.cat]||ADT.rest).review[0][1]+'. عادةً خلال 4 ساعات.'],min:180,un:0,go:'ads'},
+  {id:'n5b',tp:'ads',i:'edit',k:'pk',t:['Pikago asked for a change to your ad','طلبت بيكاغو تعديل إعلانك'],d:[(ADT[S.cat]||ADT.rest).changes[3][0],(ADT[S.cat]||ADT.rest).changes[3][1]],min:420,un:1,go:'ads'},
+  {id:'n6',tp:'pk',i:'wallet',k:'pk',t:['Payout sent','تم التحويل'],d:['QAR 18,240 to QNB ···· 4471.','18,240 ر.ق إلى QNB ···· 4471.'],min:4300,un:0,go:'earnings'},
+  {id:'n7',tp:'stock',i:'box',k:'ord',t:['Low stock','مخزون قليل'],d:['3 items are almost sold out.','3 أصناف على وشك النفاد.'],min:90,un:0,go:'menu'}];
+  S.nset={all:true,ord:true,book:true,chg:true,late:true,call:true,car:true,cus:true,stock:true,shift:true,pk:true,ads:true,news:false,sound:true,rep:true,tone:0,ch:{sms:true,wa:true,mail:true},quiet:false,qf:23*60,qt:7*60,sum:true,st:23*60};}
 function seedTickets(){S.tickets=[{id:'t1',sub:['Card terminal not connecting','جهاز البطاقة لا يتصل'],st:'open',min:60,msgs:[{w:'me',t:['The card terminal at the counter shows "offline".','جهاز البطاقة في الكاونتر يظهر "غير متصل".']},{w:'ag',t:[`Thanks ${ownFx(0)}. Please restart it once. I am checking your terminal ID now.`,`شكراً ${ownFx(1)}. أعد تشغيله مرة. أتحقق من رقم الجهاز الآن.`]}]},{id:'t2',sub:['Change payout bank','تغيير بنك التحويلات'],st:'closed',min:9000,msgs:[{w:'me',t:['I want payouts to QIB instead.','أريد التحويلات إلى QIB.']},{w:'ag',t:['Done. Updated from the next payout.','تم. يبدأ من التحويل القادم.']}]}]}
 const PAYACC0={bank:'QNB',iban:'QA58 QNBA 0000 0000 0012 3456 4471',holder:['Al Mourjan Grill W.L.L.','مشويات المرجان ذ.م.م'],sched:'weekly'};
 
@@ -2195,7 +2196,9 @@ function renderTabs(){
 }
 const openIssues=()=>(S.issues||[]).filter(isCanDsp).length;
 const isCanDsp=i=>i.chg>0&&!i.dsp&&i.dl>0;
-const unreadN=()=>(S.notifs||[]).filter(n=>n.un).length;
+/* alert settings: a switched-off kind neither rings, opens nor shows in the inbox */
+const ntOn=k=>!S.nset||(S.nset.all&&S.nset[k]!==false);
+const unreadN=()=>(S.notifs||[]).filter(n=>n.un&&ntOn(n.tp)).length;
 const langSw=(lt)=>`<button class="lsw ${lt?'lt':''}" data-a="langmenu" aria-label="${T('Language','اللغة')}">${ic('globe',15)}<span>${isAr()?'ع':'EN'}</span>${ic('down',13)}</button>`;
 
 /* =========================================================
@@ -2528,7 +2531,7 @@ A.odmore=()=>{S.odmx=(S.odmx||60)+100;rerenderKeep(topE())};
 A.ordDt=(el,v)=>{S.ordDt=v;S.odmx=0;rerenderKeep(topE())};
 A.otab=(el,v)=>{S.ordTab=v;rerenderKeep(topE());const sc=topE().el.querySelector('.scroll');sc.scrollTop=0};
 A.omode=(el,v)=>{S.ordMode=v;rerenderKeep(topE())};
-A.simorder=()=>newOrder();
+A.simorder=()=>newOrder(1);
 const findO=id=>String(id).startsWith('f:')?resvFood(resv(id.slice(2))):S.orders.find(o=>o.id===id);
 function refreshUI(){const e=topE();if(e&&['home','orders','order','kds','tables','resv','driver','more'].includes(e.name))rerenderKeep(e);renderTabs()}
 A.oaccept=(el,v,ev)=>{ev&&ev.stopPropagation();acceptOrder(findO(v))};
@@ -2645,16 +2648,17 @@ const respTxt=n=>n>60?`<b>${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}</b
 const respHTML=()=>`<div><span class="arsp" id="arsp">${ic('clock',15)}<span id="acnt">${respTxt(120)}</span></span></div>`;
 /* 2 minute ring shared by the order alert and the table booking alert */
 function alertTimer(onEnd){const el=ALERT.el,cdc=el.querySelector('#cdc');ALERT.left=ALERT.full=120;
-  ALERT.t.push(setInterval(()=>{const left=--ALERT.left;el.querySelector('#acnt').innerHTML=respTxt(left);el.querySelector('#arsp').classList.toggle('hurry',left<=10);cdc.style.transition='stroke-dashoffset 1s linear';cdc.style.strokeDashoffset=(414.7*(1-left/ALERT.full));if((!ALERT.more||left<=60)&&left%3===0)ding();if(left<=0)onEnd()},1000));
+  ALERT.t.push(setInterval(()=>{const left=--ALERT.left;el.querySelector('#acnt').innerHTML=respTxt(left);el.querySelector('#arsp').classList.toggle('hurry',left<=10);cdc.style.transition='stroke-dashoffset 1s linear';cdc.style.strokeDashoffset=(414.7*(1-left/ALERT.full));if((!ALERT.more||left<=60)&&left%3===0&&(!S.nset||S.nset.rep))ding();if(left<=0)onEnd()},1000));
   try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
 /* staff are checking an item: 2 more minutes, once per alert, quiet until the last minute */
 function alertMore(){if(!ALERT||ALERT.more)return;ALERT.more=1;ALERT.left+=120;ALERT.full=ALERT.left;const e=ALERT.el;e.querySelector('#acnt').innerHTML=respTxt(ALERT.left);e.querySelector('#arsp').classList.remove('hurry');e.querySelector('#cdc').style.strokeDashoffset=0}
-function newOrder(){
+function newOrder(sim){
   if(S.alertOn)return;const L0=(NEWORD[S.cat]||[]).filter(t=>st().modes[t.ch]&&(!t.qr||st().qr)&&(t.ch!=='delivery'||zoneOk(AREA_KM[t.area])));if(!L0.length)return toast(T('Turn on an order mode in Store settings','فعّل طريقة طلب من إعدادات المتجر'),'store');
   S.nIdx=S.nIdx||0;const tpl=L0[S.nIdx%L0.length];S.nIdx++;
   const o=mkOrder(JSON.parse(JSON.stringify(tpl)));o.t0=Date.now();if(o.ch==='appt'&&adv('dep')&&!o.dep)o.dep=Math.round(oSub(o)*S.bset.depPct/100);S.orders.unshift(o);S.ordTab='live';refreshUI();
-  S.notifs&&S.notifs.unshift({id:uid('n'),i:'receipt',k:'ord',t:[`New order ${o.code}`,`طلب جديد ${o.code}`],d:[`${modeN(o.ch)} · ${money(oTotal(o))}`,`${modeN(o.ch)} · ${money(oTotal(o))}`],min:0,un:1,go:'orders'});
+  S.notifs&&S.notifs.unshift({id:uid('n'),tp:'ord',i:'receipt',k:'ord',t:[`New order ${o.code}`,`طلب جديد ${o.code}`],d:[`${modeN(o.ch)} · ${money(oTotal(o))}`,`${modeN(o.ch)} · ${money(oTotal(o))}`],min:0,un:1,go:'orders'});
   if(st().autoAcc){ding();haptic();acceptOrder(o,st().prep,true);toast(`${o.code} · ${o.ch==='appt'?T('auto-confirmed','أُكّد تلقائياً'):kotAuto()?T('auto-accepted, ticket printed','قُبل تلقائياً وطُبعت التذكرة'):T('auto-accepted','قُبل تلقائياً')}`,'bolt');scheduleAuto(nextGap());return}
+  if(!ntOn('ord')){if(sim)toast(T('Order alerts are off · it waits in Orders','تنبيهات الطلبات متوقفة · الطلب بانتظارك في الطلبات'),'bell');scheduleAuto(nextGap());return}
   S.alertOn=true;renderTabs();closeSheet(true);
   const el=document.createElement('div');el.className='alert';el.setAttribute('role','alertdialog');el.setAttribute('aria-label',T('New order','طلب جديد'));
   const total=oTotal(o);
@@ -2732,16 +2736,17 @@ A.tgopen=()=>{if(!TG)return;TG.open=1;const e=document.getElementById('tgv');e.i
 A.tgpick=(el,v)=>{if(!TG)return;TG.tid=v;TG.open=0;TG.set(v);document.getElementById('tgv').innerHTML=tgHTML()};
 const preTile=r=>{const p=resvSub(r);return `<small>${ic(p?(r.pay==='now'?'check':'clock'):'bag',15)} ${T('Food pre-order','طلب طعام مسبق')}</small><b class="num">${p?`${money(p)} · ${prePaid(r)}`:T('None','لا يوجد')}</b>`};
 const bItems=r=>`${aItems(resvFood(r))}${r.bday?`<div class="abl">${ic('cake',16)}<span>${T('Birthday decoration','زينة عيد ميلاد')} · ${L(S.bday[r.bday.p].n)} · ${esc(r.bday.name)}</span></div>`:''}${L(r.note)?`<div class="abl">${ic('edit',16)}<span>${esc(L(r.note))}</span></div>`:''}`;
-function newBooking(){
+function newBooking(sim){
   if(S.alertOn)return;if(S.cat!=='rest'||!st().modes.dine)return toast(T('Turn on Dine-in in Store settings first','فعّل الصالة من إعدادات المتجر أولاً'),'store');
   S.resN=S.resN||0;const i=S.resN++;const tpl=JSON.parse(JSON.stringify(NEWRES[i%NEWRES.length]));
   const r=Object.assign({id:uid('r'),code:'BK-'+(S.rsq=(S.rsq||2399)+1),st:'pending',table:null,note:['',''],pay:'now',t0:Date.now()},nextSlot(i%3),tpl);
   if(!S.rset.pre)r.pre=[];if(!S.rset.bday)delete r.bday;if(r.pick&&S.rset.pick)r.tg=freeFor(r);S.resv.push(r);
   const when=()=>`${dayName(r.day,1)} · ${fmtTime(r.h,r.m)}`;
-  S.notifs&&S.notifs.unshift({id:uid('n'),i:'cal',k:'ord',t:[`Table booking ${r.code}`,`حجز طاولة ${r.code}`],d:[`${CUSTS[r.cust][0]} · ${r.g} guests · ${fmtTime(r.h,r.m)}`,`${CUSTS[r.cust][1]} · ${r.g} ضيوف · ${fmtTime(r.h,r.m)}`],min:0,un:1,go:'resv'});
+  S.notifs&&S.notifs.unshift({id:uid('n'),tp:'book',i:'cal',k:'ord',t:[`Table booking ${r.code}`,`حجز طاولة ${r.code}`],d:[`${CUSTS[r.cust][0]} · ${r.g} guests · ${fmtTime(r.h,r.m)}`,`${CUSTS[r.cust][1]} · ${r.g} ضيوف · ${fmtTime(r.h,r.m)}`],min:0,un:1,go:'resv'});
   const tid=freeFor(r);
   if(S.rset.auto&&tid){ding();haptic();r.st='confirmed';setResvTable(r,tid);refreshUI();toast(T(`${r.code} · ${r.g} guests, ${fmtTime(r.h,r.m)} · table ${tid} confirmed automatically`,`${r.code} · ${r.g} ضيوف، ${fmtTime(r.h,r.m)} · أُكّدت طاولة ${tid} تلقائياً`),'cal');scheduleAuto(nextGap());return}
-  refreshUI();S.alertOn=true;renderTabs();closeSheet(true);
+  refreshUI();if(!ntOn('book')){if(sim)toast(T('Booking alerts are off · it waits in Bookings','تنبيهات الحجوزات متوقفة · الحجز بانتظارك في الحجوزات'),'bell');scheduleAuto(nextGap());return}
+  S.alertOn=true;renderTabs();closeSheet(true);
   const el=document.createElement('div');el.className='alert';el.setAttribute('role','alertdialog');el.setAttribute('aria-label',T('New table booking','حجز طاولة جديد'));
   el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="badge glass">${T('NEW TABLE BOOKING','حجز طاولة جديد')}</span><span class="small" style="opacity:.6">${clockAgo(0)}</span></div>
    ${bellHTML('cal')}
@@ -2757,7 +2762,7 @@ function newBooking(){
 A.abok=()=>{if(!ALERT||!ALERT.r||!ALERT.tid)return;const {r,tid}=ALERT;r.st='confirmed';setResvTable(r,tid);closeAlert();refreshUI();toast(T(`Confirmed · table ${tid} · customer notified`,`تم التأكيد · طاولة ${tid} · تم إبلاغ العميل`),'check')};
 A.abno=()=>{if(!ALERT||!ALERT.r)return;const r=ALERT.r;r.st='cancel';closeAlert();refreshUI();toast(resvSub(r)?T('Declined · customer notified, pre-order refunded','تم الرفض · تم إبلاغ العميل ورد الطلب المسبق'):T('Declined · customer notified','تم الرفض · تم إبلاغ العميل'),'x')};
 A.ablater=()=>{if(!ALERT)return;closeAlert();refreshUI();toast(T('Waiting in Bookings · the customer sees "Waiting to confirm"','بانتظارك في الحجوزات · يرى العميل "بانتظار التأكيد"'),'clock')};
-A.simbook=()=>newBooking();
+A.simbook=()=>newBooking(1);
 
 /* =========================================================
    TABLES: table cards per area, seat guests, tables and areas setup, table sheet, waiter add-items, move table, table QR codes
@@ -4879,13 +4884,13 @@ A.isdo=()=>{const s=S.isSide;if(!s||s.k<0)return;const i=S.issues.find(x=>x.id==
    NOTIFICATIONS (inbox + settings), SUPPORT (FAQ, chat with handoff, tickets), MORE
    ========================================================= */
 SCR.notifs={
-  r:()=>{const N=S.notifs.filter(n=>S.ntF==='all'||n.k===S.ntF);return `${topbar(T('Notifications','الإشعارات'),`<button class="ib nb" data-a="ntmenu" aria-label="${T('More','المزيد')}">${ic('dots',22)}</button>`,'Pbell')}
+  r:()=>{const N=S.notifs.filter(n=>ntOn(n.tp)&&(S.ntF==='all'||n.k===S.ntF));return `${topbar(T('Notifications','الإشعارات'),`<button class="ib nb" data-a="ntmenu" aria-label="${T('More','المزيد')}">${ic('dots',22)}</button>`,'Pbell')}
    <div class="chips" style="padding-bottom:10px">${[['all',T('All','الكل')],['ord',T('Orders','الطلبات')],['cus',T('Customers','العملاء')],['pk','Pikago']].map(([k,l])=>`<button class="chip ${S.ntF===k?'on':''}" data-a="ntf" data-v="${k}">${l}${k==='all'&&unreadN()?` <span class="n">${unreadN()}</span>`:''}</button>`).join('')}</div>
    <div class="scroll">${N.length?`<div class="list m">${N.map(n=>`<button class="nt ${n.un?'un':''}" data-a="ntgo" data-v="${n.id}"><span class="ni">${ic(n.i,18)}</span><span class="grow"><b>${L(n.t)}</b><p>${L(n.d)}</p><small>${agoTxt(n.min)}</small></span></button>`).join('')}</div>`:`<div class="empty"><div class="ei">${ic('bell',28)}</div><b>${T('You are all caught up','لا إشعارات جديدة')}</b></div>`}<div class="gap"></div></div>`}
 };
 A.ntf=(el,v)=>{S.ntF=v;rerenderKeep(topE())};
 A.ntgo=(el,v)=>{const n=S.notifs.find(x=>x.id===v);n.un=0;if(n.go){if(n.go==='issues'&&openIssues()){const i=S.issues.find(isCanDsp);push('issue',{id:i.id});return}if(tabsFor().some(t=>t[0]===n.go))reset(n.go);else push(n.go)}else rerenderKeep(topE())};
-A.ntmenu=el=>popMenu(el,[{l:T('Mark all as read','تحديد الكل كمقروء'),a:'ntread',i:'check'},{l:T('Notification settings','إعدادات الإشعارات'),a:'ntset',i:'gear'}]);
+A.ntmenu=el=>popMenu(el,[{l:T('Mark all as read','تحديد الكل كمقروء'),a:'ntread',i:'check'},{l:T('Alert settings','إعدادات التنبيهات'),a:'ntset',i:'gear'}]);
 A.ntread=()=>{S.notifs.forEach(n=>n.un=0);rerenderTop();toast(T('All read','تمت قراءة الكل'))};
 A.ntset=()=>{closeSheet(true);push('nset')};
 A.ntsw=(el,v)=>{S.nset[v]=!S.nset[v];el.classList.toggle('on',S.nset[v]);el.setAttribute('aria-checked',S.nset[v]);if(v==='sound'&&S.nset.sound)ding()};
@@ -4961,7 +4966,7 @@ function moreData(){const r=S.role,own=r==='owner'||r==='manager',rest=S.cat==='
      own?R('bset','sliders',T('Billing settings','إعدادات الفوترة')):null]],
    ['money',T('Money','المالية'),'chart',[can('sales')?R('reports','chart',T('Reports','التقارير'),money(kpi('today')[0])+' '+T('today','اليوم')):null,
      r==='owner'?R('earnings','bank',T('Earnings & payouts','الأرباح والتحويلات'),T('Next ','القادم ')+dTxt(isoD(nextPayDay()))):null]],
-   ['app',T('Help & app','المساعدة والتطبيق'),'headset',[R('help','headset',T('Help & support','المساعدة والدعم')),R('notifs','bell',T('Notifications','الإشعارات'),'',unreadN(),''),
+   ['app',T('Help & app','المساعدة والتطبيق'),'headset',[R('help','headset',T('Help & support','المساعدة والدعم')),R('notifs','bell',T('Notifications','الإشعارات'),'',unreadN(),''),R('nset','sliders',T('Alert settings','إعدادات التنبيهات'),S.nset&&!S.nset.all?T('Off','متوقف'):''),
      R('','globe',T('Language','اللغة'),isAr()?'العربية':'English',0,'','langmenu'),
      R('backup','cloud',T('Backup & data','النسخ الاحتياطي والبيانات'),S.bills.some(b=>b.off)?T('Waiting to sync','بانتظار المزامنة'):T('Backed up','محفوظ')),
      Object.assign(R('','play',T('Demo mode','الوضع التجريبي')),{tog:1})]]].map(([id,h,i,rows])=>[id,h,i,rows.filter(Boolean)]).filter(g=>g[3].length)}
@@ -5114,14 +5119,19 @@ A.pdsave=(el,v)=>{const d=docOf(v),exp=document.getElementById('pdexp').value;co
 /* notification settings: what, where, how loud, quiet hours, daily summary */
 const RINGN=()=>[T('Chime','رنين'),T('Bell','جرس'),T('Loud alarm','إنذار عالٍ')];
 SCR.nset={
-  r:()=>{const n=S.nset,svc=isSvc();const R=[['ord','receipt',svc?T('New appointments','المواعيد الجديدة'):T('New orders & bookings','الطلبات والحجوزات الجديدة'),T('Always on while you are open','مفعّل دائماً أثناء الفتح'),1],['chg','edit',svc?T('Cancelled or moved appointments','المواعيد الملغاة أو المؤجلة'):T('Cancelled or changed orders','الطلبات الملغاة أو المعدلة')],svc?null:['late','timer',T('Late orders','الطلبات المتأخرة'),T('When an order passes its ready time','عندما يتجاوز الطلب وقت التجهيز')],['cus','star',T('Reviews & customer problems','التقييمات ومشاكل العملاء')],svc?null:['stock','box',T('Low stock','مخزون قليل')],['shift','wallet',T('Shift & cash','الوردية والنقد'),T('Drawer short or over, shift left open','نقص أو زيادة في الدرج، وردية غير مغلقة')],['pk','bank',T('Payouts & documents','التحويلات والمستندات'),T('Payout sent, document expiring','تم التحويل، مستند قارب على الانتهاء')],['ads','mega',T('Ads & offers','الإعلانات والعروض'),T('Approved, needs a change, ending soon','موافق عليه، يحتاج تعديلاً، ينتهي قريباً')],['news','spark',T('Tips & Pikago news','نصائح وأخبار بيكاغو')]].filter(Boolean);
-   const AL=`<span class="badge gray">${T('Always on','دائماً')}</span>`;
-   return `${topbar(T('Notification settings','إعدادات الإشعارات'))}<div class="scroll pad"><div class="stg">
-   ${cap(T('Tell me about','أبلغني عن'))}<div class="list">${R.map(([k,i,t,s,lock])=>li({i,t,s:s||'',r:lock?AL:tog(n[k],'ntsw',k,t)})).join('')}</div>
-   ${cap(T('Also send by','أرسل أيضاً عبر'))}<div class="list">${li({i:'bell',t:T('App notifications','إشعارات التطبيق'),r:AL})}${li({i:'chat',t:'SMS',s:T('New orders and urgent problems only','الطلبات الجديدة والمشاكل العاجلة فقط'),r:tog(n.ch.sms,'ntch','sms','SMS')})}${li({i:'wa',t:'WhatsApp',s:`<span dir="ltr">+974 ${esc(prof().wa||prof().ph)}</span>`,r:tog(n.ch.wa,'ntch','wa','WhatsApp')})}${li({i:'mail',t:T('Email','البريد الإلكتروني'),s:esc(prof().mail),r:tog(n.ch.mail,'ntch','mail',T('Email','البريد الإلكتروني'))})}</div>
+  r:()=>{const n=S.nset,svc=isSvc(),dine=S.cat==='rest'&&!!st().modes.dine,drv=!svc&&!!st().modes.drive;
+   const W=[['ord','receipt',svc?T('New appointments','المواعيد الجديدة'):T('New orders','الطلبات الجديدة'),T('Opens and rings until someone answers','يفتح ويرن حتى يرد أحد')],dine?['book','cal',T('Table bookings','حجوزات الطاولات'),T('Opens and rings when a guest books','يفتح ويرن عندما يحجز ضيف')]:null,['chg','edit',svc?T('Cancelled or moved appointments','المواعيد الملغاة أو المؤجلة'):T('Cancelled or changed orders','الطلبات الملغاة أو المعدلة')],svc?null:['late','timer',T('Late orders','الطلبات المتأخرة'),T('When an order passes its ready time','عندما يتجاوز الطلب وقت التجهيز')],dine?['call','bell',T('Table calls a waiter','طاولة تنادي النادل'),T('From the QR code on the table','من رمز QR على الطاولة')]:null,drv?['car','car',T('Customer’s car is here','وصلت سيارة العميل'),T('Drive-thru arrivals','الوصول إلى خدمة السيارات')]:null].filter(Boolean);
+   const B=[['cus','star',T('Reviews & customer problems','التقييمات ومشاكل العملاء')],svc?null:['stock','box',T('Low stock','مخزون قليل')],['shift','wallet',T('Shift & cash','الوردية والنقد'),T('Drawer short or over, shift left open','نقص أو زيادة في الدرج، وردية غير مغلقة')],['pk','bank',T('Payouts & documents','التحويلات والمستندات'),T('Payout sent, document expiring','تم التحويل، مستند قارب على الانتهاء')],['ads','mega',T('Ads & offers','الإعلانات والعروض'),T('Approved, needs a change, ending soon','موافق عليه، يحتاج تعديلاً، ينتهي قريباً')],['news','spark',T('Tips & Pikago news','نصائح وأخبار بيكاغو')]].filter(Boolean);
+   const sw=R=>`<div class="list ntl ${n.all?'':'off'}" ${n.all?'':'inert'}>${R.map(([k,i,t,s])=>li({i,t,s:s||'',r:tog(ntOn(k),'ntflip',k,t)})).join('')}</div>`;
+   return `${topbar(T('Alert settings','إعدادات التنبيهات'))}<div class="scroll pad"><div class="stg">
+   <div class="list">${li({i:'bell',t:T('All alerts','كل التنبيهات'),s:n.all?T('Only for you. Each staff member has their own switches.','لك أنت فقط. لكل موظف إعداداته الخاصة.'):T('Off. Nothing rings or opens on your phone.','متوقفة. لا شيء يرن أو يفتح على جوالك.'),r:tog(n.all,'ntflip','all',T('All alerts','كل التنبيهات'))})}</div>
+   ${ntOn('ord')?'':`<div class="notice warn" style="margin-top:10px">${ic('alert',17)}<span>${svc?T('New appointments will not ring for you. They wait in the list, and one nobody confirms in time is cancelled and refunded. Leave this on for at least one person, or turn on auto-accept in Store settings.','لن ترن المواعيد الجديدة لديك. تبقى في القائمة، وأي موعد لا يؤكده أحد في الوقت المحدد يُلغى ويُرد مبلغه. اترك هذا مفعّلاً لدى شخص واحد على الأقل، أو فعّل القبول التلقائي في إعدادات المتجر.'):T('New orders will not ring for you. They wait in Orders, and an order nobody accepts in time is cancelled and refunded. Leave this on for at least one person, or turn on auto-accept in Store settings.','لن ترن الطلبات الجديدة لديك. تبقى في الطلبات، وأي طلب لا يقبله أحد في الوقت المحدد يُلغى ويُرد مبلغه. اترك هذا مفعّلاً لدى شخص واحد على الأقل، أو فعّل القبول التلقائي في إعدادات المتجر.')}</span></div>`}
+   ${cap(svc?T('Appointments','المواعيد'):T('Orders and tables','الطلبات والطاولات'))}${sw(W)}
+   ${cap(T('Your business','نشاطك التجاري'))}${sw(B)}
+   ${cap(T('Also send by','أرسل أيضاً عبر'))}<div class="list">${li({i:'chat',t:'SMS',s:T('New orders and urgent problems only','الطلبات الجديدة والمشاكل العاجلة فقط'),r:tog(n.ch.sms,'ntch','sms','SMS')})}${li({i:'wa',t:'WhatsApp',s:`<span dir="ltr">+974 ${esc(prof().wa||prof().ph)}</span>`,r:tog(n.ch.wa,'ntch','wa','WhatsApp')})}${li({i:'mail',t:T('Email','البريد الإلكتروني'),s:esc(prof().mail),r:tog(n.ch.mail,'ntch','mail',T('Email','البريد الإلكتروني'))})}</div>
    ${cap(svc?T('Appointment sound','صوت المواعيد'):T('Order sound','صوت الطلب'))}<div class="list">${li({i:'bell',t:T('Play a sound','تشغيل صوت'),s:T('Rings even when the phone is on silent','يرن حتى في الوضع الصامت'),r:tog(n.sound,'ntsw','sound',T('Play a sound','تشغيل صوت'))})}${li({i:'sync',t:T('Keep ringing until accepted','استمر بالرنين حتى القبول'),r:tog(n.rep,'ntsw','rep',T('Keep ringing','استمر بالرنين'))})}</div>
    <div class="chips wrap" style="margin-top:10px">${RINGN().map((x,i)=>`<button class="chip ${n.tone===i?'on':''}" data-a="nttone" data-v="${i}">${ic('play',13)} ${x}</button>`).join('')}</div>
-   ${cap(T('Quiet hours','ساعات الهدوء'))}<div class="list">${li({i:'moon',t:T('Mute other alerts at night','كتم التنبيهات الأخرى ليلاً'),s:n.quiet?`${hm(n.qf)} – ${hm(n.qt)} · ${svc?T('new appointments still ring','المواعيد الجديدة ترن'):T('new orders still ring','الطلبات الجديدة ترن')}`:T('Off','متوقف'),r:tog(n.quiet,'ntflip','quiet',T('Quiet hours','ساعات الهدوء'))})}</div>
+   ${cap(T('Quiet hours','ساعات الهدوء'))}<div class="list">${li({i:'moon',t:T('Mute other alerts at night','كتم التنبيهات الأخرى ليلاً'),s:n.quiet?`${hm(n.qf)} – ${hm(n.qt)} · ${svc?T('new appointments still ring','المواعيد الجديدة ترن'):(dine?T('new orders and bookings still ring','الطلبات والحجوزات الجديدة ترن'):T('new orders still ring','الطلبات الجديدة ترن'))}`:T('Off','متوقف'),r:tog(n.quiet,'ntflip','quiet',T('Quiet hours','ساعات الهدوء'))})}</div>
    ${n.quiet?`<label class="flbl">${T('From','من')}</label><div class="chips wrap">${[21,22,23,24].map(h=>`<button class="chip ${n.qf===h*60?'on':''}" data-a="ntset2" data-v="qf|${h*60}">${hm(h*60)}</button>`).join('')}</div><label class="flbl">${T('To','إلى')}</label><div class="chips wrap">${[6,7,8,9].map(h=>`<button class="chip ${n.qt===h*60?'on':''}" data-a="ntset2" data-v="qt|${h*60}">${hm(h*60)}</button>`).join('')}</div>`:''}
    ${cap(T('Daily summary','الملخص اليومي'))}<div class="list">${li({i:'chart',t:T('Send me the day’s sales','أرسل لي مبيعات اليوم'),s:n.sum?T('Every day at ','كل يوم الساعة ')+hm(n.st)+' · WhatsApp & '+T('email','البريد'):T('Off','متوقف'),r:tog(n.sum,'ntflip','sum',T('Daily summary','الملخص اليومي'))})}</div>
    ${n.sum?`<div class="chips wrap" style="margin-top:10px">${[21,22,23,24].map(h=>`<button class="chip ${n.st===h*60?'on':''}" data-a="ntset2" data-v="st|${h*60}">${hm(h*60)}</button>`).join('')}</div>`:''}
@@ -5368,7 +5378,7 @@ A.vstop=()=>{const v=S.voice;if(v){clearInterval(v._t);v.remove();S.voice=null}}
 /* =========================================================
    SIDE PANEL (desktop presentation), JUMPS, INIT
    ========================================================= */
-const JUMPS=[['onb','Sign-up','التسجيل'],['home','Dashboard','لوحة التحكم'],['orders','Orders','الطلبات'],['alert','New order alert','تنبيه طلب جديد'],['balert','Table booking alert','تنبيه حجز طاولة'],['store','Order modes & delivery fee','طرق الطلب ورسوم التوصيل'],['tables','Tables & QR','الطاولات وQR'],['resv','Table bookings','حجوزات الطاولات'],['kds','Kitchen display','شاشة المطبخ'],['pos','Billing','الفوترة'],['bills','Bills & refunds','الفواتير والاسترداد'],['bset','Billing settings','إعدادات الفوترة'],['custs','Customers & credit','العملاء والحساب الآجل'],['exps','Expenses','المصروفات'],['brep','Billing reports','تقارير الفوترة'],['taxset','Country & tax','الدولة والضريبة'],['tplset','Invoice templates','قوالب الفواتير'],['shifts','Shift history','سجل الورديات'],['taxrep','Tax report','تقرير الضريبة'],['waste','Waste & damaged','الهالك والتالف'],['retset','Return rules','قواعد الإرجاع'],['sups','Suppliers','الموردون'],['purs','Purchases','المشتريات'],['loyset','Loyalty points','نقاط الولاء'],['offline','Offline billing','فوترة دون اتصال'],['menu','Menu editor','محرر القائمة'],['offers','Offers','العروض'],['issues','Refunds & disputes','الاستردادات والاعتراضات'],['driver','Driver mode','وضع السائق'],['reports','Reports','التقارير'],['earnings','Earnings','الأرباح'],['ads','Paid ads','الإعلانات'],['ai','Assistant','المساعد'],['hours','Opening hours & holidays','ساعات العمل والعطلات'],['profile','Business profile','ملف النشاط'],['staff','Staff & roles','الموظفون والصلاحيات'],['branches','Branches','الفروع'],['payacc','Payout account','حساب التحويلات'],['nset','Notification settings','إعدادات الإشعارات'],['backup','Backup & data','النسخ الاحتياطي'],['help','Support & training','الدعم والتدريب']];
+const JUMPS=[['onb','Sign-up','التسجيل'],['home','Dashboard','لوحة التحكم'],['orders','Orders','الطلبات'],['alert','New order alert','تنبيه طلب جديد'],['balert','Table booking alert','تنبيه حجز طاولة'],['store','Order modes & delivery fee','طرق الطلب ورسوم التوصيل'],['tables','Tables & QR','الطاولات وQR'],['resv','Table bookings','حجوزات الطاولات'],['kds','Kitchen display','شاشة المطبخ'],['pos','Billing','الفوترة'],['bills','Bills & refunds','الفواتير والاسترداد'],['bset','Billing settings','إعدادات الفوترة'],['custs','Customers & credit','العملاء والحساب الآجل'],['exps','Expenses','المصروفات'],['brep','Billing reports','تقارير الفوترة'],['taxset','Country & tax','الدولة والضريبة'],['tplset','Invoice templates','قوالب الفواتير'],['shifts','Shift history','سجل الورديات'],['taxrep','Tax report','تقرير الضريبة'],['waste','Waste & damaged','الهالك والتالف'],['retset','Return rules','قواعد الإرجاع'],['sups','Suppliers','الموردون'],['purs','Purchases','المشتريات'],['loyset','Loyalty points','نقاط الولاء'],['offline','Offline billing','فوترة دون اتصال'],['menu','Menu editor','محرر القائمة'],['offers','Offers','العروض'],['issues','Refunds & disputes','الاستردادات والاعتراضات'],['driver','Driver mode','وضع السائق'],['reports','Reports','التقارير'],['earnings','Earnings','الأرباح'],['ads','Paid ads','الإعلانات'],['ai','Assistant','المساعد'],['hours','Opening hours & holidays','ساعات العمل والعطلات'],['profile','Business profile','ملف النشاط'],['staff','Staff & roles','الموظفون والصلاحيات'],['branches','Branches','الفروع'],['payacc','Payout account','حساب التحويلات'],['nset','Alert settings','إعدادات التنبيهات'],['backup','Backup & data','النسخ الاحتياطي'],['help','Support & training','الدعم والتدريب']];
 function renderSide(){const sd=document.getElementById('side');sd.dir=isAr()?'rtl':'ltr';
   sd.innerHTML=`${logo(56)}<h1>Pikago <span style="color:var(--y1)">Business</span></h1><p style="color:var(--stagefg);font-weight:500;margin-bottom:6px;font-size:15px">${T('Clickable prototype','نموذج تفاعلي')}</p><p>${T('One app for restaurants & cafés, baqalas and fresh chicken & fish shops, with drive-thru, pickup, dine-in and delivery. Everything customers do in the Pikago app has a matching tool here. Sample Qatar data.','تطبيق واحد للمطاعم والمقاهي والبقالات ومحلات الدجاج والسمك الطازج، مع الطلب من السيارة والاستلام والصالة والتوصيل. لكل ما يفعله العميل في تطبيق بيكاغو أداة مقابلة هنا. بيانات قطرية تجريبية.')}</p>
   <div class="lbl">${T('Language','اللغة')}</div><div class="langsw"><button class="${isAr()?'':'on'}" data-l="en">English</button><button class="${isAr()?'on':''}" data-l="ar">العربية</button></div>
