@@ -496,7 +496,7 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 .alert{position:absolute;inset:0;z-index:85;background:radial-gradient(90% 46% at 50% 0%,rgba(171,213,7,.3),transparent 70%),var(--dk);color:#fff;display:flex;flex-direction:column;padding:calc(var(--st) + 18px) 20px 24px;animation:alertin .5s var(--spring) both;overflow-y:auto;scrollbar-width:none}
 .alert .arsp{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;margin-top:12px;border-radius:999px;background:var(--y1);color:var(--ink);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;transition:background .3s,color .3s}
 .alert .arsp.hurry{background:var(--bad);color:#fff;animation:blink 1s infinite}
-.adt{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 16px;border-radius:14px;background:rgba(171,213,7,.15);box-shadow:inset 0 0 0 1px rgba(171,213,7,.28);color:#e4f5a6;font:500 17px/1.3 var(--fd);font-variant-numeric:tabular-nums}
+.adt{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 11px;border-radius:10px;background:rgba(171,213,7,.15);box-shadow:inset 0 0 0 1px rgba(171,213,7,.28);color:#e4f5a6;font:500 13px/1.3 var(--fd);font-variant-numeric:tabular-nums}
 .adt svg{color:var(--y1);flex:none}
 .ahi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:start}
 .ahi>div{display:flex;flex-direction:column;gap:1px;min-width:0;border-radius:16px;padding:8px 14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);animation:rise .45s .12s var(--ease) both}
@@ -1503,7 +1503,7 @@ const ago=min=>Date.now()-min*60000;
 const agoTxt=min=>min<1?T('Just now','الآن'):min<60?T(`${min} min ago`,`قبل ${min} د`):min<1440?T(`${Math.round(min/60)} h ago`,`قبل ${Math.round(min/60)} س`):T(`${Math.round(min/1440)} d ago`,`قبل ${Math.round(min/1440)} يوم`);
 /* day and time as one line on the alerts: "Today, 26 Dec · 1:00 PM" */
 const dateTime=(off,tm)=>{const d=new Date();d.setDate(d.getDate()+off);return `${dayName(off)}${T(', ','، ')}${d.toLocaleDateString(isAr()?'ar-u-nu-latn':'en-GB',{day:'numeric',month:'short'})} · ${tm}`};
-const whenHTML=(off,tm)=>`<div><span class="adt">${ic('cal',17)}<span>${dateTime(off,tm)}</span></span></div>`;
+const whenHTML=(off,tm)=>`<div><span class="adt">${ic('cal',13)}<span>${dateTime(off,tm)}</span></span></div>`;
 const dayName=(off,long)=>{const d=new Date();d.setDate(d.getDate()+off);return off===0?T('Today','اليوم'):off===1?T('Tomorrow','غداً'):d.toLocaleDateString(isAr()?'ar':'en-GB',{weekday:long?'long':'short'})};
 const dayNum=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.getDate()};
 const initials=n=>String(n).split(' ').map(w=>w[0]).slice(0,2).join('');
