@@ -3287,48 +3287,6 @@ svg {
 .hs::-webkit-scrollbar {
   display: none;
 }
-.scard {
-  flex: 0 0 200px;
-  text-align: start;
-  scroll-snap-align: start;
-}
-.simg {
-  height:168px;
-  border-radius:24px;
-  position:relative;
-  overflow:hidden;
-  background:var(--dk);
-}
-.simg .badge {
-  position: absolute;
-  top: 12px;
-  inset-inline-start: 12px;
-}
-.simg .fav {
-  position: absolute;
-  top: 10px;
-  inset-inline-end: 10px;
-}
-.smeta {
-  padding:11px 4px 0;
-}
-.smeta .n {
-  font-weight:700;
-  font-size:16px;
-  letter-spacing:-.015em;
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-.smeta .m {
-  font-size: 12px;
-  color: var(--ink2);
-  margin-top: 3px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
 .star {
   color: #f2a900;
 }
@@ -4291,6 +4249,7 @@ bdi[dir="ltr"] {
   border-radius: 50%;
 }
 .map > svg {
+  direction:ltr;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -4369,19 +4328,25 @@ bdi[dir="ltr"] {
   line-height: 1;
   letter-spacing: -0.03em;
 }
+.tkz {
+  padding:18px;
+  border-radius:24px;
+  background:#fff;
+  box-shadow:var(--sh1);
+}
 .tkhd {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
 }
 .tkhd small {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink2);
+  display:block;
+  font-size:13px;
+  color:var(--ink2);
 }
 .tkhd .eta {
-  margin-top:2px;
+  margin-top:4px;
   font-size:34px;
 }
 .tkbd {
@@ -4424,17 +4389,37 @@ bdi[dir="ltr"] {
   background:var(--y1);
   animation:spdp 1.5s ease-in-out infinite;
 }
+.tksti {
+  display:grid;
+  grid-template-columns:repeat(var(--n),1fr);
+  gap:5px;
+  margin-top:20px;
+  color:#b4beb4;
+}
+.tksti span {
+  display:grid;
+  place-items:center;
+}
+.tksti .done {
+  color:var(--pine);
+}
+.tksti .cur {
+  color:var(--ink);
+}
+.tksti + .tkseg {
+  margin-top:8px;
+}
 .tknx {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--ink2);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:12px;
+  font-size:12px;
+  color:var(--ink2);
 }
 .tknx b {
-  color: var(--ink);
-  font-weight: 600;
+  color:var(--ink);
+  font-weight:600;
 }
 .tkc {
   background:#fff;
@@ -4465,64 +4450,94 @@ bdi[dir="ltr"] {
 }
 .tkb {
   display: none;
-  padding: 0 18px 16px;
+  padding: 0 16px 16px;
 }
 .open > .tkb {
   display: block;
 }
-.tsw {
-  background: #fff;
-  padding-top: 16px;
+.tsheet.tsw {
+  padding-top:14px;
 }
-.tkr {
-  border-top: 1px solid var(--line);
-  margin-top: 12px;
+.tkp {
+  margin-top:12px;
+  padding:0 16px;
+  border-radius:22px;
+  background:#fff;
+  box-shadow:var(--sh1);
 }
-.tkr .tkq {
-  padding: 12px 0;
+.tkpr {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 0;
 }
-.tkr .tkb {
-  padding: 0 0 12px;
+.tkpr + .tkpr {
+  border-top:1px solid var(--line);
 }
-.tkr .tkq b {
-  font-size: 14px;
+.tkpr .av,
+.tkpi {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:44px;
+  height:44px;
+  border-radius:15px;
+  font-size:17px;
 }
-.tkr .tkq .small {
-  font-size: 12px;
+.tkpr .av {
+  background:var(--pine);
+  color:var(--y1);
 }
-.tkcr {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 0 0;
-  margin-top: 12px;
-  border-top: 1px solid var(--line);
+.tkpi {
+  background:var(--mist);
+  color:var(--pine);
 }
-.tkcr .av {
-  width: 40px;
-  height: 40px;
-  font-size: 15px;
-  background: #e7eedd;
+.tkpr b {
+  display:block;
+  font-size:15px;
 }
-.tkcr b {
-  font-size: 14px;
+.tkpr small {
+  display:block;
+  margin-top:2px;
+  font-size:13px;
+  line-height:1.4;
+  color:var(--ink2);
 }
-.tkcr .ib {
-  width: 38px;
-  height: 38px;
+.tkpr .ib {
+  width:42px;
+  height:42px;
+  background:var(--mist);
+  box-shadow:none;
 }
-.tkad {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0 0;
-  margin-top: 12px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--ink2);
+.tkpr .ib.wa {
+  background:#25D366;
+  color:#fff;
 }
-.tkad span {
-  line-height: 1.4;
+.tkli {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 0;
+}
+.tkli .cth {
+  display:grid;
+  place-items:center;
+  flex:none;
+  overflow:hidden;
+  width:44px;
+  height:44px;
+  border-radius:13px;
+  font-size:22px;
+}
+.tkli .nan {
+  display:block;
+  font-size:14px;
+  line-height:1.35;
+}
+.tkli > .num {
+  flex:none;
+  font-size:14px;
+  font-weight:600;
 }
 .tkdn {
   display: flex;
@@ -4555,9 +4570,8 @@ bdi[dir="ltr"] {
   align-items: center;
   gap: 10px;
   margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: 18px;
-  background: var(--soft);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 .tkrt b {
   display: block;
@@ -4595,7 +4609,7 @@ bdi[dir="ltr"] {
   height: 32px;
   padding: 0 12px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--mist);
   font-size: 12px;
   font-weight: 600;
 }
@@ -5898,110 +5912,162 @@ strong {
   flex: none;
 }
 .rcard {
-  display:block;
+  display:flex;
+  gap:14px;
   width:100%;
   text-align:start;
-  background:#fff;
-  border-radius:24px;
-  overflow:hidden;
-  box-shadow:var(--sh1);
   transition:transform .25s var(--spring);
 }
 .rcard:active {
-  transform: scale(0.985);
+  transform:scale(.985);
 }
 .rcard .ri {
-  height:164px;
+  flex:none;
+  width:41%;
+  max-width:184px;
+  aspect-ratio:148/108;
+  align-self:flex-start;
   position:relative;
   overflow:hidden;
+  border-radius:22px;
   background:var(--dk);
 }
-.rcard .ri .badge {
-  position: absolute;
-  top: 12px;
-  inset-inline-start: 12px;
+.slogo {
+  position:absolute;
+  top:8px;
+  inset-inline-start:8px;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:#fff;
+  color:var(--ink);
+  font:700 19px/1 var(--fd);
+  box-shadow:0 0 0 1px rgba(255,255,255,.2),0 4px 12px rgba(11,22,17,.28);
 }
-.rcard .ri .fav {
-  position: absolute;
-  top: 10px;
-  inset-inline-end: 10px;
+.slogo svg {
+  width:100%;
+  height:100%;
+}
+.li .lic.lgo {
+  width:56px;
+  height:56px;
+  position:relative;
+  background:none;
+}
+.lic.lgo .slogo {
+  position:static;
+  width:100%;
+  height:100%;
+  border-radius:17px;
+  font-size:22px;
+  box-shadow:0 0 0 1px var(--line);
+}
+.rlist {
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.rcard .rad {
+  position:absolute;
+  bottom:8px;
+  inset-inline-end:8px;
+  height:21px;
+  padding:0 9px;
+  display:inline-flex;
+  align-items:center;
+  border-radius:10px 4px;
+  background:rgba(11,22,17,.72);
+  color:#fff;
+  font-size:11px;
+  font-weight:600;
 }
 .rcard .rb {
-  padding:14px 16px 14px;
-}
-.rcard .rn {
-  font-weight:700;
-  font-size:17.5px;
-  font-family:var(--fd);
-  letter-spacing:-.022em;
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding-top:2px;
 }
 .rcard .rnk {
   display:flex;
-  align-items:baseline;
-  gap:12px;
+  align-items:flex-start;
+  gap:6px;
+  width:100%;
 }
-.rcard .rnk .rn {
+.rcard .rn {
   flex:1;
   min-width:0;
+  font-weight:700;
+  font-size:16.5px;
+  line-height:22px;
+  font-family:var(--fd);
+  letter-spacing:-.02em;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-.rcard .rnk bdi {
+.rcard .fav {
   flex:none;
-  font-size:12.5px;
-  font-weight:600;
-  color:var(--ink2);
+  width:36px;
+  height:36px;
+  margin:-7px -8px -7px 0;
+  display:grid;
+  place-items:center;
+  color:#c3cbc4;
 }
-.rcard .rm2 {
+[dir="rtl"] .rcard .fav {
+  margin:-7px 0 -7px -8px;
+}
+.rcard .fav svg {
+  fill:currentColor;
+}
+.rcard .fav.on {
+  color:#ff6a6f;
+}
+.rcard .rm2, .rcard .rt {
   display:flex;
   align-items:center;
   gap:6px;
-  font-size:12.5px;
+  width:100%;
+  height:18px;
+  font-size:13px;
   color:var(--ink2);
   margin-top:4px;
   white-space:nowrap;
 }
-.rcard .rm2 > * {
+.rcard .rt {
+  margin-block:6px;
+  font-weight:600;
+  color:var(--ink);
+}
+.rcard .rm2 > *, .rcard .rt > * {
   flex:none;
 }
-.rcard .rm2 .cu {
+.rcard .cu {
   flex:0 1 auto;
   min-width:0;
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.rcard .rf {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-top:12px;
-}
-.rcard .rpill {
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  height:34px;
-  padding:0 13px;
-  border-radius:999px;
-  background:var(--soft);
+.rcard .rof {
+  display:inline-block;
+  max-width:100%;
+  height:24px;
+  line-height:24px;
+  margin-top:auto;
+  padding:0 11px;
+  border-radius:12px 4px;
+  background:var(--y1);
   color:var(--ink);
-  font-size:12.5px;
+  font-size:12px;
   font-weight:600;
-}
-.rcard .rpill svg {
-  color: var(--ink2);
-}
-.rcard .rgo {
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  background:var(--ink);
-  color:var(--y1);
-  display:grid;
-  place-items:center;
-  flex:none;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .banner {
   flex: 0 0 calc(100% - 24px);
@@ -10110,180 +10176,6 @@ width:62px;
 .vcu1:active .vcuc {
   transform: scale(0.92);
 }
-.vfeat {
-  display:flex;
-  flex-direction:column;
-  background:#fff;
-  border-radius:24px;
-  overflow:hidden;
-  box-shadow:var(--sh1);
-  text-align:start;
-  width:100%;
-  transition:transform .15s var(--ease);
-}
-.vfeat:active {
-  transform: scale(0.985);
-}
-.vfi {
-  position:relative;
-  height:178px;
-  display:block;
-  overflow:hidden;
-  background:var(--dk);
-}
-.vbadge {
-  position: absolute;
-  top: 12px;
-  inset-inline-start: 12px;
-  z-index: 2;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 13px;
-  background: var(--ink);
-  color: var(--y1);
-  font-size: 11.5px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.vheart {
-  position:absolute;
-  top:12px;
-  inset-inline-end:12px;
-  z-index:2;
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  background:rgba(11,22,17,.5);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  display:grid;
-  place-items:center;
-  color:#fff;
-}
-.vheart.on {
-  color:#ff6a6f;
-}
-.vheart.on svg {
-  fill: currentColor;
-}
-.vfb2 {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px 14px;
-}
-.vft {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.vft b {
-  font:700 17px/1.25 var(--fd);
-  letter-spacing:-.02em;
-}
-.vrate {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: 8px;
-  background: var(--ysoft);
-  color: var(--y3);
-  font-size: 12px;
-  font-weight: 700;
-  flex: none;
-}
-.vrate svg {
-  fill: currentColor;
-}
-.vfm {
-  font-size:13px;
-  color:var(--ink2);
-}
-.vfp {
-  display:flex;
-  gap:14px;
-  margin-top:9px;
-  font-size:12.5px;
-  color:var(--ink);
-  font-weight:600;
-  flex-wrap:wrap;
-}
-.vfp span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.vfp svg {
-  color: var(--ink3);
-}
-.vrows {
-  background:#fff;
-  border-radius:24px;
-  box-shadow:var(--sh1);
-  overflow:hidden;
-}
-.vrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  width: 100%;
-  text-align: start;
-}
-.vrow + .vrow {
-  box-shadow: inset 0 1px 0 var(--line);
-}
-.vrow:active {
-  background: var(--soft);
-}
-.vrt {
-  width:60px;
-  height:60px;
-  border-radius:18px;
-  display:grid;
-  place-items:center;
-  flex:none;
-}
-.vrt svg {
-  width: 46px;
-  height: 46px;
-}
-.vrow .mn {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.vrow b {
-  font-weight:700;
-  font-size:15px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.vrow small {
-  font-size:12.5px;
-  color:var(--ink2);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.vrr {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  flex: none;
-}
-.vrr small {
-  font-size: 11.5px;
-}
 .vqa {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -12583,7 +12475,7 @@ const TX={
  h_cnt:['Store counters','ركن المتاجر'], h_cntS:['Specialty shops inside Pikago','متاجر متخصصة داخل بيكاغو'], h_meal:['Your meal just a tap away','وجبتك على بعد لمسة'], h_sea:['Fresh from the sea and farm','طازج من البحر والمزرعة'], h_ess:['Daily essentials','أساسيات يومية'],
  h_gk:['Grocery & kitchen','البقالة والمطبخ'], h_care:['Beauty & care','الجمال والعناية'], h_cats:['categories','فئات'], h_off:['OFF','خصم'], h_deal:['DEAL','عرض'], h_select:['Select','اختر'], h_pc:['1 pc','قطعة'], h_for:['Search for','ابحث عن'], h_store:['STORE','متجر'], h_g:['g','جم'],
  r_how:['How would you like it?','كيف تحب طلبك؟'], r_sd:['To your door','إلى باب بيتك'], r_sv:['Collect from your car','استلم من سيارتك'], r_sp:['Skip the wait','بدون انتظار'], r_sn:['Table or QR order','طاولة أو طلب QR'],
- r_ready:['Ready in about 15 min','جاهز خلال 15 د تقريباً'], r_curb:['At your car in about 10 min','عند سيارتك خلال 10 د تقريباً'], r_tables:['Tables available','طاولات متاحة'], r_dpan:['Order from your table or book ahead','اطلب من طاولتك أو احجز مسبقاً'], r_vpan:['Order ahead and staff bring it to your car','اطلب مسبقاً ويحضره الموظف لسيارتك'], r_none:['Nothing here yet','لا يوجد شيء بعد'],
+ r_tables:['Tables available','طاولات متاحة'], r_dpan:['Order from your table or book ahead','اطلب من طاولتك أو احجز مسبقاً'], r_vpan:['Order ahead and staff bring it to your car','اطلب مسبقاً ويحضره الموظف لسيارتك'], r_none:['Nothing here yet','لا يوجد شيء بعد'],
  h_pl:['places','أماكن'], b_cta:['Grab it on the go','خذه وانطلق'], b_cta2:['Book your slot','احجز موعدك'], b_cta3:['Order fresh','اطلب طازج'], b_cta4:['See the offer','شاهد العرض'],
  deliverTo:['Deliver to','التوصيل إلى'], evening:['Good evening','مساء الخير'], hi:['Good evening, Hamad','مساء الخير، حمد'], whatToday:['What would you like today?','ماذا تحب اليوم؟'],
  searchPh:['Search food, cafés, drive-thrus…','ابحث عن أكل، مقاهي، طلب من السيارة…'],
@@ -12982,9 +12874,9 @@ A.favi=(el,v)=>{const on=!S.favi.has(v);on?S.favi.add(v):S.favi.delete(v);app.qu
 A.sharei=()=>toast(t('shareDemo'),'share');
 A.share=()=>toast(t('shareDemo'),'share');
 A.call=()=>toast(t('callDemo'),'phone');
-A.store=(el,v)=>{S.pmode=null;openStore(v,el.querySelector('.ri,.simg')||null)};
+A.store=(el,v)=>{S.pmode=null;openStore(v,el.querySelector('.ri')||null)};
 /* The mode picked on a list (home card, Restaurant & Café, category lists) carries into the store, cart and checkout. */
-function storeIn(el,v,m){const s=store(v);S.pmode=m&&s.modes.includes(m)?m:null;if(S.pmode&&(!S.cart.lines.length||S.cart.sid===v)&&!seated(s))S.cart.mode=S.pmode;openStore(v,el.querySelector('.ri,.simg')||null)}
+function storeIn(el,v,m){const s=store(v);S.pmode=m&&s.modes.includes(m)?m:null;if(S.pmode&&(!S.cart.lines.length||S.cart.sid===v)&&!seated(s))S.cart.mode=S.pmode;openStore(v,el.querySelector('.ri')||null)}
 function openStore(id,from){
   const s=store(id);
   const name=isSvcS(s)?'svstore':'store';
@@ -13084,17 +12976,36 @@ SCR.otp={
 /* Paid places (Business app > Ads, approved in Admin): the category ad puts a place first with "Featured", the search ad puts it first with "Sponsored" when the search matches its words. */
 const CAT_AD={rest:'mourjan'};
 const SRCH_AD={sid:'mourjan',kw:['grill','kebab','مشويات','مشاوي','كباب']};
-const adBdg=x=>`<span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--ysoft);color:var(--pgd);font-size:10.5px;font-weight:600;${x===1?'position:absolute;bottom:12px;inset-inline-start:12px;font-family:inherit;line-height:1;filter:none;transform:none;animation:none':'margin-bottom:4px'}">${x===1?L(['Featured','مميز']):L(['Sponsored','إعلان'])}</span>`;
+const adBdg=()=>`<span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--ysoft);color:var(--pgd);font-size:10.5px;font-weight:600;margin-bottom:4px">${L(['Sponsored','إعلان'])}</span>`;
 const adFirst=(l,sid)=>{const i=l.findIndex(s=>s.id===sid);return i<0?l:[{...l[i],ad:1},...l.slice(0,i),...l.slice(i+1)]};
-function storeCard(s,full){
-  const svc=isSvcS(s);
-  return `<button class="scard tap" ${full?'style="flex:none;width:100%"':''} data-a="store" data-v="${s.id}">
-   <div class="simg">${wide(s)}${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}${s.ad?adBdg(1):''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
-   <div class="smeta"><div class="n">${L(s.n)}</div>
-    <div class="m">${starRow(s)}<i class="sep"></i>${L(s.cu)}</div>
-    <div class="m">${svc?`${ic('cal',14)} ${t('nextAvail')}: <b>${L(s.next)}</b>`:`${ic('clock',14)} ${s.slots?t('slotsLbl'):`${s.eta} ${t('min')}`}<i class="sep"></i>${s.slots?L(shopN(s,brFirst(s))):kmTxt(s)}`}</div>
-   </div></button>`;
-}
+/* Store logos, as each business uploads them in Business > Profile. A place without one shows its first letter. */
+const LOGO={mourjan:['#7A1F24','<path d="M32 10c1 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-6 4-9 1 2 2 3 3 3 1-4 0-7 2-11z" fill="#F3C27A"/><path d="M32 24c.6 2.6 4 4 4 7.200a4 4 0 0 1-8 0c0-3 3.400-4.500 4-7.200z" fill="#7A1F24"/><text x="32" y="51" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="8" letter-spacing="0.7" fill="#F8E3C2">MOURJAN</text>'],
+ saffron:['#F6E7CC','<g fill="none" stroke="#B4471B" stroke-width="2.600" stroke-linecap="round"><path d="M32 35C31 26 26 20 20 17M32 35c0-10 0-16 0-23M32 35c1-9 6-15 12-18"/></g><path d="M20 35h24a12 7 0 0 1-24 0z" fill="#7B2D12"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="8" letter-spacing="0.7" fill="#7B2D12">SAFFRON</text>'],
+ majboos:['#0F3B36','<path d="M14 36V25a18 15 0 0 1 36 0v11z" fill="none" stroke="#E7C98B" stroke-width="2.400"/><path d="M22 36v-9a10 9 0 0 1 20 0v9" fill="none" stroke="#E7C98B" stroke-width="1.800"/><circle cx="32" cy="30" r="3" fill="#E7C98B"/><text x="32" y="51" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="8" letter-spacing="0.6" fill="#F2E2BE">MAJBOOS</text>'],
+ sakura:['#FFF5F5','<g fill="#E2748C"><path transform="rotate(0 32 26)" d="M32 25c-5-3-5.500-9-2.500-13l2.500 2 2.500-2c3 4 2.500 10-2.500 13z"/><path transform="rotate(72 32 26)" d="M32 25c-5-3-5.500-9-2.500-13l2.500 2 2.500-2c3 4 2.500 10-2.500 13z"/><path transform="rotate(144 32 26)" d="M32 25c-5-3-5.500-9-2.500-13l2.500 2 2.500-2c3 4 2.500 10-2.500 13z"/><path transform="rotate(216 32 26)" d="M32 25c-5-3-5.500-9-2.500-13l2.500 2 2.500-2c3 4 2.500 10-2.500 13z"/><path transform="rotate(288 32 26)" d="M32 25c-5-3-5.500-9-2.500-13l2.500 2 2.500-2c3 4 2.500 10-2.500 13z"/></g><circle cx="32" cy="26" r="2.600" fill="#FFF5F5"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="8.4" letter-spacing="1" fill="#2B2024">SAKURA</text>'],
+ smash:['#FFC629','<path d="M16 24c0-8 7-13 16-13s16 5 16 13z" fill="#1B1712"/><rect x="14" y="26.500" width="36" height="4" rx="2" fill="#C2371E"/><rect x="16" y="33" width="32" height="5.500" rx="2.700" fill="#1B1712"/><text x="32" y="53.5" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="800" font-size="10" letter-spacing="0.4" fill="#1B1712">SMASH</text>'],
+ karak:['#5A2417','<path d="M20 22h22v7a11 11 0 0 1-22 0z" fill="#F2DDBE"/><path d="M42 24h3a4 4 0 0 1 0 8h-4" fill="none" stroke="#F2DDBE" stroke-width="2.400"/><path d="M27 18c-2-3 2-4 0-7M34 18c-2-3 2-4 0-7" fill="none" stroke="#F2DDBE" stroke-width="2" stroke-linecap="round"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="7.8" letter-spacing="0.4" fill="#F2DDBE">KARAK&amp;CO</text>'],
+ sadd:['#1E7A4B','<path d="M15 23h34l-4 15H19z" fill="#fff"/><path d="M23 23l6-10M41 23l-6-10" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M26 27v7M32 27v7M38 27v7" stroke="#1E7A4B" stroke-width="2.200" stroke-linecap="round"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="8.2" letter-spacing="0.7" fill="#fff">AL SADD</text>'],
+ omran:['#F1F6E3','<path d="M32 38c-11 0-14-9-13-19 9 0 14 6 13 19z" fill="#6CA32B"/><path d="M32 38c0-13 5-18 14-18 0 11-5 18-14 18z" fill="#2F6B2A"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="7.4" letter-spacing="0.4" fill="#24481F">BIN OMRAN</text>'],
+ wakra:['#0E3A5B','<path d="M12 25c7-10 22-11 31-1l8-6v14l-8-6c-9 10-24 9-31-1z" fill="#BFE3F2"/><circle cx="21" cy="23.500" r="1.800" fill="#0E3A5B"/><text x="32" y="51" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="7.6" letter-spacing="0.5" fill="#DDF1F9">AL WAKRA</text>'],
+ golden:['#FBE9B7','<circle cx="32" cy="24" r="13" fill="#E9A51E"/><path d="M26 31c-4-6 0-12 5-12 1-4 6-4 6 0 3 1 3 5 1 6 0 5-6 9-12 6z" fill="#fff"/><path d="M39 22l4 1.500-4 1.500z" fill="#C2371E"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="8.4" letter-spacing="0.7" fill="#6B430A">GOLDEN</text>'],
+ noor:['#fff','<path d="M32 10l3.200 8.800L44 22l-8.800 3.200L32 34l-3.200-8.800L20 22l8.800-3.200z" fill="#0E8F8A"/><circle cx="32" cy="22" r="16" fill="none" stroke="#9ED8D4" stroke-width="1.800"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="9.6" letter-spacing="1.4" fill="#0B5E5B">NOOR</text>'],
+ smile:['#2C6FD1','<path d="M21 13c4-3 7 0 11 0s7-3 11 0c5 5 1 13 0 18-1 6-5 6-6 0-1-4-9-4-10 0-1 6-5 6-6 0-1-5-5-13 0-18z" fill="#fff"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="9.4" letter-spacing="1" fill="#fff">SMILE</text>'],
+ luxe:['#1C1718','<circle cx="32" cy="23" r="13" fill="none" stroke="#D9B38C" stroke-width="1.600"/><path d="M28 15v15h9" fill="none" stroke="#D9B38C" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="#D9B38C">LUXE</text>'],
+ gents:['#22303C','<path d="M31.500 24c-3-5-9-4-11 0-1.500 3-5 3-7 1 1 7 13 9 18 3zM32.500 24c3-5 9-4 11 0 1.500 3 5 3 7 1-1 7-13 9-18 3z" fill="#EFE3CE"/><text x="32" y="49" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="8.8" letter-spacing="1" fill="#EFE3CE">GENTS</text>'],
+ paws:['#F28C38','<g fill="#fff"><ellipse cx="32" cy="29" rx="8.500" ry="7"/><ellipse cx="20" cy="22" rx="3.400" ry="4.600"/><ellipse cx="27.500" cy="15.500" rx="3.400" ry="4.800"/><ellipse cx="36.500" cy="15.500" rx="3.400" ry="4.800"/><ellipse cx="44" cy="22" rx="3.400" ry="4.600"/></g><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="9.4" letter-spacing="1" fill="#fff">PAWS</text>'],
+ tails:['#E7F0FB','<path d="M20 34V21l-4-7 9 3h13l9-3-4 7v13z" fill="#3A5F95"/><circle cx="27" cy="25" r="2" fill="#fff"/><circle cx="37" cy="25" r="2" fill="#fff"/><path d="M29.500 30h5L32 32.500z" fill="#fff"/><text x="32" y="53" text-anchor="middle" font-family="Instrument Sans,Alexandria,Arial,sans-serif" font-weight="700" font-size="9" letter-spacing="1" fill="#2B4670">TAILS</text>']};
+const sInit=s=>L(s.n).replace(/^(Al |The |ال)/,'').trim()[0]||'';
+const sLogo=s=>`<span class="slogo" aria-hidden="true">${LOGO[s.id]?`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${LOGO[s.id][0]}"/>${LOGO[s.id][1]}</svg>`:sInit(s)}</span>`;
+/* One row for every list of places: photo with the logo on it, name and heart, rating and cuisine, time and distance, offer. */
+function placeRow(s,act,time){
+  return `<button class="rcard" data-a="${act}" data-v="${s.id}">
+   <span class="ri">${wide(s)}${sLogo(s)}${s.ad?`<span class="rad">${L(['Featured','مميز'])}</span>`:''}</span>
+   <span class="rb"><span class="rnk"><span class="rn">${L(s.n)}</span><span class="fav heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',20)}</span></span>
+    <span class="rm2">${starRow(s)}<i class="sep"></i><span class="cu">${L(s.cu)}</span></span>
+    <span class="rt">${time}</span>${s.offer?`<span class="rof">${L(s.offer)}</span>`:''}</span></button>`}
+const timeKm=(i,a,b)=>`${ic(i,15,'',2.2)}<span class="cu">${a}</span>${b?`<i class="sep"></i><bdi>${b}</bdi>`:''}`;
+const storeCard=s=>placeRow(s,'store',isSvcS(s)?timeKm('cal',L(s.next)):s.slots?timeKm('clock',t('slotsLbl'),L(shopN(s,brFirst(s)))):timeKm('clock',`${s.eta} ${t('min')}`,kmTxt(s)));
 function liveCard(){
   const o=S.active;if(!o||o.done)return '';const st=STEPS[o.mode];const s=store(o.sid);
   return `<button class="livepill tap" data-a="go" data-v="track"><span class="lp-ic pulse">${sfi(s)}</span><span class="grow"><b style="display:block;font-size:14.5px">${t(st[o.status])}</b><small style="opacity:.7;font-size:12px">${L(s.n)} · <bdi dir="ltr">#${o.id}</bdi></small></span><span class="badge ink" style="background:var(--y1);color:var(--ink)">${t('live')}</span><i class="bar" style="width:${(o.status+1)/st.length*100}%"></i></button>`;
@@ -13223,10 +13134,7 @@ function homeHTML(){const ad=ADDR[S.addr];const ads=HOME_AD.filter(adLive);const
   <section class="vsec2 vin" style="--i:3;margin-top:18px"><div class="vsh2"><div><h2>${L(['Explore by cuisine','تصفح حسب المطبخ'])}</h2></div>${vAll('cat','rest')}</div>
    <div class="vcu">${L_CUIS.slice(0,8).map(([e,n,v,bg],i)=>`<button class="vcu1" data-a="cuis" data-v="${i}"><span class="vcuc">${art(e)}</span><span>${L(n)}</span></button>`).join('')}</div></section>
   ${top?`<section class="vsec2 vin" style="--i:4"><div class="vsh2"><div><h2>${L(['Top rated near you','الأعلى تقييماً بالقرب منك'])}</h2></div>${vAll('cat','rest')}</div>
-   <button class="vfeat" data-a="store" data-v="${top.id}"><span class="vfi" style="background:${top.bg}">${top.offer?`<span class="vbadge">${ic('tag',12,'',2.4)} ${L(top.offer)}</span>`:''}<span class="vheart heart ${S.favs.has(top.id)?'on':''}" data-a="fav" data-v="${top.id}" role="button" aria-label="${t('favs')}">${ic('heart',17)}</span>${wide(top)}</span>
-    <span class="vfb2"><span class="vft"><b>${L(top.n)}</b><span class="vrate">${ic('star',12,'',2.4)} ${top.r}</span></span><span class="vfm">${L(top.cu)} · ${L(shopN(top,brFirst(top)))}</span>
-     <span class="vfp"><span>${ic('clock',13,'',2.2)} ${top.eta} ${t('min')}</span><span>${(()=>{const ms=HWORD.filter(m=>top.modes.includes(m));return `${ic(rmode(ms[0])[1],13,'',2.2)} ${ms.slice(0,2).map(m=>t(m)).join(' · ')}${ms.length>2?` +${ms.length-2}`:''}`})()}</span><span class="num">${ic('pin',13,'',2.2)} ${kmTxt(top)}</span></span></span></button>
-   <div class="vrows">${more.map((s,i)=>`<button class="vrow" data-a="store" data-v="${s.id}"><span class="vrt" style="background:${s.bg}">${sfi(s)}</span><span class="mn"><b>${L(s.n)}</b><small>${L(s.cu)} · ${L(shopN(s,brFirst(s)))}</small></span><span class="vrr"><span class="vrate">${ic('star',11,'',2.4)} ${s.r}</span><small>${s.eta} ${t('min')}</small></span></button>`).join('')}</div></section>`:''}
+   <div class="rlist">${[top,...more].map(storeCard).join('')}</div></section>`:''}
   <section class="vsec2 vin" style="--i:5"><div class="vsh2"><div><h2>${L(['Skip the wait','بدون انتظار'])}</h2></div></div>
    <div class="vqa">${[['ftable','',['Al Mourjan Grill · tonight','مشويات المرجان · الليلة'],['Reserve a table','احجز طاولة'],'table','',''],['qr','',['Order from your seat','اطلب من مقعدك'],['Scan table QR','امسح رمز الطاولة'],'qr','',''],['tab','orders',['Karak & Co. · 2 items','كرك آند كو · منتجان'],['Reorder','أعد الطلب'],'karak','',''],['vmode','pickup',['Ready in 15 min','جاهز خلال 15 دقيقة'],['Pick up on the way','استلم في طريقك'],'latte','','']].map(([a,v,k,n,art,bg,cl])=>`<button class="tap ${cl}" data-a="${a}" ${v?`data-v="${v}"`:''} ${bg?`style="--qt:${bg}"`:''}><span class="qa">${PHA[art]?art==='latte'?ic('bag',23,'',1.9):phc(PHA[art]):ic(art==='qr'?'qr':'cal',23,'',1.9)}</span><b>${L(n)}</b><small>${L(k)}</small></button>`).join('')}</div></section>
   <div style="height:140px"></div>
@@ -13346,22 +13254,18 @@ A.cstore=(el,v)=>{const e=topE();storeIn(el,v,e&&e.p&&e.p.m)};
 function catFill(el,p){const cl=el.querySelector('#cl');if(!cl)return;const f=p.f||'top';let list=catStores(p.id).filter(s=>!p.m||s.modes.includes(p.m));
   if(f==='offers')list=list.filter(s=>s.offer);if(f==='today')list=list.filter(s=>s.next&&/^Today/.test(s.next[0]));if(f==='fast')list=list.slice().sort((a,b)=>(parseInt(a.eta)||99)-(parseInt(b.eta)||99));else list=list.slice().sort((a,b)=>b.r-a.r);
   const cnt=el.querySelector('#rcnt');if(cnt)cnt.textContent=`${list.length} ${t('places')}`;mtlCount(el,list.length,p.m);
-  cl.innerHTML=list.length?`<div class="stg" style="display:flex;flex-direction:column;gap:20px;padding:0 16px">${list.map((s,i)=>`<div style="--i:${i}">${isSvcS(s)?storeCard(s,true).replace('data-a="store"','data-a="cstore"'):rCard(s,p.m||s.modes[0],i).replace('data-a="rstore"','data-a="cstore"')}</div>`).join('')}</div>`:`<div class="hpno">${ic('tag',26)}<b>${f==='today'?L(['Nothing free today','لا مواعيد متاحة اليوم']):L(['No offers here right now','لا توجد عروض هنا الآن'])}</b><small>${L(['Check back soon or try another filter.','عد لاحقاً أو جرّب فلتراً آخر.'])}</small></div>`}
+  cl.innerHTML=list.length?`<div class="stg" style="display:flex;flex-direction:column;gap:20px;padding:0 16px">${list.map((s,i)=>`<div style="--i:${i}">${isSvcS(s)?storeCard(s).replace('data-a="store"','data-a="cstore"'):rCard(s,p.m||s.modes[0]).replace('data-a="rstore"','data-a="cstore"')}</div>`).join('')}</div>`:`<div class="hpno">${ic('tag',26)}<b>${f==='today'?L(['Nothing free today','لا مواعيد متاحة اليوم']):L(['No offers here right now','لا توجد عروض هنا الآن'])}</b><small>${L(['Check back soon or try another filter.','عد لاحقاً أو جرّب فلتراً آخر.'])}</small></div>`}
 A.cfil=(el,v)=>{const e=topE();e.p.f=v;el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));catFill(e.el,e.p)};
 
 const RMODES=[['drive','car','#7B5CFA','#ECE6FF','r_sv'],['pickup','bag','#21A06A','#DDF4E8','r_sp'],['dine','store','#1A8CD8','#DCEEFB','r_sn'],['delivery','bike','#FF6A3D','#FFE6DC','r_sd']];
 const rmode=m=>RMODES.find(x=>x[0]===m);
 const rList=m=>STORES.filter(s=>s.cat==='rest'&&s.modes.includes(m));
-function rFoot(s,m,i){
-  if(m==='delivery')return s.slots?`${ic('clock',14)} ${t('slotsLbl')} · ${L(shopN(s,brFirst(s)))}`:`${ic('bike',14)} ${s.eta} ${t('min')} · ${s.cat==='rest'?L(['Delivered by the restaurant','يوصّله المطعم']):L(['Delivered by the store','يوصّله المتجر'])}`;
-  if(m==='pickup')return `${ic('bag',14)} ${t('r_ready')}`;
-  if(m==='drive')return `${ic('car',14)} ${t('r_curb')}`;
-  return `${ic('store',14)} ${t('r_tables')}`}
-function rCard(s,m,i){const mm=rmode(m);
-  return `<button class="rcard" style="--mc:${mm[2]};--mc2:${mm[3]}" data-a="rstore" data-v="${s.id}">
-   <div class="ri simg2">${wide(s)}${s.offer?`<span class="badge ink">${ic('tag',12,'',2.5)}${L(s.offer)}</span>`:''}${s.ad?adBdg(1):''}<span class="fav ib sm glass heart ${S.favs.has(s.id)?'on':''}" data-a="fav" data-v="${s.id}" role="button" aria-label="${t('favs')}">${ic('heart',18)}</span></div>
-   <div class="rb"><div class="rnk"><div class="rn">${L(s.n)}</div><bdi class="num">${kmTxt(s)}</bdi></div><div class="rm2">${starRow(s)}<i class="sep"></i><span class="cu">${L(s.cu)}</span><i class="sep"></i><span>${L(shopN(s,brFirst(s)))}</span></div>
-    <div class="rf"><span class="rpill">${rFoot(s,m,i)}</span><span class="rgo">${ic('right',16,'flipx',2.6)}</span></div></div></button>`}
+function rTime(s,m){
+  if(m==='delivery')return s.slots?timeKm('clock',t('slotsLbl'),L(shopN(s,brFirst(s)))):timeKm('bike',`${s.eta} ${t('min')}`,kmTxt(s));
+  if(m==='pickup')return timeKm('bag',`15 ${t('min')}`,kmTxt(s));
+  if(m==='drive')return timeKm('car',`10 ${t('min')}`,kmTxt(s));
+  return timeKm('store',t('r_tables'),kmTxt(s))}
+const rCard=(s,m)=>placeRow(s,'rstore',rTime(s,m));
 /* Restaurant filters: sort (Top rated / Fastest), Offers (active promotions) and Cuisine (L_CUIS, matched by cuStores). */
 const RF0=()=>({o:'top',off:0,cu:-1});
 const rfOn=()=>{const f=S.rf||RF0();return (f.o!=='top')+f.off+(f.cu>=0)};
@@ -13372,7 +13276,7 @@ function rFiltHTML(){const f=S.rf||(S.rf=RF0());const offN=rList(S.rmode||'drive
 function rFill(el){const m=S.rmode||'drive';const list=rFiltered(m);
   el.querySelector('#rcnt').textContent=`${list.length} ${t('places')}`;mtlCount(el,list.length,S.rmode||'drive');
   const rf=el.querySelector('#rflt');if(rf){const x=rf.querySelector('.rfl');const sl=x?x.scrollLeft:0;rf.innerHTML=rFiltHTML();const x2=rf.querySelector('.rfl');if(x2)x2.scrollLeft=sl}
-  el.querySelector('#cl').innerHTML=list.length?`<div class="stg" style="display:flex;flex-direction:column;gap:18px;padding:0 16px">${list.map((s,i)=>`<div style="--i:${i}">${rCard(s,m,i)}</div>`).join('')}</div>`:`<div class="hpno">${ic('search',26)}<b>${L(['No places match these filters','لا توجد أماكن تطابق الفلاتر'])}</b><small>${L(['Try another cuisine or turn off Offers.','جرّب مطبخاً آخر أو أوقف فلتر العروض.'])}</small><button class="chip" style="margin-top:12px" data-a="rfclr">${L(['Clear filters','مسح الفلاتر'])}</button></div>`}
+  el.querySelector('#cl').innerHTML=list.length?`<div class="stg" style="display:flex;flex-direction:column;gap:18px;padding:0 16px">${list.map((s,i)=>`<div style="--i:${i}">${rCard(s,m)}</div>`).join('')}</div>`:`<div class="hpno">${ic('search',26)}<b>${L(['No places match these filters','لا توجد أماكن تطابق الفلاتر'])}</b><small>${L(['Try another cuisine or turn off Offers.','جرّب مطبخاً آخر أو أوقف فلتر العروض.'])}</small><button class="chip" style="margin-top:12px" data-a="rfclr">${L(['Clear filters','مسح الفلاتر'])}</button></div>`}
 A.rsort=(el,v)=>{S.rf=S.rf||RF0();S.rf.o=v;rFill(topE().el)};
 A.roff=()=>{S.rf=S.rf||RF0();S.rf.off=S.rf.off?0:1;rFill(topE().el)};
 A.rcu=(el,v)=>{S.rf=S.rf||RF0();S.rf.cu=S.rf.cu===+v?-1:+v;rFill(topE().el)};
@@ -13408,7 +13312,7 @@ SCR.search={
        const sv=[];STORES.forEach(s=>{if(isSvcS(s)&&storeOn(s))svItems(s).forEach(x=>{if(x.n.join(' ').toLowerCase().includes(v)&&sv.length<8)sv.push({s,x})})});
        const adP=v.length>1&&storeOn(store(SRCH_AD.sid))&&SRCH_AD.kw.some(k=>k.includes(v)||v.includes(k));if(adP){const a=ss.filter(x=>x.s.id===SRCH_AD.sid),r=ss.filter(x=>x.s.id!==SRCH_AD.sid);ss.splice(0,ss.length,...(a.length?a:[{s:store(SRCH_AD.sid)}]).map(x=>({...x,ad:1})),...r)}
        sr.innerHTML=(!ss.length&&!ds.length&&!sv.length)?`<div class="empty"><div class="em">${ic('search',30)}</div>${t('noRes')}</div>`:`<div class="pad stg">
-       ${ss.length?`<h3 class="h3" style="margin:14px 0 10px">${t('stores')}</h3><div class="list">${ss.map(({s,b,i,ad})=>`<button class="li" data-a="${b?'shop':'store'}" data-v="${s.id}${b?`|${i}`:''}" ${b&&b.off?'disabled':''}><span class="lic" style="font-size:20px;background:${s.bg}">${sfi(s)}</span><span class="grow">${ad?`<span style="display:block">${adBdg()}</span>`:''}<span class="t">${L(s.n)}</span><span class="s" style="display:block">${b?`${L(b.n)} · ${b.off?L(['Closed now','مغلق الآن']):`<bdi class="num">${b.km} ${t('km')}</bdi>`}`:L(s.cu)}</span></span>${ic('right',18,'chev flipx')}</button>`).join('')}</div>`:''}
+       ${ss.length?`<h3 class="h3" style="margin:14px 0 10px">${t('stores')}</h3><div class="list">${ss.map(({s,b,i,ad})=>`<button class="li" data-a="${b?'shop':'store'}" data-v="${s.id}${b?`|${i}`:''}" ${b&&b.off?'disabled':''}><span class="lic lgo">${sLogo(s)}</span><span class="grow">${ad?`<span style="display:block">${adBdg()}</span>`:''}<span class="t">${L(s.n)}</span><span class="s" style="display:block">${b?`${L(b.n)} · ${b.off?L(['Closed now','مغلق الآن']):`<bdi class="num">${b.km} ${t('km')}</bdi>`}`:L(s.cu)}</span></span>${ic('right',18,'chev flipx')}</button>`).join('')}</div>`:''}
        ${ds.length?`<h3 class="h3" style="margin:22px 0 10px">${t('dishes')}</h3><div class="list">${ds.map(({s,it})=>`<button class="li" data-a="sdish" data-v="${s.id}|${it.id}"><span class="lic" style="font-size:20px">${pic(it)}</span><span class="grow"><span class="t">${L(it.n)}</span><span class="s" style="display:block">${L(s.n)}</span></span><b class="small">${money(it.p)}</b></button>`).join('')}</div>`:''}
        ${sv.length?`<h3 class="h3" style="margin:22px 0 10px">${t('services')}</h3><div class="list">${sv.map(({s,x})=>`<button class="li" data-a="ssvc" data-v="${s.id}|${x.id}"><span class="lic" style="background:${s.bg}">${ic('cal',18)}</span><span class="grow"><span class="t">${L(x.n)}</span><span class="s" style="display:block">${L(s.n)} · ${durTxt(x)}</span></span><b class="small">${money(x.p)}</b></button>`).join('')}</div>`:''}</div>`},380)};
     q.addEventListener('input',()=>run(q.value));idle();setTimeout(()=>{try{q.focus({preventScroll:true})}catch(e){}},450);el._run=run;el._q=q;}
@@ -14063,14 +13967,15 @@ function mapSVG(s){return `<svg viewBox="0 0 390 360" preserveAspectRatio="xMidY
   <rect width="390" height="360" fill="#e6ece1"/>
   <path d="M235 0C285 70 330 95 390 112V0Z" fill="#c4dfe8"/><path d="M235 0C285 70 330 95 390 112" stroke="#afd0db" stroke-width="3" fill="none"/>
   <rect x="24" y="36" width="86" height="62" rx="16" fill="#cce3ba"/><circle cx="305" cy="270" r="42" fill="#cce3ba"/>
+  <g fill="#dbe3d5"><rect x="128" y="96" width="36" height="46" rx="7"/><rect x="190" y="24" width="28" height="36" rx="7"/><rect x="192" y="92" width="34" height="28" rx="7"/><rect x="22" y="116" width="50" height="34" rx="7"/><rect x="130" y="244" width="36" height="24" rx="7"/><rect x="196" y="206" width="38" height="34" rx="7"/><rect x="346" y="184" width="34" height="34" rx="7"/><rect x="24" y="250" width="34" height="28" rx="7"/></g>
   <g stroke="#fff" stroke-linecap="round" fill="none"><path d="M0 300 390 232" stroke-width="13"/><path d="M70 0 122 360" stroke-width="13"/><path d="M0 170C120 158 220 190 390 150" stroke-width="13"/><path d="M228 0 262 360" stroke-width="13"/>
    <path d="M0 82 390 60" stroke-width="6"/><path d="M172 0 182 360" stroke-width="6"/><path d="M318 120 340 360" stroke-width="6"/><path d="M0 238 180 220" stroke-width="6"/></g>
-  <g font-family="Manrope,sans-serif" font-size="10" font-weight="700" fill="#76827b" letter-spacing=".5"><text x="300" y="40">CORNICHE</text><text x="268" y="128">WEST BAY</text><text x="20" y="200">AL SADD</text><text x="190" y="330">MSHEIREB</text></g>
-  <path id="rt" d="M96 292C120 244 150 204 176 184S232 152 250 124 282 100 298 94" stroke="#0d1512" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 10" opacity=".4"/>
-  <path id="rtd" d="M96 292C120 244 150 204 176 184S232 152 250 124 282 100 298 94" stroke="#0d1512" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <g transform="translate(96 292)"><circle r="23" fill="#fff"/><circle r="23" fill="none" stroke="#0d1512" stroke-width="2"/>${PHS[s.id]?`<foreignObject x="-20" y="-20" width="40" height="40">${phc(PHS[s.id][0],'trkp ph')}</foreignObject>`:`<g transform="translate(-10 -10)" color="#143227">${ic('store',20)}</g>`}</g>
-  <g transform="translate(298 94)"><circle r="12" fill="#ABD507" opacity=".5"><animate attributeName="r" values="10;24;10" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2s" repeatCount="indefinite"/></circle><path d="M0 4c-7-7-11-11-11-16a11 11 0 0 1 22 0c0 5-4 9-11 16z" transform="translate(0 -6)" fill="#0d1512"/><circle cy="-18" r="4" fill="#ABD507"/></g>
-  <g id="cour" transform="translate(96 292)" style="opacity:0"><circle r="22" fill="#ABD507" opacity=".45"><animate attributeName="r" values="15;25;15" dur="1.6s" repeatCount="indefinite"/></circle><circle r="16" fill="#0d1512"/>${ic('bike',18).replace('<svg','<svg x="-9" y="-9" style="color:#ABD507"')}</g>
+  <g font-family="Manrope,sans-serif" font-size="10" font-weight="700" fill="#76827b" letter-spacing=".5"><text x="298" y="176">WEST BAY</text><text x="18" y="198">AL SADD</text><text x="192" y="272">MSHEIREB</text></g>
+  <path id="rt" d="M92 250C110 214 144 196 176 184S236 172 252 154 274 138 292 138" stroke="#0d1512" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 10" opacity=".4"/>
+  <path id="rtd" d="M92 250C110 214 144 196 176 184S236 172 252 154 274 138 292 138" stroke="#0d1512" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g transform="translate(92 250)"><circle r="24" cy="3" fill="#0d1512" opacity=".12"/><circle r="24" fill="#fff"/>${PHS[s.id]?`<foreignObject x="-20" y="-20" width="40" height="40">${phc(PHS[s.id][0],'trkp ph')}</foreignObject>`:`<g transform="translate(-10 -10)" color="#143227">${ic('store',20)}</g>`}</g>
+  <g transform="translate(292 138)"><circle r="12" fill="#ABD507" opacity=".5"><animate attributeName="r" values="10;26;10" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2s" repeatCount="indefinite"/></circle><path d="M-6 -12H6L0 -2Z" fill="#0d1512"/><rect x="-17" y="-44" width="34" height="34" rx="12" fill="#0d1512"/>${ic('home',18).replace('<svg','<svg x="-9" y="-36" style="color:#ABD507"')}<circle r="4" fill="#0d1512"/><circle r="1.6" fill="#fff"/></g>
+  <g id="cour" transform="translate(92 250)" style="opacity:0"><circle r="22" fill="#ABD507" opacity=".45"><animate attributeName="r" values="15;25;15" dur="1.6s" repeatCount="indefinite"/></circle><circle r="16" fill="#0d1512"/>${ic('bike',18).replace('<svg','<svg x="-9" y="-9" style="color:#ABD507"')}</g>
  </svg>`}
 /* Item not available (matches the Business app): while preparing, the store either removes an item and refunds it (l.na),
    or suggests a replacement (l.rep) at its own price that the customer accepts or declines (cheaper = difference refunded, dearer = customer approves the extra). A waiting replacement pauses the order; no answer in 5 min = removed and refunded. */
@@ -14096,7 +14001,7 @@ const naChg=o=>payLbl(naPk(o)).n;
 const naPay=o=>{const po=S.orders.find(x=>x.id===o.id),k=po&&po.pay||S.pay;return k};
 function naCard(o){const i=o.lines.findIndex(l=>l.rep);if(i<0)return '';const s=store(o.sid),l=o.lines[i],it=findItem(s,l.iid),r=findItem(s,l.rep.iid),diff=(l.unit-l.rep.unit)*l.qty;
   return `<div class="nacard"><div class="nah"><span class="nai">${ic('ban',18,'',2.2)}</span><div class="grow"><b>${L([`${L(it.n)} is not available`,`${L(it.n)} غير متوفر`])}</b><small>${L([`${L(s.n)} suggests a replacement`,`يقترح ${L(s.n)} بديلاً`])}</small></div></div>
-   <div class="nar"><span class="cth" style="background:${s.bg}">${emo(r.e)}</span><span class="grow"><b>${l.qty} × ${L(r.n)}</b><small class="${diff<0?'nadx':''}">${diff>0?L([`${money(diff)} back to you`,`نعيد لك ${money(diff)}`]):diff<0?L([`\u2066+${money(-diff)}\u2069 more`,`\u2066+${money(-diff)}\u2069 إضافية`]):L(['Same price','بنفس السعر'])}</small></span><b class="num">${money(l.rep.unit*l.qty)}</b></div>
+   <div class="nar"><span class="cth" style="background:${s.bg}">${pic(r)}</span><span class="grow"><b>${l.qty} × ${L(r.n)}</b><small class="${diff<0?'nadx':''}">${diff>0?L([`${money(diff)} back to you`,`نعيد لك ${money(diff)}`]):diff<0?L([`\u2066+${money(-diff)}\u2069 more`,`\u2066+${money(-diff)}\u2069 إضافية`]):L(['Same price','بنفس السعر'])}</small></span><b class="num">${money(l.rep.unit*l.qty)}</b></div>
    <div class="nab2"><button class="btn line" data-a="narem" data-v="${i}">${L(['Remove item','إزالة الصنف'])}</button><button class="btn ink" data-a="naok" data-v="${i}">${diff<0?L([`Accept \u2066+${money(-diff)}\u2069`,`قبول \u2066+${money(-diff)}\u2069`]):L(['Accept','قبول'])}</button></div>
    <p class="naft">${diff<0?L([`If you accept, the extra ${money(-diff)} is charged to ${naChg(o)}. `,`عند القبول يُحتسب المبلغ الإضافي ${money(-diff)} على ${naChg(o)}. `]):''}${L([`If you remove it, ${money(l.unit*l.qty)} goes back to ${payLbl(naPay(o)).n}. No answer in 5 min removes it.`,`عند الإزالة يعود ${money(l.unit*l.qty)} إلى ${payLbl(naPay(o)).n}. إذا لم ترد خلال 5 دقائق تتم الإزالة.`])}</p></div>`}
 A.naok=(el,v)=>{const o=S.active;if(!o)return;const l=o.lines[+v];if(!l||!l.rep)return;const s=store(o.sid),diff=(l.unit-l.rep.unit)*l.qty;clearTimeout(NAT);
@@ -14112,7 +14017,9 @@ SCR.track={dark:()=>S.active&&S.active.mode!=='delivery',
    if(m==='delivery')top=`<div class="map">${mapSVG(s)}<div class="herobar"><button class="ib glass" data-a="back" aria-label="Back">${icBack()}</button><span class="sp" style="flex:1"></span><button class="ib glass" data-a="support" aria-label="${t('support')}">${ic('headset',20)}</button></div></div>`;
    else{const h=m==='dine'?`${t('table')} ${o.table}`:t(m);
     top=shopHead(s,h,`<bdi dir="ltr">#${o.id}</bdi> · ${L(s.n)}`,`<button class="ib" data-a="support" aria-label="${t('support')}">${ic('headset',20)}</button>`,`<div class="lhx"><span class="y">${ic(m==='dine'?'store':m==='drive'?'car':'bag',14,'',2.4)} ${t(STEPS[m][Math.min(o.status,STEPS[m].length-1)])}</span>${m==='drive'?`<span>${L(COLN[o.car.color])} ${esc(o.car.model)} · <bdi class="num">${esc(o.car.plate)}</bdi></span>`:''}</div>${trkBars(STEPS[m].length,o.status)}<div style="height:26px"></div>`)}
-   const way=m==='delivery';
+   const way=m==='delivery',ST=STEPS[m],cnt=o.lines.filter(l=>!l.na).reduce((a,l)=>a+l.qty,0);
+   const timeC=`<div class="tkc ${way?'':'open'}"><button class="tkq" data-a="tkx"><div class="grow"><b>${L(['Order timeline','مراحل الطلب'])}</b><div class="small muted" style="margin-top:2px"><bdi dir="ltr">${Math.min(o.status+1,ST.length)} / ${ST.length}</bdi></div></div><span class="chv">${ic('down',16,'',2.4)}</span></button><div class="tkb"><div class="steps">${stepsHTML(o)}</div></div></div>`;
+   const itemC=`<div class="tkc ${way?'open':''}"><button class="tkq" data-a="tkx"><span class="cth" style="background:${s.bg};width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none">${sfi(s)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted" style="margin-top:2px">${cnt} ${L(cnt===1?['item','صنف']:['items','أصناف'])}</div></div><b class="tkt num">${money(o.total)}</b><span class="chv">${ic('down',16,'',2.4)}</span></button><div class="tkb">${o.lines.map(l=>{const it=findItem(s,l.iid);return `<div class="tkli ${l.na?'nax':''}"><span class="cth" style="background:${s.bg}">${pic(it)}</span><span class="grow"><span class="nan">${l.qty} × ${L(it.n)}</span>${naTag({na:l.na,was:l.was?findItem(s,l.was):null})}</span><span class="num">${money(l.unit*l.qty)}</span></div>`}).join('')}${o.rf?`<div class="row small" style="justify-content:space-between;margin-top:8px;color:var(--ink2)"><span>${L(['Refunded','تم الاسترداد'])}</span><span class="num">− ${money(o.rf)}</span></div>`:''}<div class="dash"></div><div class="row" style="justify-content:space-between;align-items:center"><span style="font-weight:600">${t('total')}</span><span class="tkt num">${money(o.total)}</span></div></div></div>`;
    let extra='';
    if(m==='drive'){
     if(o.done)extra=notice(ic('check',18),`<b>${t('st_car')}</b>`);
@@ -14124,27 +14031,23 @@ SCR.track={dark:()=>S.active&&S.active.mode!=='delivery',
    return `
   <div class="scroll" style="display:flex;flex-direction:column">${top}
    <div class="tsheet ${way?'tsw':''}" ${way?'':'style="margin-top:-30px"'}>
-    ${way&&o.done?`<div class="tkdn"><span class="tkdi">${ic('check',22,'',3)}</span><div class="grow"><b>${t('st_del')}</b><small><span class="num">${o.times[o.times.length-1]||''}</span> · <span class="num" style="direction:ltr;display:inline-block">#${o.id}</span></small></div></div>
+    ${way&&o.done?`<div class="tkz"><div class="tkdn"><span class="tkdi">${ic('check',22,'',3)}</span><div class="grow"><b>${t('st_del')}</b><small><span class="num">${o.times[o.times.length-1]||''}</span> · <span class="num" style="direction:ltr;display:inline-block">#${o.id}</span></small></div></div>
      <div class="tkrt">${o.rating?`<div class="grow"><b>${L(['Thanks for rating','شكراً لتقييمك'])}</b><small>${L(s.n)}</small></div><span class="tkrs">${ic('star',14,'',0).replace('fill="none"','fill="currentColor"')} ${o.rating.s}.0</span><button class="tkre" data-a="rateold" data-v="${o.id}">${L(['Edit','تعديل'])}</button>`:`<div class="grow"><b>${L(['How was your order?','كيف كان طلبك؟'])}</b><small>${L(s.n)}</small></div><div class="tkst5">${[1,2,3,4,5].map(i=>`<button data-a="trate" data-v="${i}" aria-label="${i}">${ic('star',22,'',1.8)}</button>`).join('')}</div>`}</div>
-     <div class="tkac"><button class="btn ink" data-a="treorder">${ic('bag',16,'y',2.4)} ${L(['Reorder','إعادة الطلب'])}</button><button class="btn line" data-a="helpo" data-v="${o.id}">${ic('headset',16,'',2.2)} ${L(['Get help','مساعدة'])}</button></div>`
-    :way?`<div class="tkhd"><div><small>${t('arriving')}</small><div class="eta num" id="eta">${(o.status<3?(25-o.status*5):12)+' '+t('min')}</div></div><span class="tkbd"><span>${ic(o.status>=3?'bike':'clock',13,'',2.6)}</span>${t(STEPS.delivery[o.status])}</span></div>
+     <div class="tkac"><button class="btn ink" data-a="treorder">${ic('bag',16,'y',2.4)} ${L(['Reorder','إعادة الطلب'])}</button><button class="btn line" data-a="helpo" data-v="${o.id}">${ic('headset',16,'',2.2)} ${L(['Get help','مساعدة'])}</button></div></div>`
+    :way?`<div class="tkz"><div class="tkhd"><div><small>${t('arriving')}</small><div class="eta num" id="eta">${(o.status<3?(25-o.status*5):12)+' '+t('min')}</div></div><span class="tkbd"><span>${ic(o.status>=3?'bike':'clock',13,'',2.6)}</span>${t(STEPS.delivery[o.status])}</span></div>
+     <div class="tksti" style="--n:5" aria-hidden="true">${['receipt','store','bag','bike','home'].map((k,i)=>`<span class="${i<o.status?'done':i===o.status?'cur':''}">${ic(k,20,'',2)}</span>`).join('')}</div>
      ${trkBars(STEPS.delivery.length,o.status)}
-     <div class="tknx"><span class="num" style="direction:ltr">#${o.id}</span><span>${L(['Next','التالي'])}: <b>${t(STEPS.delivery[o.status+1])}</b></span></div>`:''}
+     <div class="tknx"><span>${L(['Next','التالي'])}: <b>${t(STEPS.delivery[o.status+1])}</b></span><bdi dir="ltr">#${o.id}</bdi></div></div>`:''}
     ${naPend(o)?`<div style="margin-top:${way?16:0}px;margin-bottom:${way?0:12}px">${naCard(o)}</div>`:''}
     ${extra?`<div style="margin-top:${way?16:0}px">${extra}</div>`:''}
-    ${way&&o.done?`<div class="tkcr"><span class="av">R</span><div class="grow"><b>Rafiq</b><div class="small muted">${L(['Delivered your order','وصّل طلبك'])}</div></div></div>`:way&&o.status>=3?`<div class="tkcr"><span class="av">R</span><div class="grow"><b>Rafiq</b><div class="small muted">${t('courierInfo')}</div></div><button class="ib sm" data-a="call" aria-label="${t('callUs')}">${ic('phone',17)}</button><button class="ib sm" style="background:#25D366;color:#fff" data-a="call" aria-label="${t('whatsapp')}">${ic('chat',17)}</button></div>`:''}
-    ${way?`<div class="tkad">${ic('pin',17)}<span>${esc(L(ADDR[S.addr].a))}</span></div>
-    <div class="tkr"><button class="tkq" data-a="tkx"><div class="grow"><b>${L(['Order timeline','مراحل الطلب'])}</b></div><span class="small muted num" style="direction:ltr">${Math.min(o.status+1,STEPS[m].length)} / ${STEPS[m].length}</span><span class="chv">${ic('down',15,'',2.4)}</span></button><div class="tkb"><div class="steps">${stepsHTML(o)}</div></div></div>
-    <div class="tkr"><button class="tkq" data-a="tkx"><div class="grow"><b>${L(s.n)}</b><div class="small muted" style="margin-top:2px">${(n=>`${n} ${L(n===1?['item','صنف']:['items','أصناف'])}`)(o.lines.filter(l=>!l.na).reduce((a,l)=>a+l.qty,0))}</div></div><b class="num">${money(o.total)}</b><span class="chv">${ic('down',15,'',2.4)}</span></button><div class="tkb">${o.lines.map(l=>{const it=findItem(s,l.iid);return `<div class="row small ${l.na?'nax':''}" style="justify-content:space-between;margin-top:6px;color:var(--ink2)"><span class="grow"><span class="nan">${l.qty} × ${L(it.n)}</span>${naTag({na:l.na,was:l.was?findItem(s,l.was):null})}</span><span class="num" style="flex:none">${money(l.unit*l.qty)}</span></div>`}).join('')}${o.rf?`<div class="row small" style="justify-content:space-between;margin-top:8px;color:var(--ink2)"><span>${L(['Refunded','تم الاسترداد'])}</span><span class="num">− ${money(o.rf)}</span></div>`:''}</div></div>`:`
-    <div class="tkc open"><button class="tkq" data-a="tkx"><div class="grow"><b>${L(['Order timeline','مراحل الطلب'])}</b><div class="small muted" style="margin-top:2px">${Math.min(o.status+1,STEPS[m].length)} / ${STEPS[m].length}</div></div><span class="chv">${ic('down',16,'',2.4)}</span></button><div class="tkb"><div class="steps">${stepsHTML(o)}</div></div></div>
-    <div class="tkc"><button class="tkq" data-a="tkx"><span class="cth" style="background:${s.bg};width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none">${sfi(s)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted" style="margin-top:2px">${(n=>`${n} ${L(n===1?['item','صنف']:['items','أصناف'])}`)(o.lines.filter(l=>!l.na).reduce((a,l)=>a+l.qty,0))}</div></div><b class="tkt num">${money(o.total)}</b><span class="chv">${ic('down',16,'',2.4)}</span></button><div class="tkb">${o.lines.map(l=>{const it=findItem(s,l.iid);return `<div class="row small ${l.na?'nax':''}" style="justify-content:space-between;margin-top:8px;color:var(--ink2)"><span class="grow"><span class="nan">${l.qty} × ${L(it.n)}</span>${naTag({na:l.na,was:l.was?findItem(s,l.was):null})}</span><span class="num" style="flex:none">${money(l.unit*l.qty)}</span></div>`}).join('')}${o.rf?`<div class="row small" style="justify-content:space-between;margin-top:8px;color:var(--ink2)"><span>${L(['Refunded','تم الاسترداد'])}</span><span class="num">− ${money(o.rf)}</span></div>`:''}<div class="dash"></div><div class="row" style="justify-content:space-between;align-items:center"><span style="font-weight:600">${t('total')}</span><span class="tkt num">${money(o.total)}</span></div></div></div>`}
+    ${way?`<div class="tkp">${o.done||o.status>=3?`<div class="tkpr"><span class="av">R</span><div class="grow"><b>Rafiq</b><small>${o.done?L(['Delivered your order','وصّل طلبك']):t('courierInfo')}</small></div>${o.done?'':`<button class="ib" data-a="call" aria-label="${t('callUs')}">${ic('phone',19)}</button><button class="ib wa" data-a="call" aria-label="${t('whatsapp')}">${ic('chat',19)}</button>`}</div>`:''}<div class="tkpr"><span class="tkpi">${ic('pin',20)}</span><div class="grow"><b>${o.done?L(ADDR[S.addr].l):`${L(['Delivering to','التوصيل إلى'])} ${L(ADDR[S.addr].l)}`}</b><small>${esc(L(ADDR[S.addr].a))}</small></div></div></div>${itemC}${timeC}`:timeC+itemC}
     <div style="height:30px"></div>
    </div></div>`},
   m:el=>{const o=S.active;if(!o||o.mode!=='delivery')return;const rt=el.querySelector('#rt'),rtd=el.querySelector('#rtd'),cour=el.querySelector('#cour'),eta=el.querySelector('#eta');if(!rt)return;
     const len=rt.getTotalLength();rtd.style.strokeDasharray=len;
     const tick=()=>{if(!el.isConnected)return;const o=S.active;let p=0;if(o.status>=4)p=1;else if(o.status===3)p=Math.min(1,(Date.now()-o.tWay)/DUR.delivery[3]);
       const pt=rt.getPointAtLength(len*p);cour.setAttribute('transform',`translate(${pt.x} ${pt.y})`);cour.style.opacity=p>0?1:0;rtd.style.strokeDashoffset=len*(1-p);
-      if(eta&&o.status===3)eta.textContent=Math.max(1,Math.round(12*(1-p)))+' '+t('min');requestAnimationFrame(tick)};tick();}
+      if(eta&&o.status===3)eta.textContent=Math.max(1,Math.round(12*(1-p)))+' '+t('min');requestAnimationFrame(tick)};requestAnimationFrame(tick);}
 };
 A.trate=(el,v)=>{openRate(S.active);const b=SHEET&&SHEET.sh.querySelector(`.starb[data-v="${v}"]`);if(b)A.star(b,v)};
 A.treorder=()=>{const o=S.active;if(!o)return;const s=store(o.sid);S.cart.sid=s.id;S.cart.bs=s.id;S.cart.br=o.br||0;S.cart.lines=o.lines.map(l=>mkLine(s,l.iid,l.qty));S.cart.mode=o.mode;S.cart.promo=null;push('cart')};
@@ -14835,7 +14738,7 @@ const cuStores=i=>{const ids=new Set([L_CUIS[i][2],...cuAll(i)]);return STORES.f
 const txi=x=>x.a<0?'bag':x.k==='ref'||/refer|إحالة|دعوة/i.test(x.n[0]+x.n[1])?'gift':x.k==='refund'?'receipt':'plus';
 const CUF=[['top',['Top rated','الأعلى تقييماً']],['fast',['Fastest','الأسرع']],['offers',['Offers','العروض']]];
 const cuList=(i,f)=>{let l=cuStores(i).slice();if(f==='offers')l=l.filter(s=>s.offer);if(f==='fast')l.sort((a,b)=>parseInt(a.eta)-parseInt(b.eta));else l.sort((a,b)=>cuRel(i,b)-cuRel(i,a)||b.r-a.r);return l};
-const cuBody=(i,f)=>{const l=cuList(i,f);return l.length?l.map((s,k)=>`<div style="--i:${k}">${storeCard(s,true)}</div>`).join(''):`<div class="hpno">${ic('search',26)}<b>${L(['Nothing matches this filter','لا توجد نتائج لهذا الفلتر'])}</b><small>${L(['Try another filter.','جرّب فلتراً آخر.'])}</small></div>`};
+const cuBody=(i,f)=>{const l=cuList(i,f);return l.length?l.map((s,k)=>`<div style="--i:${k}">${storeCard(s)}</div>`).join(''):`<div class="hpno">${ic('search',26)}<b>${L(['Nothing matches this filter','لا توجد نتائج لهذا الفلتر'])}</b><small>${L(['Try another filter.','جرّب فلتراً آخر.'])}</small></div>`};
 A.cuis=(el,v)=>push('cuis',{i:+v});
 SCR.cuis={dark:1,
   r:p=>{const [e,n,,bg]=L_CUIS[p.i];const all=cuStores(p.i),ds=cuDishes(p.i).slice(0,4);p.f=p.f||'top';return `
@@ -14892,7 +14795,7 @@ SCR.favs={
   r:p=>{const list=STORES.filter(s=>S.favs.has(s.id)),its=[...S.favi].map(k=>{const [a,b]=k.split('|'),s=store(a);return {k,s,it:storeOn(s)&&findItem(s,b)}}).filter(x=>x.it);if(!p.tb)p.tb='p';
    const none=x=>`<div class="empty"><div class="em">${ic('heart',30)}</div>${x}</div>`;return `${topbar(t('favs'),'','Hmachboos')}
   <div class="scroll"><div class="pad" style="margin-top:14px"><div class="seg">${[['p',L(['Places','الأماكن']),list.length],['i',L(['Items','الأصناف']),its.length]].map(([k,n,c])=>`<button class="${p.tb===k?'on':''}" data-a="favtab" data-v="${k}">${n}${c?` <span class="num">${c}</span>`:''}</button>`).join('')}<i class="knob"></i></div></div>
-   ${p.tb==='p'?(list.length?`<div class="stg" style="display:flex;flex-direction:column;gap:20px;padding:18px 16px 40px">${list.map((s,i)=>`<div style="--i:${i}">${storeCard(s,true)}</div>`).join('')}</div>`:none(t('noFavs')))
+   ${p.tb==='p'?(list.length?`<div class="stg" style="display:flex;flex-direction:column;gap:20px;padding:18px 16px 40px">${list.map((s,i)=>`<div style="--i:${i}">${storeCard(s)}</div>`).join('')}</div>`:none(t('noFavs')))
    :its.length?`<div class="itl" style="margin-top:18px">${its.map(({k,s,it})=>`<div class="item" data-a="favopen" data-v="${k}" role="button" tabindex="0"><div class="it"><small class="fvs">${L(s.n)}</small><b>${L(it.n)}</b><p>${L(it.d)}</p><span class="pr num">${money(it.p)}${it.w?` <span class="muted" style="font-weight:500">${t('perKg')}</span>`:''}</span></div><div class="thumb">${pic(it)}<span class="fvh heart on" data-a="favi" data-v="${k}" role="button" aria-label="${t('favs')}">${ic('heart',17)}</span></div></div>`).join('')}</div>`
    :none(L(['No saved items yet. Tap the heart on any dish or product.','لا أصناف محفوظة بعد. اضغط القلب على أي طبق أو منتج.']))}</div>`},
   m:el=>placeKnobs(el)
