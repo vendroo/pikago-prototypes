@@ -28,7 +28,7 @@
   --fb:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
   --sh1:0 1px 2px rgba(23,20,15,.03),0 4px 16px rgba(23,20,15,.05);
   --sh2:0 24px 60px rgba(23,20,15,.20);
-  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.16,1,.3,1);
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.16,1,.3,1); --glide:cubic-bezier(.34,1.4,.64,1);
   color-scheme:light;
 }
 html{height:100%;box-sizing:border-box;background:var(--stage)}
@@ -55,7 +55,7 @@ svg{flex:none}
 .vsw button{position:relative;z-index:1;display:flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;font-weight:700;font-size:12.5px;color:var(--stagemuted);white-space:nowrap;transition:color .3s var(--ease)}
 .vsw button:hover{color:var(--stagefg)}
 .vsw button.on{color:var(--ink)}
-.vsw .vind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:linear-gradient(135deg,var(--y1),var(--y2));transition:transform .5s var(--spring),width .5s var(--spring);z-index:0;box-shadow:0 4px 14px rgba(171,213,7,.35)}
+.vsw .vind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:linear-gradient(135deg,var(--y1),var(--y2));transition:transform .35s var(--glide),width .35s var(--glide);z-index:0;box-shadow:0 4px 14px rgba(171,213,7,.35)}
 .langsw{display:inline-flex;background:var(--stage2);border:1px solid #2A2722;border-radius:999px;padding:4px;gap:2px;flex:none}
 .langsw button{height:30px;padding:0 13px;border-radius:999px;font-weight:700;font-size:12.5px;color:var(--stagemuted);transition:.25s var(--ease)}
 .langsw button.on{background:var(--stagefg);color:var(--ink)}
@@ -130,7 +130,7 @@ svg{flex:none}
 .ni .nl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ni .bd{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(171,213,7,.18);color:var(--y1);font-size:11px;font-weight:800;display:grid;place-items:center;transition:background .3s}
 .ni.on .bd{background:var(--ink);color:var(--y1)}
-.sind{position:absolute;left:12px;right:12px;top:0;height:40px;border-radius:12px;background:linear-gradient(180deg,#B8DE1E,var(--y1));transition:transform .45s var(--spring),height .3s;z-index:0;box-shadow:0 8px 20px rgba(171,213,7,.25)}
+.sind{position:absolute;left:12px;right:12px;top:0;height:40px;border-radius:12px;background:linear-gradient(180deg,#B8DE1E,var(--y1));transition:transform .35s var(--glide),height .35s var(--glide);z-index:0;box-shadow:0 8px 20px rgba(171,213,7,.25)}
 .sfoot{padding:12px;border-top:1px solid rgba(255,255,255,.08)}
 .me{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;width:100%;text-align:start;transition:background .2s}
 .me:hover{background:rgba(255,255,255,.06)}
@@ -206,7 +206,16 @@ svg{flex:none}
 .seg button{position:relative;z-index:1;height:32px;padding:0 14px;border-radius:999px;font-weight:700;font-size:12.5px;color:var(--ink2);transition:color .3s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .seg button.on{color:var(--ink)}
 .seg button .n{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--y2);color:var(--ink);font-size:10.5px;font-weight:800;display:grid;place-items:center}
-.seg .si{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(23,20,15,.1);transition:transform .45s var(--spring),width .45s var(--spring)}
+.seg .si{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(23,20,15,.1);transition:transform .35s var(--glide),width .35s var(--glide)}
+/* TAB AND CHIP MOTION: while the filled shape slides, the options show only their labels */
+[data-gl]{isolation:isolate}
+[data-gl]:not(.btabs){position:relative}
+[data-gl]:not(.btabs)>:not(.gl){position:relative;z-index:2}
+[data-gl=on]:not(.btabs)>:not(.gl),[data-gl=on] .bti{background:transparent!important;box-shadow:none!important;transition:none!important}
+[data-gl=look]>*,[data-gl=look] .bti{transition:none!important}
+.gl{position:absolute;pointer-events:none;margin:0;z-index:0}
+.gl.go{z-index:1}
+.btabs .gl.go{z-index:0}
 .pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;background:var(--line2);color:var(--ink2)}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
 .pill.nodot::before{display:none}
@@ -1590,6 +1599,55 @@ const REVIEWS=[
  {id:'R-47960',o:'PK-47960',u:'u2',b:'b14',type:'booking',m:1500,s:4,tags:[['Tasty','لذيذ']],txt:['Lovely terrace table, sushi was fresh.','طاولة جميلة في التراس والسوشي طازج.'],tip:0,hid:0,rep:null},
  {id:'R-47952',o:'PK-47952',u:'u9',b:'b10',type:'delivery',m:2100,s:3,tags:[['Late delivery','تأخر التوصيل']],txt:['Everything arrived but 25 minutes late.','وصل كل شيء لكن متأخرًا 25 دقيقة.'],tip:0,hid:0,rep:null}];
 
+/* ---------- tab and chip motion ----------
+   One choice out of a row: the filled shape slides from the old option to the new one, passes it slightly and settles, while the labels cross-fade.
+   Several choices, or a single switch chip: the chip itself springs in. .seg bars, the side menu and the device switch have their own block. */
+const GLR={'.chips':'.chip','.svtabs':'.svtab','.ccty':'button','.btabs':'.bti','.langsw':'button'},GLS=Object.keys(GLR).join(),GLT={duration:350,easing:'cubic-bezier(.34,1.4,.64,1)'};
+const glCalm=matchMedia('(prefers-reduced-motion: reduce)');
+const glKind=row=>Object.keys(GLR).find(k=>row.matches(k));
+const glItems=row=>$$(GLR[glKind(row)],row);
+const glOn=(b,row)=>{const o=b.closest('.on');return !!o&&o!==row&&row.contains(o)};
+const glBox=(b,row)=>{const o=b.offsetParent===row||!b.offsetParent?null:b.offsetParent;return {left:b.offsetLeft+(o&&row.contains(o)?o.offsetLeft:0),top:b.offsetTop+(o&&row.contains(o)?o.offsetTop:0),width:b.offsetWidth,height:b.offsetHeight}};
+const glPx=b=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,v+'px']));
+function glSlide(row,o,n){
+  const from=row._gl?row._gl():null,all=glItems(row);
+  row.dataset.gl='look';
+  const looks=all.map(b=>{const c=getComputedStyle(b);return {background:c.backgroundColor,boxShadow:c.boxShadow,borderRadius:c.borderRadius,color:c.color}}),end=looks[all.indexOf(n)],off=looks[all.indexOf(o)],boxes=all.map(b=>glBox(b,row));
+  const add=(l,b,c)=>{const i=document.createElement('i');i.className=c;i.setAttribute('aria-hidden','true');Object.assign(i.style,{background:l.background,boxShadow:l.boxShadow,borderRadius:l.borderRadius},glPx(b));row.appendChild(i);return i};
+  const plates=all.map((b,i)=>add(b===n?off:looks[i],boxes[i],'gl')),to=boxes[all.indexOf(n)],pill=add(end,to,'gl go');
+  row.dataset.gl='on';
+  const fr=from||boxes[all.indexOf(o)],far=Math.hypot(fr.left-to.left,fr.top-to.top); /* a long slide passes its place by no more pixels than a short one */
+  const an=pill.animate([glPx(fr),glPx(to)],far>300?{...GLT,easing:`cubic-bezier(.34,${(1+120/far).toFixed(3)},.64,1)`}:GLT);
+  [[n,off.color,end.color],[o,end.color,off.color]].forEach(([b,x,y])=>b.animate([{color:x},{color:y}],{duration:250,easing:'ease'}));
+  const done=()=>{const c=getComputedStyle(pill),at=Object.fromEntries(['left','top','width','height'].map(k=>[k,parseFloat(c[k])||0]));an.onfinish=null;[...plates,pill].forEach(i=>i.remove());row._gl=null;row.dataset.gl='look';void row.offsetWidth;delete row.dataset.gl;return at};
+  row._gl=done;an.onfinish=done;
+}
+/* was: the options that were chosen before */
+function glMove(row,was){
+  if(glCalm.matches||!row.isConnected||!row.offsetWidth)return;
+  const now=glItems(row).filter(b=>glOn(b,row)),lost=was.filter(b=>!now.includes(b)),got=now.filter(b=>!was.includes(b));
+  if(lost.length===1&&got.length===1)glSlide(row,lost[0],got[0]);
+  else [...lost,...got].forEach(b=>b.animate([{transform:'scale(.92)'},{}],GLT));
+}
+/* a choice that changes in place */
+new MutationObserver(list=>{const rows=new Map();
+  list.forEach(m=>{const row=m.target.closest(GLS);if(!row||row===m.target)return;const b=glKind(row)==='.btabs'?$('.bti',m.target):m.target;if(!b||!b.matches(GLR[glKind(row)]))return;const w=rows.get(row)||new Map();if(!w.has(b))w.set(b,/(^|\s)on(\s|$)/.test(m.oldValue||''));rows.set(row,w)});
+  rows.forEach((w,row)=>{const was=glItems(row).filter(b=>w.has(b)?w.get(b):glOn(b,row));glMove(row,was)})
+}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+/* a page drawn again: call before, then run the returned function. Its tabs stay in place and slide from the old choice. */
+let glPage='';
+const glKey=b=>b.dataset.act+'|'+b.dataset.arg;
+function glKeep(){
+  const same=glPage===S.page+S.lang;glPage=S.page+S.lang;if(!same||glCalm.matches)return ()=>{};
+  const rows=$$(GLS,$('#page')).filter(r=>$('[data-arg]',r)).map(r=>({k:glKey(glItems(r)[0]||r),on:glItems(r).filter(b=>glOn(b,r)).map(glKey),x:r.scrollLeft}));
+  const segs=$$('.seg',$('#page')).map(r=>({k:r.dataset.key,t:getComputedStyle($('.si',r)).transform,w:getComputedStyle($('.si',r)).width}));
+  const still=b=>{for(let e=b;e&&e.id!=='page';e=e.parentElement)e.style.animation='none'};
+  return ()=>{
+    $$('.seg',$('#page')).forEach(r=>{const o=segs.find(x=>x.k===r.dataset.key);if(!o)return;still(r);const i=$('.si',r);i.style.transition='none';i.style.transform=o.t;i.style.width=o.w;void i.offsetWidth;i.style.transition=''});
+    $$(GLS,$('#page')).filter(r=>$('[data-arg]',r)).forEach(r=>{const o=rows.find(x=>x.k===glKey(glItems(r)[0]||r));if(!o)return;still(r);r.scrollLeft=o.x;glMove(r,glItems(r).filter(b=>o.on.includes(glKey(b))))});
+  }
+}
+
 /* ---------- navigation ---------- */
 const NAV=[
  {g:['Overview','نظرة عامة'],items:[['dashboard','grid',['Dashboard','لوحة التحكم'],['Home','الرئيسية']],['reports','chart',['Reports','التقارير'],['Reports','التقارير']]]},
@@ -1658,14 +1716,15 @@ let feedTimer=null;
 function renderPage(anim=true){
   clearInterval(feedTimer);
   const pg=$('#page');if(!pg)return;
+  const gk=glKeep();
   $$(':scope > .det',adm).forEach(d=>d.remove());
   pg.innerHTML=(PAGES[S.page]||PAGES.dashboard)();portalDet();
   [...pg.children].forEach((el,i)=>{el.classList.add('rise');el.style.setProperty('--d',Math.min(i,8))});
   AFTER[S.page]&&AFTER[S.page]();
-  drawCharts();
+  drawCharts();gk();
   requestAnimationFrame(fixInds);
 }
-function refreshPage(){clearInterval(feedTimer);const c=$('#content'),sc=c?.scrollTop||0;const pg=$('#page');$$(':scope > .det',adm).forEach(d=>d.remove());pg.innerHTML=(PAGES[S.page])();portalDet();AFTER[S.page]&&AFTER[S.page]();drawCharts(false);if(c)c.scrollTop=sc;requestAnimationFrame(fixInds)}
+function refreshPage(){clearInterval(feedTimer);const c=$('#content'),sc=c?.scrollTop||0;const pg=$('#page'),gk=glKeep();$$(':scope > .det',adm).forEach(d=>d.remove());pg.innerHTML=(PAGES[S.page])();portalDet();AFTER[S.page]&&AFTER[S.page]();drawCharts(false);if(c)c.scrollTop=sc;gk();requestAnimationFrame(fixInds)}
 function portalDet(){if(mode()!=='e')$$('#page .det').forEach(d=>adm.appendChild(d))}
 function refreshBadges(){
   NAVF.forEach(([id,,,,cnt])=>{if(!cnt)return;const c=cnt();$$(`[data-arg="${id}"]`,adm).forEach(b=>{if(!b.classList.contains('ni')&&!b.classList.contains('bt'))return;let bd=$('.bd',b);if(c){if(!bd){bd=document.createElement('span');bd.className='bd';(b.classList.contains('bt')?$('.bti',b):b).appendChild(bd)}if(bd.textContent!=String(c)){bd.textContent=c;bd.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:400,easing:'cubic-bezier(.34,1.56,.64,1)'})}}else bd&&bd.remove()})});
