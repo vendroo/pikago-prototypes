@@ -3754,18 +3754,49 @@ bdi[dir="ltr"] {
   overflow:hidden;
   background:#17221d;
 }
-.iha {
-  position:absolute;
-  z-index:3;
-  top:14px;
-  inset-inline-end:14px;
+/* Name and buttons of the item sheet: they stay on top while the sheet scrolls. */
+.ipin {
+  position:sticky;
+  z-index:5;
+  top:-12px;
+  height:66px;
+  margin:-12px -16px -54px;
+  padding:0 14px 0 16px;
   display:flex;
+  align-items:center;
   gap:8px;
+  border-radius:24px 24px 0 0;
+  transition:background .25s,box-shadow .25s;
 }
-.ihero .shx {
+.ipin b {
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font:600 16px/1.3 var(--fd);
+  opacity:0;
+  transition:opacity .25s;
+}
+.ipin .shx {
   width:38px;
   height:38px;
   background:rgba(11,22,17,.55);
+  transition:background .25s,color .25s;
+}
+.ipin.solid {
+  background:#fff;
+  box-shadow:0 1px 0 var(--line);
+}
+.ipin.solid b {
+  opacity:1;
+}
+.ipin.solid .shx {
+  color:var(--ink);
+  background:var(--soft);
+}
+.ipin.solid .shx.heart.on {
+  color:var(--bad);
 }
 .fvs {
   display:block;
@@ -11928,6 +11959,27 @@ width:62px;
 .herobar.solid .heart.on {
   color:var(--bad);
 }
+/* The bar of a photo header stays while the page scrolls; the header keeps its place free. */
+.herobar.pin {
+  padding-top:calc(var(--st) + 6px);
+}
+.lh .bar.gap {
+  height:40px;
+}
+/* A row of tabs or filters that stops under the bar. */
+.stk {
+  position:sticky;
+  z-index:6;
+  top:calc(var(--st) + 54px);
+  margin-bottom:-8px;
+  padding-block:8px;
+  background:rgba(243,246,241,.95);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.stk .seg.kt {
+  margin-top:0;
+}
 .itl {
   margin:0 16px;
   background:#fff;
@@ -13414,25 +13466,30 @@ const topbar=(title,right='',ph='',sub='')=>`<div class="topbar${ph?' tph':''}">
 /* One sheet header: dark band with icon, title, a short line and close. */
 const shd=(title,sub='',i='')=>`<div class="shd">${i?`<span class="shi">${i.startsWith('<')?i:ic(i,19)}</span>`:''}<div class="grow"><h2 class="h2">${title}</h2>${sub?`<p class="sub">${sub}</p>`:''}</div><button class="shx" data-a="close" aria-label="${L(['Close','إغلاق'])}">${ic('x',16,'',2.4)}</button></div>`;
 const listHead=(id,title,n,ph,cid)=>{const w=PHCW[id];return `<div class="lh ls">${w?phc(w,'phw'):`<span class="phart">${art(cat(id).art)}</span>`}
-    <div class="bar"><button class="ib" data-a="back" aria-label="Back">${icBack()}</button>${langSw()}</div>
+    <div class="bar gap"></div>
     <h1>${title}</h1><p id="rcnt">${n}</p>
     <button class="search tap" data-a="go" data-v="search">${ic('search',20)}<span>${ph}</span></button>
    </div>`};
 /* Photo header for inner pages: back, one action, title over the calm side of the photo. */
 const HW={skewer:'Hgrill',platter:'Hmachboos',burger:'Hburger',shawarma:'Hgrill',biryani:'Hbiryani',sushi:'Hsushi',karak:'Hkarak',latte:'Hkarak',cake:'Hkarak'};
-const shopHead=(s,title,sub,right='',x='')=>`<div class="lh sm">${wide(s)}<div class="bar"><button class="ib" data-a="back" aria-label="Back">${icBack()}</button>${right}</div><h1>${title}</h1><p>${sub}</p>${x}</div>`;
+const shopHead=(s,title,sub,x='')=>`<div class="lh sm">${wide(s)}<div class="bar gap"></div><h1>${title}</h1><p>${sub}</p>${x}</div>`;
+/* The bar over a photo header (put after .scroll): back, the title once scrolled, one action. It turns solid after `at` px. */
+const pinBar=(title,right='',at=62)=>`<div class="herobar pin" data-at="${at}"><button class="ib glass" data-a="back" aria-label="Back">${icBack()}</button><span class="ttl">${title}</span>${right}</div>`;
+document.addEventListener('scroll',e=>{const sc=e.target;if(!sc.classList)return;
+  if(sc.classList.contains('sbody')){const b=sc.querySelector('.ipin');if(b)b.classList.toggle('solid',sc.scrollTop>170);return}
+  const b=sc.classList.contains('scroll')&&sc.parentElement.querySelector(':scope>.herobar.pin');if(!b)return;const on=sc.scrollTop>+b.dataset.at;b.classList.toggle('solid',on);const top=topE();if(top&&top.el===sc.parentElement)document.getElementById('sbar').classList.toggle('light',!on&&b.dataset.at<200)},true);
 const nPlaces=n=>`${n} ${t('places')}`;
 SCR.cat={dark:1,
   r:p=>{const c=cat(p.id);const list=catStores(p.id);return `
   <div class="scroll">
    ${listHead(p.id,L(c.n),nPlaces(list.length),p.id==='drive'?t('searchPh'):L(['Search items and stores','ابحث عن منتجات ومتاجر']))}
-   ${(()=>{const ms=catModes(p.id);if(!p.m||!ms.includes(p.m))p.m=ms[0];if(ms.length<2)return '';return `<div class="pad" style="margin-top:14px">${modeTabs(ms,p.m,'cmode')}</div>`})()}
-   ${p.id==='drive'?kindTabs(list,p.ty||'all','dkind'):''}
+   ${(()=>{const ms=catModes(p.id);if(!p.m||!ms.includes(p.m))p.m=ms[0];if(ms.length<2)return '';return `<div class="pad stk" style="margin-top:6px">${modeTabs(ms,p.m,'cmode')}</div>`})()}
+   ${p.id==='drive'?`<div class="stk" style="margin-top:4px">${kindTabs(list,p.ty||'all','dkind')}</div>`:''}
    <div class="chips" style="padding-block:12px 2px">${(c.svc?[['top',t('fTop')],['today',L(['Free today','متاح اليوم'])],['offers',t('fOffers')]]:[['top',t('fTop')],['fast',t('fFast')],['offers',t('fOffers')]]).map(([v,n])=>`<button class="chip ${(p.f||'top')===v?'on':''}" data-a="cfil" data-v="${v}">${v==='offers'?ic('tag',14,'',2.2)+' ':''}${n}</button>`).join('')}</div>
    <div class="mtw ${p.m==='delivery'?'off':''}" id="mtw"><div>${mapTile(p.id,list.length)}</div></div>
    <div id="cl" style="padding-top:12px">${skel(2)}</div>
    <div style="height:40px"></div>
-  </div>`},
+  </div>${pinBar(L(c.n),langSw())}`},
   m:(el,p,re)=>{placeKnobs(el);const fill=()=>catFill(el,p);re?fill():later(el,fill,750)}
 };
 /* Category list filters: Top rated and Fastest sort, Offers keeps places with an active promotion. */
@@ -13487,13 +13544,13 @@ SCR.cat_rest={dark:1,
   r:p=>{const id=S.fid=p.id||'food',c=cat(id);const m=S.rmode||'drive';return `
   <div class="scroll">
    ${listHead(id,L(c.n),nPlaces(rFiltered(m).length),t('searchPh'))}
-   <div class="pad" style="margin-top:14px">${modeTabs(RMODES,m,'rmode')}</div>
+   <div class="pad stk" style="margin-top:6px">${modeTabs(RMODES,m,'rmode')}</div>
    ${id==='food'?kindTabs(catStores('food'),foodKind(),'fkind'):''}
    <div id="rflt" class="rflt">${rFiltHTML()}</div>
    <div class="mtw ${m==='delivery'?'off':''}" id="mtw"><div>${mapTile(id,rFiltered(m).length)}</div></div>
    <div id="cl" style="padding-top:12px">${skel(2)}</div>
    <div style="height:40px"></div>
-  </div>`},
+  </div>${pinBar(L(c.n),langSw())}`},
   m:(el,p,re)=>{placeKnobs(el);const fill=()=>rFill(el);re?fill():later(el,fill,650);el.querySelector('#rcnt').textContent=`${rFiltered(S.rmode||'drive').length} ${t('places')}`}
 };
 const RECENT=[['Machboos','مجبوس'],['Karak','كرك'],['Hamour','هامور'],['Biryani','برياني']];
@@ -13621,7 +13678,7 @@ function openItem(sid,iid){
   const s=store(sid),it=findItem(s,iid);SH={sid,iid,sel:defSel(it),qty:1};
   const grp=(g,gi)=>`<div class="og"><div class="ogh"><b>${L(g.n)}</b><span class="${g.req?'badge':'small muted'}">${g.req?t('required'):t('optional')}</span></div>
    <div class="ol">${g.o.map(([n,p],oi)=>`<button class="or ${g.one&&oi===0?'on':''}" data-a="${g.one?'oset':'otog'}" data-v="${gi}|${oi}">${g.one?'<i class="radio"></i>':`<i class="cbx">${ic('check',14,'',3)}</i>`}<span>${L(n)}</span><em>${p?'+ '+money(p):''}</em></button>`).join('')}</div></div>`;
-  const html=`<div class="ihero" id="ihe">${PHWI[it.id]?phc(PHWI[it.id],'phw'):`<span class="ihs">${pic(it)}</span>`}${it.tag?`<span class="tagx">${L(it.tag)}</span>`:''}<div class="iha"><button class="shx heart ${S.favi.has(sid+'|'+iid)?'on':''}" data-a="favi" data-v="${sid}|${iid}" aria-label="${L(['Save to favourites','حفظ في المفضلة'])}">${ic('heart',17)}</button><button class="shx" data-a="sharei" data-v="${sid}|${iid}" aria-label="${t('share')}">${ic('share',17)}</button><button class="shx" data-a="close" aria-label="${L(['Close','إغلاق'])}">${ic('x',16,'',2.4)}</button></div></div>
+  const html=`<div class="ipin"><b>${L(it.n)}</b><button class="shx heart ${S.favi.has(sid+'|'+iid)?'on':''}" data-a="favi" data-v="${sid}|${iid}" aria-label="${L(['Save to favourites','حفظ في المفضلة'])}">${ic('heart',17)}</button><button class="shx" data-a="sharei" data-v="${sid}|${iid}" aria-label="${t('share')}">${ic('share',17)}</button><button class="shx" data-a="close" aria-label="${L(['Close','إغلاق'])}">${ic('x',16,'',2.4)}</button></div><div class="ihero" id="ihe">${PHWI[it.id]?phc(PHWI[it.id],'phw'):`<span class="ihs">${pic(it)}</span>`}${it.tag?`<span class="tagx">${L(it.tag)}</span>`:''}</div>
    <div class="itt"><h2 class="h2">${L(it.n)}</h2><b class="num">${money(it.p)}${it.w?` <small>${t('perKg')}</small>`:''}</b></div><p class="sub" style="margin-top:8px">${L(it.d)}</p>
    ${it.w?`<div class="og"><div class="ogh"><b>${t('weight')}</b><span class="badge">${t('required')}</span></div>
      <div class="wbox"><button class="ib sm" data-a="wstep" data-v="-1" aria-label="−">${ic('minus',18)}</button><div style="text-align:center"><div class="wv num" id="wv">1 ${t('kg')}</div><small class="muted num" id="wp"></small></div><button class="ib sm" data-a="wstep" data-v="1" aria-label="+">${ic('plus',18)}</button></div>
@@ -13651,7 +13708,7 @@ const herobarHTML=s=>`<div class="herobar"><button class="ib glass" data-a="back
 const itemRow=(s,it)=>`<div class="item" data-a="item" data-v="${it.id}" role="button" tabindex="0"><div class="it">${it.tag?`<span class="tagx">${L(it.tag)}</span>`:''}<b>${L(it.n)}</b><p>${L(it.d)}</p><span class="pr num">${money(it.p)}${it.w?` <span class="muted" style="font-weight:500">${t('perKg')}</span>`:''}${it.was?`<s>${money(it.was)}</s>`:''}</span></div><div class="thumb">${pic(it)}<span data-ctl="${it.id}">${ctl(s,it)}</span></div></div>`;
 function heroScroll(el){
   const sc=el.querySelector('.scroll'),big=el.querySelector('.hero .big'),hb=el.querySelector('.herobar');
-  sc.addEventListener('scroll',()=>{const y=sc.scrollTop;if(big)big.style.translate=`0 ${y*.3}px`,big.style.scale=String(1+Math.max(0,-y)/300);const on=y>236;hb.classList.toggle('solid',on);if(topE().el===el)document.getElementById('sbar').classList.toggle('light',!on)},{passive:true});
+  sc.addEventListener('scroll',()=>{const y=sc.scrollTop;if(big)big.style.translate=`0 ${y*.3}px`,big.style.scale=String(1+Math.max(0,-y)/300);const on=y>136;hb.classList.toggle('solid',on);if(topE().el===el)document.getElementById('sbar').classList.toggle('light',!on)},{passive:true});
   return sc;
 }
 const secChips=secs=>`<div class="chips" id="stc">${secs.map(([n],i)=>`<button class="chip ${i?'':'on'}" data-a="secgo" data-v="${i}">${L(n)}</button>`).join('')}</div>`;
@@ -14222,10 +14279,10 @@ A.narem=(el,v)=>{const o=S.active;if(!o||!o.lines[+v])return;clearTimeout(NAT);n
 const trkBars=(n,i)=>`<span class="tkseg" style="--n:${n}" aria-hidden="true">${Array.from({length:n},(_,j)=>`<i class="${j<i?'done':j===i?'cur':''}"></i>`).join('')}</span>`;
 SCR.track={dark:()=>S.active&&S.active.mode!=='delivery',
   r:()=>{const o=S.active;if(!o)return `${topbar('')}<div class="empty"><div class="em">${ic('receipt',30)}</div>${t('noOrders')}</div>`;
-   const s=store(o.sid),m=o.mode;let top='';
-   if(m==='delivery')top=`<div class="map">${mapSVG(s)}<div class="herobar"><button class="ib glass" data-a="back" aria-label="Back">${icBack()}</button><span class="sp" style="flex:1"></span><button class="ib glass" data-a="support" aria-label="${t('support')}">${ic('headset',20)}</button></div></div>`;
+   const s=store(o.sid),m=o.mode;let top='',pin='';const help=`<button class="ib glass" data-a="support" aria-label="${t('support')}">${ic('headset',20)}</button>`;
+   if(m==='delivery'){pin=pinBar(L(['Track order','تتبع الطلب']),help,240);top=`<div class="map">${mapSVG(s)}</div>`}
    else{const h=m==='dine'?`${t('table')} ${o.table}`:t(m);
-    top=shopHead(s,h,`<bdi dir="ltr">#${o.id}</bdi> · ${L(s.n)}`,`<button class="ib" data-a="support" aria-label="${t('support')}">${ic('headset',20)}</button>`,`<div class="lhx"><span class="y">${ic(m==='dine'?'store':m==='drive'?'car':'bag',14,'',2.4)} ${t(STEPS[m][Math.min(o.status,STEPS[m].length-1)])}</span>${m==='drive'?`<span>${L(COLN[o.car.color])} ${esc(o.car.model)} · <bdi class="num">${esc(o.car.plate)}</bdi></span>`:''}</div>${trkBars(STEPS[m].length,o.status)}<div style="height:26px"></div>`)}
+    top=shopHead(s,h,`<bdi dir="ltr">#${o.id}</bdi> · ${L(s.n)}`,`<div class="lhx"><span class="y">${ic(m==='dine'?'store':m==='drive'?'car':'bag',14,'',2.4)} ${t(STEPS[m][Math.min(o.status,STEPS[m].length-1)])}</span>${m==='drive'?`<span>${L(COLN[o.car.color])} ${esc(o.car.model)} · <bdi class="num">${esc(o.car.plate)}</bdi></span>`:''}</div>${trkBars(STEPS[m].length,o.status)}<div style="height:26px"></div>`);pin=pinBar(h,help,70)}
    const way=m==='delivery',ST=STEPS[m],cnt=o.lines.filter(l=>!l.na).reduce((a,l)=>a+l.qty,0);
    const timeC=`<div class="tkc ${way?'':'open'}"><button class="tkq" data-a="tkx"><div class="grow"><b>${L(['Order timeline','مراحل الطلب'])}</b><div class="small muted" style="margin-top:2px"><bdi dir="ltr">${Math.min(o.status+1,ST.length)} / ${ST.length}</bdi></div></div><span class="chv">${ic('down',16,'',2.4)}</span></button><div class="tkb"><div class="steps">${stepsHTML(o)}</div></div></div>`;
    const itemC=`<div class="tkc ${way?'open':''}"><button class="tkq" data-a="tkx"><span class="cth" style="background:${s.bg};width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none">${sfi(s)}</span><div class="grow"><b>${L(s.n)}</b><div class="small muted" style="margin-top:2px">${cnt} ${L(cnt===1?['item','صنف']:['items','أصناف'])}</div></div><b class="tkt num">${money(o.total)}</b><span class="chv">${ic('down',16,'',2.4)}</span></button><div class="tkb">${o.lines.map(l=>{const it=findItem(s,l.iid);return `<div class="tkli ${l.na?'nax':''}"><span class="cth" style="background:${s.bg}">${pic(it)}</span><span class="grow"><span class="nan">${l.qty} × ${L(it.n)}</span>${naTag({na:l.na,was:l.was?findItem(s,l.was):null})}</span><span class="num">${money(l.unit*l.qty)}</span></div>`}).join('')}${o.rf?`<div class="row small" style="justify-content:space-between;margin-top:8px;color:var(--ink2)"><span>${L(['Refunded','تم الاسترداد'])}</span><span class="num">− ${money(o.rf)}</span></div>`:''}<div class="dash"></div><div class="row" style="justify-content:space-between;align-items:center"><span style="font-weight:600">${t('total')}</span><span class="tkt num">${money(o.total)}</span></div></div></div>`;
@@ -14251,7 +14308,7 @@ SCR.track={dark:()=>S.active&&S.active.mode!=='delivery',
     ${extra?`<div style="margin-top:${way?16:0}px;margin-bottom:${way?0:12}px">${extra}</div>`:''}${mapC}
     ${way?`<div class="tkp">${o.done||o.status>=3?`<div class="tkpr"><span class="av">R</span><div class="grow"><b>Rafiq</b><small>${o.done?L(['Delivered your order','وصّل طلبك']):t('courierInfo')}</small></div>${o.done?'':`<button class="ib" data-a="call" aria-label="${t('callUs')}">${ic('phone',19)}</button><button class="ib wa" data-a="call" aria-label="${t('whatsapp')}">${ic('chat',19)}</button>`}</div>`:''}<div class="tkpr"><span class="tkpi">${ic('pin',20)}</span><div class="grow"><b>${o.done?L(ADDR[S.addr].l):`${L(['Delivering to','التوصيل إلى'])} ${L(ADDR[S.addr].l)}`}</b><small>${esc(L(ADDR[S.addr].a))}</small></div></div></div>${itemC}${timeC}`:timeC+itemC}
     <div style="height:30px"></div>
-   </div></div>`},
+   </div></div>${pin}`},
   m:el=>{const o=S.active;if(!o||o.mode!=='delivery')return;const rt=el.querySelector('#rt'),rtd=el.querySelector('#rtd'),cour=el.querySelector('#cour'),eta=el.querySelector('#eta');if(!rt)return;
     const len=rt.getTotalLength();rtd.style.strokeDasharray=len;
     const tick=()=>{if(!el.isConnected)return;const o=S.active;let p=0;if(o.status>=4)p=1;else if(o.status===3)p=Math.min(1,(Date.now()-o.tWay)/DUR.delivery[3]);
@@ -14457,7 +14514,7 @@ SCR.ordd={dark:1,
    const steps=cancel?[['st_placed',tm[0]],[null,tm[1]]]:st.map((k,i)=>[k,tm[i]]);
    return `
   <div class="scroll stg">
-   ${shopHead(s,money(x.total),`${L(s.n)} · <bdi class="num" dir="ltr">#${x.id}</bdi>`,`<button class="ib" data-a="share" aria-label="${t('share')}">${ic('share',19)}</button>`,`<div class="lhx">${stat}<span>${ic('clock',13,'',2.3)} ${L(x.date)}</span></div>`)}
+   ${shopHead(s,money(x.total),`${L(s.n)} · <bdi class="num" dir="ltr">#${x.id}</bdi>`,`<div class="lhx">${stat}<span>${ic('clock',13,'',2.3)} ${L(x.date)}</span></div>`)}
    <div class="pad" style="--i:1">
    <h3 class="h3 pmh" style="--i:1">${L(['Items','الأصناف'])} <span class="muted num" style="font-weight:500;font-size:12px">${ls.filter(l=>!l.na).reduce((a,l)=>a+l.q,0)}</span></h3>
    <div class="pml odl" style="--i:1">${ls.map(l=>`<div class="pmr ${l.na?'nax':''}"><span class="cth" style="background:${s.bg}">${pic(l.it)}</span><span class="grow"><b>${L(l.it.n)}</b>${l.d?`<small>${l.d}</small>`:''}${naTag(l)}<small class="num">${l.q} × ${money(l.unit)}</small></span><b class="num">${money(l.unit*l.q)}</b></div>`).join('')}</div>
@@ -14488,7 +14545,7 @@ SCR.ordd={dark:1,
     <button class="btn line ${op?'':'off'}" data-a="${op?'helpo':'ordlock'}" data-v="${x.id}" ${op?'':'aria-disabled="true"'}>${ic('headset',17,'',2.2)} ${L(['Get help','مساعدة'])}</button>
    </div>
    <div style="height:24px"></div>
-  </div></div>
+  </div></div>${pinBar(`<bdi class="num" dir="ltr">#${x.id}</bdi>`,`<button class="ib glass" data-a="share" aria-label="${t('share')}">${ic('share',19)}</button>`,70)}
   <div class="foot txb"><button class="btn line" data-a="txrcpt">${ic('doc',18)} ${L(['Receipt','الإيصال'])}</button><button class="btn yel" data-a="reorder" data-v="${x.id}">${ic('bag',18)} ${t('reorder')}</button></div>`}
 };
 A.ordd=(el,v)=>push('ordd',{id:v});
@@ -14606,9 +14663,9 @@ function pfBody(G,q){
   <div><h4 class="agh">${L(['Prototype only','للنموذج فقط'])}</h4><div class="ag">${pfRow({i:'grid',t:L(['Screens','الشاشات']),a:'protojump',v:'',val:'',b:0})}</div></div>`}
 function profileHTML(){const u=S.user,G=pfData(),q=(S.pfQ||'').trim().toLowerCase();
  const who=`<span class="bsl">${u?esc(uIni(uName())):ic('user',24)}</span><span class="grow"><b>${u?esc(uName()):t('guestUser')}</b><small>${u?`<bdi dir="ltr">${esc(u.phone)}</bdi>`:t('guestS')}</small></span>`;
- return `<div class="scroll"><div class="lh lt pft">${phc('Pcity','phw')}<div class="bar"><h1>${t('profile')}</h1><button class="ib" data-a="notifs" aria-label="${t('notifs')}">${ic('bell',18)}${unreadN()?'<i class="vbd"></i>':''}</button></div>
+ return `<div class="lh lt pft">${phc('Pcity','phw')}<div class="bar"><h1>${t('profile')}</h1><button class="ib" data-a="notifs" aria-label="${t('notifs')}">${ic('bell',18)}${unreadN()?'<i class="vbd"></i>':''}</button></div>
   ${u?`<button class="pfh" data-a="go" data-v="editprof" aria-label="${L(['Edit profile','تعديل الملف الشخصي'])}">${who}<span class="pfe">${ic('edit',15,'',2.2)} ${L(['Edit','تعديل'])}</span></button>`:`<div class="pfh">${who}</div>`}</div>
- <div class="vbody stg">
+ <div class="scroll"><div class="vbody stg">
   ${u?`<div class="pfw" style="--i:0"><div class="r"><button data-a="tab" data-v="wallet"><small>${t('walletBal')}</small><b class="num">${money(S.wallet)}</b></button><button class="tu" data-a="topup">${ic('plus',16,'',2.4)} ${t('topup')}</button></div><button class="p" data-a="tab" data-v="wallet">${ic('star',17,'',2.2)}<span>${t('silver')} · ${S.points.toLocaleString('en')} ${L(['points','نقطة'])}</span>${ic('right',16,'chev flipx')}</button></div>`
    :`<div class="pfw" style="--i:0"><div class="r"><span class="grow" style="font-size:14px;font-weight:500;line-height:1.4">${L(['Log in to see your orders and wallet','سجّل الدخول لرؤية طلباتك ومحفظتك'])}</span><button class="tu" data-a="tologin">${t('login')}</button></div></div>`}
   <div class="vsr" style="--i:1"><label class="vsi">${ic('search',18)}<input id="pfq" value="${esc(S.pfQ||'')}" placeholder="${L(['Search settings and help','ابحث في الإعدادات والمساعدة'])}" aria-label="${L(['Search','بحث'])}"></label></div>
@@ -14953,12 +15010,12 @@ A.cuis=(el,v)=>push('cuis',{i:+v});
 SCR.cuis={dark:1,
   r:p=>{const [e,n,,bg]=L_CUIS[p.i];const all=cuStores(p.i),ds=cuDishes(p.i).slice(0,4);p.f=p.f||'top';return `
   <div class="scroll stg">
-   <div class="lh sm" style="--i:0">${phc(HW[e],'phw')}<div class="bar"><button class="ib" data-a="back" aria-label="Back">${icBack()}</button><button class="ib" data-a="go" data-v="search" aria-label="${t('searchPh')}">${ic('search',19)}</button></div><h1>${L(n)}</h1><p>${L([`${all.length} ${all.length===1?'place':'places'} near you`,`${all.length} ${all.length===1?'مكان':'أماكن'} بالقرب منك`])}</p></div>
-   <div class="chips cuf" style="--i:1;padding-top:16px">${CUF.map(([k,nm])=>`<button class="chip ${p.f===k?'on':''}" data-a="cuf" data-v="${k}">${L(nm)}</button>`).join('')}</div>
+   <div class="lh sm" style="--i:0">${phc(HW[e],'phw')}<div class="bar gap"></div><h1>${L(n)}</h1><p>${L([`${all.length} ${all.length===1?'place':'places'} near you`,`${all.length} ${all.length===1?'مكان':'أماكن'} بالقرب منك`])}</p></div>
+   <div class="chips cuf stk" style="--i:1;margin-top:8px;margin-bottom:0;padding-block:8px">${CUF.map(([k,nm])=>`<button class="chip ${p.f===k?'on':''}" data-a="cuf" data-v="${k}">${L(nm)}</button>`).join('')}</div>
    <div class="cul pad stg" id="cul" style="--i:2">${cuBody(p.i,p.f)}</div>
    ${ds.length?`<div class="pad" style="--i:3"><h3 class="h3 pmh">${L(['Popular dishes','أطباق مشهورة'])}</h3><div class="pml">${ds.map(({s,it})=>`<button class="pmr" data-a="sdish" data-v="${s.id}|${it.id}"><span class="cud" style="background:${s.bg}">${pic(it)}</span><span class="grow"><b>${L(it.n)}</b><small>${L(s.n)}</small></span><b class="num">${money(it.p)}</b></button>`).join('')}</div></div>`:''}
    <div style="height:110px"></div>
-  </div>`}
+  </div>${pinBar(L(n),`<button class="ib glass" data-a="go" data-v="search" aria-label="${t('searchPh')}">${ic('search',19)}</button>`,70)}`}
 };
 A.cuf=(el,v)=>{const e=topE();e.p.f=v;el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));e.el.querySelector('#cul').innerHTML=cuBody(e.p.i,v)};
 /* Wallet transaction detail. */
