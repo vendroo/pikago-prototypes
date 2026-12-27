@@ -168,6 +168,14 @@ svg{flex:none}
 .seg button{flex:1;position:relative;z-index:1;height:38px;font-size:13px;color:var(--ink2);transition:color .25s;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border-radius:11px;font-weight:500;padding:0 6px}
 .seg button.on{color:#fff}
 .seg .knob{position:absolute;background:var(--dk);transition:inset-inline-start .35s var(--spring),width .35s var(--spring);border-radius:11px;top:4px;bottom:4px;box-shadow:0 8px 14px -8px rgba(11,22,17,.6)}
+/* order mode tabs: one slim pill, icon beside the name, the chosen one on a white pill; slides sideways when the names need more room */
+.seg.mp{padding:4px;border:1px solid #dce4d7;border-radius:999px;background:#fff;box-shadow:0 10px 20px -14px rgba(13,32,24,.3);overflow-x:auto;scrollbar-width:none}
+.seg.mp::-webkit-scrollbar{display:none}
+.seg.mp button{flex:1 0 auto;height:42px;padding:0 7px;gap:5px;border-radius:999px;font-size:12.5px}
+@media (max-width:389px){.seg.mp button{padding:0 3px}}
+.seg.mp button svg{flex:none;transition:color .25s}
+.seg.mp button.on svg{color:var(--y1)}
+.seg.mp .knob{border-radius:999px}
 .seg.dk{background:rgba(255,255,255,.08)}
 .seg.dk button{color:rgba(255,255,255,.6)}
 .seg.dk button.on{color:var(--ink)}
@@ -2173,10 +2181,13 @@ const hdr=(title,sub,right,ph,more='')=>`<div class="lh">${phc(ph,'phw')}<div cl
 const plate=(p,lg)=>`<span class="cplt ${lg?'lg':''}" aria-label="${T('Plate','لوحة')} ${p}"><i>QATAR</i><b>${p.replace(/(\d{3})(?=\d)/,'$1 ')}</b></span>`;
 const carTxt=o=>{const c=CARS[o.car];return c?`${L(c[1])} ${L(c[0])}`:''};
 const seg=(name,opts,cur,cls='')=>`<div class="seg ${cls}" data-seg="${name}">${opts.map(([k,l])=>`<button class="${k===cur?'on':''}" data-a="seg" data-v="${name}|${k}">${l}</button>`).join('')}<i class="knob"></i></div>`;
+/* order mode tabs: [key, name, icon] */
+const modeSeg=(name,opts,cur)=>seg(name,opts.map(([k,l,i])=>[k,(i?ic(i,17,'',2):'')+l]),cur,'mp');
 const SEGH={};
-A.seg=(el,v)=>{const [n,k]=v.split('|');const sg=el.closest('.seg');sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));placeKnob(sg);SEGH[n]&&SEGH[n](k,el)};
-function placeKnobs(root){requestAnimationFrame(()=>root.querySelectorAll('.seg').forEach(placeKnob))}
+A.seg=(el,v)=>{const [n,k]=v.split('|');const sg=el.closest('.seg');sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));placeKnob(sg);sg.scrollTo({left:segMid(sg,el),behavior:'smooth'});SEGH[n]&&SEGH[n](k,el)};
+function placeKnobs(root){requestAnimationFrame(()=>root.querySelectorAll('.seg').forEach(sg=>{placeKnob(sg);const b=sg.querySelector('button.on');if(b&&sg.scrollWidth>sg.clientWidth)sg.scrollLeft=segMid(sg,b)}))}
 function placeKnob(sg){const k=sg.querySelector('.knob'),b=sg.querySelector('button.on');if(!k||!b)return;const w=sg.clientWidth;const left=isAr()?w-(b.offsetLeft+b.offsetWidth):b.offsetLeft;k.style.insetInlineStart=left+'px';k.style.width=b.offsetWidth+'px'}
+const segMid=(sg,b)=>b.offsetLeft-(sg.clientWidth-b.offsetWidth)/2;
 const tog=(on,act,v,label='')=>`<button class="toggle ${on?'on':''}" data-a="${act}" data-v="${v==null?'':v}" role="switch" aria-checked="${!!on}" ${label?`aria-label="${esc(label)}"`:''}></button>`;
 const li=(o)=>`<${o.a?'button':'div'} class="li" ${o.a?`data-a="${o.a}"`:''} ${o.v!=null?`data-v="${o.v}"`:''}>${o.i?`<span class="lic ${o.c||''}">${ic(o.i,17)}</span>`:''}<span class="grow"><span class="t">${o.t}</span>${o.s?`<div class="s">${o.s}</div>`:''}</span>${o.r||''}${o.a&&!o.nochev?ic('right',18,'chev flipx'):''}</${o.a?'button':'div'}>`;
 function sparkPath(vals,w=320,h=58,pad=4){const mx=Math.max(...vals),mn=Math.min(...vals);const pts=vals.map((v,i)=>[pad+i*(w-2*pad)/(vals.length-1),h-pad-(v-mn)/(mx-mn||1)*(h-2*pad-6)]);
@@ -2535,10 +2546,10 @@ SCR.orders={tab:1,
   r:()=>{const cnt=k=>S.orders.filter(o=>inTab(o,k)).length;const list=ordList();const ms=modesOn().flatMap(m=>m==='dine'&&st().qr?['dine','qr']:[m]);
    return `${hdr(isSvc()?T('Appointments','المواعيد'):T('Orders','الطلبات'),`${cnt('live')} ${isSvc()?T('today','اليوم'):T('live','حالي')} · ${brN()}`,calBtn('ordDt',S.ordDt||'all','range','all')+`<button class="ib" data-a="simorder" aria-label="${isSvc()?T('Test booking','حجز تجريبي'):T('Test order','طلب تجريبي')}">${ic('bell',20)}</button>`,'Pbag',`<label class="search">${ic('search',18)}<input id="oq" value="${esc(S.ordQ)}" placeholder="${isSvc()?T('Booking, customer or service','الحجز أو العميل أو الخدمة'):T('Order, customer, item or plate','الطلب أو العميل أو الصنف أو اللوحة')}" aria-label="${isSvc()?T('Search appointments','ابحث في المواعيد'):T('Search orders','ابحث في الطلبات')}"></label>`)}
    ${ordD()?ordDHead():`<div class="ctabs fade">${[['live',T('Live','الحالية')],...OTABS()].map(([k,l])=>`<button class="${S.ordTab===k?'on':''}" data-a="otab" data-v="${k}">${l} <b>${cnt(k)}</b></button>`).join('')}</div>`}
-   ${ms.length>1?`<div class="chips fade" style="padding-top:12px">${[['all',T('All','الكل')],...ms.map(m=>[m,m==='qr'?T('Table QR','QR الطاولة'):modeN(m)])].map(([k,l])=>`<button class="chip ${S.ordMode===k?'on':''}" data-a="omode" data-v="${k}">${k!=='all'?ic(k==='qr'?'qr':MODE_IC[k],14):''}${l}</button>`).join('')}</div>`:''}
+   ${ms.length>1?`<div class="pad" style="padding-top:12px">${modeSeg('omode',[['all',T('All','الكل')],...ms.map(m=>m==='qr'?['qr',T('Table QR','QR الطاولة'),'qr']:[m,modeN(m),MODE_IC[m]])],S.ordMode)}</div>`:''}
    <div class="scroll" style="padding-top:14px" id="olist">${ordD()?ordDList():ordListHTML(list)}<div class="tabpad"></div></div>`},
   m:el=>{every(el,()=>el.querySelectorAll('[data-t0]').forEach(x=>{x.lastChild.textContent=' '+mmss(Date.now()-x.dataset.t0);if(x.dataset.lim)x.classList.toggle('late',Date.now()-x.dataset.t0>x.dataset.lim*60000)}),1000);
-    const q=el.querySelector('#oq');q.addEventListener('input',()=>{S.ordQ=q.value;el.querySelector('#olist').innerHTML=(ordD()?ordDList():ordListHTML(ordList()))+'<div class="tabpad"></div>'})}
+    const q=el.querySelector('#oq');q.addEventListener('input',()=>{S.ordQ=q.value;el.querySelector('#olist').innerHTML=(ordD()?ordDList():ordListHTML(ordList()))+'<div class="tabpad"></div>'});placeKnobs(el)}
 };
 /* photo of the first item, with how many more are in the order */
 const oThumb=o=>`<span class="oth">${thumb(mi(o.items[0].id))}${o.items.length>1?`<b>+${o.items.length-1}</b>`:''}</span>`;
@@ -2556,7 +2567,7 @@ function ordDList(){const l=ordDRows(),mx=S.odmx||60;if(!l.length)return `<div c
 A.odmore=()=>{S.odmx=(S.odmx||60)+100;rerenderKeep(topE())};
 A.ordDt=(el,v)=>{S.ordDt=v;S.odmx=0;rerenderKeep(topE())};
 A.otab=(el,v)=>{S.ordTab=v;rerenderKeep(topE());const sc=topE().el.querySelector('.scroll');sc.scrollTop=0};
-A.omode=(el,v)=>{S.ordMode=v;rerenderKeep(topE())};
+SEGH.omode=k=>{S.ordMode=k;const l=topE().el.querySelector('#olist');l.innerHTML=(ordD()?ordDList():ordListHTML(ordList()))+'<div class="tabpad"></div>'};
 A.simorder=()=>newOrder(1);
 const findO=id=>String(id).startsWith('f:')?resvFood(resv(id.slice(2))):S.orders.find(o=>o.id===id);
 function refreshUI(){const e=topE();if(e&&['home','orders','order','kds','tables','resv','driver','more'].includes(e.name))rerenderKeep(e);renderTabs()}
@@ -3254,12 +3265,12 @@ function offBar(){if(S.syncing)return `<div class="offbar sync"><span class="oi2
 A.net=()=>{S.online=!S.online;renderSide();if(S.online&&(S.pending||rOff())){S.syncing=true;refreshNet();setTimeout(()=>{S.syncing=false;const n=S.pending,k=rOff();S.pending=0;S.bills.forEach(b=>{b.off=false});(S.resv||[]).forEach(r=>{r.off=0});refreshNet();toast(`${offN(n,k)} ${T('synced','تمت المزامنة')}`,'sync')},2200)}else{refreshNet();toast(S.online?T('Back online','عاد الاتصال'):T('Offline mode · billing and bookings still work','وضع عدم الاتصال · الفوترة والحجوزات تعمل'),S.online?'wifi':'wifioff')}};
 function refreshNet(){const e=topE();if(e&&['pos','home','receipt','more','shift','bills','resv'].includes(e.name))rerenderKeep(e)}
 SEGH.ptype=k=>{S.pos.type=k;if(k!=='table')S.pos.table=null;if(k==='table'&&!S.pos.table){const t=S.tables.find(x=>['seated','ordered','bill'].includes(x.st));if(t){A.tpay(null,t.id)}else toast(T('No busy table right now','لا توجد طاولة مشغولة الآن'),'table')}};
-function posTypes(){if(isSvc())return [['walk',T('Walk-in','بدون موعد')],['appt',T('Appointment','موعد')]];const dr=st().modes.drive?[['drive',T('Drive-thru','من السيارة')]]:[];return S.cat==='rest'?[['walk',T('Counter','الكاونتر')],...dr,['take',T('Takeaway','سفري')],...(st().modes.dine?[['table',S.pos.table?`${T('Table','طاولة')} ${S.pos.table}`:T('Table','طاولة')]]:[])]:[['walk',T('Counter','الكاونتر')],...dr,['take',T('Phone order','طلب هاتفي')]]}
+function posTypes(){if(isSvc())return [['walk',T('Walk-in','بدون موعد'),'user'],['appt',T('Appointment','موعد'),'cal']];const dr=st().modes.drive?[['drive',modeN('drive'),'car']]:[];return S.cat==='rest'?[['walk',T('Counter','الكاونتر'),'store'],...dr,['take',T('Takeaway','سفري'),'bag'],...(st().modes.dine?[['table',S.pos.table?`${T('Table','طاولة')} ${S.pos.table}`:T('Table','طاولة'),'table']]:[])]:[['walk',T('Counter','الكاونتر'),'store'],...dr,['take',T('Phone order','طلب هاتفي'),'phone']]}
 SCR.pos={tab:1,
   r:()=>{const cats=MCATS[S.cat];const c=S.posCat&&cats.some(x=>x[0]===S.posCat)?S.posCat:cats[0][0];const q=(S.posQ||'').trim().toLowerCase();
    const items=q?S.menu.filter(m=>(m.n[0]+' '+m.n[1]).toLowerCase().includes(q)):S.menu.filter(m=>m.c===c);const types=posTypes();const n=posN();
    return `${hdr(T('New bill','فاتورة جديدة'),S.shift.open?`${T('Shift open','الوردية مفتوحة')} · ${L(S.shift.by)}`:T('Shift closed · open one to take cash','الوردية مغلقة · افتح وردية لاستلام النقد'),netChip(),'Ppos',`<div class="row"><label class="search">${ic('search',18)}<input id="posq" value="${esc(S.posQ||'')}" placeholder="${S.cat==='baqala'?T('Search or scan a barcode','ابحث أو امسح الباركود'):isSvc()?T('Search services','ابحث عن خدمة'):T('Search items','ابحث عن صنف')}" aria-label="${T('Search items','ابحث عن صنف')}"></label>${isSvc()?'':`<button class="ib" data-a="scanbc" aria-label="${T('Scan barcode','مسح الباركود')}">${ic('scan',20)}</button>`}${S.held.length?`<button class="ib" data-a="heldlist" aria-label="${T('Held bills','الفواتير المعلقة')}">${ic('hourglass',20)}<span class="cnt">${S.held.length}</span></button>`:''}</div>`)}
-   ${offBar()}<div class="chips gtools fade" style="padding:14px 16px 8px">${billMenu()}</div><div class="pad" style="margin-bottom:10px">${seg('ptype',types,types.some(x=>x[0]===S.pos.type)?S.pos.type:'walk')}</div>
+   ${offBar()}<div class="chips gtools fade" style="padding:14px 16px 8px">${billMenu()}</div><div class="pad" style="margin-bottom:10px">${modeSeg('ptype',types,types.some(x=>x[0]===S.pos.type)?S.pos.type:'walk')}</div>
    
    ${q?'':`<div class="chips" style="padding-bottom:10px">${cats.map(([k,en,ar])=>`<button class="chip ${k===c?'on':''}" data-a="pcat" data-v="${k}">${T(en,ar)}</button>`).join('')}</div>`}
    <div class="scroll"><div class="pgrid" id="pgrid">${posGrid(items)}</div><div style="height:170px"></div></div>
