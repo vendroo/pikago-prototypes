@@ -169,14 +169,18 @@ svg{flex:none}
 .seg button.on{color:#fff}
 .seg .knob{position:absolute;background:var(--dk);transition:inset-inline-start .35s var(--spring),width .35s var(--spring);border-radius:11px;top:4px;bottom:4px;box-shadow:0 8px 14px -8px rgba(11,22,17,.6)}
 /* order mode tabs: one slim pill, icon beside the name, the chosen one on a white pill; slides sideways when the names need more room */
-.seg.mp{padding:4px;border:1px solid #dce4d7;border-radius:999px;background:#fff;box-shadow:0 10px 20px -14px rgba(13,32,24,.3);overflow-x:auto;scrollbar-width:none}
-.seg.mp::-webkit-scrollbar{display:none}
+.seg.mp{padding:4px;border:1px solid #dce4d7;border-radius:999px;background:#fff;box-shadow:0 10px 20px -14px rgba(13,32,24,.3)}
 .seg.mp button{flex:1 0 auto;height:42px;padding:0 7px;gap:5px;border-radius:999px;font-size:12.5px}
 @media (max-width:389px){.seg.mp button{padding:0 3px}}
+@media (max-width:340px){.seg.mp button{padding:0 1px;gap:3px;font-size:11px}.seg.mp button svg{width:15px;height:15px}}
 .seg.mp button svg{flex:none;transition:color .25s}
 .seg.mp button.on{color:var(--ink)}
 .seg.mp button.on svg{color:#5c7d00}
 .seg.mp .knob{border-radius:999px;background:#e5f2b2;box-shadow:inset 0 0 0 1px #cbe07f}
+/* more than four tabs: the icon goes over a smaller name, so all of them fit */
+.seg.mp.up{border-radius:24px}
+.seg.mp.up button{flex-direction:column;height:54px;padding:0 1px;gap:4px;border-radius:19px;font-size:11px;line-height:14px}
+.seg.mp.up .knob{border-radius:19px}
 .seg.dk{background:rgba(255,255,255,.08)}
 .seg.dk button{color:rgba(255,255,255,.6)}
 .seg.dk button.on{color:var(--ink)}
@@ -2183,12 +2187,11 @@ const plate=(p,lg)=>`<span class="cplt ${lg?'lg':''}" aria-label="${T('Plate','�
 const carTxt=o=>{const c=CARS[o.car];return c?`${L(c[1])} ${L(c[0])}`:''};
 const seg=(name,opts,cur,cls='')=>`<div class="seg ${cls}" data-seg="${name}">${opts.map(([k,l])=>`<button class="${k===cur?'on':''}" data-a="seg" data-v="${name}|${k}">${l}</button>`).join('')}<i class="knob"></i></div>`;
 /* order mode tabs: [key, name, icon] */
-const modeSeg=(name,opts,cur)=>seg(name,opts.map(([k,l,i])=>[k,(i?ic(i,17,'',2):'')+l]),cur,'mp');
+const modeSeg=(name,opts,cur)=>seg(name,opts.map(([k,l,i])=>[k,(i?ic(i,17,'',2):'')+l]),cur,opts.length>4?'mp up':'mp');
 const SEGH={};
-A.seg=(el,v)=>{const [n,k]=v.split('|');const sg=el.closest('.seg');sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));placeKnob(sg);sg.scrollTo({left:segMid(sg,el),behavior:'smooth'});SEGH[n]&&SEGH[n](k,el)};
-function placeKnobs(root){requestAnimationFrame(()=>root.querySelectorAll('.seg').forEach(sg=>{placeKnob(sg);const b=sg.querySelector('button.on');if(b&&sg.scrollWidth>sg.clientWidth)sg.scrollLeft=segMid(sg,b)}))}
+A.seg=(el,v)=>{const [n,k]=v.split('|');const sg=el.closest('.seg');sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));placeKnob(sg);SEGH[n]&&SEGH[n](k,el)};
+function placeKnobs(root){requestAnimationFrame(()=>root.querySelectorAll('.seg').forEach(placeKnob))}
 function placeKnob(sg){const k=sg.querySelector('.knob'),b=sg.querySelector('button.on');if(!k||!b)return;const w=sg.clientWidth;const left=isAr()?w-(b.offsetLeft+b.offsetWidth):b.offsetLeft;k.style.insetInlineStart=left+'px';k.style.width=b.offsetWidth+'px'}
-const segMid=(sg,b)=>b.offsetLeft-(sg.clientWidth-b.offsetWidth)/2;
 const tog=(on,act,v,label='')=>`<button class="toggle ${on?'on':''}" data-a="${act}" data-v="${v==null?'':v}" role="switch" aria-checked="${!!on}" ${label?`aria-label="${esc(label)}"`:''}></button>`;
 const li=(o)=>`<${o.a?'button':'div'} class="li" ${o.a?`data-a="${o.a}"`:''} ${o.v!=null?`data-v="${o.v}"`:''}>${o.i?`<span class="lic ${o.c||''}">${ic(o.i,17)}</span>`:''}<span class="grow"><span class="t">${o.t}</span>${o.s?`<div class="s">${o.s}</div>`:''}</span>${o.r||''}${o.a&&!o.nochev?ic('right',18,'chev flipx'):''}</${o.a?'button':'div'}>`;
 function sparkPath(vals,w=320,h=58,pad=4){const mx=Math.max(...vals),mn=Math.min(...vals);const pts=vals.map((v,i)=>[pad+i*(w-2*pad)/(vals.length-1),h-pad-(v-mn)/(mx-mn||1)*(h-2*pad-6)]);
@@ -2547,7 +2550,7 @@ SCR.orders={tab:1,
   r:()=>{const cnt=k=>S.orders.filter(o=>inTab(o,k)).length;const list=ordList();const ms=modesOn().flatMap(m=>m==='dine'&&st().qr?['dine','qr']:[m]);
    return `${hdr(isSvc()?T('Appointments','المواعيد'):T('Orders','الطلبات'),`${cnt('live')} ${isSvc()?T('today','اليوم'):T('live','حالي')} · ${brN()}`,calBtn('ordDt',S.ordDt||'all','range','all')+`<button class="ib" data-a="simorder" aria-label="${isSvc()?T('Test booking','حجز تجريبي'):T('Test order','طلب تجريبي')}">${ic('bell',20)}</button>`,'Pbag',`<label class="search">${ic('search',18)}<input id="oq" value="${esc(S.ordQ)}" placeholder="${isSvc()?T('Booking, customer or service','الحجز أو العميل أو الخدمة'):T('Order, customer, item or plate','الطلب أو العميل أو الصنف أو اللوحة')}" aria-label="${isSvc()?T('Search appointments','ابحث في المواعيد'):T('Search orders','ابحث في الطلبات')}"></label>`)}
    ${ordD()?ordDHead():`<div class="ctabs fade">${[['live',T('Live','الحالية')],...OTABS()].map(([k,l])=>`<button class="${S.ordTab===k?'on':''}" data-a="otab" data-v="${k}">${l} <b>${cnt(k)}</b></button>`).join('')}</div>`}
-   ${ms.length>1?`<div class="pad" style="padding-top:12px">${modeSeg('omode',[['all',T('All','الكل')],...ms.map(m=>m==='qr'?['qr',T('Table QR','QR الطاولة'),'qr']:[m,modeN(m),MODE_IC[m]])],S.ordMode)}</div>`:''}
+   ${ms.length>1?`<div class="pad" style="padding-top:12px">${modeSeg('omode',[['all',T('All','الكل'),'list'],...ms.map(m=>m==='qr'?['qr',T('Table QR','QR الطاولة'),'qr']:[m,modeN(m),MODE_IC[m]])],S.ordMode)}</div>`:''}
    <div class="scroll" style="padding-top:14px" id="olist">${ordD()?ordDList():ordListHTML(list)}<div class="tabpad"></div></div>`},
   m:el=>{every(el,()=>el.querySelectorAll('[data-t0]').forEach(x=>{x.lastChild.textContent=' '+mmss(Date.now()-x.dataset.t0);if(x.dataset.lim)x.classList.toggle('late',Date.now()-x.dataset.t0>x.dataset.lim*60000)}),1000);
     const q=el.querySelector('#oq');q.addEventListener('input',()=>{S.ordQ=q.value;el.querySelector('#olist').innerHTML=(ordD()?ordDList():ordListHTML(ordList()))+'<div class="tabpad"></div>'});placeKnobs(el)}
