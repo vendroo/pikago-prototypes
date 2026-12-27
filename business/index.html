@@ -167,7 +167,7 @@ svg{flex:none}
 .seg{position:relative;display:flex;background:var(--soft2);border-radius:15px;padding:4px}
 .seg button{flex:1;position:relative;z-index:1;height:38px;font-size:13px;color:var(--ink2);transition:color .25s;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border-radius:11px;font-weight:500;padding:0 6px}
 .seg button.on{color:#fff}
-.seg .knob{position:absolute;background:var(--dk);transition:inset-inline-start .35s var(--spring),width .35s var(--spring);border-radius:11px;top:4px;bottom:4px;box-shadow:0 8px 14px -8px rgba(11,22,17,.6)}
+.seg .knob{position:absolute;background:var(--dk);transition:inset-inline-start .35s cubic-bezier(.34,1.4,.64,1),width .35s cubic-bezier(.34,1.4,.64,1);border-radius:11px;top:4px;bottom:4px;box-shadow:0 8px 14px -8px rgba(11,22,17,.6)}
 /* order mode tabs: one slim pill, icon beside the name, the chosen one on a dark pill */
 .seg.mp{padding:4px;border:1px solid #dce4d7;border-radius:999px;background:#fff;box-shadow:0 10px 20px -14px rgba(13,32,24,.3)}
 .seg.mp button{flex:1 0 auto;height:42px;padding:0 7px;gap:5px;border-radius:999px;font-size:12.5px}
@@ -1491,6 +1491,56 @@ button.li:active,.li[data-a]:active{background:#e8ede5;transition:none}
 <script>
 (function(){var n=document.getElementById('pkNoJs');if(n)n.parentNode.removeChild(n)})();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('../sw.js').catch(function(){});(function(){var V='vc0327dcafd';function chk(){if(!navigator.onLine||location.protocol!=='https:')return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==V){var k='pkupd'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+j.v)}}).catch(function(){})}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);setTimeout(chk,1500)})();
 /* =========================================================
+   TAB AND CHIP MOTION
+   One choice out of a row: the filled shape slides from the old option to the new one, passes it slightly and settles, while the labels cross-fade.
+   Several choices, or a single switch chip: the chip itself springs in. .seg bars have their own knob.
+   ========================================================= */
+const GL='.chip,.ctabs button,.tbseg button,.day,.daysel button,.langsw button,.oty button,.preps button,.tpick button',GLT={duration:350,easing:'cubic-bezier(.34,1.4,.64,1)'};
+const glCalm=matchMedia('(prefers-reduced-motion: reduce)');
+const glKey=b=>b.dataset.a+'|'+b.dataset.v;
+const glRow=b=>[...b.parentElement.children].filter(x=>x.matches(GL));
+const glKids=b=>[b,...b.querySelectorAll('svg,small,b,i,span')];
+const glTone=b=>glKids(b).map(n=>{const c=getComputedStyle(n);return [c.color,c.backgroundColor]});
+function glFade(b,was,own){const k=glKids(b);if(!was||k.length!==was.length)return;k.forEach((n,i)=>n.animate([i||own?{color:was[i][0],backgroundColor:was[i][1]}:{color:was[i][0]},{}],{duration:250,easing:'ease'}))}
+/* where b sits inside its row, in the row's own pixels */
+function glBox(b){const p=b.parentElement,r=b.getBoundingClientRect(),q=p.getBoundingClientRect(),z=q.width/p.offsetWidth||1;
+  return {left:(r.left-q.left)/z-p.clientLeft+p.scrollLeft,top:(r.top-q.top)/z-p.clientTop+p.scrollTop,width:r.width/z,height:r.height/z}}
+/* call before the choice changes, then run the returned function */
+function glide(a){
+  if(glCalm.matches||!a.parentElement)return null;
+  const sg=a.closest('.seg');
+  if(sg){const k=sg.querySelector('.knob'),o=sg.querySelector('button.on');if(!k||!o||o===a)return null;const at=[k.style.insetInlineStart,k.style.width],tn=glTone(a),to=glTone(o),ko=glKey(o);
+    return ()=>{if(a.isConnected)return;const n=glFind(a);if(!n||!n.classList.contains('on'))return;glStill(n);const g=n.closest('.seg'),kn=g.querySelector('.knob');
+      kn.style.transition='none';[kn.style.insetInlineStart,kn.style.width]=at;void kn.offsetWidth;kn.style.transition='';placeKnob(g);glFade(n,tn);const old=[...g.querySelectorAll('button')].find(b=>glKey(b)===ko);old&&glFade(old,to)}}
+  if(!a.matches(GL))return null;
+  const p=a.parentElement,x=p.scrollLeft,from=p._gl?p._gl():null,row=glRow(a).map(b=>({k:glKey(b),on:b.classList.contains('on'),tone:glTone(b)})),was=row.filter(r=>r.on),me=row.find(r=>r.k===glKey(a));
+  return ()=>{const at=a.isConnected?a:glFind(a);if(!at)return;const q=at.parentElement;if(q!==p){glStill(at);if(x&&!q.scrollLeft)q.scrollLeft=x}
+    const now=glRow(at),ons=now.filter(b=>b.classList.contains('on')),n=ons.length===1?ons[0]:null,o=n&&was.length===1?now.find(b=>glKey(b)===was[0].k):null;
+    if(o&&o!==n){glSlide(n,o,from,(row.find(r=>r.k===glKey(n))||{}).tone,was[0].tone);return}
+    if(me&&me.on!==at.classList.contains('on')){at.animate([{transform:'scale(.92)'},{}],GLT);glFade(at,me.tone,1)}}
+}
+const glFind=a=>[...app.querySelectorAll(`[data-a="${a.dataset.a}"]`)].filter(b=>glKey(b)===glKey(a)&&b.offsetParent).pop();
+/* a page drawn again keeps its tabs in place: no second entrance around them */
+function glStill(b){for(let e=b;e&&e!==app;e=e.parentElement)e.getAnimations().forEach(x=>{if(x instanceof CSSAnimation)x.finish()})}
+function glSlide(n,o,from,tn,to){
+  const p=n.parentElement,row=glRow(n),kept=[p,...row].map(b=>[b,b.getAttribute('style')]);
+  row.forEach(b=>b.style.transition='none');
+  const look=b=>{const c=getComputedStyle(b);return {background:c.backgroundColor,boxShadow:c.boxShadow,borderRadius:c.borderRadius}};
+  const looks=row.map(b=>look(b===n?o:b)),end=look(n),boxes=row.map(glBox),px=b=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,v+'px']));
+  const add=(s,b,z)=>{const i=document.createElement('i');i.setAttribute('aria-hidden','true');Object.assign(i.style,{position:'absolute',pointerEvents:'none',margin:0,zIndex:z},s,px(b));p.appendChild(i);return i};
+  if(getComputedStyle(p).position==='static')p.style.position='relative';p.style.isolation='isolate';
+  row.forEach(b=>{if(getComputedStyle(b).position==='static')b.style.position='relative';Object.assign(b.style,{zIndex:2,background:'transparent',boxShadow:'none'})});
+  const plates=looks.map((s,i)=>add(s,boxes[i],0)),to_=boxes[row.indexOf(n)],pill=add(end,to_,1);
+  const an=pill.animate([px(from||boxes[row.indexOf(o)]),px(to_)],GLT);
+  glFade(n,tn);glFade(o,to);
+  const done=()=>{const at=pill.isConnected?glBox(pill):null;an.onfinish=null;[...plates,pill].forEach(i=>i.remove());kept.forEach(([b,s])=>s===null?b.removeAttribute('style'):b.setAttribute('style',s));p._gl=null;return at};
+  p._gl=done;an.onfinish=done;
+}
+/* bottom bar: the lime mark slides to the open tab */
+function glMark(was){const n=tabbar.querySelector('.tab.on');if(!n||was==null||glCalm.matches||was===n.offsetLeft)return;const m=getComputedStyle(n,'::before').transform;
+  n.animate([{transform:`translateX(${was-n.offsetLeft}px) ${m}`},{transform:m}],{...GLT,pseudoElement:'::before'})}
+
+/* =========================================================
    PIKAGO BUSINESS · sample Qatar data (prototype only)
    Mirrors the Pikago user app: same stores, order modes, delivery fees, offers, cuisines and birthday packages.
    ========================================================= */
@@ -2147,7 +2197,7 @@ function confetti(){
 const A={};
 app.addEventListener('click',e=>{
   const a=e.target.closest('[data-a]');if(!a||!app.contains(a))return;
-  const fn=A[a.dataset.a];if(fn){haptic();fn(a,a.dataset.v,e)}
+  const fn=A[a.dataset.a];if(fn){haptic();const g=glide(a);fn(a,a.dataset.v,e);g&&g()}
 });
 app.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-a][role=button]')){e.preventDefault();e.target.click()}});
 A.back=()=>{const e=topE();if(e&&e.name==='adnew'&&S.ad.step>0){S.ad.step--;rerender(e);return}pop()};
@@ -2232,7 +2282,9 @@ const newCount=()=>S.orders.filter(o=>o.st==='new').length;
 let TAB_LAST='';
 function renderTabs(){
   const top=topE();const cur=top?top.name:'';const popd=cur!==TAB_LAST&&TAB_LAST!=='';if(top&&SCR[cur]&&SCR[cur].tab)TAB_LAST=cur;
+  const mk=tabbar.querySelector('.tab.on'),mx=mk?mk.offsetLeft:null;
   tabbar.innerHTML=tabsFor().map(([k,i,l])=>`<button class="tab ${k==='ai'?'ai':''} ${cur===k?'on':''} ${cur===k&&popd?'pop':''}" data-a="tab" data-v="${k}" aria-label="${l}" ${cur===k?'aria-current="page"':''}><span class="ti">${ic(i,25)}</span><span>${l}</span>${k==='orders'&&newCount()?`<span class="cnt">${newCount()}</span>`:''}${k==='more'&&openIssues()?`<span class="cnt">${openIssues()}</span>`:''}</button>`).join('');
+  if(popd)glMark(mx);
 }
 const openIssues=()=>(S.issues||[]).filter(isCanDsp).length;
 const isCanDsp=i=>i.chg>0&&!i.dsp&&i.dl>0;

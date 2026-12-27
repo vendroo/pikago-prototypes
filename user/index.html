@@ -12961,12 +12961,62 @@ function confetti(){
 function skel(n=3){return Array.from({length:n},()=>`<div style="padding:0 16px 18px"><div class="sk" style="height:136px;border-radius:18px"></div><div class="sk" style="height:16px;width:60%;margin-top:12px"></div><div class="sk" style="height:12px;width:40%;margin-top:8px"></div></div>`).join('')}
 
 /* =========================================================
+   TAB AND CHIP MOTION
+   One choice out of a row: the filled shape slides from the old option to the new one, passes it slightly and settles, while the labels cross-fade.
+   Several choices, or a single switch chip: the chip itself springs in. .seg bars have their own knob.
+   ========================================================= */
+const GL='.chip,.vtabs button,.day,.slot,.langsw button,.adtype button,.tuq button,.pcats button,.hpref button,.dbp button',GLT={duration:350,easing:'cubic-bezier(.34,1.4,.64,1)'};
+const glCalm=matchMedia('(prefers-reduced-motion: reduce)');
+const glKey=b=>b.dataset.a+'|'+b.dataset.v;
+const glRow=b=>[...b.parentElement.children].filter(x=>x.matches(GL));
+const glKids=b=>[b,...b.querySelectorAll('svg,small,b,i,span')];
+const glTone=b=>glKids(b).map(n=>{const c=getComputedStyle(n);return [c.color,c.backgroundColor]});
+function glFade(b,was,own){const k=glKids(b);if(!was||k.length!==was.length)return;k.forEach((n,i)=>n.animate([i||own?{color:was[i][0],backgroundColor:was[i][1]}:{color:was[i][0]},{}],{duration:250,easing:'ease'}))}
+/* where b sits inside its row, in the row's own pixels */
+function glBox(b){const p=b.parentElement,r=b.getBoundingClientRect(),q=p.getBoundingClientRect(),z=q.width/p.offsetWidth||1;
+  return {left:(r.left-q.left)/z-p.clientLeft+p.scrollLeft,top:(r.top-q.top)/z-p.clientTop+p.scrollTop,width:r.width/z,height:r.height/z}}
+/* call before the choice changes, then run the returned function */
+function glide(a){
+  if(glCalm.matches||!a.parentElement)return null;
+  const sg=a.closest('.seg');
+  if(sg){const k=sg.querySelector('.knob'),o=sg.querySelector('button.on');if(!k||!o||o===a)return null;const at=[k.style.insetInlineStart,k.style.width],tn=glTone(a),to=glTone(o),ko=glKey(o);
+    return ()=>{if(a.isConnected)return;const n=glFind(a);if(!n||!n.classList.contains('on'))return;glStill(n);const g=n.closest('.seg'),kn=g.querySelector('.knob');
+      kn.style.transition='none';[kn.style.insetInlineStart,kn.style.width]=at;void kn.offsetWidth;kn.style.transition='';placeKnob(g);glFade(n,tn);const old=[...g.querySelectorAll('button')].find(b=>glKey(b)===ko);old&&glFade(old,to)}}
+  if(!a.matches(GL))return null;
+  const p=a.parentElement,x=p.scrollLeft,from=p._gl?p._gl():null,row=glRow(a).map(b=>({k:glKey(b),on:b.classList.contains('on'),tone:glTone(b)})),was=row.filter(r=>r.on),me=row.find(r=>r.k===glKey(a));
+  return ()=>{const at=a.isConnected?a:glFind(a);if(!at)return;const q=at.parentElement;if(q!==p){glStill(at);if(x&&!q.scrollLeft)q.scrollLeft=x}
+    const now=glRow(at),ons=now.filter(b=>b.classList.contains('on')),n=ons.length===1?ons[0]:null,o=n&&was.length===1?now.find(b=>glKey(b)===was[0].k):null;
+    if(o&&o!==n){glSlide(n,o,from,(row.find(r=>r.k===glKey(n))||{}).tone,was[0].tone);return}
+    if(me&&me.on!==at.classList.contains('on')){at.animate([{transform:'scale(.92)'},{}],GLT);glFade(at,me.tone,1)}}
+}
+const glFind=a=>[...app.querySelectorAll(`[data-a="${a.dataset.a}"]`)].filter(b=>glKey(b)===glKey(a)&&b.offsetParent).pop();
+/* a page drawn again keeps its tabs in place: no second entrance around them */
+function glStill(b){for(let e=b;e&&e!==app;e=e.parentElement)e.getAnimations().forEach(x=>{if(x instanceof CSSAnimation)x.finish()})}
+function glSlide(n,o,from,tn,to){
+  const p=n.parentElement,row=glRow(n),kept=[p,...row].map(b=>[b,b.getAttribute('style')]);
+  row.forEach(b=>b.style.transition='none');
+  const look=b=>{const c=getComputedStyle(b);return {background:c.backgroundColor,boxShadow:c.boxShadow,borderRadius:c.borderRadius}};
+  const looks=row.map(b=>look(b===n?o:b)),end=look(n),boxes=row.map(glBox),px=b=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,v+'px']));
+  const add=(s,b,z)=>{const i=document.createElement('i');i.setAttribute('aria-hidden','true');Object.assign(i.style,{position:'absolute',pointerEvents:'none',margin:0,zIndex:z},s,px(b));p.appendChild(i);return i};
+  if(getComputedStyle(p).position==='static')p.style.position='relative';p.style.isolation='isolate';
+  row.forEach(b=>{if(getComputedStyle(b).position==='static')b.style.position='relative';Object.assign(b.style,{zIndex:2,background:'transparent',boxShadow:'none'})});
+  const plates=looks.map((s,i)=>add(s,boxes[i],0)),to_=boxes[row.indexOf(n)],pill=add(end,to_,1);
+  const an=pill.animate([px(from||boxes[row.indexOf(o)]),px(to_)],GLT);
+  glFade(n,tn);glFade(o,to);
+  const done=()=>{const at=pill.isConnected?glBox(pill):null;an.onfinish=null;[...plates,pill].forEach(i=>i.remove());kept.forEach(([b,s])=>s===null?b.removeAttribute('style'):b.setAttribute('style',s));p._gl=null;return at};
+  p._gl=done;an.onfinish=done;
+}
+/* bottom bar: the lime mark slides to the open tab */
+function glMark(was){const n=tabbar.querySelector('.tab.on');if(!n||was==null||glCalm.matches||was===n.offsetLeft)return;const m=getComputedStyle(n,'::before').transform;
+  n.animate([{transform:`translateX(${was-n.offsetLeft}px) ${m}`},{transform:m}],{...GLT,pseudoElement:'::before'})}
+
+/* =========================================================
    ACTIONS (delegated)
    ========================================================= */
 const A={};
 app.addEventListener('click',e=>{
   const a=e.target.closest('[data-a]');if(!a||!app.contains(a))return;
-  const fn=A[a.dataset.a];if(fn){haptic();fn(a,a.dataset.v,e)}
+  const fn=A[a.dataset.a];if(fn){haptic();const g=glide(a);fn(a,a.dataset.v,e);g&&g()}
 });
 A.back=()=>pop();
 A.go=(el,v)=>push(v,el.dataset.p?JSON.parse(el.dataset.p):{});
@@ -13004,7 +13054,9 @@ function renderTabs(){
   const top=topE();const cur=top?top.name:'';const pop=cur!==TAB_LAST&&TAB_LAST!=='';if(top&&SCR[cur]&&SCR[cur].tab)TAB_LAST=cur;
   const tabs=[['home','home','tHome'],['orders','receipt','tOrders'],['ai','spark','tAI'],['wallet','wallet','tWallet'],['profile','user','tProfile']];
   const live=S.active&&!S.active.done;
+  const mk=tabbar.querySelector('.tab.on'),mx=mk?mk.offsetLeft:null;
   tabbar.innerHTML=tabs.map(([k,i,l])=>`<button class="tab ${k==='ai'?'ai':''} ${cur===k?'on':''} ${cur===k&&pop?'pop':''}" data-a="tab" data-v="${k}" aria-label="${t(l)}" ${cur===k?'aria-current="page"':''}><span class="ti">${ic(i,25)}</span><span>${t(l)}</span>${k==='orders'&&live?'<span class="cnt">1</span>':''}</button>`).join('');
+  if(pop)glMark(mx);
 }
 
 /* =========================================================
@@ -13575,7 +13627,7 @@ const dineOnly=s=>!!s.tables&&!seated(s)&&hwMode(s)==='dine';
 /* keeps the section chips in step with the scroll; off = space covered by the bar above */
 function secSync(el,sc,off){const chips=[...el.querySelectorAll('#stc .chip')],secs=[...el.querySelectorAll('[data-sec]')];let cur=0;
   sc.addEventListener('scroll',()=>{const y=sc.scrollTop+off();let i=0;secs.forEach((s,j)=>{if(s.offsetTop<=y)i=j});
-    if(i!==cur){cur=i;chips.forEach((c,j)=>c.classList.toggle('on',j===i));const c=chips[i],box=c.parentElement;box.scrollTo({left:c.offsetLeft-box.clientWidth/2+c.offsetWidth/2,behavior:'smooth'})}},{passive:true})}
+    if(i!==cur){cur=i;const c=chips[i],box=c.parentElement,g=glide(c);chips.forEach((c,j)=>c.classList.toggle('on',j===i));g&&g();box.scrollTo({left:c.offsetLeft-box.clientWidth/2+c.offsetWidth/2,behavior:'smooth'})}},{passive:true})}
 const stPx=()=>parseInt(getComputedStyle(app).getPropertyValue('--st'));
 SCR.store={dark:1,
   r:p=>{const s=store(p.id);if(p.br==null)p.br=cartBr(s);S.shop={id:s.id,i:p.br};const vb=viewBr(s),secs=menuOf(s).map(([n,its])=>[n,its.filter(it=>!brNo(s,it.id,vb))]).filter(x=>x[1].length),dineHere=S.table&&S.table.sid===s.id;return `
