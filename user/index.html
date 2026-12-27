@@ -2619,23 +2619,6 @@ svg {
   font-weight: 600;
   color: var(--ink2);
 }
-.seg.cseg button {
-  height:54px;
-  flex-direction:column;
-  gap:4px;
-  padding:0 2px;
-  font-size:12px;
-}
-.seg.cseg button svg {
-  width:19px;
-  height:19px;
-}
-.seg.cseg button svg {
-  flex: none;
-}
-.seg.cseg button.on svg {
-  color: var(--y3);
-}
 .ccap {
   margin: 8px 4px 0;
   font-size: 12px;
@@ -7944,62 +7927,6 @@ strong {
   margin-top: 10px;
 }
 
-.rmodes {
-  display:grid;
-  grid-template-columns:repeat(var(--n,4),minmax(0,1fr));
-  gap:4px;
-  margin:14px 16px 0;
-  padding:5px;
-  background:#fff;
-  border-radius:22px;
-  box-shadow:var(--sh1);
-}
-.rm {
-  position:relative;
-  display:flex;
-  align-items:center;
-  transition:transform .3s var(--spring),background .3s var(--ease),box-shadow .3s;
-  flex-direction:column;
-  justify-content:center;
-  gap:4px;
-  padding:9px 2px 8px;
-  border-radius:17px;
-  background:transparent;
-  box-shadow:none;
-  text-align:center;
-  min-height:62px;
-}
-.rm .mi {
-  display: grid;
-  place-items: center;
-  flex: none;
-  color: var(--ink);
-  transition: 0.3s var(--ease);
-  width: 26px;
-  height: 26px;
-}
-.rm b {
-  display:block;
-  font-size:12px;
-  font-weight:600;
-  line-height:1.2;
-  text-wrap:balance;
-}
-.rm small {
-  display: none;
-}
-.rm.on {
-  background:var(--ink);
-  color:#fff;
-  transform:none;
-  box-shadow:0 10px 18px -10px rgba(13,32,24,.6);
-}
-.rm.on .mi {
-  color: var(--y1);
-}
-.rm:active {
-  transform: scale(0.95);
-}
 .dtv {
   position: relative;
   display: flex;
@@ -8425,6 +8352,69 @@ strong {
   top:4px;
   bottom:4px;
   box-shadow:0 1px 2px rgba(13,32,24,.1),0 6px 14px -6px rgba(13,32,24,.3);
+}
+/* The order mode tabs (Drive-thru, Pickup, Dine-in, Delivery): one slim pill, icon beside the name, the chosen one on a white pill. */
+.seg.mp {
+  padding: 4px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e6ece2, #eef2ea);
+  box-shadow: 0 0 0 1px rgba(13, 32, 24, 0.05), 0 10px 20px -18px rgba(13, 32, 24, 0.4);
+}
+.seg.mp button {
+  flex: 1 1 auto;
+  height: 42px;
+  padding: 0 4px;
+  gap: 5px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.seg.mp button.on {
+  font-weight: 600;
+}
+.seg.mp button svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  transition: color 0.25s;
+}
+.seg.mp button.on svg {
+  color: var(--y3);
+}
+.seg.mp .knob {
+  border-radius: 999px;
+}
+.seg.mp.go button {
+  color: var(--ink);
+}
+.seg.mp.go button svg {
+  color: var(--y3);
+}
+.seg.mp.go button:active {
+  background: #fff;
+}
+@media (max-width: 389px) {
+  .seg.mp button {
+    padding: 0 2px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .seg.mp button svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (max-width: 374px) {
+  .seg.mp button {
+    padding: 0 2px;
+    gap: 3px;
+    font-size: 11px;
+  }
+  .seg.mp button svg {
+    width: 14px;
+    height: 14px;
+  }
 }
 .sheet {
   position: absolute;
@@ -10219,38 +10209,6 @@ width:62px;
   50% {
     box-shadow: 0 0 0 7px rgba(30, 158, 99, 0);
   }
-}
-.vm4 {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
-}
-.vm {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  color: var(--ink);
-  padding: 2px 0;
-}
-.vm .vmi {
-  width:100%;
-  height:58px;
-  border-radius:18px;
-  background:linear-gradient(180deg,#f4f8ee,#e7eedd);
-  color:var(--pine);
-  display:grid;
-  place-items:center;
-  transition:transform .2s var(--spring),background .2s,color .2s;
-}
-.vm:active .vmi {
-  transform:scale(.95);
-  background:var(--ink);
-  color:var(--y1);
 }
 .vsec2 {
   padding:0 16px;
@@ -12598,7 +12556,7 @@ const TX={
  h_best:['Best sellers','الأكثر مبيعاً'], h_bestS:['Most loved by your neighbours','الأكثر حباً بين جيرانك'], h_prods:['products','منتج'], h_kick:['IN-STORE PROMOS','عروض المتاجر'], h_save:['Biggest savings right now','أكبر التوفير الآن'], h_upto:['Up to 30% off','خصم حتى 30%'],
  h_cnt:['Store counters','ركن المتاجر'], h_cntS:['Specialty shops inside Pikago','متاجر متخصصة داخل بيكاغو'], h_meal:['Your meal just a tap away','وجبتك على بعد لمسة'], h_sea:['Fresh from the sea and farm','طازج من البحر والمزرعة'], h_ess:['Daily essentials','أساسيات يومية'],
  h_gk:['Grocery & kitchen','البقالة والمطبخ'], h_care:['Beauty & care','الجمال والعناية'], h_cats:['categories','فئات'], h_off:['OFF','خصم'], h_deal:['DEAL','عرض'], h_select:['Select','اختر'], h_pc:['1 pc','قطعة'], h_for:['Search for','ابحث عن'], h_store:['STORE','متجر'], h_g:['g','جم'],
- r_how:['How would you like it?','كيف تحب طلبك؟'], r_sd:['To your door','إلى باب بيتك'], r_sv:['Collect from your car','استلم من سيارتك'], r_sp:['Skip the wait','بدون انتظار'], r_sn:['Table or QR order','طاولة أو طلب QR'],
+ 
  r_tables:['Tables available','طاولات متاحة'], r_dpan:['Order from your table or book ahead','اطلب من طاولتك أو احجز مسبقاً'], r_vpan:['Order ahead and staff bring it to your car','اطلب مسبقاً ويحضره الموظف لسيارتك'], r_none:['Nothing here yet','لا يوجد شيء بعد'],
  h_pl:['places','أماكن'], b_cta:['Grab it on the go','خذه وانطلق'], b_cta2:['Book your slot','احجز موعدك'], b_cta3:['Order fresh','اطلب طازج'], b_cta4:['See the offer','شاهد العرض'],
  deliverTo:['Deliver to','التوصيل إلى'], evening:['Good evening','مساء الخير'], hi:['Good evening, Hamad','مساء الخير، حمد'], whatToday:['What would you like today?','ماذا تحب اليوم؟'],
@@ -13244,7 +13202,7 @@ function homeHTML(){const ad=ADDR[S.addr];const ads=HOME_AD.filter(adLive);const
   </div>
   <div class="vtg2 vin" style="--i:0">
    <div class="vtt2"><b>${L(['Order food your way','اطلب الأكل على طريقتك'])}</b><span class="vopen"><i></i>${open} ${L(['open now','مفتوح الآن'])}</span></div>
-   <div class="vm4">${RMODES.map(([k,i])=>`<button class="vm" data-a="vmode" data-v="${k}"><span class="vmi">${ic(i,25,'',1.8)}</span><span>${k==='drive'?L(['Drive-thru','من السيارة']):t(k)}</span></button>`).join('')}</div>
+   ${modeTabs(RMODES,null,'vmode')}
   </div>
   ${liveCard()?`<div class="vin" style="--i:1;margin-top:14px">${liveCard()}</div>`:''}
   <section class="vsec2 vin" style="--i:1"><div class="vsh2"><div><h2>${L(['Order anything','اطلب أي شيء'])}</h2><p>${CATS.some(c=>c.svc&&catOn(c.id))?L(['Food, groceries and appointments, near you','أكل ومقاضي ومواعيد بالقرب منك']):L(['Food, groceries and fresh meat, near you','أكل ومقاضي ولحوم طازجة بالقرب منك'])}</p></div></div>
@@ -13361,19 +13319,18 @@ SCR.cat={dark:1,
   r:p=>{const c=cat(p.id);const list=catStores(p.id);return `
   <div class="scroll">
    ${listHead(p.id,L(c.n),nPlaces(list.length),p.id==='drive'?t('searchPh'):L(['Search items and stores','ابحث عن منتجات ومتاجر']))}
-   ${(()=>{const ms=catModes(p.id);if(!p.m||!ms.includes(p.m))p.m=ms[0];const r=rmode(p.m);if(ms.length<2)return '';return `<div class="rmodes" style="--n:${ms.length}">${ms.map(k=>{const [,i,c1,c2,sk]=rmode(k);return `<button class="rm ${k===p.m?'on':''}" style="--mc:${c1};--mc2:${c2}" data-a="cmode" data-v="${k}"><span class="mi">${ic(i,22)}</span><b>${t(k)}</b></button>`}).join('')}</div>
-   `})()}
+   ${(()=>{const ms=catModes(p.id);if(!p.m||!ms.includes(p.m))p.m=ms[0];if(ms.length<2)return '';return `<div class="pad" style="margin-top:14px">${modeTabs(ms,p.m,'cmode')}</div>`})()}
    <div class="chips" style="padding-block:12px 2px">${(c.svc?[['top',t('fTop')],['today',L(['Free today','متاح اليوم'])],['offers',t('fOffers')]]:[['top',t('fTop')],['fast',t('fFast')],['offers',t('fOffers')]]).map(([v,n])=>`<button class="chip ${(p.f||'top')===v?'on':''}" data-a="cfil" data-v="${v}">${v==='offers'?ic('tag',14,'',2.2)+' ':''}${n}</button>`).join('')}</div>
    <div class="mtw ${p.m==='delivery'?'off':''}" id="mtw"><div>${mapTile(p.id,list.length)}</div></div>
    <div id="cl" style="padding-top:12px">${skel(2)}</div>
    <div style="height:40px"></div>
   </div>`},
-  m:(el,p,re)=>{const fill=()=>catFill(el,p);re?fill():later(el,fill,750)}
+  m:(el,p,re)=>{placeKnobs(el);const fill=()=>catFill(el,p);re?fill():later(el,fill,750)}
 };
 /* Category list filters: Top rated and Fastest sort, Offers keeps places with an active promotion. */
 /* Mode selector on category lists (same card as Restaurant & Café): only places that support the chosen mode are listed. The Drive-thru list is drive-thru only, so it shows no selector. */
 const catModes=id=>{if(id==='drive')return ['drive'];const ls=catStores(id);return HWORD.filter(m=>ls.some(s=>s.modes.includes(m)))};
-A.cmode=(el,v)=>{const e=topE();e.p.m=v;e.el.querySelectorAll('.rm').forEach(b=>b.classList.toggle('on',b.dataset.v===v));catFill(e.el,e.p)};
+A.cmode=(el,v)=>{const e=topE();e.p.m=v;modePick(el);catFill(e.el,e.p)};
 A.cstore=(el,v)=>{const e=topE();storeIn(el,v,e&&e.p&&e.p.m)};
 function catFill(el,p){const cl=el.querySelector('#cl');if(!cl)return;const f=p.f||'top';let list=catStores(p.id).filter(s=>!p.m||s.modes.includes(p.m));
   if(f==='offers')list=list.filter(s=>s.offer);if(f==='today')list=list.filter(s=>s.next&&/^Today/.test(s.next[0]));if(f==='fast')list=list.slice().sort((a,b)=>(parseInt(a.eta)||99)-(parseInt(b.eta)||99));else list=list.slice().sort((a,b)=>b.r-a.r);
@@ -13381,8 +13338,7 @@ function catFill(el,p){const cl=el.querySelector('#cl');if(!cl)return;const f=p.
   cl.innerHTML=list.length?`<div class="stg" style="display:flex;flex-direction:column;gap:20px;padding:0 16px">${list.map((s,i)=>`<div style="--i:${i}">${isSvcS(s)?storeCard(s).replace('data-a="store"','data-a="cstore"'):rCard(s,p.m||s.modes[0]).replace('data-a="rstore"','data-a="cstore"')}</div>`).join('')}</div>`:`<div class="hpno">${ic('tag',26)}<b>${f==='today'?L(['Nothing free today','لا مواعيد متاحة اليوم']):L(['No offers here right now','لا توجد عروض هنا الآن'])}</b><small>${L(['Check back soon or try another filter.','عد لاحقاً أو جرّب فلتراً آخر.'])}</small></div>`}
 A.cfil=(el,v)=>{const e=topE();e.p.f=v;el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));catFill(e.el,e.p)};
 
-const RMODES=[['drive','car','#7B5CFA','#ECE6FF','r_sv'],['pickup','bag','#21A06A','#DDF4E8','r_sp'],['dine','store','#1A8CD8','#DCEEFB','r_sn'],['delivery','bike','#FF6A3D','#FFE6DC','r_sd']];
-const rmode=m=>RMODES.find(x=>x[0]===m);
+const RMODES=['drive','pickup','dine','delivery'];
 const rList=m=>STORES.filter(s=>s.cat==='rest'&&s.modes.includes(m));
 function rTime(s,m){
   if(m==='delivery')return s.slots?timeKm('clock',t('slotsLbl'),L(shopN(s,brFirst(s)))):timeKm('bike',`${s.eta} ${t('min')}`,kmTxt(s));
@@ -13408,20 +13364,20 @@ A.rfclr=()=>{S.rf=RF0();rFill(topE().el)};
 /* Drive-thru shortcut (Home tile): every live place with the Drive-thru mode on, from every category. Opens the same list layout as a category (search, Top rated / Fastest / Offers, map tile, cards). */
 const drvList=()=>catStores('drive');
 /* Drive-thru mode visual: the animated car scene shows under the mode row whenever Drive-thru is the chosen mode. */
-A.rmode=(el,v)=>{S.rmode=v;const sc=topE().el;sc.querySelectorAll('.rm').forEach(b=>b.classList.toggle('on',b.dataset.v===v));rFill(sc)};
+A.rmode=(el,v)=>{S.rmode=v;modePick(el);rFill(topE().el)};
 A.rstore=(el,v)=>storeIn(el,v,S.rmode||'drive');
 SCR.cat_rest={dark:1,
   r:()=>{const c=cat('rest');const m=S.rmode||'drive';return `
   <div class="scroll">
    ${listHead('rest',L(c.n),nPlaces(rFiltered(m).length),t('searchPh'))}
-   <div class="rmodes">${RMODES.map(([k,i,c1,c2,sk])=>`<button class="rm ${k===m?'on':''}" style="--mc:${c1};--mc2:${c2}" data-a="rmode" data-v="${k}"><span class="mi">${ic(i,22)}</span><b>${t(k)}</b></button>`).join('')}</div>
+   <div class="pad" style="margin-top:14px">${modeTabs(RMODES,m,'rmode')}</div>
    
    <div id="rflt" class="rflt">${rFiltHTML()}</div>
    <div class="mtw ${m==='delivery'?'off':''}" id="mtw"><div>${mapTile('rest',rFiltered(m).length)}</div></div>
    <div id="cl" style="padding-top:12px">${skel(2)}</div>
    <div style="height:40px"></div>
   </div>`},
-  m:(el,p,re)=>{const fill=()=>rFill(el);re?fill():later(el,fill,650);el.querySelector('#rcnt').textContent=`${rFiltered(S.rmode||'drive').length} ${t('places')}`}
+  m:(el,p,re)=>{placeKnobs(el);const fill=()=>rFill(el);re?fill():later(el,fill,650);el.querySelector('#rcnt').textContent=`${rFiltered(S.rmode||'drive').length} ${t('places')}`}
 };
 const RECENT=[['Machboos','مجبوس'],['Karak','كرك'],['Hamour','هامور'],['Biryani','برياني']];
 SCR.search={
@@ -13451,6 +13407,9 @@ IC.ban='<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>';
 /* One mode order everywhere (home, lists, shop page, cart): drive, pickup, dine, delivery. */
 const HWORD=['drive','pickup','dine','delivery'];
 const MODEIC={delivery:'bike',pickup:'bag',dine:'store',drive:'car'};
+/* The order mode tabs used everywhere. With no chosen mode (Home) every tab opens its own list. */
+const modeTabs=(ms,cur,act)=>`<div class="seg mp ${cur?'':'go'}" ${cur?'role="radiogroup"':''} aria-label="${t('howGet')}">${ms.map(m=>`<button class="${m===cur?'on':''}" ${cur?`role="radio" aria-checked="${m===cur}"`:''} data-a="${act}" data-v="${m}">${ic(MODEIC[m],17,'',2)}<span>${hwName(m)}</span></button>`).join('')}${cur?'<i class="knob"></i>':''}</div>`;
+function modePick(el){const sg=el.parentElement;sg.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b===el);b.setAttribute('aria-checked',b===el)});placeKnob(sg)}
 const STEPS={delivery:['st_placed','st_acc','st_prep','st_way','st_del'],pickup:['st_placed','st_acc','st_prep','st_ready'],dine:['st_kitchen','st_cook','st_served'],drive:['st_placed','st_prep','st_readyDrive','st_car']};
 const DUR={delivery:[3000,3500,4500,9000],pickup:[3000,3500,5000],dine:[3500,6000],drive:[3000,4500]};
 S.car={plate:'283 451',model:'Toyota Land Cruiser',color:'white'};
@@ -13518,12 +13477,12 @@ function hwMode(s){if(seated(s))return 'dine';if(S.cart.sid===s.id&&S.cart.lines
 const hwName=m=>m==='drive'?L(['Drive-thru','من السيارة']):t(m);
 const hwCap=(s,m)=>m==='dine'&&s.tables?L(['Book ahead, or order at your table','احجز مسبقاً أو اطلب من طاولتك']):cmdCap(s,m);
 function hwHTML(s){const ms=hwModes(s),cur=hwMode(s);return `<div class="hw"><div class="hwh">${t('howGet')}</div>
-  <div class="seg cseg" role="radiogroup" aria-label="${t('howGet')}">${ms.map(m=>`<button class="${m===cur?'on':''}" role="radio" aria-checked="${m===cur}" data-a="hwset" data-v="${m}">${ic(MODEIC[m],15,'',2.2)}<span>${hwName(m)}</span></button>`).join('')}<i class="knob"></i></div>
+  ${modeTabs(ms,cur,'hwset')}
   <p class="hwc" id="hwc">${hwCap(s,cur)}</p></div>`}
 function hwPaint(el,s){const cur=hwMode(s);el.querySelectorAll('.hw .seg button').forEach(b=>{const on=b.dataset.v===cur;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});el.querySelectorAll('.hw .seg').forEach(placeKnob);const c=el.querySelector('#hwc');if(c)c.textContent=hwCap(s,cur);el.querySelector('.scroll').classList.toggle('dto',dineOnly(s))}
 A.hwset=(el,v)=>{const e=topE(),s=store(e.p.id);if(hwMode(s)===v)return;S.pmode=v;if(!S.cart.lines.length||S.cart.sid===s.id){S.cart.mode=v}
   refreshStore();const c=e.el.querySelector('#hwc');c&&c.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE});
-  S.stack.forEach(x=>{if(x===e)return;if(x.name==='cat_rest'&&RMODES.some(r=>r[0]===v)&&S.rmode!==v){S.rmode=v;rerenderKeep(x)}else if(x.name==='cat'&&catModes(x.p.id).includes(v)&&x.p.m!==v){x.p.m=v;rerenderKeep(x)}})};
+  S.stack.forEach(x=>{if(x===e)return;if(x.name==='cat_rest'&&RMODES.includes(v)&&S.rmode!==v){S.rmode=v;rerenderKeep(x)}else if(x.name==='cat'&&catModes(x.p.id).includes(v)&&x.p.m!==v){x.p.m=v;rerenderKeep(x)}})};
 function refreshStore(iid,elIn){
   const e=elIn?S.stack.find(x=>x.el===elIn):topE();if(!e||(e.name!=='store'&&e.name!=='tfood'))return;const el=e.el,s=store(e.p.id);if(e.name==='store')hwPaint(el,s);
   el.querySelectorAll('[data-ctl]').forEach(c=>{if(iid&&c.dataset.ctl!==iid)return;c.innerHTML=ctl(s,findItem(s,c.dataset.ctl))});
@@ -13920,7 +13879,7 @@ SCR.cart={
     <button class="cadm" data-a="tfadd"><span class="cadi">${ic('plus',15,'',2.6)}</span>${t('addMore')}${ic('right',16,'chev flipx')}</button></div>
    <div id="ups">${cartUps(s)}</div>
    <h3 class="h3 pmh">${t('howGet')}</h3>
-   <div class="seg cseg">${modes.map(m=>{const c=CMD.find(x=>x[0]===m);return `<button class="${m===S.cart.mode?'on':''}" data-a="mode" data-v="${m}">${ic(c[1],15,'',2.2)}<span>${m==='drive'?L(['Drive-thru','من السيارة']):t(m)}</span></button>`}).join('')}<i class="knob"></i></div>
+   ${modeTabs(modes,S.cart.mode,'mode')}
    <p class="ccap" id="ccap">${cmdCap(s,S.cart.mode)}</p>
    <div id="modep" style="margin-top:14px">${modePanel(s)}</div>
    <div class="card cext" id="cext">${cextHTML()}</div>
