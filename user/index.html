@@ -2410,6 +2410,70 @@ svg {
   white-space:nowrap;
   color:var(--ink);
 }
+.pcs {
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  gap:12px;
+  margin:6px 0 0;
+  border-radius:24px;
+  padding:46px 16px 14px;
+  background:var(--dk);
+  color:#fff;
+  overflow:hidden;
+}
+.pcs em {
+  display:block;
+  font-style:normal;
+  font-size:12px;
+  font-weight:500;
+  color:rgba(255,255,255,.7);
+  margin-bottom:2px;
+}
+.pcs b {
+  display:block;
+  font:700 20px/1.15 var(--fd);
+  letter-spacing:-.028em;
+}
+.pcs small {
+  display:block;
+  margin-top:3px;
+  font-size:12px;
+  color:rgba(255,255,255,.74);
+}
+.pcs .cno {
+  flex:none;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink);
+  background:var(--y1);
+  border-radius:999px;
+  padding:5px 11px;
+}
+.pcs > *:not(.phw):not(.phart) {
+  position:relative;
+  z-index:1;
+}
+.pcs .phart {
+  position:absolute;
+  inset-inline-end:16px;
+  top:14px;
+  width:72px;
+  height:72px;
+}
+.pcs .phw {
+  border-radius:0;
+}
+.pcs:has(.phw)::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(90deg,rgba(11,22,17,.86) 10%,rgba(11,22,17,.5) 46%,rgba(11,22,17,0) 80%);
+}
+[dir="rtl"] .pcs:has(.phw)::after {
+  background:linear-gradient(270deg,rgba(11,22,17,.86) 10%,rgba(11,22,17,.5) 46%,rgba(11,22,17,0) 80%);
+}
 .cadm {
   display: flex;
   align-items: center;
@@ -4445,6 +4509,12 @@ bdi[dir="ltr"] {
   background:#fff;
   box-shadow:var(--sh1);
   text-align:start;
+}
+.tmt.inc {
+  padding:10px;
+  border-radius:18px;
+  background:var(--bg);
+  box-shadow:none;
 }
 .tmm {
   width:60px;
@@ -8782,6 +8852,9 @@ strong {
   display: grid;
   grid-template-columns: 44px 44px 1fr;
   gap: 8px;
+}
+.vnb.two {
+  grid-template-columns: 44px 1fr;
 }
 .vnvi {
   height:46px;
@@ -13595,15 +13668,15 @@ function venueMap(s,i,mode){const b=brOf(s,i),k=`${s.id}|${i||0}|${mode}`,anim=V
   <div class="vmc">${vmapSVG(s,i)}<span class="vmk">${ic('car',13,'',2.4)} <b class="num">${b.min}</b> ${L(['min','د'])} · <span class="num">${b.km} ${t('km')}</span></span></div>
   <div class="vmb"><small>${ttl}</small><b>${L(s.n)} · ${L(b.n)}</b><span>${ic('pin',13,'',2.2)} ${L(b.a)}</span></div>
  </div>`}
-/* Tracking (drive-thru, pick-up, dine-in): one row with a small map, where the shop is and how far; a tap opens directions.
-   A guest who ordered from the table QR (here) is already at the shop: no time and no directions. */
-function spotTile(s,i,here){const b=brOf(s,i);
-  return `<${here?'div':'button'} class="tmt" ${here?'':`data-a="vdir" data-v="${s.id}|${i||0}" aria-label="${t('directions')}"`}>
+/* Drive-thru and pick-up tracking, and coming table bookings (inCard): one row with a small map, where the shop is
+   and how far; a tap opens directions. Dine-in orders have none: the guest is already at the restaurant. */
+function spotTile(s,i,inCard){const b=brOf(s,i);
+  return `<button class="tmt ${inCard?'inc':''}" data-a="vdir" data-v="${s.id}|${i||0}" aria-label="${t('directions')}">
   <span class="tmm"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#e6ece1"/><path d="M36 0C42 10 50 14 60 15V0Z" fill="#c4dfe8"/><rect x="-6" y="4" width="22" height="16" rx="5" fill="#cce3ba"/>
    <g stroke="#fff" stroke-linecap="round" fill="none"><path d="M-4 48 64 38" stroke-width="6"/><path d="M20 -4 28 64" stroke-width="6"/><path d="M-4 27C16 24 40 30 64 24" stroke-width="4"/><path d="M47 -4 51 64" stroke-width="3"/></g>
    <ellipse cx="30" cy="43" rx="6" ry="2.4" fill="#0d1512" opacity=".2"/><path d="M30 43c-7.5-7.5-11-11.5-11-17a11 11 0 0 1 22 0c0 5.5-3.5 9.500-11 17z" fill="#ABD507" stroke="#0d1512" stroke-width="2"/><circle cx="30" cy="26" r="4" fill="#0d1512"/></svg></span>
-  <span class="grow"><b>${L(b.a)}</b><small><em>${here?L(['You are here','أنت هنا']):`<span class="num">${b.min}</span> ${L(['min','د'])} · <span class="num">${b.km}</span> ${t('km')}`}</em> · ${L(s.n)}</small></span>
-  ${here?'':`<span class="tmg">${ic('nav',18,'',2.2)}</span>`}</${here?'div':'button'}>`}
+  <span class="grow"><b>${L(b.a)}</b><small><em><span class="num">${b.min}</span> ${L(['min','د'])} · <span class="num">${b.km}</span> ${t('km')}</em>${inCard?'':` · ${L(s.n)}`}</small></span>
+  <span class="tmg">${ic('nav',18,'',2.2)}</span></button>`}
 A.vdir=(el,v)=>{const [sid,i]=v.split('|');const s=store(sid),b=brOf(s,+i);openSheet(`${shd(t('directions'),`${L(s.n)} · ${L(b.n)}`,'nav')}
   <div class="pml" style="margin-top:14px">${['Google Maps','Apple Maps','Waze'].map(n=>`<button class="pmr" data-a="vopen" data-v="${n}"><span class="vmo">${ic('nav',18,'',2.2)}</span><span class="grow"><b>${n}</b><small>${b.min} ${L(['min drive','د بالسيارة'])} · <span class="num">${b.km} ${t('km')}</span></small></span>${chevR()}</button>`).join('')}
   <button class="pmr" data-a="copy" data-v="${esc(L(b.a))}"><span class="vmo">${ic('copy',18,'',2.2)}</span><span class="grow"><b>${L(['Copy address','نسخ العنوان'])}</b><small>${L(b.a)}</small></span></button></div>`)};
@@ -13904,7 +13977,7 @@ SCR.pay={
   r:()=>{const s=store(S.cart.sid);const x=totals();const pm=[['apple',`<span class="pmi" style="background:#000;color:#fff">${APPLE}</span>`,t('applePay'),''],...CARDS.map(c=>['card:'+c.id,`<span class="pmi pmc">${brandMark(c.br)}</span>`,cardName(c),`${L(['Expires','تنتهي'])} ${c.exp}`]),...(PAYX.gpay?[['gpay',`<span class="pmi" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700">G</span>`,'Google Pay','']]:[]),['wallet',`<span class="pmi" style="background:var(--y1)">${logo(22)}</span>`,t('walletPay'),`${t('balance')} ${money(S.wallet)}`]];return `
   ${topbar(t('payment'))}
   <div class="scroll pad stg">
-   <div class="csh psh" style="--i:0">${sLogo(s)}<div class="grow"><b>${L(s.n)}</b><small>${esc(S.cart.mode==='pickup'?L(brOf(s,cartBr(s)).n):whereTxt(s))}</small></div><span class="cno">${ic(MODEIC[S.cart.mode],14,'',2.2)}${t(S.cart.mode)}</span></div>
+   <div class="pcs" style="--i:0">${wide(s)}<div class="grow"><em>${t(S.cart.mode)}</em><b>${L(s.n)}</b><small>${esc(whereTxt(s))}</small></div><span class="cno">${ic(MODEIC[S.cart.mode],16,'',2.2)}</span></div>
    <h3 class="h3" style="margin:24px 0 12px;--i:1">${t('payWith')}</h3>
    <div style="--i:2">${pm.map(([k,i,n,sub])=>`<button class="pm ${S.pay===k?'on':''}" data-a="pm" data-v="${k}">${i}<div class="grow"><b style="font-size:15px">${n}</b>${sub?`<div class="small muted">${sub}</div>`:''}</div><i class="radio ${S.pay===k?'on':''}"></i></button>`).join('')}
     <button class="li" style="margin-top:6px;padding-inline:4px" data-a="addcard" data-v="pay"><span class="lic" style="background:#fff">${ic('plus',18)}</span><span class="t grow">${t('addCard')}</span></button></div>
@@ -13976,10 +14049,10 @@ A.placeorder=el=>{const x=totals();if(S.pay==='wallet'&&S.wallet<x.total){toast(
     if(S.cart.usePts)S.points-=500;const earn=Math.floor(x.total);S.points+=earn;
     if(mode==='dine'&&!seated(s)){const d=dineSt(s),[h,m]=d.time.split(':').map(Number),code='BK-'+(2300+Math.floor(Math.random()*600)),br=brOf(s,d.br);
      const what=both(()=>`${t('table')} · ${guestsN(d.party)} · ${zoneT(d)} · ${L(br.n)}`),when=both(()=>`${dayInfo(d.day).full} · ${fmtTime(h,m)}`);
-     S.books.unshift({code,sid:s.id,what,when,price:0,up:1,pre:{n:cartCount(),total:x.total,paid:true,lines:S.cart.lines.map(l=>[l.iid,l.qty])},bday:d.bday?{pkg:d.pkg,nm:d.bnm||''}:null});
+     S.books.unshift({code,sid:s.id,br:d.br||0,what,when,price:0,up:1,pre:{n:cartCount(),total:x.total,paid:true,lines:S.cart.lines.map(l=>[l.iid,l.qty])},bday:d.bday?{pkg:d.pkg,nm:d.bnm||''}:null});
      S.cart.lines=[];S.cart.promo=null;S.cart.usePts=false;S.cart.dine=null;
      push('success',{kind:'table',pre:1,detail:[`${s.n[0]} · ${when[0]}`,`${s.n[1]} · ${when[1]}`],earn},{up:true,base:'home'});return}
-    S.active={id,sid:s.id,br:cartBr(s),lines:S.cart.lines.map(l=>({...l})),mode,total:x.total,status:0,done:false,times:[nowClock()],table:seated(s)?S.table.no:(S.cart.tableNo||7),qr:seated(s),car:{...S.car},arrived:false};
+    S.active={id,sid:s.id,br:cartBr(s),lines:S.cart.lines.map(l=>({...l})),mode,total:x.total,status:0,done:false,times:[nowClock()],table:seated(s)?S.table.no:(S.cart.tableNo||7),car:{...S.car},arrived:false};
     S.orders.unshift({id,sid:s.id,lines:S.cart.lines.map(l=>[l.iid,l.qty]),ln:S.cart.lines.map(l=>({...l})),sub:x.sub,disc:x.disc,pc:x.dl,pts:x.pts,fee:x.fee,pay:S.pay,where:both(()=>whereTxt(s)),total:x.total,date:['Just now','الآن'],mode,live:true,times:[nowClock()]});
     S.cart.lines=[];S.cart.promo=null;S.cart.usePts=false;
     startOrder();
@@ -14087,7 +14160,7 @@ SCR.track={dark:()=>S.active&&S.active.mode!=='delivery',
     else extra=`<div style="text-align:center;padding:6px 0 4px"><button class="herebtn" data-a="imhere" ${o.status<2?'disabled style="opacity:.45;filter:grayscale(.6)"':''}>${ic('car',30)}<span>${t('imHere')}</span></button><p class="sub small">${o.status<2?t('st_prep'):t('imHereS')}</p></div>`;
    }
    if(m==='dine')extra=`<div class="row" style="gap:10px"><button class="btn line grow" style="height:48px;font-size:13.5px" data-a="waiter">${ic('bell',18)} ${t('callWaiter')}</button><button class="btn line grow" style="height:48px;font-size:13.5px" data-a="waiter">${ic('receipt',18)} ${t('askBill')}</button></div>`;
-   const mapC=way?'':spotTile(s,o.br||0,m==='dine'&&o.qr);
+   const mapC=way||m==='dine'?'':spotTile(s,o.br||0);
    return `
   <div class="scroll" style="display:flex;flex-direction:column">${top}
    <div class="tsheet ${way?'tsw':''}" ${way?'':'style="margin-top:-30px"'}>
@@ -14248,7 +14321,7 @@ A.slotgo=el=>{if(!S.user){A.tocheckout();return}const e=topE(),p=e.p,s=store(p.i
     if(svc){const now=svNow(p);sc.it.forEach(x=>{if(x.pk)x.pk.left--});
       S.books.unshift({code,sid:s.id,what,when,price,up:1,who:s.cat==='pet'?PETS[p.pet||0].n:s.cat==='clinic'?['Hamad','حمد']:null,note:p.note||'',pay:{now,rest:sc.total-now,pkg:sc.pkN}});if(now)S.points+=Math.floor(now);
       push('success',{kind:'book',detail:[`${s.n[0]} · ${when[0]}`,`${s.n[1]} · ${when[1]}`],earn:Math.floor(now)},{up:true,base:'home'});return}
-    S.books.unshift({code,sid:s.id,what,when,price,up:1,pre:null,bday:tbl&&p.bday?{pkg:p.pkg,nm:p.bnm||''}:null});
+    S.books.unshift({code,sid:s.id,br:tbl&&p.br||0,what,when,price,up:1,pre:null,bday:tbl&&p.bday?{pkg:p.pkg,nm:p.bnm||''}:null});
     push('success',{kind:tbl?'table':'book',pre:0,detail:[`${s.n[0]} · ${when[0]}`,`${s.n[1]} · ${when[1]}`],earn:0},{up:true,base:'home'})},1100)};
 
 /* =========================================================
@@ -14349,10 +14422,11 @@ function myPkgs(){const l=S.pkgs.filter(o=>o.left>0&&storeOn(store(o.sid)));if(!
 function vBookCard(b,i){const s=store(b.sid);
  return `<div class="vlc" style="--i:${i}">${ocHead(s,L(b.what))}
   <div class="vwhen">${ic('cal',16)}<span class="grow"><b>${L(b.when)}</b><small>${t('code')} ${b.code}</small></span><span class="vpl ${b.sug?'y':b.pend?'':b.up?'y':'ok'}">${b.sug?L(['New time','وقت جديد']):b.pend?L(['Waiting to confirm','بانتظار التأكيد']):b.up?t('upcoming'):t('completed')}</span></div>
+  ${b.up&&s.tables?spotTile(s,b.br||0,1):''}
   ${b.pay?`<div class="vbx"><span>${ic(b.pay.pkg&&!b.pay.now&&!b.pay.rest?'gift':'card',14,'',2.2)}<span class="grow">${b.who?`${L(b.who)} · `:''}${b.pay.pkg&&!b.pay.now&&!b.pay.rest?L(['Package session','جلسة من الباقة']):b.pay.now?L([b.pay.rest?'Deposit paid':'Paid in full','دُفع '+(b.pay.rest?'العربون':'كاملاً')])+` · <b class="num">${money(b.pay.now)}</b>`:L(['Nothing paid yet','لم يُدفع شيء بعد'])}</span>${b.pay.rest?`<em class="r">${money(b.pay.rest)} ${L(['at visit','عند الزيارة'])}</em>`:`<em>${L(['Settled','مسدد'])}</em>`}</span></div>`:''}
   ${b.pre||b.bday?`<div class="vbx">${b.pre?`<span>${ic('clock',14,'',2.2)}<span class="grow">${L([`${b.pre.n} ${b.pre.n===1?'dish':'dishes'} pre-ordered`,`${b.pre.n} ${b.pre.n===1?'طبق':'أطباق'} بطلب مسبق`])} · <b class="num">${money(b.pre.total)}</b></span><em class="${b.pre.paid?'':'r'}">${b.pre.paid?L(['Paid','مدفوع']):L(['Pay at restaurant','الدفع في المطعم'])}</em></span>`:''}${b.bday?`<span>${fi('cake')}<span class="grow">${L(['Birthday decoration','زينة عيد ميلاد'])} · ${L(BDAY[b.bday.pkg].n)} · <b class="num">${money(BDAY[b.bday.pkg].p)}</b></span><em class="r">${L(['Pay at restaurant','الدفع في المطعم'])}</em></span>`:''}</div>`:''}
   ${b.sug?`<div class="vbx"><span>${ic('clock',14,'',2.2)}<span class="grow">${L([`${s.n[0]} asks if you can come at ${fmtTime(...b.sug)} instead.`,`يسأل ${s.n[1]} إن كان يمكنك الحضور في ${fmtTime(...b.sug)} بدلاً من ذلك.`])}</span></span></div>`:b.up&&store(b.sid).tables?`<div class="vbx"><span>${ic('info',14,'',2.2)}<span class="grow">${L(['At busy times your table may be delayed. You will be seated in turn.','في أوقات الازدحام قد تتأخر طاولتك وتجلس حسب الدور.'])}</span></span></div>`:''}
-  ${b.sug?`<div class="vnb" style="grid-template-columns:1fr 1fr"><button class="vnvd g" data-a="bksug" data-v="${b.code}|0">${ic('cal',16)} ${L(['Keep','إبقاء'])} ${L(b.when).split(' · ').pop()}</button><button class="vnvd y" data-a="bksug" data-v="${b.code}|1">${ic('check',16)} ${L(['Accept','قبول'])} ${fmtTime(...b.sug)}</button></div>`:b.up?`<div class="vnb"><button class="vnvi" data-a="vdir" data-v="${b.sid}|0" aria-label="${t('directions')}">${ic('nav',18)}</button><button class="vnvi" data-a="call" aria-label="${t('callUs')}">${ic('phone',18)}</button><button class="vnvd g" data-a="bkre" data-v="${b.code}">${ic('cal',16)} ${t('reschedule')}</button></div>`:''}</div>`}
+  ${b.sug?`<div class="vnb" style="grid-template-columns:1fr 1fr"><button class="vnvd g" data-a="bksug" data-v="${b.code}|0">${ic('cal',16)} ${L(['Keep','إبقاء'])} ${L(b.when).split(' · ').pop()}</button><button class="vnvd y" data-a="bksug" data-v="${b.code}|1">${ic('check',16)} ${L(['Accept','قبول'])} ${fmtTime(...b.sug)}</button></div>`:b.up?`<div class="vnb ${s.tables?'two':''}">${s.tables?'':`<button class="vnvi" data-a="vdir" data-v="${b.sid}|0" aria-label="${t('directions')}">${ic('nav',18)}</button>`}<button class="vnvi" data-a="call" aria-label="${t('callUs')}">${ic('phone',18)}</button><button class="vnvd g" data-a="bkre" data-v="${b.code}">${ic('cal',16)} ${t('reschedule')}</button></div>`:''}</div>`}
 /* The restaurant suggested another time: accept it, or keep the booking as it is. */
 A.bksug=(el,v)=>{const [c,y]=v.split('|');const b=S.books.find(x=>x.code===c);if(!b||!b.sug)return;const [h,m]=b.sug;delete b.sug;
   if(+y){b.when=both(()=>`${L(b.when).split(' · ')[0]} · ${fmtTime(h,m)}`);b.pend=0}
