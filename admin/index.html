@@ -28,7 +28,7 @@
   --fb:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
   --sh1:0 1px 2px rgba(23,20,15,.03),0 4px 16px rgba(23,20,15,.05);
   --sh2:0 24px 60px rgba(23,20,15,.20);
-  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.16,1,.3,1);
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.16,1,.3,1); --glide:cubic-bezier(.34,1.4,.64,1);
   color-scheme:light;
 }
 html{height:100%;box-sizing:border-box;background:var(--stage)}
@@ -55,7 +55,7 @@ svg{flex:none}
 .vsw button{position:relative;z-index:1;display:flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;font-weight:700;font-size:12.5px;color:var(--stagemuted);white-space:nowrap;transition:color .3s var(--ease)}
 .vsw button:hover{color:var(--stagefg)}
 .vsw button.on{color:var(--ink)}
-.vsw .vind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:linear-gradient(135deg,var(--y1),var(--y2));transition:transform .5s var(--spring),width .5s var(--spring);z-index:0;box-shadow:0 4px 14px rgba(171,213,7,.35)}
+.vsw .vind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:linear-gradient(135deg,var(--y1),var(--y2));transition:transform .35s var(--glide),width .35s var(--glide);z-index:0;box-shadow:0 4px 14px rgba(171,213,7,.35)}
 .langsw{display:inline-flex;background:var(--stage2);border:1px solid #2A2722;border-radius:999px;padding:4px;gap:2px;flex:none}
 .langsw button{height:30px;padding:0 13px;border-radius:999px;font-weight:700;font-size:12.5px;color:var(--stagemuted);transition:.25s var(--ease)}
 .langsw button.on{background:var(--stagefg);color:var(--ink)}
@@ -130,7 +130,7 @@ svg{flex:none}
 .ni .nl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ni .bd{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(171,213,7,.18);color:var(--y1);font-size:11px;font-weight:800;display:grid;place-items:center;transition:background .3s}
 .ni.on .bd{background:var(--ink);color:var(--y1)}
-.sind{position:absolute;left:12px;right:12px;top:0;height:40px;border-radius:12px;background:linear-gradient(180deg,#B8DE1E,var(--y1));transition:transform .45s var(--spring),height .3s;z-index:0;box-shadow:0 8px 20px rgba(171,213,7,.25)}
+.sind{position:absolute;left:12px;right:12px;top:0;height:40px;border-radius:12px;background:linear-gradient(180deg,#B8DE1E,var(--y1));transition:transform .35s var(--glide),height .35s var(--glide);z-index:0;box-shadow:0 8px 20px rgba(171,213,7,.25)}
 .sfoot{padding:12px;border-top:1px solid rgba(255,255,255,.08)}
 .me{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;width:100%;text-align:start;transition:background .2s}
 .me:hover{background:rgba(255,255,255,.06)}
@@ -206,7 +206,16 @@ svg{flex:none}
 .seg button{position:relative;z-index:1;height:32px;padding:0 14px;border-radius:999px;font-weight:700;font-size:12.5px;color:var(--ink2);transition:color .3s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .seg button.on{color:var(--ink)}
 .seg button .n{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--y2);color:var(--ink);font-size:10.5px;font-weight:800;display:grid;place-items:center}
-.seg .si{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(23,20,15,.1);transition:transform .45s var(--spring),width .45s var(--spring)}
+.seg .si{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(23,20,15,.1);transition:transform .35s var(--glide),width .35s var(--glide)}
+/* TAB AND CHIP MOTION: while the filled shape slides, the options show only their labels */
+[data-gl]{isolation:isolate}
+[data-gl]:not(.btabs){position:relative}
+[data-gl]:not(.btabs)>:not(.gl){position:relative;z-index:2}
+[data-gl=on]:not(.btabs)>:not(.gl),[data-gl=on] .bti{background:transparent!important;box-shadow:none!important;transition:none!important}
+[data-gl=look]>*,[data-gl=look] .bti{transition:none!important}
+.gl{position:absolute;pointer-events:none;margin:0;z-index:0}
+.gl.go{z-index:1}
+.btabs .gl.go{z-index:0}
 .pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;background:var(--line2);color:var(--ink2)}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
 .pill.nodot::before{display:none}
@@ -1044,7 +1053,7 @@ const timeAgo=m=>m<1?T('just now','الآن'):m<60?T(`${m} min ago`,`قبل ${m}
 /* ---------- icons ---------- */
 const IC={
  paw:'<circle cx="7" cy="10" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="16" cy="7" r="1.8"/><circle cx="19" cy="11" r="1.8"/><path d="M12.5 11.5c2.6 0 5 3.4 5 5.6 0 1.8-1.4 2.4-2.7 2.4-1 0-1.6-.6-2.3-.6s-1.3.6-2.3.6C8.9 19.5 7.5 18.9 7.5 17.1c0-2.2 2.4-5.6 5-5.6z"/>',
- dish:'<path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 11V9M10.5 9h3"/>',car:'<path d="M4 16v-3.5L6.2 7.5A2 2 0 0 1 8 6.3h8a2 2 0 0 1 1.8 1.2L20 12.5V16"/><path d="M3 16h18v2.5H3z"/><path d="M4.5 12.5h15"/><circle cx="7.5" cy="16" r="1.4"/><circle cx="16.5" cy="16" r="1.4"/>',
+ cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.500a2.500 2.500 0 0 1 0 5H16M8 5.500v-2M12 5.500v-2"/>',dish:'<path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 11V9M10.5 9h3"/>',car:'<path d="M4 16v-3.5L6.2 7.5A2 2 0 0 1 8 6.3h8a2 2 0 0 1 1.8 1.2L20 12.5V16"/><path d="M3 16h18v2.5H3z"/><path d="M4.5 12.5h15"/><circle cx="7.5" cy="16" r="1.4"/><circle cx="16.5" cy="16" r="1.4"/>',
  basket:'<path d="M3 10h18l-2 10H5z"/><path d="m8 10 3-6M16 10l-3-6M9 14v3M12 14v3M15 14v3"/>',fish:'<path d="M3 12c3-5 9-6.5 13-2.5L21 7v10l-5-2.5C12 18.5 6 17 3 12z"/><circle cx="8" cy="11.3" r=".9"/>',
  scissors:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.6 20 18M8.5 15.4 20 6"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>',
  bike:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M9 10h3M15 10l3 7"/>',table:'<path d="M4 10h16"/><path d="M6 10v9M18 10v9M8 14h8"/><path d="M7 10l1-4h8l1 4"/>',
@@ -1201,7 +1210,8 @@ const MODE_K=['drive','pickup','dine','delivery'];/* food order modes; service c
 const modeChip=m=>`<span class="mchip">${ic(MODES[m].ic,13,'',2.1)}${esc(L(MODES[m].n))}</span>`;
 /* Categories. svc = service category (Clinic, Salon, Pet care: built, not launched publicly, off everywhere until switched on). modes = order modes customers can pick in this category. tn = tile name, tl = tile line, img = tile photo, art = artwork until a photo is added. */
 const CATS=[
- {id:'rest',n:['Restaurant & Café','مطعم ومقهى'],ic:'dish',hex:'#FF6A3D',soft:'#FFE6DC',on:{qa:1,sa:1,ae:1,kw:0,bh:0,om:0},biz:740,launch:1,modes:['drive','pickup','dine','delivery'],tn:['Restaurant & Café','مطعم ومقهى'],tl:['Eat in or order','اطلب أو احجز'],art:'burger',img:''},
+ {id:'rest',n:['Restaurant','مطعم'],ic:'dish',hex:'#FF6A3D',soft:'#FFE6DC',on:{qa:1,sa:1,ae:1,kw:0,bh:0,om:0},biz:528,launch:1,modes:['drive','pickup','dine','delivery'],tn:['Restaurant','مطعم'],tl:['Eat in or order','اطلب أو احجز'],art:'burger',img:''},
+ {id:'cafe',n:['Café','مقهى'],ic:'cup',hex:'#8A5A3C',soft:'#F3E7DD',on:{qa:1,sa:1,ae:1,kw:0,bh:0,om:0},biz:212,launch:1,modes:['drive','pickup','dine','delivery'],tn:['Café','مقهى'],tl:['Coffee & sweets','قهوة وحلا'],art:'latte',img:''},
  {id:'baqala',n:['Baqala','بقالة'],ic:'basket',hex:'#21A06A',soft:'#DDF4E8',on:{qa:1,sa:0,ae:0,kw:0,bh:0,om:0},biz:241,launch:1,modes:['drive','pickup','delivery'],tn:['Baqala','بقالة'],tl:['Groceries, daily','مقاضي يومية'],art:'basket',img:''},
  {id:'fresh',n:['Fresh chicken & fish','دجاج وسمك طازج'],ic:'fish',hex:'#1A8CD8',soft:'#DCEEFB',on:{qa:1,sa:0,ae:0,kw:0,bh:0,om:0},biz:74,launch:1,modes:['drive','pickup','delivery'],tn:['Chicken & fish','دجاج وسمك'],tl:['Cut your way','تقطيع حسب طلبك'],art:'fish',img:''},
  {id:'clinic',n:['Clinic','عيادة'],ic:'steth',hex:'#0EA5A0',soft:'#D7F3F1',on:{qa:0,sa:0,ae:0,kw:0,bh:0,om:0},biz:67,svc:1,modes:['appt'],tn:['Clinic','عيادة'],tl:['See a doctor','قابل الطبيب'],art:'steth',img:''},
@@ -1209,8 +1219,11 @@ const CATS=[
  {id:'pet',n:['Pet care','رعاية الحيوانات'],ic:'paw',hex:'#C77A0A',soft:'#FFF1D6',on:{qa:0,sa:0,ae:0,kw:0,bh:0,om:0},biz:42,svc:1,modes:['appt'],tn:['Pet care','رعاية الحيوانات'],tl:['Vet & grooming','بيطري واستحمام'],art:'paw',img:''},
 ];
 const cat=id=>CATS.find(c=>c.id===id)||CATS[0];
-/* Drive-thru is an order mode (like Pick-up, Dine-in and Delivery) that restaurants, baqalas and fresh shops switch on. It is not a category and has no home tile:
-   on the user app home it is the first icon of the "Order food your way" card, which opens Restaurant & Café in Drive-thru mode. */
+/* Restaurants and cafés are two categories that work the same way: tables, bookings, cuisines, dine-in. The home order tiles open both together. */
+const isFood=id=>id==='rest'||id==='cafe';
+const foodModes=()=>MODE_K.filter(m=>cat('rest').modes.includes(m)||cat('cafe').modes.includes(m));
+/* Drive-thru is an order mode (like Pick-up, Dine-in and Delivery) that restaurants, cafés, baqalas and fresh shops switch on. It is not a category and has no home tile:
+   on the user app home it is the first icon of the "Order food your way" card, which opens restaurants and cafés in Drive-thru mode, with a Restaurant or Café filter. */
 const catLive=c=>Object.values(c.on).some(Boolean);
 const catChip=id=>{const c=cat(id);return `<span class="catc">${esc(L(c.n))}</span>`};
 const catAv=(id,cls='')=>{const c=cat(id);return `<span class="av ${cls}">${ic(c.ic,cls==='lg'?24:cls==='sm'?15:18,'',2)}</span>`};
@@ -1241,20 +1254,22 @@ const BUSINESSES=[
  B({id:'b1',n:['Olive & Thyme Kitchen','مطبخ الزيتون والزعتر'],cat:'rest',city:'lusail',area:['Marina District, Lusail','حي المارينا، لوسيل'],owner:['Khalid Al Muhannadi','خالد المهندي'],phone:'+974 5512 4410',email:'hello@oliveandthyme.qa',cr:'164 882',crExp:'12 Mar 2028',st:'pending',sub:42,tables:true,bday:true,cuis:['shawarma','skewer'],brs:[br('Marina','المارينا','Marina District, Lusail','حي المارينا، لوسيل'),br('Fox Hills','فوكس هيلز','Fox Hills, Lusail','فوكس هيلز، لوسيل')]}),
  B({id:'b2',n:['Al Khor Fresh Fish Market','سوق الخور للأسماك الطازجة'],cat:'fresh',city:'khor',area:['Corniche Rd, Al Khor','طريق الكورنيش، الخور'],owner:['Jassim Al Kaabi','جاسم الكعبي'],phone:'+974 6623 1187',email:'akffm@mail.qa',cr:'098 431',crExp:'02 Nov 2026',st:'pending',sub:95,docs:{cr:'bad',lic:'ok',qid:'ok',iban:'ok'},flags:['crExpired'],dfee:[10,120]}),
  B({id:'b3',n:['Al Gharrafa Family Baqala','بقالة الغرافة العائلية'],cat:'baqala',city:'rayyan',area:['Al Gharrafa, Al Rayyan','الغرافة، الريان'],owner:['Reem Al Sada','ريم السادة'],phone:'+974 3301 9922',email:'gharrafa.baqala@mail.qa',cr:'171 205',crExp:'30 Jun 2027',st:'pending',sub:180,docs:{cr:'ok',lic:'ok',qid:'warn',iban:'ok'},flags:['qidBlurry'],dfee:[5,50]}),
- B({id:'b4',n:['Bait Al Karak Drive','درايف بيت الكرك'],cat:'rest',modes:['drive','pickup'],city:'rayyan',area:['Al Gharrafa, Al Rayyan','الغرافة، الريان'],owner:['Mohammed Al Naimi','محمد النعيمي'],phone:'+974 5560 7781',email:'baitalkarak@mail.qa',cr:'158 117',crExp:'19 Jan 2028',st:'pending',sub:260,cuis:['karak']}),
+ B({id:'b4',n:['Bait Al Karak Drive','درايف بيت الكرك'],cat:'cafe',modes:['drive','pickup'],city:'rayyan',area:['Al Gharrafa, Al Rayyan','الغرافة، الريان'],owner:['Mohammed Al Naimi','محمد النعيمي'],phone:'+974 5560 7781',email:'baitalkarak@mail.qa',cr:'158 117',crExp:'19 Jan 2028',st:'pending',sub:260,cuis:['karak']}),
  B({id:'b5',n:['Family Fresh Baqala','بقالة العائلة الطازجة'],cat:'baqala',city:'umm',area:['Umm Salal Mohammed','أم صلال محمد'],owner:['Abdul Rahman K.','عبد الرحمن ك.'],phone:'+974 7014 3390',email:'familyfresh@mail.qa',cr:'149 562',crExp:'08 Aug 2027',st:'pending',sub:330,docs:{cr:'ok',lic:'ok',qid:'ok',iban:'warn'},flags:['ibanName'],dfee:[6,60]}),
  B({id:'b6',n:['Lusail Poultry Farm','مزرعة لوسيل للدواجن'],cat:'fresh',city:'lusail',area:['Lusail Industrial Area','منطقة لوسيل الصناعية'],owner:['Hamad Al Mansoori','حمد المنصوري'],phone:'+974 4455 1203',email:'farm@lusailpoultry.qa',cr:'133 709',crExp:'14 May 2028',st:'pending',sub:410,dfee:[8,80]}),
  B({id:'b7',n:['Pearl Sushi House','بيت سوشي اللؤلؤة'],cat:'rest',city:'doha',area:['Porto Arabia, The Pearl','بورتو أرابيا، اللؤلؤة'],owner:['Daniel Ortega','دانيال أورتيغا'],phone:'+974 5098 6634',email:'hi@pearlsushi.qa',cr:'176 044',crExp:'21 Sep 2028',st:'pending',sub:600,modes:['pickup','dine'],tables:true,cuis:['sushi']}),
  B({id:'b26',n:['Saffron Pantry','مخزن سفرون'],cat:'baqala',city:'doha',area:['Al Sadd, Doha','السد، الدوحة'],cu:['Groceries · Spices','مقاضي · بهارات'],owner:['Nadia Haddad','نادية حداد'],phone:'+974 3344 1290',email:'pantry@saffronlane.qa',cr:'184 522',crExp:'30 Nov 2028',st:'pending',sub:25,ex:'b12',docs:{cr:'ok',lic:'ok',qid:'ok'},modes:['pickup','delivery'],dfee:[5,50],radius:5,drivers:2,brs:[br('Al Sadd','السد','Suhaim Bin Hamad St, Al Sadd · Shop 4','شارع سحيم بن حمد، السد · محل 4')]}),
  B({id:'b8',n:['Al Mourjan Grill','مشويات المرجان'],cat:'rest',city:'doha',area:['Corniche, Doha','الكورنيش، الدوحة'],cu:['Lebanese · Grills','لبناني · مشويات'],owner:['Yousef Al Hajri','يوسف الهاجري'],phone:'+974 5520 1180',email:'ops@mourjangrill.qa',cr:'102 338',crExp:'04 Feb 2028',st:'live',rating:4.7,orders:4120,gmv:318400,comm:9,modes:['drive','pickup','dine'],tables:true,bday:true,cuis:['skewer','shawarma'],offer:['20% off grills','خصم 20% على المشويات'],since:'Oct 2026',brs:[br('Corniche','الكورنيش','Corniche St, Al Dafna · Bldg 14','شارع الكورنيش، الدفنة · مبنى 14'),br('The Pearl','اللؤلؤة','Porto Arabia, Tower 8','بورتو أرابيا، برج 8'),br('Lusail Marina','مارينا لوسيل','Marina Promenade, Lusail','ممشى المارينا، لوسيل')]}),
- B({id:'b9',n:['Karak & Co.','كرك آند كو'],cat:'rest',city:'doha',area:['Katara, Doha','كتارا، الدوحة'],cu:['Café · Karak','مقهى · كرك'],owner:['Fahad Al Marri','فهد المري'],phone:'+974 5531 0042',email:'karakco@mail.qa',cr:'120 919',crExp:'11 Jul 2027',st:'live',rating:4.8,orders:6880,gmv:96300,modes:['drive','pickup','delivery'],dfee:[5,40],radius:6,drivers:4,cuis:['karak','latte','cake'],since:'Oct 2026',prep:8,brs:[br('Katara','كتارا','Katara Cultural Village, Bldg 41','الحي الثقافي كتارا، مبنى 41')]}),
+ B({id:'b9',n:['Karak & Co.','كرك آند كو'],cat:'cafe',city:'doha',area:['Katara, Doha','كتارا، الدوحة'],cu:['Café · Karak','مقهى · كرك'],owner:['Fahad Al Marri','فهد المري'],phone:'+974 5531 0042',email:'karakco@mail.qa',cr:'120 919',crExp:'11 Jul 2027',st:'live',rating:4.8,orders:6880,gmv:96300,modes:['drive','pickup','delivery'],dfee:[5,40],radius:6,drivers:4,cuis:['karak','latte','cake'],since:'Oct 2026',prep:8,brs:[br('Katara','كتارا','Katara Cultural Village, Bldg 41','الحي الثقافي كتارا، مبنى 41')]}),
  B({id:'b10',n:['Al Sadd Baqala','بقالة السد'],cat:'baqala',city:'doha',area:['Al Sadd, Doha','السد، الدوحة'],cu:['Groceries · Open 24/7','مقاضي · مفتوح 24/7'],owner:['Yousef Al Hajri','يوسف الهاجري'],phone:'+974 6645 2201',email:'alsaddbaqala@mail.qa',cr:'111 230',crExp:'30 Dec 2027',st:'live',rating:4.6,orders:3240,gmv:141800,dfee:[5,50],radius:5,drivers:3,offer:['Free delivery over QAR 50','توصيل مجاني فوق 50 ر.ق'],since:'Oct 2026',brs:[br('Al Sadd','السد','Jawaan St, Al Sadd','شارع جوعان، السد')]}),
  B({id:'b11',n:['Al Wakra Fish House','بيت الوكرة للأسماك'],cat:'fresh',city:'wakrah',area:['Souq Al Wakra','سوق الوكرة'],cu:['Fresh fish · Daily catch','سمك طازج · صيد اليوم'],owner:['Ali Al Kuwari','علي الكواري'],phone:'+974 5577 8890',email:'wakrafish@mail.qa',cr:'119 004',crExp:'18 Oct 2027',st:'live',rating:4.8,orders:1410,gmv:122500,dfee:[9,0],radius:8,drivers:2,offer:['15% off fish on weekends','خصم 15% على السمك في عطلة الأسبوع'],since:'Oct 2026',brs:[br('Al Wakra','الوكرة','Fish Market Rd, Al Wakra','طريق سوق السمك، الوكرة')]}),
+ B({id:'b27',n:['Dallah Coffee House','بيت الدلة للقهوة'],cat:'cafe',city:'doha',area:['Msheireb, Doha','مشيرب، الدوحة'],cu:['Café · Coffee','مقهى · قهوة'],owner:['Fahad Al Marri','فهد المري'],phone:'+974 5540 2716',email:'hello@dallahcoffee.qa',cr:'127 305',crExp:'18 May 2028',st:'live',rating:4.7,orders:3240,gmv:88700,modes:['drive','pickup','dine'],tables:true,cuis:['latte','cake'],offer:['15% off date cake','خصم 15% على كيكة التمر'],since:'Oct 2026',prep:8,brs:[br('Msheireb','مشيرب','Msheireb Downtown, Barahat Msheireb','مشيرب قلب الدوحة، براحة مشيرب')]}),
+ B({id:'b28',n:['Helwa Cakes & Coffee','حلوة كيك وقهوة'],cat:'cafe',city:'doha',area:['The Pearl, Doha','اللؤلؤة، الدوحة'],cu:['Café · Desserts','مقهى · حلويات'],owner:['Reem Al Sulaiti','ريم السليطي'],phone:'+974 5571 3390',email:'hi@helwacakes.qa',cr:'129 118',crExp:'30 Aug 2028',st:'live',rating:4.6,orders:1480,gmv:61200,modes:['pickup','dine','delivery'],dfee:[6,60],radius:7,drivers:2,tables:true,cuis:['cake','latte'],since:'Oct 2026',prep:12,brs:[br('The Pearl','اللؤلؤة','Qanat Quartier, The Pearl','قناة كارتييه، اللؤلؤة')]}),
  B({id:'b12',n:['Saffron Lane','سفرون لين'],cat:'rest',city:'doha',area:['Al Sadd, Doha','السد، الدوحة'],cu:['Indian · Biryani','هندي · برياني'],owner:['Nadia Haddad','نادية حداد'],phone:'+974 3344 1290',email:'hello@saffronlane.qa',cr:'125 778',crExp:'09 Mar 2028',st:'live',rating:4.8,orders:5400,gmv:284100,modes:['drive','pickup','dine','delivery'],dfee:[8,0],radius:7,drivers:5,tables:true,bday:true,cuis:['biryani'],since:'Oct 2026',brs:[br('Al Sadd','السد','Suhaim Bin Hamad St, Al Sadd','شارع سحيم بن حمد، السد'),br('Msheireb','مشيرب','Msheireb Downtown, Sikkat Wadi','مشيرب قلب الدوحة، سكة وادي')]}),
  B({id:'b13',n:['Bait Al Majboos','بيت المجبوس'],cat:'rest',city:'doha',area:['Souq Waqif, Doha','سوق واقف، الدوحة'],cu:['Qatari · Traditional','قطري · شعبي'],owner:['Dr. Omar Rashid','د. عمر راشد'],phone:'+974 4410 7756',email:'info@baitalmajboos.qa',cr:'108 551',crExp:'27 Nov 2027',st:'live',rating:4.9,orders:2890,gmv:268900,modes:['drive','pickup','dine','delivery'],dfee:[10,0],radius:8,drivers:3,tables:true,bday:true,cuis:['platter'],offer:['Free luqaimat with machboos','لقيمات مجانية مع المجبوس'],since:'Oct 2026',brs:[br('Souq Waqif','سوق واقف','Souq Waqif, Al Jasra St','سوق واقف، شارع الجسرة'),br('Al Wakra Souq','سوق الوكرة','Al Wakra Old Souq','سوق الوكرة القديم')]}),
  B({id:'b14',n:['Sakura Roll','ساكورا رول'],cat:'rest',city:'doha',area:['The Pearl, Doha','اللؤلؤة، الدوحة'],cu:['Japanese · Sushi','ياباني · سوشي'],owner:['Hussein Darwish','حسين درويش'],phone:'+974 5503 2218',email:'hello@sakuraroll.qa',cr:'131 662',crExp:'15 Apr 2027',st:'live',rating:4.6,orders:1960,gmv:144100,modes:['drive','pickup','dine'],tables:true,cuis:['sushi'],since:'Oct 2026',brs:[br('The Pearl','اللؤلؤة','Medina Centrale, The Pearl','مدينا سنترال، اللؤلؤة'),br('West Bay','الخليج الغربي','City Center Doha, West Bay','سيتي سنتر الدوحة، الخليج الغربي')]}),
  B({id:'b15',n:['Doha Smash','دوحة سماش'],cat:'rest',city:'lusail',area:['Lusail Blvd, Lusail','بوليفارد لوسيل، لوسيل'],cu:['Burgers · Fries','برجر · بطاطس'],owner:['Tariq Saleem','طارق سليم'],phone:'+974 7709 1144',email:'hi@dohasmash.qa',cr:'142 087',crExp:'02 Jan 2028',st:'live',rating:4.7,orders:2980,gmv:156700,modes:['drive','pickup','delivery'],dfee:[7,60],radius:6,drivers:3,cuis:['burger'],offer:['Meal deal QAR 35','وجبة بـ 35 ر.ق'],since:'Oct 2026',brs:[br('Lusail','لوسيل','Lusail Blvd, Plot 21','بوليفارد لوسيل، قطعة 21')]}),
- B({id:'b16',n:['Quick Bite Cafe','مقهى كويك بايت'],cat:'rest',city:'umm',area:['Umm Salal Ali','أم صلال علي'],owner:['Sameer Khan','سمير خان'],phone:'+974 6618 2290',email:'quickbite@mail.qa',cr:'137 450',crExp:'20 Jun 2027',st:'suspended',rating:3.6,orders:640,gmv:22800,modes:['pickup','delivery'],dfee:[6,0],cuis:['latte'],since:'Oct 2026',why:['Cancelled 31% of orders in 7 days','ألغى 31% من الطلبات خلال 7 أيام']}),
+ B({id:'b16',n:['Quick Bite Cafe','مقهى كويك بايت'],cat:'cafe',city:'umm',area:['Umm Salal Ali','أم صلال علي'],owner:['Sameer Khan','سمير خان'],phone:'+974 6618 2290',email:'quickbite@mail.qa',cr:'137 450',crExp:'20 Jun 2027',st:'suspended',rating:3.6,orders:640,gmv:22800,modes:['pickup','delivery'],dfee:[6,0],cuis:['latte'],since:'Oct 2026',why:['Cancelled 31% of orders in 7 days','ألغى 31% من الطلبات خلال 7 أيام']}),
  B({id:'b17',n:['Sunrise Mini Mart','سن رايز ميني مارت'],cat:'baqala',city:'doha',area:['Najma, Doha','نجمة، الدوحة'],owner:['Anil Kumar','أنيل كومار'],phone:'+974 5540 0921',email:'sunrise@mail.qa',cr:'—',crExp:'—',st:'rejected',sub:2880,docs:{cr:'bad',lic:'bad',qid:'ok',iban:'ok'},why:['CR certificate missing','شهادة السجل التجاري غير مرفقة']}),
  B({id:'b18',n:['Bin Omran Fresh Mart','بن عمران فريش مارت'],cat:'baqala',city:'doha',area:['Bin Omran, Doha','بن عمران، الدوحة'],cu:['Groceries · Fruit & veg','مقاضي · خضار وفواكه'],owner:['Rashid Al Emadi','راشد العمادي'],phone:'+974 5588 2031',email:'binomran.mart@mail.qa',cr:'139 201',crExp:'10 May 2028',st:'live',rating:4.5,orders:1820,gmv:88400,dfee:[5,50],radius:5,drivers:2,offer:['10% off fruit & veg','خصم 10% على الخضار والفواكه'],since:'Oct 2026',brs:[br('Bin Omran','بن عمران','Al Markhiya St, Bin Omran','شارع المرخية، بن عمران')]}),
  B({id:'b19',n:['Golden Farm Chicken','دجاج المزرعة الذهبية'],cat:'fresh',city:'rayyan',area:['Al Rayyan Rd, Al Rayyan','طريق الريان، الريان'],cu:['Fresh chicken · Local farm','دجاج طازج · مزرعة محلية'],owner:['Saeed Al Kubaisi','سعيد الكبيسي'],phone:'+974 5512 7720',email:'goldenfarm@mail.qa',cr:'127 664',crExp:'22 Aug 2027',st:'live',rating:4.7,orders:2210,gmv:97600,dfee:[8,80],radius:10,drivers:3,since:'Oct 2026',brs:[br('Al Rayyan','الريان','Al Rayyan Rd, near Al Rayyan Souq','طريق الريان، قرب سوق الريان')]}),
@@ -1344,7 +1359,7 @@ const ADPLANS=[
  {id:'p3',n:['Top of search','أعلى نتائج البحث'],place:'search',price:600,unit:'week',slots:4,used:1,cats:'all',countries:['qa'],on:true,desc:['Shown first when customers search matching keywords.','يظهر أولًا عند بحث العملاء بكلمات مطابقة.'],durs:[7,30],sold:22},
  {id:'p4',n:['Offers for you banner','بانر عروض لك'],place:'offers',price:400,unit:'week',slots:10,used:7,cats:'all',countries:['qa'],on:true,desc:['A full-colour offer banner in Offers for you on home.','بانر عرض ملون في قسم عروض لك بالرئيسية.'],durs:[7,14],sold:91},
  {id:'p5',n:['Push blast · 25k users','إشعار لـ 25 ألف مستخدم'],place:'push',price:2200,unit:'send',slots:2,used:0,cats:'all',countries:['qa'],on:true,desc:['One push notification to up to 25,000 customers near the business.','إشعار واحد لحتى 25,000 عميل بالقرب من النشاط.'],durs:[1],sold:9},
- {id:'p6',n:['Ramadan spotlight','بطاقة رمضان المميزة'],place:'spot',price:2800,unit:'week',slots:4,used:0,cats:'rest',countries:['qa'],on:false,desc:['Seasonal spotlight card for Ramadan iftar and suhoor offers.','بطاقة موسمية لعروض الإفطار والسحور في رمضان.'],durs:[7,30],sold:0},
+ {id:'p6',n:['Ramadan spotlight','بطاقة رمضان المميزة'],place:'spot',price:2800,unit:'week',slots:4,used:0,cats:'all',countries:['qa'],on:false,desc:['Seasonal spotlight card for Ramadan iftar and suhoor offers.','بطاقة موسمية لعروض الإفطار والسحور في رمضان.'],durs:[7,30],sold:0},
 ];
 const payDayN=()=>({sun:T('Sunday','الأحد'),mon:T('Monday','الإثنين'),thu:T('Thursday','الخميس')})[COMM.payoutDay];
 const unitN=u=>({week:T('/ week','/ أسبوع'),send:T('/ send','/ إرسال'),day:T('/ day','/ يوم')})[u]||'';
@@ -1426,11 +1441,11 @@ const PROMOS=[
 const PUSHES=[
  {id:'n1',t:['Your karak is calling','الكرك يناديك'],b:['Order from your car, ready in 3 min','اطلب من سيارتك، جاهز في 3 دقائق'],aud:['Drive-through users, Doha','مستخدمو الطلب من السيارة، الدوحة'],st:'sent',sent:18400,open:21.4,when:['Today 7:30 AM','اليوم 7:30 ص']},
  {id:'n2',t:['Weekend grill deals','عروض مشاوي الويكند'],b:['Up to 25% off top grills near you','خصم حتى 25% على أفضل المشاوي قربك'],aud:['All users, Qatar','كل المستخدمين، قطر'],st:'sched',sent:0,open:0,when:['Thu 6:00 PM','الخميس 6:00 م']},
- {id:'n3',t:['Book a table for the weekend','احجز طاولة لعطلة الأسبوع'],b:['Pre-order your food so it is ready when you sit down','اطلب أكلك مسبقًا ليكون جاهزًا عند جلوسك'],aud:['Restaurant & Café users, Qatar','مستخدمو المطاعم والمقاهي، قطر'],st:'draft',sent:0,open:0,when:['—','—']},
+ {id:'n3',t:['Book a table for the weekend','احجز طاولة لعطلة الأسبوع'],b:['Pre-order your food so it is ready when you sit down','اطلب أكلك مسبقًا ليكون جاهزًا عند جلوسك'],aud:['Restaurant and café users, Qatar','مستخدمو المطاعم والمقاهي، قطر'],st:'draft',sent:0,open:0,when:['—','—']},
 ];
 
 /* home screen sections, in the order of the user app home */
-const HOME=[{id:'topad',n:['Home top ad','إعلان أعلى الرئيسية'],d:['Dark band with address and search','الشريط الداكن مع العنوان والبحث'],on:true,lock:true},{id:'modes',n:['Order food your way','اطلب الأكل على طريقتك'],d:['Drive-thru, Pick-up, Dine-in, Delivery','من السيارة، استلام، في المطعم، توصيل'],on:true},{id:'tiles',n:['Category tiles','مربعات الفئات'],d:['Restaurant & Café, Baqala, Chicken & fish photo tiles','مربعات صور المطاعم والبقالة والدجاج والسمك'],on:true},{id:'offers',n:['Offers for you','عروض لك'],d:['Paid offer banners','بانرات العروض المدفوعة'],on:true},{id:'cuis',n:['Cuisines','المطابخ'],d:['Round cuisine icons','أيقونات المطابخ'],on:true},{id:'top',n:['Top rated near you','الأعلى تقييمًا قربك'],d:['Featured card and short list','بطاقة مميزة وقائمة قصيرة'],on:true},{id:'quick',n:['Skip the wait','وفّر الانتظار'],d:['Four quick tiles','أربعة مربعات سريعة'],on:true},{id:'reorder',n:['Order again','اطلب مرة أخرى'],d:['Last orders','آخر الطلبات'],on:false}];
+const HOME=[{id:'topad',n:['Home top ad','إعلان أعلى الرئيسية'],d:['Dark band with address and search','الشريط الداكن مع العنوان والبحث'],on:true,lock:true},{id:'modes',n:['Order food your way','اطلب الأكل على طريقتك'],d:['Drive-thru, Pick-up, Dine-in, Delivery','من السيارة، استلام، في المطعم، توصيل'],on:true},{id:'tiles',n:['Category tiles','مربعات الفئات'],d:['Restaurant, Café, Baqala, Chicken & fish photo tiles','مربعات صور المطاعم والمقاهي والبقالة والدجاج والسمك'],on:true},{id:'offers',n:['Offers for you','عروض لك'],d:['Paid offer banners','بانرات العروض المدفوعة'],on:true},{id:'cuis',n:['Cuisines','المطابخ'],d:['Round cuisine icons','أيقونات المطابخ'],on:true},{id:'top',n:['Top rated near you','الأعلى تقييمًا قربك'],d:['Featured card and short list','بطاقة مميزة وقائمة قصيرة'],on:true},{id:'quick',n:['Skip the wait','وفّر الانتظار'],d:['Four quick tiles','أربعة مربعات سريعة'],on:true},{id:'reorder',n:['Order again','اطلب مرة أخرى'],d:['Last orders','آخر الطلبات'],on:false}];
 const ART={
  steth:`<ellipse cx="32" cy="55" rx="23" ry="3.5" fill="#000" opacity=".12"/><rect x="8" y="11" width="48" height="42" rx="10" fill="#fff" stroke="#E4DFD6" stroke-width=".6"/><path d="M22 17v10a10 10 0 0 0 20 0V17" stroke="#2F3A3D" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="16" r="2.4" fill="#C9CFD1"/><circle cx="42" cy="16" r="2.4" fill="#C9CFD1"/><path d="M32 37v3a7 7 0 0 0 7 7h1.6" stroke="#2F3A3D" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="45" cy="47" r="6.4" fill="#D9DEE0" stroke="#8E999D" stroke-width="1.2"/><circle cx="45" cy="47" r="3.6" fill="#F4F6F7"/><rect x="13" y="38" width="12" height="12" rx="3.2" fill="#ABD507"/><path d="M19 41v6M16 44h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`,
  scissors:`<ellipse cx="32" cy="55" rx="23" ry="3.5" fill="#000" opacity=".12"/><rect x="8" y="11" width="48" height="42" rx="10" fill="#F4EFE8" stroke="#E4DCD0" stroke-width=".6"/><path d="M22 16 43 37M42 16 21 37" stroke="#AEB5B8" stroke-width="3.4" stroke-linecap="round"/><circle cx="19" cy="14" r="4.6" fill="none" stroke="#E0528C" stroke-width="2.8"/><circle cx="45" cy="14" r="4.6" fill="none" stroke="#E0528C" stroke-width="2.8"/><circle cx="32" cy="26.5" r="1.8" fill="#6E777B"/><rect x="12" y="41" width="40" height="6" rx="2.4" fill="#2A2A27"/><path d="M15.5 47v4.4M19.2 47v4.4M22.9 47v4.4M26.6 47v4.4M30.3 47v4.4M34 47v4.4M37.7 47v4.4M41.4 47v4.4M45.1 47v4.4M48.8 47v4.4" stroke="#2A2A27" stroke-width="1.6" stroke-linecap="round"/>`,
@@ -1470,7 +1485,7 @@ const QTILES=[
  {id:'q4',on:1,act:'pickup',k:['Ready in 15 min','جاهز خلال 15 دقيقة'],n:['Pick up on the way','استلم في طريقك'],art:'latte',tone:'coral'}];
 const QACT={table:['Book a table','حجز طاولة'],qr:['Table QR scanner','ماسح رمز الطاولة'],reorder:['Last order','آخر طلب'],pickup:['Pick-up list','قائمة الاستلام'],drive:['Drive-thru list','قائمة من السيارة'],offers:['Offers','العروض']};
 const QTONE={sand:'#F4EBDD',lime:'#ABD507',limesoft:'#EAF5C3',coral:'#FBE3D6',ink:'#141412'};
-/* Cuisines (Restaurant & Café): round icons on home and the cuisine filter chips */
+/* Cuisines (restaurants and cafés): round icons on home and the cuisine filter chips */
 const CUIS=[
  {id:'skewer',art:'skewer',n:['Grills','مشويات'],bg:'#FBE7DC',kw:'grill, kebab, tikka, mixed grill',on:1},
  {id:'platter',art:'platter',n:['Machboos','مجبوس'],bg:'#F8EED3',kw:'machboos, majboos, kabsa',on:1},
@@ -1563,7 +1578,7 @@ const AUDIT=[
 ];
 
 /* policies. win = hours after an order is completed when the customer can still rate it or get help (user app 24-hour window). */
-const POL={cancelFree:2,cancelFee:5,refundDays:3,noShowFee:30,noShowAfter:15,accept:{rest:120,baqala:120,fresh:120,clinic:900,salon:600,pet:600},autoCancel:true,partialRefund:true,wallet:true,bookCancelHrs:2,win:24,winRate:true,winHelp:true,driveWait:10};
+const POL={cancelFree:2,cancelFee:5,refundDays:3,noShowFee:30,noShowAfter:15,accept:{rest:120,cafe:120,baqala:120,fresh:120,clinic:900,salon:600,pet:600},autoCancel:true,partialRefund:true,wallet:true,bookCancelHrs:2,win:24,winRate:true,winHelp:true,driveWait:10};
 /* settings */
 const SET={maint:{user:false,biz:false},msg:['We are making Pikago better. Back in a few minutes.','نعمل على تحسين بيكاغو. سنعود خلال دقائق.'],minIos:'1.4.0',minAnd:'1.4.0',latest:'1.6.2',force:false,phone:'+974 4000 7425',wa:'+974 3000 7425',email:'support@pikago.qa',hours:['Every day, 8 AM to 2 AM','يوميًا من 8 ص حتى 2 ص'],
   /* Backups & data: platform backup every night and how long daily backups are kept (Business app > Backup & data: "Daily backups from the last 90 days"). */
@@ -1589,6 +1604,55 @@ const REVIEWS=[
  {id:'R-47971',o:'PK-47971',u:'u8',b:'b12',type:'delivery',m:720,s:1,tags:[['Rude staff','تعامل سيئ']],txt:['Terrible people, never again!!! call me 5502 3998 for details','ناس سيئون، لن أعود!!! اتصل بي 5502 3998'],tip:0,hid:1,rep:null,flag:['Has a phone number and insults','يحتوي رقم هاتف وإساءة']},
  {id:'R-47960',o:'PK-47960',u:'u2',b:'b14',type:'booking',m:1500,s:4,tags:[['Tasty','لذيذ']],txt:['Lovely terrace table, sushi was fresh.','طاولة جميلة في التراس والسوشي طازج.'],tip:0,hid:0,rep:null},
  {id:'R-47952',o:'PK-47952',u:'u9',b:'b10',type:'delivery',m:2100,s:3,tags:[['Late delivery','تأخر التوصيل']],txt:['Everything arrived but 25 minutes late.','وصل كل شيء لكن متأخرًا 25 دقيقة.'],tip:0,hid:0,rep:null}];
+
+/* ---------- tab and chip motion ----------
+   One choice out of a row: the filled shape slides from the old option to the new one, passes it slightly and settles, while the labels cross-fade.
+   Several choices, or a single switch chip: the chip itself springs in. .seg bars, the side menu and the device switch have their own block. */
+const GLR={'.chips':'.chip','.svtabs':'.svtab','.ccty':'button','.btabs':'.bti','.langsw':'button'},GLS=Object.keys(GLR).join(),GLT={duration:350,easing:'cubic-bezier(.34,1.4,.64,1)'};
+const glCalm=matchMedia('(prefers-reduced-motion: reduce)');
+const glKind=row=>Object.keys(GLR).find(k=>row.matches(k));
+const glItems=row=>$$(GLR[glKind(row)],row);
+const glOn=(b,row)=>{const o=b.closest('.on');return !!o&&o!==row&&row.contains(o)};
+const glBox=(b,row)=>{const o=b.offsetParent===row||!b.offsetParent?null:b.offsetParent;return {left:b.offsetLeft+(o&&row.contains(o)?o.offsetLeft:0),top:b.offsetTop+(o&&row.contains(o)?o.offsetTop:0),width:b.offsetWidth,height:b.offsetHeight}};
+const glPx=b=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,v+'px']));
+function glSlide(row,o,n){
+  const from=row._gl?row._gl():null,all=glItems(row);
+  row.dataset.gl='look';
+  const looks=all.map(b=>{const c=getComputedStyle(b);return {background:c.backgroundColor,boxShadow:c.boxShadow,borderRadius:c.borderRadius,color:c.color}}),end=looks[all.indexOf(n)],off=looks[all.indexOf(o)],boxes=all.map(b=>glBox(b,row));
+  const add=(l,b,c)=>{const i=document.createElement('i');i.className=c;i.setAttribute('aria-hidden','true');Object.assign(i.style,{background:l.background,boxShadow:l.boxShadow,borderRadius:l.borderRadius},glPx(b));row.appendChild(i);return i};
+  const plates=all.map((b,i)=>add(b===n?off:looks[i],boxes[i],'gl')),to=boxes[all.indexOf(n)],pill=add(end,to,'gl go');
+  row.dataset.gl='on';
+  const fr=from||boxes[all.indexOf(o)],far=Math.hypot(fr.left-to.left,fr.top-to.top); /* a long slide passes its place by no more pixels than a short one */
+  const an=pill.animate([glPx(fr),glPx(to)],far>300?{...GLT,easing:`cubic-bezier(.34,${(1+120/far).toFixed(3)},.64,1)`}:GLT);
+  [[n,off.color,end.color],[o,end.color,off.color]].forEach(([b,x,y])=>b.animate([{color:x},{color:y}],{duration:250,easing:'ease'}));
+  const done=()=>{const c=getComputedStyle(pill),at=Object.fromEntries(['left','top','width','height'].map(k=>[k,parseFloat(c[k])||0]));an.onfinish=null;[...plates,pill].forEach(i=>i.remove());row._gl=null;row.dataset.gl='look';void row.offsetWidth;delete row.dataset.gl;return at};
+  row._gl=done;an.onfinish=done;
+}
+/* was: the options that were chosen before */
+function glMove(row,was){
+  if(glCalm.matches||!row.isConnected||!row.offsetWidth)return;
+  const now=glItems(row).filter(b=>glOn(b,row)),lost=was.filter(b=>!now.includes(b)),got=now.filter(b=>!was.includes(b));
+  if(lost.length===1&&got.length===1)glSlide(row,lost[0],got[0]);
+  else [...lost,...got].forEach(b=>b.animate([{transform:'scale(.92)'},{}],GLT));
+}
+/* a choice that changes in place */
+new MutationObserver(list=>{const rows=new Map();
+  list.forEach(m=>{const row=m.target.closest(GLS);if(!row||row===m.target)return;const b=glKind(row)==='.btabs'?$('.bti',m.target):m.target;if(!b||!b.matches(GLR[glKind(row)]))return;const w=rows.get(row)||new Map();if(!w.has(b))w.set(b,/(^|\s)on(\s|$)/.test(m.oldValue||''));rows.set(row,w)});
+  rows.forEach((w,row)=>{const was=glItems(row).filter(b=>w.has(b)?w.get(b):glOn(b,row));glMove(row,was)})
+}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+/* a page drawn again: call before, then run the returned function. Its tabs stay in place and slide from the old choice. */
+let glPage='';
+const glKey=b=>b.dataset.act+'|'+b.dataset.arg;
+function glKeep(){
+  const same=glPage===S.page+S.lang;glPage=S.page+S.lang;if(!same||glCalm.matches)return ()=>{};
+  const rows=$$(GLS,$('#page')).filter(r=>$('[data-arg]',r)).map(r=>({k:glKey(glItems(r)[0]||r),on:glItems(r).filter(b=>glOn(b,r)).map(glKey),x:r.scrollLeft}));
+  const segs=$$('.seg',$('#page')).map(r=>({k:r.dataset.key,t:getComputedStyle($('.si',r)).transform,w:getComputedStyle($('.si',r)).width}));
+  const still=b=>{for(let e=b;e&&e.id!=='page';e=e.parentElement)e.style.animation='none'};
+  return ()=>{
+    $$('.seg',$('#page')).forEach(r=>{const o=segs.find(x=>x.k===r.dataset.key);if(!o)return;still(r);const i=$('.si',r);i.style.transition='none';i.style.transform=o.t;i.style.width=o.w;void i.offsetWidth;i.style.transition=''});
+    $$(GLS,$('#page')).filter(r=>$('[data-arg]',r)).forEach(r=>{const o=rows.find(x=>x.k===glKey(glItems(r)[0]||r));if(!o)return;still(r);r.scrollLeft=o.x;glMove(r,glItems(r).filter(b=>o.on.includes(glKey(b))))});
+  }
+}
 
 /* ---------- navigation ---------- */
 const NAV=[
@@ -1658,14 +1722,15 @@ let feedTimer=null;
 function renderPage(anim=true){
   clearInterval(feedTimer);
   const pg=$('#page');if(!pg)return;
+  const gk=glKeep();
   $$(':scope > .det',adm).forEach(d=>d.remove());
   pg.innerHTML=(PAGES[S.page]||PAGES.dashboard)();portalDet();
   [...pg.children].forEach((el,i)=>{el.classList.add('rise');el.style.setProperty('--d',Math.min(i,8))});
   AFTER[S.page]&&AFTER[S.page]();
-  drawCharts();
+  drawCharts();gk();
   requestAnimationFrame(fixInds);
 }
-function refreshPage(){clearInterval(feedTimer);const c=$('#content'),sc=c?.scrollTop||0;const pg=$('#page');$$(':scope > .det',adm).forEach(d=>d.remove());pg.innerHTML=(PAGES[S.page])();portalDet();AFTER[S.page]&&AFTER[S.page]();drawCharts(false);if(c)c.scrollTop=sc;requestAnimationFrame(fixInds)}
+function refreshPage(){clearInterval(feedTimer);const c=$('#content'),sc=c?.scrollTop||0;const pg=$('#page'),gk=glKeep();$$(':scope > .det',adm).forEach(d=>d.remove());pg.innerHTML=(PAGES[S.page])();portalDet();AFTER[S.page]&&AFTER[S.page]();drawCharts(false);if(c)c.scrollTop=sc;gk();requestAnimationFrame(fixInds)}
 function portalDet(){if(mode()!=='e')$$('#page .det').forEach(d=>adm.appendChild(d))}
 function refreshBadges(){
   NAVF.forEach(([id,,,,cnt])=>{if(!cnt)return;const c=cnt();$$(`[data-arg="${id}"]`,adm).forEach(b=>{if(!b.classList.contains('ni')&&!b.classList.contains('bt'))return;let bd=$('.bd',b);if(c){if(!bd){bd=document.createElement('span');bd.className='bd';(b.classList.contains('bt')?$('.bti',b):b).appendChild(bd)}if(bd.textContent!=String(c)){bd.textContent=c;bd.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:400,easing:'cubic-bezier(.34,1.56,.64,1)'})}}else bd&&bd.remove()})});
@@ -1949,7 +2014,7 @@ PAGES.dashboard=()=>{
   </div>`;
   const met=S.dmet||'gmv';
   const mser={gmv:{vals:D.gmvS,name:T('Order value','قيمة الطلبات'),col:'#86B300',f:v=>money(v)},comm:{vals:D.commS,name:T('Commission','العمولة'),col:'#141412',f:v=>money(v)},ord:{vals:D.ord,name:T('Orders','الطلبات'),col:'#6F9400',f:v=>fmtN(v)}}[met];
-  const catShare=[['rest',.74],['baqala',.17],['fresh',.09]].filter(([id])=>cat(id).on.qa);
+  const catShare=[['rest',.56],['cafe',.18],['baqala',.17],['fresh',.09]].filter(([id])=>cat(id).on.qa);
   const mxc=Math.max(...catShare.map(c=>c[1]));
   const chartCard=`<div class="card"><div class="ch"><div class="col"><h2 class="h2">${T('Performance','الأداء')}</h2><span class="small muted">${T('Hover the chart for exact numbers','مرّر على الرسم لرؤية الأرقام')}</span></div>${seg('dmet',[['gmv',T('Order value','قيمة الطلبات')],['comm',T('Commission','العمولة')],['ord',T('Orders','الطلبات')]],met)}</div>${areaChart('perf',[{vals:mser.vals,col:mser.col,name:mser.name,fill:true}],D.labels,mser.f,mode()==='m'?220:360)}</div>`;
   const attn=[['businesses','store','',T('Businesses to approve','أنشطة للاعتماد'),pendingCount(),T('Oldest waiting 10 h','الأقدم ينتظر 10 س')],['requests','file','',T('Business requests','طلبات الأنشطة'),REQS.filter(r=>r.st==='open').length,T('Branches, bank, documents, restores','فروع وبنوك ومستندات واستعادة')],['adreview','mega','',T('Ads to review','إعلانات للمراجعة'),adWaiting(),T('Paid, waiting for you','مدفوعة وبانتظارك')],['finance','alert','bad',T('Refund claims to decide','طلبات استرداد للبت فيها'),DISPUTES.filter(d=>d.st==='open').length,T('Customers wait for these','العملاء ينتظرونها')],['support','headset','',T('Open support tickets','تذاكر دعم مفتوحة'),TICKETS.filter(t=>t.st==='open').length,T(`${TICKETS.filter(t=>t.st==='open'&&t.ai).length} handed over by the Assistant`,`${TICKETS.filter(t=>t.st==='open'&&t.ai).length} حوّلها المساعد`)],['reviews','star','',T('Low ratings to check','تقييمات منخفضة للمراجعة'),REVIEWS.filter(r=>r.s<=2&&!r.hid&&!r.rep).length,T('1–2 stars, no reply yet','1–2 نجوم بدون رد')],['finance','wallet','',T(`Payout batch due ${payDayN()}`,`دفعة التحويل ${payDayN()}`),'',moneyK(PAYOUTS.reduce((a,p)=>a+p.net,0))]];
@@ -2092,7 +2157,7 @@ const brReqs=b=>REQS.filter(r=>r.k==='branch'&&r.b===b.id&&r.st==='open');
 function bizSetup(b){if(isSvcB(b))return svSetup(b);return `<div><div class="row sp" style="margin-bottom:10px"><span class="lbl">${T('Ordering setup','إعداد الطلب')}</span><button class="link" data-act="rgEditAt" data-arg="${b.id}|1">${T('Edit','تعديل')}</button></div>
  <div class="col" style="gap:8px"><div class="chips">${b.modes.map(modeChip).join('')||`<span class="small muted">${T('No order modes','لا طرق طلب')}</span>`}</div>
  ${delivers(b)?`<div class="usr"><span class="ai">${ic('bike',17)}</span><div class="col grow" style="gap:0"><b>${feeCap(b)}</b><span class="small muted">${T(`${b.radius} km · ${b.drivers} own drivers`,`${b.radius} كم · ${b.drivers} سائقين`)}${b.minOrder?T(` · min order ${money(b.minOrder)}`,` · الحد الأدنى ${money(b.minOrder)}`):''}</span></div><button class="btn ghost sm" data-act="editDlv" data-arg="${b.id}">${ic('edit',14)}${T('Delivery','التوصيل')}</button></div>`:''}
- ${b.cat==='rest'?`<div class="usr"><span class="ai">${ic('table',17)}</span><div class="col grow" style="gap:0"><b>${b.tables?T('Takes table bookings','يستقبل حجوزات الطاولات'):T('No table bookings','لا يستقبل حجوزات')}</b><span class="small muted">${b.bday?T('Sells birthday decorations','يبيع زينة أعياد الميلاد'):T('No birthday decorations','بدون زينة أعياد الميلاد')}${b.modes.includes('dine')?' · '+T('Table QR on','رمز الطاولة مفعّل'):''}</span></div></div>`:''}
+ ${isFood(b.cat)?`<div class="usr"><span class="ai">${ic('table',17)}</span><div class="col grow" style="gap:0"><b>${b.tables?T('Takes table bookings','يستقبل حجوزات الطاولات'):T('No table bookings','لا يستقبل حجوزات')}</b><span class="small muted">${b.bday?T('Sells birthday decorations','يبيع زينة أعياد الميلاد'):T('No birthday decorations','بدون زينة أعياد الميلاد')}${b.modes.includes('dine')?' · '+T('Table QR on','رمز الطاولة مفعّل'):''}</span></div></div>`:''}
  ${b.cuis.length?`<div class="chips">${b.cuis.map(cuisBy).filter(Boolean).map(cu=>`<span class="chip" style="height:30px;gap:6px">${artI(cu.art)}${esc(L(cu.n))}</span>`).join('')}</div>`:''}
  <div class="col" style="gap:6px">${b.brs.map((r,i)=>`<div class="usr" style="padding:10px 12px"><span class="ai">${ic('pin',16)}</span><div class="col grow" style="gap:0"><b>${esc(L(r.n))}</b><span class="small muted ell">${esc(L(r.a))}${r.ph?` · <span dir="ltr">+974 ${r.ph}</span>`:''}${r.mgr?' · '+esc(r.mgr):''}</span></div>${i===0?pill(T('Main','الرئيسي'),'yel'):''}</div>`).join('')}${brReqs(b).map(r=>`<div class="usr" style="padding:10px 12px"><span class="ai">${ic('pin',16)}</span><div class="col grow" style="gap:0"><b>${esc(L(r.br))}</b><span class="small muted ell">${esc(isAr()?r.br[3]:r.br[2])}</span></div><button class="btn pri sm" data-act="nav" data-arg="requests">${T('Review','مراجعة')}</button></div>`).join('')}</div></div></div>`}
 /* Services, team, deposit and packages of a clinic, salon or pet care business, as the user app shows them. */
@@ -2127,12 +2192,12 @@ ACT.editSetup=id=>{
       <div class="fld"><span class="fl">${T('Services · price (QAR) · minutes','الخدمات · السعر (ر.ق) · الدقائق')}</span><div class="col" style="gap:8px" id="f_svcs">${(b.svcs||[{n:['',''],p:0,m:30}]).map(svRow).join('')}</div><button class="btn ghost sm" data-act="svAdd" style="align-self:flex-start;margin-top:8px">${ic('plus',15)}${T('Add service','إضافة خدمة')}</button></div>
       <div class="fld"><span class="fl">${T('Team who take bookings','الفريق الذي يستقبل الحجوزات')}</span><div class="col" style="gap:8px" id="f_team">${(b.team||[{n:['',''],r:['','']}]).map(tmRow).join('')}</div><button class="btn ghost sm" data-act="tmAdd" style="align-self:flex-start;margin-top:8px">${ic('plus',15)}${T('Add person','إضافة شخص')}</button></div></div>
      <div class="bsec" id="f_modesec" ${isSvcB(b)?'hidden':''}><h3>${T('Order modes','طرق الطلب')}</h3><div class="chips" id="f_modes" data-multi="1">${bizModesH(b,b.cat)}</div><span class="small muted">${T('Only modes that are on for this category in Order modes & delivery can be picked. Delivery fees are in Delivery settings.','يمكن اختيار الطرق المفعّلة لهذه الفئة فقط في طرق الطلب والتوصيل. رسوم التوصيل في إعدادات التوصيل.')}</span>${nb?'':`<button class="btn ghost sm" data-act="editDlv" data-arg="${b.id}" style="align-self:flex-start">${ic('bike',15)}${T('Delivery settings','إعدادات التوصيل')}</button>`}</div>
-     <div class="bsec" id="f_rest" ${b.cat==='rest'?'':'hidden'}><h3>${T('Restaurant','المطعم')}</h3><div class="swr"><span><b>${T('Table bookings','حجز الطاولات')}</b><small>${T('Shows Book a Table on its page','يظهر حجز طاولة في صفحته')}</small></span><span id="f_tb">${tg('x',b.tables)}</span></div><div class="swr"><span><b>${T('Birthday decorations','زينة أعياد الميلاد')}</b><small>${T('Packages from Dine-in & tables','الباقات من الأكل في المطعم والطاولات')}</small></span><span id="f_bd">${tg('x',b.bday)}</span></div>
+     <div class="bsec" id="f_rest" ${isFood(b.cat)?'':'hidden'}><h3>${T('Tables & cuisines','الطاولات والمطابخ')}</h3><div class="swr"><span><b>${T('Table bookings','حجز الطاولات')}</b><small>${T('Shows Book a Table on its page','يظهر حجز طاولة في صفحته')}</small></span><span id="f_tb">${tg('x',b.tables)}</span></div><div class="swr"><span><b>${T('Birthday decorations','زينة أعياد الميلاد')}</b><small>${T('Packages from Dine-in & tables','الباقات من الأكل في المطعم والطاولات')}</small></span><span id="f_bd">${tg('x',b.bday)}</span></div>
       <div class="fld"><span class="fl">${T('Cuisines','المطابخ')}</span><div class="chips" id="f_cuis" data-multi="1">${CUIS.map(cu=>`<button class="chip ${b.cuis.includes(cu.id)?'on':''}" data-act="pickChip" data-cu="${cu.id}" style="gap:6px">${artI(cu.art)}${esc(L(cu.n))}</button>`).join('')}</div></div></div>
      <div class="bsec"><h3>${T('Branches','الفروع')}</h3><div class="col" style="gap:8px" id="f_brs">${b.brs.map(brRow).join('')}</div><button class="btn ghost sm" data-act="brAdd" style="align-self:flex-start">${ic('plus',15)}${T('Add branch','إضافة فرع')}</button></div>`,
     foot:`<button class="btn ghost" data-act="closeAll">${T('Cancel','إلغاء')}</button><button class="btn pri" data-act="saveBiz" data-arg="${nb?'new|'+b.id:b.id}">${nb?T('Add business','إضافة النشاط'):T('Save changes','حفظ التغييرات')}</button>`});
   d._b=b;
-  d.addEventListener('change',e=>{if(e.target.id!=='f_cat')return;const c=e.target.value,sv=!!cat(c).svc;$('#f_modes',adm).innerHTML=bizModesH({modes:cat(c).modes},c);$('#f_rest',adm).hidden=c!=='rest';$('#f_svsec',adm).hidden=!sv;$('#f_modesec',adm).hidden=sv});
+  d.addEventListener('change',e=>{if(e.target.id!=='f_cat')return;const c=e.target.value,sv=!!cat(c).svc;$('#f_modes',adm).innerHTML=bizModesH({modes:cat(c).modes},c);$('#f_rest',adm).hidden=!isFood(c);$('#f_svsec',adm).hidden=!sv;$('#f_modesec',adm).hidden=sv});
 };
 ACT.brAdd=()=>{const box=$('#f_brs',adm);if(box.children.length>=12){toast(T('Twelve branches is the limit here','الحد 12 فرعًا'),{icon:'info'});return}box.insertAdjacentHTML('beforeend',brRow({n:['',''],a:['','']}));box.lastElementChild.querySelector('input').focus()};
 ACT.brDel=(a,el)=>{const box=$('#f_brs',adm);if(box.children.length===1){toast(T('A business needs one branch','النشاط يحتاج فرعًا واحدًا'),{icon:'alert'});return}el.closest('.brr').remove()};
@@ -2151,7 +2216,7 @@ ACT.saveBiz=(arg,btn)=>{const nb=arg.startsWith('new|');const d=$('.drawer',adm)
   if(!brs.length){toast(T('Add at least one branch','أضف فرعًا واحدًا على الأقل'),{icon:'alert'});return}
   const keepBr=brs.map((r,i)=>{const old=b.brs[i];return old&&L(old.n)===r.n[0]&&L(old.a)===r.a[0]?old:r});
   Object.assign(b,{n:[v('fn_en'),v('fn_ar')||v('fn_en')],cat:c,city:v('f_city'),area:[v('f_area'),v('f_area')],owner:[v('f_owner'),v('f_owner')],phone:v('f_phone'),email:v('f_email'),cr:v('f_cr'),comm:comm===''?null:+comm,st:v('f_st'),modes,brs:keepBr,
-   tables:c==='rest'&&$('#f_tb .tg',adm).classList.contains('on'),bday:c==='rest'&&$('#f_bd .tg',adm).classList.contains('on'),cuis:c==='rest'?$$('#f_cuis .chip.on',adm).map(x=>x.dataset.cu):[]},svx||{});
+   tables:isFood(c)&&$('#f_tb .tg',adm).classList.contains('on'),bday:isFood(c)&&$('#f_bd .tg',adm).classList.contains('on'),cuis:isFood(c)?$$('#f_cuis .chip.on',adm).map(x=>x.dataset.cu):[]},svx||{});
   if(modes.includes('delivery')&&!b.dfee){b.dfee=[Math.min(8,DLV.maxFee),0];b.radius=b.radius||7;b.drivers=b.drivers||1}if(!modes.includes('delivery'))b.dfee=null;
   busy(btn,600,()=>{if(nb){BUSINESSES.unshift(b);b.crExp=b.crExp||'—'}logA([nb?'added business':'edited business',nb?'أضاف نشاطًا':'عدّل النشاط'],b.n);closeAll();S.bizTab=b.st;S.bizSel=b.id;refreshBadges();if(S.page==='businesses')renderPage(false);else refreshPage();toast(nb?T('Business added. Login link sent to the owner.','تمت الإضافة وأُرسل رابط الدخول للمالك.'):T('Changes saved','تم حفظ التغييرات'))});
 };
@@ -2550,7 +2615,7 @@ PAGES.categories=()=>{
   return head+setup+rows+matrix+`<p class="small muted mt">${T('Order here is the order on the user app home screen, in both languages. A switched-off category is hidden from the user app (home, search, banners, deals) and from business sign-up.','الترتيب هنا هو ترتيب الرئيسية في تطبيق العملاء باللغتين. الفئة المتوقفة تُخفى من تطبيق العملاء (الرئيسية والبحث والبانرات والعروض) ومن تسجيل الأنشطة.')}</p>`;
 };
 const bizIn=(c,k)=>k==='qa'?c.biz:Math.round(c.biz*({sa:.18,ae:.12}[k]||0));
-const LAUNCH_SET=['rest','baqala','fresh'];
+const LAUNCH_SET=['rest','cafe','baqala','fresh'];
 const catPresetOk=k=>CATS.every(c=>!!c.on[k]===LAUNCH_SET.includes(c.id));
 ACT.catCountry=id=>{S.catCountry=id;refreshPage()};
 ACT.catDot=arg=>{const [cid,k]=arg.split('|');catSwitch(cid,k,!cat(cid).on[k])};
@@ -2570,9 +2635,9 @@ function catSwitch(cid,k,turnOn,el){const c=cat(cid),co=ctry(k);
     toast(turnOn?T(`${L(c.n)} is live in ${L(co.n)}${push?'. Push sent.':''}`,`${L(c.n)} مفعّلة في ${L(co.n)}${push?'. تم إرسال الإشعار.':''}`):T(`${L(c.n)} switched off in ${L(co.n)}`,`تم إيقاف ${L(c.n)} في ${L(co.n)}`),{icon:turnOn?'check':'pause',undo:()=>{c.on[k]=turnOn?0:1;refreshPage()}})}});
   later(fixInds,60)}
 ACT.catPreset=()=>{const k=S.catCountry||'qa',co=ctry(k);const ch=CATS.filter(c=>!!c.on[k]!==LAUNCH_SET.includes(c.id));
-  openModal({icon:'rocket',tone:'yel',title:T(`Apply the launch preset in ${L(co.n)}?`,`تطبيق إعداد الإطلاق في ${L(co.n)}؟`),text:T('Pikago launches with Restaurant & Café, Baqala and Fresh chicken & fish. Drive-thru is an order mode each of these can switch on, not a category. Clinic, Salon and Pet care are ready but not launched publicly, so every other category is switched off and hidden from the apps. You can switch them on one by one later.','تنطلق بيكاغو بالمطاعم والمقاهي والبقالة والدجاج والسمك الطازج. الطلب من السيارة طريقة طلب يفعّلها كل منها، وليس فئة. العيادة والصالون ورعاية الحيوانات جاهزة لكنها لم تُطلق للعامة، لذلك تتوقف باقي الفئات وتُخفى من التطبيقات. يمكنك تفعيلها واحدة تلو الأخرى لاحقًا.'),
+  openModal({icon:'rocket',tone:'yel',title:T(`Apply the launch preset in ${L(co.n)}?`,`تطبيق إعداد الإطلاق في ${L(co.n)}؟`),text:T('Pikago launches with Restaurant, Café, Baqala and Fresh chicken & fish. Drive-thru is an order mode each of these can switch on, not a category. Clinic, Salon and Pet care are ready but not launched publicly, so every other category is switched off and hidden from the apps. You can switch them on one by one later.','تنطلق بيكاغو بالمطاعم والمقاهي والبقالة والدجاج والسمك الطازج. الطلب من السيارة طريقة طلب يفعّلها كل منها، وليس فئة. العيادة والصالون ورعاية الحيوانات جاهزة لكنها لم تُطلق للعامة، لذلك تتوقف باقي الفئات وتُخفى من التطبيقات. يمكنك تفعيلها واحدة تلو الأخرى لاحقًا.'),
    body:`<div class="g g2" style="gap:10px;margin-top:14px"><div class="pset"><span class="lbl">${T('On','مفعّلة')}</span>${CATS.filter(c=>LAUNCH_SET.includes(c.id)).map(c=>`<div class="row" style="gap:8px">${catI(c.id)}<b>${esc(L(c.n))}</b></div>`).join('')}</div><div class="pset off"><span class="lbl">${T('Off · hidden','متوقفة · مخفية')}</span>${CATS.filter(c=>!LAUNCH_SET.includes(c.id)).map(c=>`<div class="row" style="gap:8px">${catI(c.id)}<span>${esc(L(c.n))}</span></div>`).join('')}</div></div><p class="small muted" style="margin-top:12px">${ch.length?T(`${ch.length} categories change. ${CATS.filter(c=>c.on[k]&&!LAUNCH_SET.includes(c.id)).reduce((a,c)=>a+bizIn(c,k),0)} businesses go on hold, and their owners are told by SMS.`,`تتغير ${ch.length} فئات. ${CATS.filter(c=>c.on[k]&&!LAUNCH_SET.includes(c.id)).reduce((a,c)=>a+bizIn(c,k),0)} نشاطًا يتوقف مؤقتًا ويُبلغ ملاكها برسالة.`):T('Everything already matches the launch preset.','كل شيء مطابق لإعداد الإطلاق بالفعل.')}</p>`,
-   ok:T('Apply preset','تطبيق الإعداد'),okCls:'ink',onOk:()=>{CATS.forEach(c=>{const on=LAUNCH_SET.includes(c.id);c.on[k]=on?1:0});logA(['applied launch preset','طبّق إعداد الإطلاق'],co.n,'Restaurant & Café, Baqala, Fresh chicken & fish');refreshPage();toast(T(`Launch preset applied in ${L(co.n)}`,`تم تطبيق إعداد الإطلاق في ${L(co.n)}`),{icon:'rocket'})}})};
+   ok:T('Apply preset','تطبيق الإعداد'),okCls:'ink',onOk:()=>{CATS.forEach(c=>{const on=LAUNCH_SET.includes(c.id);c.on[k]=on?1:0});logA(['applied launch preset','طبّق إعداد الإطلاق'],co.n,'Restaurant, Café, Baqala, Fresh chicken & fish');refreshPage();toast(T(`Launch preset applied in ${L(co.n)}`,`تم تطبيق إعداد الإطلاق في ${L(co.n)}`),{icon:'rocket'})}})};
 AFTER.categories=()=>dragList($('#catl'),'[data-cid]',ids=>{const m=Object.fromEntries(CATS.map(c=>[c.id,c]));CATS.splice(0,CATS.length,...ids.map(i=>m[i]));logA(['reordered categories','أعاد ترتيب الفئات'],['Home screen','الرئيسية']);toast(T('New order saved. Live in the app now.','تم حفظ الترتيب. ظاهر في التطبيق الآن.'))},'cid');
 TGP.cat=(arg,el)=>{const [,cid,k]=arg.split('|');catSwitch(cid,k,!el.classList.contains('on'),el)};
 TGP.feat=(arg,el)=>featToggle(arg,el);
@@ -2629,7 +2694,7 @@ ACT.delPush=id=>{const p=PUSHES.find(x=>x.id===id);delRow(`[data-row="${id}"]`,P
 
 /* =================== APP CONTENT =================== */
 /* A small copy of the user app home, drawn from the same data the admin edits, in the order of HOME. */
-function homePreview(){const live=BANNERS.filter(bnLive);const b=live[0];const rest=cat('rest');const ms=HOMEM.filter(m=>rest.modes.includes(m));
+function homePreview(){const live=BANNERS.filter(bnLive);const b=live[0];const fm=foodModes(),ms=HOMEM.filter(m=>fm.includes(m));
   const parts={topad:()=>`<div class="mhb ${b?'t-'+b.tone:''}"><div class="mht">${ic('pin',9)}<span>${T('Home · West Bay','المنزل · الخليج الغربي')}</span></div>${b?`<b>${esc(L(b.t))}</b><span class="mhc">${esc(L(b.cta))}</span>${b.img?'':`<span class="mha"><svg viewBox="0 0 64 64">${ART[b.art]||ART.platter}</svg></span>`}`:`<b>${T('Good evening, Hamad','مساء الخير، حمد')}</b>`}<i class="mhs">${ic('search',8)} ${T('Search','ابحث')}</i></div>`,
    modes:()=>`<div class="mho"><b>${T('Order food your way','اطلب الأكل على طريقتك')}</b><div style="grid-template-columns:repeat(${Math.max(1,ms.length)},1fr)">${ms.map(m=>`<span><i>${ic(MODES[m].ic,11,'',1.8)}</i>${esc(L(MODES[m].n))}</span>`).join('')}</div></div>`,
    tiles:()=>{const ph_=CATS.filter(c=>c.on.qa);return `<div class="mhtl"><div class="mpt" style="grid-template-columns:repeat(${Math.max(1,ph_.length)},1fr)">${ph_.map(c=>`<span style="${c.img?`background-image:linear-gradient(transparent,rgba(0,0,0,.6)),url('${esc(c.img)}')`:''}">${c.img?'':`<svg viewBox="0 0 64 64">${ART[c.art]||ART.platter}</svg>`}<b>${esc(L(c.tn))}</b></span>`).join('')}</div></div>`},
@@ -2724,7 +2789,7 @@ ACT.bnChip=(a,el)=>{[...el.parentNode.children].forEach(c=>c.classList.toggle('o
 ACT.bnPick=id=>{S.bnPrev=id;$$('.bnr',adm).forEach(r=>r.classList.toggle('sel',r.dataset.bid===id));const live=BANNERS.filter(bnLive),b=BANNERS.find(x=>x.id===id);$('#bnph',adm).innerHTML=bnPhone(b,live.includes(b)?live:[b])};
 ACT.publishBanners=(a,btn)=>busy(btn,800,()=>success(btn,T('Published','تم النشر'),()=>{logA(['published home top ad','نشر إعلان أعلى الرئيسية'],['User app','تطبيق العملاء']);toast(T('Top ad is live in the user app','الإعلان ظاهر في تطبيق العملاء'));later(()=>refreshPage(),900)}));
 ACT.editBanner=id=>{const nw=!id;const b=nw?{id:'ta'+uid(),on:1,cc:'qa',from:BN_TODAY,to:'2026-12-31',tone:'ink',ad:1,k:['',''],t:['',''],s:['',''],cta:['Order now','اطلب الآن'],go:['cat','rest'],art:'platter',img:'',taps:0,views:0}:BANNERS.find(x=>x.id===id);const w={...b,go:[...b.go]};
-  const cats=CATS.filter(c=>c.launch).map(c=>[c.id,L(c.n)]),biz=BUSINESSES.filter(x=>x.cat==='rest').map(x=>[x.id,L(x.n)]);
+  const cats=CATS.filter(c=>c.launch).map(c=>[c.id,L(c.n)]),biz=BUSINESSES.filter(x=>isFood(x.cat)).map(x=>[x.id,L(x.n)]);
   const tgt=()=>w.go[0]==='cat'?field('bn_tv',T('Category','الفئة'),w.go[1],{opts:cats}):w.go[0]==='biz'?field('bn_tv',T('Business','النشاط'),w.go[1],{opts:biz}):field('bn_tv',T('Promo code','كود الخصم'),w.go[1],{dir:'ltr'});
   const d=openDrawer({wide:true,title:nw?T('Add home top ad','إضافة إعلان أعلى الرئيسية'):T('Edit home top ad','تعديل إعلان أعلى الرئيسية'),sub:T('Fills the whole dark top area of the user app home. The address and search stay on top.','يملأ المنطقة الداكنة أعلى الرئيسية. يبقى العنوان والبحث فوقه.'),body:`<div class="bned"><div>
    <div class="bsec"><h3>${T('Text','النص')}</h3><div class="fg">${field('bn_ken',T('Small line in English','السطر الصغير بالإنجليزية'),w.k[0],{dir:'ltr',hint:T('Brand or theme, e.g. New on Pikago','العلامة أو الموضوع')})}${field('bn_kar',T('Small line in Arabic','السطر الصغير بالعربية'),w.k[1],{dir:'rtl'})}${field('bn_ten',T('Title in English','العنوان بالإنجليزية'),w.t[0],{dir:'ltr',hint:T('Up to 40 letters, big text on 2 lines','حتى 40 حرفًا بخط كبير في سطرين')})}${field('bn_tar',T('Title in Arabic','العنوان بالعربية'),w.t[1],{dir:'rtl'})}${field('bn_sen',T('Line under title in English','السطر تحت العنوان بالإنجليزية'),w.s[0],{dir:'ltr'})}${field('bn_sar',T('Line under title in Arabic','السطر تحت العنوان بالعربية'),w.s[1],{dir:'rtl'})}${field('bn_cen',T('Button in English','الزر بالإنجليزية'),w.cta[0],{dir:'ltr'})}${field('bn_car',T('Button in Arabic','الزر بالعربية'),w.cta[1],{dir:'rtl'})}</div></div>
@@ -2889,7 +2954,7 @@ const rgDl=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);retu
 const rgToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const rgCR=x=>String(x||'').replace(/\D/g,'').replace(/^(\d{3})(\d{1,4})$/,'$1 $2');
 const rgIban=x=>String(x||'').replace(/\s/g,'').toUpperCase().replace(/(.{4})/g,'$1 ').trim();
-const rgFood=c=>['rest','baqala','fresh'].includes(c);
+const rgFood=c=>['rest','cafe','baqala','fresh'].includes(c);
 const rgOwners=()=>{const m={};BUSINESSES.forEach(b=>{if(b.st!=='rejected')(m[b.owner[0]]=m[b.owner[0]]||[]).push(b)});return Object.values(m)};
 const rgSplitPh=p=>{const s=String(p||'');const cc=(RG_CC.find(([c])=>s.startsWith(c))||RG_CC[0])[0];return [cc,s.slice(cc.length).replace(/\D/g,'')]};
 const rgPh=(cc,d)=>`${cc} ${String(d).replace(/(\d{4})(\d+)/,'$1 $2')}`;
@@ -2897,7 +2962,7 @@ let R=null;
 function rgBlankBr(){return {en:'',ar:'',a:'',aar:'',ph:'',mgr:'',copy:0}}
 function rgNew(pre){const c0=CATS.find(c=>catLive(c)&&!c.svc)||CATS[0];
   R={mode:'new',step:pre?1:0,own:pre?'ex':'new',ex:pre||'',q:'',o:{en:'',ar:'',cc:'+974',ph:'',mail:'',qid:''},
-   b:{en:'',ar:'',cat:c0.id,city:'doha',area:'',ph:'',mail:'',comm:'',modes:[...c0.modes],tables:c0.id==='rest',bday:false,cuis:[]},
+   b:{en:'',ar:'',cat:c0.id,city:'doha',area:'',ph:'',mail:'',comm:'',modes:[...c0.modes],tables:isFood(c0.id),bday:false,cuis:[]},
    d:{cr:'',crExp:'',licExp:'',f:{}},chk:false,res:null,k:{later:false,bank:RG_BANKS[0],iban:'',name:'',letter:''},brs:[rgBlankBr()],go:'live'};
   if(pre)rgOwnerFrom(bizBy(pre));rgOpen()}
 function rgOwnerFrom(b){const [cc,ph]=rgSplitPh(b.oph||b.phone);R.o={en:b.owner[0],ar:b.owner[1],cc,ph,mail:b.omail||b.email,qid:b.qid||''}}
@@ -2918,7 +2983,7 @@ const rgSteps=()=>R.mode==='new'?RG_ST:RG_ST.slice(0,5);
 function rgOpen(){const d=openDrawer({wide:true,cls:'rgd',title:rgTitle(),sub:rgSub(),body:rgBody(),foot:rgFoot()});
   d.addEventListener('change',e=>{const t=e.target;
     if(t.dataset.up){const f=t.files&&t.files[0];if(!f)return;rgRead();if(t.dataset.up==='letter')R.k.letter=f.name;else R.d.f[t.dataset.up]=f.name;if(t.dataset.up!=='food'&&t.dataset.up!=='letter')R.chk=false;rgPaint();toast(T('Uploaded','تم الرفع')+' · '+f.name,{icon:'file'});return}
-    if(t.id==='rg_cat'){rgRead();const c=cat(R.b.cat);R.b.modes=[...c.modes];R.b.tables=R.b.cat==='rest';R.chk=false;rgPaint()}
+    if(t.id==='rg_cat'){rgRead();const c=cat(R.b.cat);R.b.modes=[...c.modes];R.b.tables=isFood(R.b.cat);R.chk=false;rgPaint()}
     if(t.id==='rg_cc'){rgRead()}});
   d.addEventListener('input',e=>{if(e.target.id==='rg_q'){R.q=e.target.value;const l=$('#rg_ol',adm);if(l)l.innerHTML=rgOwnerList()}})}
 function rgTitle(){return R.mode==='new'?T('Register a business','تسجيل نشاط'):T('Edit business','تعديل النشاط')}
@@ -2951,7 +3016,7 @@ function rgBizS(){const b=R.b,c=cat(b.cat),sv=!!c.svc;
    ${R.mode==='edit'?rgIn('b.st',T('Status','الحالة'),b.st,{opts:Object.entries(BST).map(([k,s])=>[k,L(s)])}):''}</div>
    ${sv?`<div class="swr"><span class="grow"><b>${T('Services, team, deposit and packages','الخدمات والفريق والعربون والباقات')}</b><small>${R.mode==='edit'?T('Booked by appointment','بالحجز المسبق'):T('Added after registration from Edit','تُضاف بعد التسجيل من التعديل')}</small></span>${R.mode==='edit'?`<button class="btn ghost sm" data-act="editSetup" data-arg="${R.id}">${ic('edit',14)}${T('Edit services','تعديل الخدمات')}</button>`:''}</div>`
    :`<div class="fld"><label>${T('How customers order','طرق الطلب')}</label><div class="chips" id="rg_modes" data-multi="1">${bizModesH({modes:b.modes},b.cat)}</div><span class="hint">${T('Only modes switched on for this category in Order modes & delivery.','الطرق المفعّلة لهذه الفئة فقط في طرق الطلب والتوصيل.')}</span></div>`}
-   ${b.cat==='rest'?`<div class="fld"><label>${T('Restaurant','المطعم')}</label><div class="chips" id="rg_rest" data-multi="1"><button class="chip ${b.tables?'on':''}" data-act="pickChip" data-x="tables">${ic('table',15)}${T('Table bookings','حجز الطاولات')}</button><button class="chip ${b.bday?'on':''}" data-act="pickChip" data-x="bday">${ic('cake',15)}${T('Birthday decorations','زينة أعياد الميلاد')}</button></div></div>
+   ${isFood(b.cat)?`<div class="fld"><label>${T('Tables','الطاولات')}</label><div class="chips" id="rg_rest" data-multi="1"><button class="chip ${b.tables?'on':''}" data-act="pickChip" data-x="tables">${ic('table',15)}${T('Table bookings','حجز الطاولات')}</button><button class="chip ${b.bday?'on':''}" data-act="pickChip" data-x="bday">${ic('cake',15)}${T('Birthday decorations','زينة أعياد الميلاد')}</button></div></div>
    <div class="fld"><label>${T('Cuisines','المطابخ')}</label><div class="chips" id="rg_cuis" data-multi="1">${CUIS.map(cu=>`<button class="chip ${b.cuis.includes(cu.id)?'on':''}" data-act="pickChip" data-cu="${cu.id}" style="gap:6px">${artI(cu.art)}${esc(L(cu.n))}</button>`).join('')}</div></div>`:''}`}
 function rgChecks(){const d=R.d,newO=R.mode==='new'&&R.own==='new',exp=d.crExp&&d.crExp>rgToday(),lic=!d.licExp||d.licExp>rgToday();
   return [['ok',T('CR number found in MOCI registry','رقم السجل موجود في سجل وزارة التجارة'),'CR '+rgCR(d.cr)],[exp?'ok':'bad',exp?T('CR is active','السجل التجاري ساري'):T('CR has expired','السجل التجاري منتهي'),T('Expires ','ينتهي ')+rgDl(d.crExp)],
@@ -3044,7 +3109,7 @@ ACT.rgSave=(a,btn)=>{rgRead();const last=R.mode==='new'?5:4;
   const brs=R.brs.map(r=>Object.assign(r._o||{},{n:[r.en.trim(),r.ar.trim()||r.en.trim()],a:[r.a.trim(),r.aar&&r._o&&r.a.trim()===r._o.a[0]?r.aar:r.a.trim()],ph:r.ph?String(r.ph).replace(/\D/g,'').replace(/(\d{4})(\d{4})/,'$1 $2'):'',mgr:r.mgr.trim(),copy:r.copy}));
   const fields={n:[b0.en.trim(),b0.ar.trim()||b0.en.trim()],cat:b0.cat,city:b0.city,area:[b0.area.trim(),b0.area.trim()],phone:b0.ph?'+974 '+String(b0.ph).replace(/\D/g,'').replace(/(\d{4})(\d{4})/,'$1 $2'):rgPh(o.cc,o.ph),email:b0.mail||o.mail,
     cr:rgCR(d.cr),crExp:rgDl(d.crExp),licExp:rgDl(d.licExp),files:{...d.f},comm:b0.comm===''?null:+b0.comm,modes:sv?['appt']:b0.modes.filter(m=>cat(b0.cat).modes.includes(m)),
-    tables:b0.cat==='rest'&&b0.tables,bday:b0.cat==='rest'&&b0.bday,cuis:b0.cat==='rest'?b0.cuis:[],brs,bank:k.later?null:{...k,iban:rgIban(k.iban)}};
+    tables:isFood(b0.cat)&&b0.tables,bday:isFood(b0.cat)&&b0.bday,cuis:isFood(b0.cat)?b0.cuis:[],brs,bank:k.later?null:{...k,iban:rgIban(k.iban)}};
   const owner={owner:[o.en.trim(),o.ar.trim()||o.en.trim()],oph:rgPh(o.cc,o.ph),omail:o.mail,qid:o.qid};
   const dlv=b=>{if(b.modes.includes('delivery')&&!b.dfee){b.dfee=[Math.min(8,DLV.maxFee),0];b.radius=b.radius||7;b.drivers=b.drivers||1}if(!b.modes.includes('delivery'))b.dfee=null};
   if(R.mode==='edit'){const b=bizBy(R.id);const mates=BUSINESSES.filter(x=>x.owner[0]===R.oldOwner);
@@ -3175,7 +3240,7 @@ PAGES.audit=()=>{const f=S.filters.aud||'all',q=S.q.audit||'';const kw={biz:/bus
 const splitN=(tot,w)=>{const s=w.reduce((a,b)=>a+b,0)||1,x=w.map(k=>tot*k/s),f=x.map(Math.floor);let r=Math.round(tot)-f.reduce((a,b)=>a+b,0);x.map((v,i)=>[v-f[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(r>0){f[i]++;r--}});return f};
 const col=(l,k='n',w)=>({l,k,w});
 const colD=l=>({l,k:'t',d:1}),colX=(l,k)=>({l,k,no:1});
-const REPCATS=['rest','baqala','fresh'];
+const REPCATS=['rest','cafe','baqala','fresh'];
 const AOV_=74,BAVG_=215,liveB=()=>BUSINESSES.filter(b=>b.st==='live'&&b.orders&&REPCATS.includes(b.cat));
 const sumRow=(cols,rows,label)=>cols.map((c,i)=>i===0?label:c.k==='p'||c.k==='t'||c.no?'':rows.reduce((a,r)=>a+(+r[i]||0),0));
 const sec_=(t,cols,rows,noTot)=>({t,cols,rows,tot:noTot||!rows.length?null:sumRow(cols,rows,T('Total','الإجمالي'))});
@@ -3188,7 +3253,7 @@ const shareOf=D=>D.gmv/repDash('launch').gmv;
 /* ---------- filters: city, category, business, order type. Table bookings count as dine-in. ---------- */
 const RPQ0=()=>({city:'all',cat:'all',biz:'all',mode:'all'});
 S.rpq=RPQ0();
-const TYPEW={drive:34,pickup:22,dine:14,delivery:30},CATW={rest:.72,baqala:.18,fresh:.1};
+const TYPEW={drive:34,pickup:22,dine:14,delivery:30},CATW={rest:.55,cafe:.17,baqala:.18,fresh:.1};
 /* only the filters a report can use */
 const repQ=r=>{const q=RPQ0(),f=r.fl||'';['city','cat','biz','mode'].forEach(k=>{if(f.includes(k))q[k]=S.rpq[k]});return q};
 const repFl=q=>Object.values(q).some(v=>v!=='all');
@@ -3198,7 +3263,7 @@ const okO=(o,q)=>(!repFl(q)||okB(bizBy(o.b),q))&&(q.mode==='all'||o.type===q.mod
 function repCells(){const tot=repDash('launch').orders,l=liveB(),mw=ms=>{const x=ms.filter(m=>TYPEW[m]),s=sumOf(x,m=>TYPEW[m]);return Object.fromEntries(x.map(m=>[m,TYPEW[m]/s]))};
   const cells=l.map(b=>({b,cat:b.cat,city:b.city,w:b.orders,m:mw(b.modes),av:b.gmv/b.orders||AOV_}));
   REPCATS.forEach(c=>{const w=Math.max(tot*CATW[c]*.15,tot*CATW[c]-sumOf(l.filter(b=>b.cat===c),b=>b.orders));QA_CITIES.forEach(x=>cells.push({b:null,cat:c,city:x.id,w:w*x.f,m:mw(cat(c).modes),av:AOV_}))});
-  return cells.map(x=>({...x,kw:x.cat==='rest'&&x.m.dine?x.w:0}))}
+  return cells.map(x=>({...x,kw:isFood(x.cat)&&x.m.dine?x.w:0}))}
 /* the totals of some dates with the filters on; today:1 compares with the same hours of an earlier day */
 function repScope(rg,q,today){const D=repDash(rg);if(!D)return null;const all=repCells(),f=repFl(q);
   if(today)['ord','gmvS','commS','labels'].forEach(k=>D[k]=k==='labels'?D[k].slice(0,22):D[k].slice(0,22).map(v=>Math.round(v*.72)));
@@ -3451,12 +3516,12 @@ PAGES.modes=()=>{
   const cats=ordCats();const dl=BUSINESSES.filter(b=>b.st==='live'&&delivers(b));
   const mx=`<div class="card flush"><div class="ch" style="padding:18px 20px 0"><div class="col" style="gap:2px"><h2 class="h2">${T('Order modes by category','طرق الطلب لكل فئة')}</h2><span class="small muted">${T('What customers can pick in the mode selector of each category list and in the cart','ما يختاره العميل في محدد الطريقة بكل قائمة فئة وفي السلة')}</span></div></div>
    <div class="mmx" style="--n:${MODE_K.length}"><span></span>${MODE_K.map(m=>`<span class="mh">${modeIc(m,18)}<small>${esc(L(MODES[m].n))}</small></span>`).join('')}
-   ${cats.map(c=>`<span class="row" style="gap:10px;min-width:0">${catAv(c.id,'sm')}<span class="col" style="gap:0;min-width:0"><b class="ell" style="font-size:13.5px">${esc(L(c.n))}</b><span class="small muted ell">${T(`${c.modes.length} modes in the selector`,`${c.modes.length} طرق في المحدد`)}</span></span></span>${MODE_K.map(m=>m==='dine'&&c.id!=='rest'?`<span class="mcell"><i class="na">—</i></span>`:`<span class="mcell">${tg(`cm|${c.id}|${m}`,c.modes.includes(m))}</span>`).join('')}`).join('')}</div>
-   <p class="small muted" style="padding:0 20px 18px">${T('Drive-thru is an order mode, not a category: any restaurant, baqala or fresh shop can switch it on. Dine-in is for restaurants only. Restaurants show Delivery only when the restaurant delivers (set per business below).','الطلب من السيارة طريقة طلب وليس فئة: يمكن لأي مطعم أو بقالة أو محل طازج تفعيله. الأكل في المطعم للمطاعم فقط. يظهر التوصيل للمطاعم فقط إذا كان المطعم يوصل (يُضبط لكل نشاط أدناه).')}</p></div>`;
-  const rest=cat('rest');
-  const homeCard=`<div class="card"><div class="ch"><div class="col" style="gap:2px"><h2 class="h2">${T('Home: Order food your way','الرئيسية: اطلب الأكل على طريقتك')}</h2><span class="small muted">${T('Restaurants only. Tap a mode to show or hide it, drag to reorder.','للمطاعم فقط. اضغط لإظهار أو إخفاء الطريقة، واسحب للترتيب.')}</span></div></div>
-   <div class="col" style="gap:8px" id="hmodes">${[...HOMEM,...MODE_K.filter(m=>!HOMEM.includes(m))].map(m=>{const on=HOMEM.includes(m);const ok=rest.modes.includes(m);return `<div class="hsec ${on&&ok?'':'off'}" data-hm="${m}"><span class="drag" data-drag="1">${ic('grip',18)}</span>${modeIc(m,17)}<b class="grow" style="font-size:14px">${esc(L(MODES[m].n))}</b>${ok?`<span class="small muted hm">${T(`${BUSINESSES.filter(b=>b.st==='live'&&b.cat==='rest'&&b.modes.includes(m)).length} open now`,`${BUSINESSES.filter(b=>b.st==='live'&&b.cat==='rest'&&b.modes.includes(m)).length} مفتوح الآن`)}</span>${tg('hm|'+m,on)}`:`<span class="small muted">${T('Off for restaurants','متوقفة للمطاعم')}</span>`}</div>`}).join('')}</div>
-   <div class="omc" style="margin-top:14px"><b>${esc(TEXTS.find(t=>t.k==='home.modes')?.[isAr()?'ar':'en']||T('Order food your way','اطلب الأكل على طريقتك'))}</b><div style="grid-template-columns:repeat(${Math.max(1,HOMEM.filter(m=>rest.modes.includes(m)).length)},1fr)">${HOMEM.filter(m=>rest.modes.includes(m)).map(m=>`<span><i>${ic(MODES[m].ic,18,'',1.8)}</i>${esc(L(MODES[m].n))}</span>`).join('')}</div><small>${T(`${BUSINESSES.filter(b=>b.st==='live'&&b.cat==='rest').length} restaurants open now`,`${BUSINESSES.filter(b=>b.st==='live'&&b.cat==='rest').length} مطعم مفتوح الآن`)}</small></div></div>`;
+   ${cats.map(c=>`<span class="row" style="gap:10px;min-width:0">${catAv(c.id,'sm')}<span class="col" style="gap:0;min-width:0"><b class="ell" style="font-size:13.5px">${esc(L(c.n))}</b><span class="small muted ell">${T(`${c.modes.length} modes in the selector`,`${c.modes.length} طرق في المحدد`)}</span></span></span>${MODE_K.map(m=>m==='dine'&&!isFood(c.id)?`<span class="mcell"><i class="na">—</i></span>`:`<span class="mcell">${tg(`cm|${c.id}|${m}`,c.modes.includes(m))}</span>`).join('')}`).join('')}</div>
+   <p class="small muted" style="padding:0 20px 18px">${T('Drive-thru is an order mode, not a category: any restaurant, café, baqala or fresh shop can switch it on. Dine-in is for restaurants and cafés only. They show Delivery only when the business delivers (set per business below).','الطلب من السيارة طريقة طلب وليس فئة: يمكن لأي مطعم أو مقهى أو بقالة أو محل طازج تفعيله. الأكل في المكان للمطاعم والمقاهي فقط. يظهر التوصيل لها فقط إذا كان النشاط يوصل (يُضبط لكل نشاط أدناه).')}</p></div>`;
+  const fm=foodModes(),food=BUSINESSES.filter(b=>b.st==='live'&&isFood(b.cat));
+  const homeCard=`<div class="card"><div class="ch"><div class="col" style="gap:2px"><h2 class="h2">${T('Home: Order food your way','الرئيسية: اطلب الأكل على طريقتك')}</h2><span class="small muted">${T('Opens restaurants and cafés together, with a filter for each. Tap a mode to show or hide it, drag to reorder.','تفتح المطاعم والمقاهي معاً مع فلتر لكل منها. اضغط لإظهار أو إخفاء الطريقة، واسحب للترتيب.')}</span></div></div>
+   <div class="col" style="gap:8px" id="hmodes">${[...HOMEM,...MODE_K.filter(m=>!HOMEM.includes(m))].map(m=>{const on=HOMEM.includes(m);const ok=fm.includes(m);return `<div class="hsec ${on&&ok?'':'off'}" data-hm="${m}"><span class="drag" data-drag="1">${ic('grip',18)}</span>${modeIc(m,17)}<b class="grow" style="font-size:14px">${esc(L(MODES[m].n))}</b>${ok?`<span class="small muted hm">${T(`${food.filter(b=>b.modes.includes(m)).length} open now`,`${food.filter(b=>b.modes.includes(m)).length} مفتوح الآن`)}</span>${tg('hm|'+m,on)}`:`<span class="small muted">${T('Off for restaurants and cafés','متوقفة للمطاعم والمقاهي')}</span>`}</div>`}).join('')}</div>
+   <div class="omc" style="margin-top:14px"><b>${esc(TEXTS.find(t=>t.k==='home.modes')?.[isAr()?'ar':'en']||T('Order food your way','اطلب الأكل على طريقتك'))}</b><div style="grid-template-columns:repeat(${Math.max(1,HOMEM.filter(m=>fm.includes(m)).length)},1fr)">${HOMEM.filter(m=>fm.includes(m)).map(m=>`<span><i>${ic(MODES[m].ic,18,'',1.8)}</i>${esc(L(MODES[m].n))}</span>`).join('')}</div><small>${T(`${food.length} restaurants and cafés open now`,`${food.length} مطعم ومقهى مفتوح الآن`)}</small></div></div>`;
   STP.dMax=[()=>DLV.maxFee,x=>DLV.maxFee=x];STP.dFree=[()=>DLV.maxFree,x=>DLV.maxFree=x];STP.dRad=[()=>DLV.maxRadius,x=>DLV.maxRadius=x];
   const rules=`<div class="card">${cardH('bike',T('Delivery rules','قواعد التوصيل'),T('Each business delivers with its own drivers and sets its own fee inside these limits','كل نشاط يوصل بسائقيه ويحدد رسومه ضمن هذه الحدود'))}
    ${setr(T('Highest delivery fee','أعلى رسوم توصيل'),T('A business cannot charge more than this','لا يمكن للنشاط تجاوزها'),stp('dMax',DLV.maxFee,kQ(),1,0,60))}
@@ -3499,7 +3564,7 @@ ACT.saveDlv=(id,btn)=>{const b=bizBy(id);const on=$('#dl_on .tg',adm).classList.
 /* =================== DINE-IN & TABLES =================== */
 PAGES.dining=()=>{
   STP.dDays=[()=>DINE.days,x=>DINE.days=x];STP.dStep=[()=>DINE.step,x=>DINE.step=x];STP.dParty=[()=>DINE.party,x=>DINE.party=x];STP.dHold=[()=>DINE.hold,x=>DINE.hold=x];STP.dCancel=[()=>DINE.cancel,x=>{DINE.cancel=x;POL.bookCancelHrs=x}];STP.dNotice=[()=>DINE.bdayNotice,x=>DINE.bdayNotice=x];
-  const rs=BUSINESSES.filter(b=>b.cat==='rest'&&b.st==='live');
+  const rs=BUSINESSES.filter(b=>isFood(b.cat)&&b.st==='live');
   const book=`<div class="card">${cardH('cal',T('Table booking','حجز الطاولات'),T('Book a Table and Dine-in checkout in the user app','حجز طاولة والدفع داخل المطعم في التطبيق'))}
    ${setr(T('Book up to','الحجز حتى'),T('Days ahead customers can pick','أيام مقدمًا يمكن اختيارها'),stp('dDays',DINE.days,T('days','يوم'),1,1,60))}
    ${setr(T('Time slots every','الأوقات كل'),'',stp('dStep',DINE.step,T('min','د'),15,15,60))}
@@ -3542,10 +3607,10 @@ ACT.delBday=id=>{const p=BDAY.find(x=>x.id===id);if(BDAY.length===1){toast(T('Sw
 /* =================== CUISINES =================== */
 const cuisCount=id=>BUSINESSES.filter(b=>b.st==='live'&&b.cuis.includes(id)).length;
 PAGES.cuisines=()=>{
-  const list=`<div class="card flush"><div class="ch" style="padding:18px 20px 0"><div class="col" style="gap:2px"><h2 class="h2">${T('Cuisines','المطابخ')}</h2><span class="small muted">${T('Round icons on home and the cuisine filter in Restaurant & Café. Drag to reorder.','الأيقونات الدائرية في الرئيسية وفلتر المطابخ في المطاعم والمقاهي. اسحب للترتيب.')}</span></div><button class="btn pri sm" data-act="editCuis">${ic('plus',15)}${T('Add cuisine','إضافة مطبخ')}</button></div>
+  const list=`<div class="card flush"><div class="ch" style="padding:18px 20px 0"><div class="col" style="gap:2px"><h2 class="h2">${T('Cuisines','المطابخ')}</h2><span class="small muted">${T('Round icons on home and the cuisine filter in Restaurant and Café. Drag to reorder.','الأيقونات الدائرية في الرئيسية وفلتر المطابخ في المطاعم والمقاهي. اسحب للترتيب.')}</span></div><button class="btn pri sm" data-act="editCuis">${ic('plus',15)}${T('Add cuisine','إضافة مطبخ')}</button></div>
    <div id="cuisl">${CUIS.map(c=>`<div class="tr ${c.on?'':'coff'}" style="--cols:36px minmax(0,2fr) minmax(0,2fr) 90px 64px 48px;background:#fff" data-cu="${c.id}" data-row="${c.id}"><span class="drag" data-drag="1">${ic('grip',18)}</span><div class="td p row" style="gap:12px"><span class="cuc" style="background:${c.bg}">${artI(c.art)}</span><div class="col" style="gap:0"><span class="t1">${esc(L(c.n))}</span><span class="t2">${esc(isAr()?c.n[0]:c.n[1])}</span></div></div><div class="td hm"><span class="t2" style="white-space:normal">${esc(c.kw)}</span></div><div class="td r" data-l="${T('Places','الأماكن')}"><b class="num">${cuisCount(c.id)}</b></div><div class="td">${tg('cu|'+c.id,c.on)}</div><div class="td a">${rowMenu('cuisMenu',c.id)}</div></div>`).join('')}</div></div>`;
   const prev=`<div class="card col" style="gap:12px;background:radial-gradient(300px 200px at 50% 0,var(--ysoft),transparent 70%),#fff"><span class="lbl">${T('Preview · user app home','معاينة · رئيسية التطبيق')}</span><div class="cupv">${CUIS.filter(c=>c.on).map(c=>`<span><i style="background:${c.bg}">${artI(c.art)}</i>${esc(L(c.n))}</span>`).join('')}</div><span class="small muted">${T('Tapping one opens the cuisine list, never a single shop.','الضغط يفتح قائمة المطبخ وليس متجرًا واحدًا.')}</span></div>`;
-  const f=`<div class="card">${cardH('filter',T('Restaurant list filters','فلاتر قائمة المطاعم'),T('Sort and filter chips at the top of Restaurant & Café','خيارات الترتيب والتصفية أعلى المطاعم والمقاهي'))}
+  const f=`<div class="card">${cardH('filter',T('Restaurant list filters','فلاتر قائمة المطاعم'),T('Sort and filter chips at the top of Restaurant and Café','خيارات الترتيب والتصفية أعلى المطاعم والمقاهي'))}
    <div class="lbl" style="margin:10px 0 2px">${T('Sort by','الترتيب حسب')}</div>${RFILT.sorts.map(s=>setr(esc(L(s.n)),'',s.k==='rec'?`<span class="small muted">${ic('lock',13)} ${T('Default','افتراضي')}</span>`:tg('rs|'+s.k,s.on))).join('')}
    <div class="lbl" style="margin:14px 0 2px">${T('Filters','الفلاتر')}</div>${setr(T('Offers','العروض'),T('Places with a live offer','أماكن فيها عرض'),tg('rfOffers',RFILT.offers))}${setr(T('Cuisine chips','خيارات المطبخ'),'',tg('rfCuis',RFILT.cuis))}${setr(T('Open now','مفتوح الآن'),'',tg('rfOpen',RFILT.open))}</div>`;
   return ph(T('Cuisines & filters','المطابخ والفلاتر'),T('The cuisines customers browse and the filters on the restaurant list.','المطابخ التي يتصفحها العملاء والفلاتر في قائمة المطاعم.'))+`<div class="g dash">${list}<div class="col" style="gap:16px">${prev}${f}</div></div>`;
@@ -3554,7 +3619,7 @@ AFTER.cuisines=()=>dragList($('#cuisl'),'[data-cu]',ids=>{const m=Object.fromEnt
 TGP.cu=(arg,el)=>{const c=cuisBy(arg.split('|')[1]);el.classList.toggle('on');c.on=el.classList.contains('on')?1:0;logA([c.on?'showed cuisine':'hid cuisine',c.on?'أظهر مطبخًا':'أخفى مطبخًا'],c.n);toast(c.on?T(`${L(c.n)} is shown`,`${L(c.n)} ظاهر`):T(`${L(c.n)} is hidden`,`${L(c.n)} مخفي`));later(refreshPage,300)};
 TGP.rs=(arg,el)=>{const s=RFILT.sorts.find(x=>x.k===arg.split('|')[1]);el.classList.toggle('on');s.on=el.classList.contains('on')?1:0;toast(T('Saved','تم الحفظ'))};
 TG.rfOffers=on=>{RFILT.offers=on?1:0;toast(T('Saved','تم الحفظ'))};TG.rfCuis=on=>{RFILT.cuis=on?1:0;toast(T('Saved','تم الحفظ'))};TG.rfOpen=on=>{RFILT.open=on?1:0;toast(T('Saved','تم الحفظ'))};
-ACT.cuisMenu=(id,el)=>{const c=cuisBy(id);menuAt(el,[{id:'e',l:T('Edit','تعديل'),ic:'edit',fn:()=>ACT.editCuis(id)},{id:'b',l:T(`Places with ${L(c.n)}`,`أماكن ${L(c.n)}`),ic:'store',fn:()=>{S.q.biz='';S.filters.bcat='rest';S.bizTab='live';nav('businesses')}},'-',{id:'d',l:T('Delete','حذف'),ic:'trash',bad:true,fn:()=>delRow(`[data-row="${id}"]`,CUIS,c,L(c.n),()=>BUSINESSES.forEach(b=>b.cuis=b.cuis.filter(x=>x!==id)))}])};
+ACT.cuisMenu=(id,el)=>{const c=cuisBy(id);menuAt(el,[{id:'e',l:T('Edit','تعديل'),ic:'edit',fn:()=>ACT.editCuis(id)},{id:'b',l:T(`Places with ${L(c.n)}`,`أماكن ${L(c.n)}`),ic:'store',fn:()=>{S.q.biz='';S.filters.bcat='all';S.bizTab='live';nav('businesses')}},'-',{id:'d',l:T('Delete','حذف'),ic:'trash',bad:true,fn:()=>delRow(`[data-row="${id}"]`,CUIS,c,L(c.n),()=>BUSINESSES.forEach(b=>b.cuis=b.cuis.filter(x=>x!==id)))}])};
 const CUBG=['#FBE7DC','#F8EED3','#FDEFD3','#F4EADB','#E4EEF1','#EDE7F3','#F6E4E2','#E3F1DA'];
 ACT.editCuis=id=>{const nw=!id;const c=nw?{id:'cu'+uid(),art:'platter',n:['',''],bg:CUBG[0],kw:'',on:1}:cuisBy(id);const w={...c};
   const d=openDrawer({title:nw?T('Add cuisine','إضافة مطبخ'):T('Edit cuisine','تعديل المطبخ'),body:`<div class="row" style="justify-content:center"><span class="cuc lg" id="cu_pv" style="background:${w.bg}">${artI(w.art)}</span></div><div class="fg">${field('cu_en',T('Name in English','الاسم بالإنجليزية'),c.n[0],{dir:'ltr'})}${field('cu_ar',T('Name in Arabic','الاسم بالعربية'),c.n[1],{dir:'rtl'})}${field('cu_kw',T('Search words','كلمات البحث'),c.kw,{dir:'ltr',full:true,hint:T('Comma separated. Dishes with these words show in this cuisine.','مفصولة بفواصل. الأطباق التي تحتوي هذه الكلمات تظهر في هذا المطبخ.')})}</div>
