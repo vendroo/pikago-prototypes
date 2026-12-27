@@ -2366,16 +2366,21 @@ svg {
 .csh {
   display:flex;
   align-items:center;
-  gap:12px;
-  padding:14px 0;
-  border-bottom:1px solid var(--line);
+  gap:13px;
+  margin:0 -16px;
+  padding:16px;
+  background:linear-gradient(100deg,#dcee9f,#ecf6ca 55%,#f5fae4);
+}
+[dir="rtl"] .csh {
+  background-image:linear-gradient(-100deg,#dcee9f,#ecf6ca 55%,#f5fae4);
 }
 .csh .slogo {
   position:static;
   flex:none;
-  width:48px;
-  height:48px;
-  box-shadow:0 0 0 1px var(--line);
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  box-shadow:0 0 0 2px #fff,0 6px 14px -6px rgba(20,50,39,.35);
 }
 .csh .grow {
   min-width:0;
@@ -2394,7 +2399,10 @@ svg {
   margin-top:2px;
   font-size:13px;
   line-height:1.35;
-  color:var(--ink3);
+  color:#47603a;
+}
+.csh .cno svg {
+  color:var(--y3);
 }
 .csh .cno {
   display:inline-flex;
@@ -2404,7 +2412,7 @@ svg {
   height:28px;
   padding:0 11px;
   border-radius:999px;
-  background:var(--y1);
+  background:#fff;
   font-size:12px;
   font-weight:600;
   white-space:nowrap;
@@ -8353,7 +8361,7 @@ strong {
   bottom:4px;
   box-shadow:0 1px 2px rgba(13,32,24,.1),0 6px 14px -6px rgba(13,32,24,.3);
 }
-/* The order mode tabs (Drive-thru, Pickup, Dine-in, Delivery): one slim pill, icon beside the name, the chosen one on a soft lime pill. */
+/* The order mode tabs (Drive-thru, Pickup, Dine-in, Delivery): one slim pill, icon beside the name, the chosen one on a dark pill. */
 .seg.mp {
   padding: 4px;
   border: 1px solid #dce4d7;
@@ -8371,7 +8379,7 @@ strong {
   font-weight: 500;
 }
 .seg.mp button.on {
-  color: var(--ink);
+  color: #fff;
   font-weight: 600;
 }
 .seg.mp button svg {
@@ -8381,12 +8389,12 @@ strong {
   transition: color 0.25s;
 }
 .seg.mp button.on svg {
-  color: #5c7d00;
+  color: var(--y1);
 }
 .seg.mp .knob {
   border-radius: 999px;
-  background: #e5f2b2;
-  box-shadow: inset 0 0 0 1px #cbe07f;
+  background: var(--dk);
+  box-shadow: 0 8px 14px -8px rgba(11, 22, 17, 0.6);
 }
 @media (max-width: 389px) {
   .seg.mp button {
@@ -12127,11 +12135,7 @@ width:62px;
 }
 .csh.psh {
   margin:6px 0 0;
-  padding:14px 16px;
-  border:0;
   border-radius:22px;
-  background:#fff;
-  box-shadow:var(--sh1);
 }
 .tab::before {
   content:"";
@@ -12981,6 +12985,7 @@ A.favi=(el,v)=>{const on=!S.favi.has(v);on?S.favi.add(v):S.favi.delete(v);app.qu
 /* Flutter: share_plus with the item name, price and store. */
 A.sharei=()=>toast(t('shareDemo'),'share');
 A.share=()=>toast(t('shareDemo'),'share');
+A.cartshare=()=>toast(L(['Cart link copied','تم نسخ رابط السلة']),'share');
 A.call=()=>toast(t('callDemo'),'phone');
 A.store=(el,v)=>{S.pmode=null;openStore(v,el.querySelector('.ri')||null)};
 /* The mode picked on a list (home card, Restaurant & Café, category lists) carries into the store, cart and checkout. */
@@ -13900,7 +13905,7 @@ SCR.cart={
    const s=store(S.cart.sid),modes=modesFor(s);return `
   ${topbar(t('yourCart'),`<button class="ib" data-a="cartmenu" aria-haspopup="menu" aria-label="${L(['Cart options','خيارات السلة'])}">${ic('more',19)}</button>`)}
   <div class="scroll pad">
-   <div class="card cord"><div class="csh">${sLogo(s)}<div class="grow"><b>${L(s.n)}</b><small id="cbn">${cartWhere(s)}</small></div><span class="cno" id="cnh">${cartN()}</span></div>
+   <div class="card cord"><div class="csh">${sLogo(s)}<div class="grow"><b>${L(s.n)}</b><small id="cbn">${cartWhere(s)}</small></div><span class="cno">${ic('bag',14,'',2.2)}<span id="cnh">${cartN()}</span></span></div>
     <div id="lines">${linesHTML(s)}</div>
     <button class="cadm" data-a="tfadd"><span class="cadi">${ic('plus',15,'',2.6)}</span>${t('addMore')}${ic('right',16,'chev flipx')}</button></div>
    <div id="ups">${cartUps(s)}</div>
@@ -13936,7 +13941,7 @@ A.linc=(el,v)=>{S.cart.lines[+v].qty++;cartUpd(['lines'])};
 A.ldec=(el,v)=>{const l=S.cart.lines[+v];if(l.qty>1){l.qty--;cartUpd(['lines']);return}
   const row=el.closest('.ci');row.style.height=row.offsetHeight+'px';void row.offsetHeight;row.style.height='0px';row.style.opacity='0';row.style.paddingBlock='0';
   setTimeout(()=>{S.cart.lines.splice(+v,1);cartUpd(['lines'])},300)};
-A.cartmenu=el=>popMenu(el,[{l:L(['Add more items','أضف المزيد']),i:'plus',a:'tfadd'},{l:L(['Clear cart','إفراغ السلة']),i:'trash',a:'cartclear',bad:1}]);
+A.cartmenu=el=>popMenu(el,[{l:L(['Share cart','مشاركة السلة']),i:'share',a:'cartshare'},{l:L(['Clear cart','إفراغ السلة']),i:'trash',a:'cartclear',bad:1}]);
 A.cartclear=()=>{S.cart.lines=[];S.cart.promo=null;rerenderTop()};
 A.mode=(el,v)=>{S.cart.mode=v;S.pmode=v;const sg=el.parentElement;sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));placeKnob(sg);cartUpd(['lines']);const cp=topE().el.querySelector('#ccap');if(cp){cp.textContent=cmdCap(store(S.cart.sid),v);cp.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE})}cartUpd(['mode'])};
 A.cday=(el,v)=>{S.cart.day=+v;if(S.cart.day===0&&S.cart.slot<4)S.cart.slot=4;cartUpd(['mode'])};
